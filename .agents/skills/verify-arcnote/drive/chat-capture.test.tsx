@@ -10,7 +10,7 @@ test("sending from an Add Chat pane keeps the Web page out of the error state", 
   await app.press("label:Add Chat");
   await app.waitFor("text:Chat · New chat");
   expect(app.texts()).toContain("2 tabs");
-  expect(app.texts().join(" | ")).toContain("2/4 WebViews");
+  expect(app.texts().join(" | ")).toContain("2 of 4 panes");
   console.log("CHAT PANE OPEN:", app.texts().join(" | "));
   await app.screenshot(`${EVIDENCE}/chat-01-before-send.png`);
 

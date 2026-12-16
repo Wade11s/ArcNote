@@ -23,7 +23,7 @@ Preconditions:
 
 - `doctor.sh` exits `0`.
 - Start from a fresh `open()`: one Space `Work`, one pane showing `https://example.com/` (`Example Domain`).
-- The page has finished loading: wait until the text dump shows `Example Domain` and `1/4 WebViews`.
+- The page has finished loading: wait until the text dump shows `Example Domain` and `1 of 4 panes`.
 
 - **Capture from the toolbar.** Press `label:Capture page`. Run `bash .agents/skills/verify-arcnote/scripts/drive.sh` (its `drive/capture-page.test.tsx` does this). The sidebar text changes from no `CAPTURED` section to `CAPTURED | Example Domain | example-domain-<timestamp>.md`.
 - **Confirm the file.** Read `.pstack/verify-arcnote/last-run/vault/raw/example-domain-<timestamp>.md`. It starts with `---`, `url: "https://example.com/"`, `title: "Example Domain"`, `capturedAt: "<ISO time>"`, `---`, then `# Example Domain`, `Source: https://example.com/`, and the page body.

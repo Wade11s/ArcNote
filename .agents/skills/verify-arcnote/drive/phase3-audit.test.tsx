@@ -80,7 +80,7 @@ async function audit(scheme: Scheme) {
 
   await step(app, scheme, "01-start", async () => {
     expect(app.texts()).toContain("ArcNote");
-    expect(app.texts().join(" ")).toContain("1/4 WebViews");
+    expect(app.texts().join(" ")).toContain("1 of 4 panes");
     dump(app, scheme, "START");
     await shot("01-start");
   });
@@ -107,19 +107,19 @@ async function audit(scheme: Scheme) {
   });
 
   await step(app, scheme, "04-four-web-panes", async () => {
-    // The native Add menu occasionally opens late on a busy host, so add until the cap reads 4/4.
-    for (let i = 0; i < 5 && !app.texts().join(" ").includes("4/4 WebViews"); i++) {
+    // The native Add menu occasionally opens late on a busy host, so add until the cap reads 4 of 4 panes.
+    for (let i = 0; i < 5 && !app.texts().join(" ").includes("4 of 4 panes"); i++) {
       await add("Webpage");
       await app.wait(500);
     }
-    expect(app.texts().join(" ")).toContain("4/4 WebViews");
+    expect(app.texts().join(" ")).toContain("4 of 4 panes");
     dump(app, scheme, "FOUR WEB PANES");
     await shot("04-four-web-panes");
-    for (let i = 0; i < 5 && !app.texts().join(" ").includes("1/4 WebViews"); i++) {
+    for (let i = 0; i < 5 && !app.texts().join(" ").includes("1 of 4 panes"); i++) {
       await app.press("label:Minimize pane >> nth=0");
       await app.wait(300);
     }
-    expect(app.texts().join(" ")).toContain("1/4 WebViews");
+    expect(app.texts().join(" ")).toContain("1 of 4 panes");
   });
 
   await step(app, scheme, "05-omnibox", async () => {

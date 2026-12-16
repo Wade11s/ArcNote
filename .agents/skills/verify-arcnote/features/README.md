@@ -12,7 +12,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 ## Driving conventions
 
-- Start every recipe from the baseline state the fresh `open()` gives: one Space named `Work`, one tab, one pane, Light appearance, `1/4 WebViews`.
+- Start every recipe from the baseline state the fresh `open()` gives: one Space named `Work`, one tab, one pane, Light appearance, `1 of 4 panes`.
 - Prefer accessibility labels (`label:...`) and test IDs (`id:...`) over screen coordinates.
 - Treat every selector as literal. The labels are the ones in `src/`.
 - Keep the action and the resulting state in the proof: print `app.texts()` before and after, and screenshot both.
