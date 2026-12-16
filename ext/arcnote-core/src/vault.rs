@@ -403,7 +403,8 @@ pub fn write_page_at(root: &Path, path: &str, title: &str, body: &str, actor: &s
     if let Some(parent) = full.parent() {
         fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     }
-    let text = markdown::render(&fields, body);
+    let pages = page_title_stems(&root);
+    let text = rewrite_title_links(&markdown::render(&fields, body), &pages);
     fs::write(&full, text).map_err(|e| e.to_string())?;
     page_at(&root, &rel)
 }
@@ -685,13 +686,27 @@ pub fn apply_writes_at(root: &Path, writes: &[FileWrite], message: &str, log_lin
         };
         planned.push((rel, after, before));
     }
+    let mut pages = page_title_stems(&root);
+    for (rel, after, _) in &planned {
+        let doc = markdown::parse(after);
+        let title = markdown::title_of(&doc.fields, &doc.body, rel);
+        let stem = markdown::stem(rel);
+        if !pages.iter().any(|(t, s)| t.eq_ignore_ascii_case(&title) && s == &stem) {
+            pages.push((title, stem));
+        }
+    }
     let mut touched: Vec<String> = Vec::new();
     for (rel, after, _) in &planned {
         let full = root.join(rel);
         if let Some(parent) = full.parent() {
             let _ = fs::create_dir_all(parent);
         }
-        fs::write(&full, after).map_err(|e| format!("cannot write {rel}: {e}"))?;
+        let after = if rel.starts_with("wiki/") || rel.starts_with("notes/") {
+            rewrite_title_links(after, &pages)
+        } else {
+            after.clone()
+        };
+        fs::write(&full, &after).map_err(|e| format!("cannot write {rel}: {e}"))?;
         touched.push(rel.clone());
     }
     if !log_line.trim().is_empty() {
@@ -717,6 +732,47 @@ pub fn apply_writes_at(root: &Path, writes: &[FileWrite], message: &str, log_lin
             Err(e)
         }
     }
+}
+
+/// Rewrites wikilinks written with a page title to [[stem|Title]] so Obsidian resolves them:
+/// Obsidian resolves a wikilink by file name, and ArcNote files are slugs of their titles.
+pub fn rewrite_title_links(text: &str, pages: &[(String, String)]) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find("[[") {
+        out.push_str(&rest[..start]);
+        let after = &rest[start + 2..];
+        let Some(end) = after.find("]]") else {
+            out.push_str(&rest[start..]);
+            return out;
+        };
+        let inner = &after[..end];
+        let (target, alias) = match inner.split_once('|') {
+            Some((t, a)) => (t, Some(a)),
+            None => (inner, None),
+        };
+        let heading = target.split_once('#').map(|(_, h)| h);
+        let name = target.split('#').next().unwrap_or("").trim();
+        let hit = pages.iter().find(|(title, stem)| title.eq_ignore_ascii_case(name) && !stem.eq_ignore_ascii_case(name));
+        match (hit, alias) {
+            (Some((title, stem)), None) => {
+                let anchor = heading.map(|h| format!("#{h}")).unwrap_or_default();
+                out.push_str(&format!("[[{stem}{anchor}|{title}]]"));
+            }
+            _ => out.push_str(&rest[start..start + 2 + end + 2]),
+        }
+        rest = &after[end + 2..];
+    }
+    out.push_str(rest);
+    out
+}
+
+fn page_title_stems(root: &Path) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = Vec::new();
+    for pd in page_docs(root, &["wiki", "notes"]) {
+        out.push((pd.title(), markdown::stem(&pd.path)));
+    }
+    out
 }
 
 fn now_iso() -> String {
@@ -831,6 +887,20 @@ mod tests {
         assert_ne!(back, sha);
         assert!(!root.join("wiki/b.md").exists());
         assert!(fs::read_to_string(root.join("wiki/a.md")).unwrap().contains("A body"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn rewrites_title_links_for_obsidian() {
+        let pages = vec![("Example Domain".to_owned(), "example-domain".to_owned()), ("Overview".to_owned(), "overview".to_owned())];
+        let out = rewrite_title_links("See [[Example Domain]], [[Example Domain|shown]], [[Overview]] and [[Example Domain#Part]].", &pages);
+        assert_eq!(out, "See [[example-domain|Example Domain]], [[Example Domain|shown]], [[Overview]] and [[example-domain#Part|Example Domain]].");
+        let root = temp_root("links");
+        init_at(&root).unwrap();
+        write_page_at(&root, "wiki/example-domain.md", "Example Domain", "# Example Domain\n\nBody.", "llm").unwrap();
+        write_page_at(&root, "wiki/overview.md", "Overview", "# Overview\n\nSee [[Example Domain]].", "llm").unwrap();
+        let text = fs::read_to_string(root.join("wiki/overview.md")).unwrap();
+        assert!(text.contains("[[example-domain|Example Domain]]"), "got: {text}");
         let _ = fs::remove_dir_all(&root);
     }
 
