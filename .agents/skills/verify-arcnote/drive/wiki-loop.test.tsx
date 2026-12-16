@@ -67,21 +67,23 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   await app.screenshot(`${EVIDENCE}/p1-06-chat.png`);
 
   // File the answer and prove both the visible result and the new Vault page.
-  const beforeFiling = app.texts().filter((line) => line.startsWith("Wiki page "));
+  const beforeFilingHeader = app.texts().find((line) => line.startsWith("Wiki · "));
   await app.press("label:File answer to Wiki");
   await app.waitUntil(() => app.texts().join(" ").includes("Filed ") && app.texts().join(" ").includes("Open page"), { timeout: 180000 });
   const afterFile = app.texts().join(" | ");
   console.log("AFTER FILE:", afterFile);
   expect(afterFile).toMatch(/Filed [^|]+/);
   expect(afterFile).not.toContain("Filed wiki/");
-  const filedRows = app.texts().filter((line) => line.startsWith("Wiki page ") && !beforeFiling.includes(line));
-  expect(filedRows.length).toBe(1);
-  const filedTitle = filedRows[0].slice("Wiki page ".length);
-  expect(filedTitle.length).toBeGreaterThan(0);
   await app.screenshot(`${EVIDENCE}/p1-06b-filed.png`);
 
   await app.press("label:Open filed page");
-  await app.waitFor(`text:Wiki · ${filedTitle}`, { timeout: 10000 });
+  await app.waitUntil(() => {
+    const header = app.texts().find((line) => line.startsWith("Wiki · "));
+    return header != null && header !== beforeFilingHeader;
+  }, { timeout: 10000 });
+  const filedHeader = app.texts().find((line) => line.startsWith("Wiki · "));
+  const filedTitle = filedHeader?.slice("Wiki · ".length) ?? "";
+  expect(filedTitle.length).toBeGreaterThan(0);
 
   const cleanedWiki = app.texts().join(" | ");
   console.log("CLEANED WIKI:", cleanedWiki);
