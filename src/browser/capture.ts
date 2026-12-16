@@ -2,7 +2,7 @@
 // Markdown with frontmatter to vault/raw/ through the Rust core.
 import { Capture } from "arcnote-native";
 
-import { lastCapture, pane, captureError } from "../app/store";
+import { lastCapture, pane, space, captureError } from "../app/store";
 import { pendingCaptures, webRefs } from "./refs";
 
 const EXTRACT = `(() => {
@@ -46,15 +46,12 @@ export function handleCaptureMessage(paneId: string, data: string): boolean {
   return true;
 }
 
-/** Reads the active pane's page text and selection through the injected script. */
+/** Reads the first Web pane's page text and selection through the injected script. */
 export async function capturePageText(): Promise<CapturedPage | null> {
   captureError.set("");
-  const p = pane();
+  const p = space().split.panes.find((candidate) => candidate.kind === "web") ?? pane();
   const web = webRefs.get(p.id);
-  if (!web) {
-    captureError.set("No page is open to capture");
-    return null;
-  }
+  if (!web) return null;
   const page = await new Promise<CapturedPage>((resolve, reject) => {
     const timer = setTimeout(() => {
       pendingCaptures.delete(p.id);

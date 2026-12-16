@@ -562,8 +562,8 @@ export function autoArchiveTabs(days = 14): number {
   mutateSpace((sp) => {
     if (sp.tabs.length <= 1) return sp;
     const tabs = sp.tabs.map((t) => {
-      if (t.id === sp.activeTabId || t.pinned || t.archivedAt) return t;
-      const last = t.content.kind === "web" ? history.find((h) => h.url === tabTarget(t))?.visitedAt ?? "" : "";
+      if (t.content.kind !== "web" || t.id === sp.activeTabId || t.pinned || t.archivedAt) return t;
+      const last = history.find((h) => h.url === tabTarget(t))?.visitedAt ?? "";
       const at = last ? Date.parse(last) : 0;
       if (!last || at < cutoff) {
         archived += 1;

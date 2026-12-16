@@ -316,6 +316,8 @@ function parseSpace(raw: Partial<Space>): Space | null {
     panes[0] = { ...panes[0], kind: "web", target: url };
   }
   const activeTabId = tabs.some((t) => t.id === raw.activeTabId) ? (raw.activeTabId as string) : tabs[0].id;
+  const selected = tabs.find((t) => t.id === activeTabId)!;
+  panes[0] = { ...panes[0], kind: tabKind(selected), target: tabTarget(selected) };
   const chips: ContextChip[] = Array.isArray(raw.contextChips)
     ? raw.contextChips
         .filter((c) => c && typeof c.target === "string" && typeof c.kind === "string")
