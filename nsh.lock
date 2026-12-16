@@ -2,6 +2,18 @@
   "version": 2,
   "packages": [
     {
+      "name": "arcnote-core",
+      "version": "0.1.0",
+      "path": "ext/arcnote-core",
+      "module": "arcnote-core"
+    },
+    {
+      "name": "arcnote-llm",
+      "version": "0.1.0",
+      "path": "ext/arcnote-llm",
+      "module": "arcnote-llm"
+    },
+    {
       "name": "arcnote-native",
       "version": "0.1.0",
       "path": "ext/arcnote-native",
