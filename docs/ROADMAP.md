@@ -189,6 +189,7 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D16 | The app LLM backend is the local pi CLI; OpenAI-compatible, Anthropic and Ollama stay as selectable providers | Confirmed | 2026-12-16. Operator named pi as the backend. API keys live in nsh-secure-storage |
 | D17 | The Vault is a plain Markdown folder with Git history; the LLM writes only wiki/, notes/, index.md and log.md; raw/ is append-only | Confirmed | 2026-12-16. Enforced in ext/arcnote-core paths.rs and apply_writes |
 | D18 | Title wikilinks are rewritten to [[stem|Title]] on write so Obsidian resolves them | Confirmed | 2026-12-16. Verified with the Obsidian CLI |
+| D19 | nsh-gpu-lexer, nsh-fonts and nsh-thinking-orbs stay out of v1 | Confirmed | 2026-12-16. P2.6 evaluated them: built-in Editor highlighting, system fonts and static thinking text cover the current UI; a git dependency for no visible change does not earn its place |
 
 ## 8. Maintaining this file
 

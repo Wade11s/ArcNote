@@ -65,10 +65,10 @@ A second path to the same break, with no `navigate` call: `addPane`, `setPaneTar
 - History, downloads, titles, favicon, pinned, `groupId`, `Tab.splitId`, pane `state`, and the fractions inside `split.layout`.
 - Pane kinds other than `web`, and `Pane.kind` from `parseState`.
 - The number of WebViews actually mounted at runtime; the cap here is the store's pane list.
+- The `navigate(input)` URL parsing (`isUrl`, `normalizeUrl`, `searchUrl`).
+
+For upkeep after changes that skipped this check, use `/skill:pstack-maintain-formal-verification-skill`.
 
 ## Phase 1 and 2 note
 
 The store gained addKindPane, openSplit, renameSplit, setSplitTheme, setVaultPath, saveSplit, deleteSplit, chat and context actions after sync commit dea69d3. None of them breaks the URL rule beyond what addPane and setActiveTab already do: addKindPane leaves pane 0 and the active tab unchanged, and openSplit swaps in a saved Split whose pane 0 and active tab came from the same save. The model still describes the URL rule; a full sync of the new calls is open work. Re-run TLC after any change to those functions.
-- The `navigate(input)` URL parsing (`isUrl`, `normalizeUrl`, `searchUrl`).
-
-For upkeep after changes that skipped this check, use `/skill:pstack-maintain-formal-verification-skill`.

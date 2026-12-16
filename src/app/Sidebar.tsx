@@ -43,6 +43,8 @@ import { openSettings } from "./SettingsDialog";
 const spaceMenu = signal(false);
 const renameOpen = signal(false);
 export const peekTabId = signal<string | null>(null);
+export const splitRenameOpen = signal(false);
+export const splitRenameDraft = signal("");
 const renameDraft = signal("");
 
 export function Sidebar() {
@@ -343,7 +345,7 @@ export function Sidebar() {
                 )}
               </Each>
               <View class="flex-row gap-1 px-2 pb-1">
-                <Pressable accessibilityLabel="Rename Split" onPress={() => { const next = sp().split.name === "Split 1" ? "Research Split" : "Split 1"; renameSplit(next); }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
+                <Pressable accessibilityLabel="Rename Split" onPress={() => { splitRenameDraft.set(sp().split.name); splitRenameOpen.set(true); }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
                   <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Rename Split</Text>
                 </Pressable>
                 <Each of={["browser-add", "primary", "info", "success"]}>
@@ -476,6 +478,7 @@ export function Sidebar() {
 
       <SidebarResizer />
       <SpaceRenameDialog />
+      <SplitRenameDialog />
     </View>
   );
 }
@@ -516,6 +519,28 @@ function ThemeSwitch() {
         )}
       </Each>
     </View>
+  );
+}
+
+function SplitRenameDialog() {
+  const sp = computed(() => space());
+  return (
+    <Dialog open={splitRenameOpen()} onOpenChange={(open: boolean) => splitRenameOpen.set(open)}>
+      <DialogContent width={360}>
+        <View class="gap-3 p-2">
+          <Text style={{ color: tokens().foreground, fontSize: 14, fontWeight: 600 }}>Rename Split</Text>
+          <Input autoFocus accessibilityLabel="Split name" value={splitRenameDraft()} onValueChange={(v: string) => splitRenameDraft.set(v)} onSubmit={(e: { text: string }) => { renameSplit(e.text); splitRenameOpen.set(false); }} />
+          <View class="flex-row justify-end gap-2">
+            <Pressable accessibilityLabel="Cancel split rename" onPress={() => splitRenameOpen.set(false)} class="px-3" style={{ height: 32, borderRadius: 8, backgroundColor: tokens().secondary, alignItems: "center", justifyContent: "center" }}>
+              <Text style={{ color: tokens()["secondary-foreground"], fontSize: 13 }}>Cancel</Text>
+            </Pressable>
+            <Pressable accessibilityLabel="Save split name" onPress={() => { renameSplit(splitRenameDraft()); splitRenameOpen.set(false); }} class="px-3" style={{ height: 32, borderRadius: 8, backgroundColor: tokens().primary, alignItems: "center", justifyContent: "center" }}>
+              <Text style={{ color: tokens()["primary-foreground"], fontSize: 13 }}>Save</Text>
+            </Pressable>
+          </View>
+        </View>
+      </DialogContent>
+    </Dialog>
   );
 }
 

@@ -935,6 +935,25 @@ mod tests {
     }
 
     #[test]
+    fn apply_writes_restores_files_when_a_later_write_fails() {
+        let root = temp_root("apply-io");
+        init_at(&root).unwrap();
+        write_page_at(&root, "wiki/a.md", "A", "A body", "llm").unwrap();
+        git::commit_all(&root, "seed").unwrap();
+        let before = fs::read_to_string(root.join("wiki/a.md")).unwrap();
+        // wiki/blocked.md is a directory, so writing it fails after wiki/a.md was written.
+        fs::create_dir_all(root.join("wiki/blocked.md")).unwrap();
+        let writes = vec![
+            FileWrite { path: "wiki/a.md".to_owned(), kind: "write".to_owned(), content: "changed".to_owned(), patch: String::new() },
+            FileWrite { path: "wiki/blocked.md".to_owned(), kind: "write".to_owned(), content: "x".to_owned(), patch: String::new() },
+        ];
+        assert!(apply_writes_at(&root, &writes, "bad", "## log line").is_err());
+        assert_eq!(fs::read_to_string(root.join("wiki/a.md")).unwrap(), before);
+        assert!(!fs::read_to_string(root.join("log.md")).unwrap().contains("log line"));
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn rewrites_title_links_for_obsidian() {
         let pages = vec![("Example Domain".to_owned(), "example-domain".to_owned()), ("Overview".to_owned(), "overview".to_owned())];
         let out = rewrite_title_links("See [[Example Domain]], [[Example Domain|shown]], [[Overview]] and [[Example Domain#Part]].", &pages);
