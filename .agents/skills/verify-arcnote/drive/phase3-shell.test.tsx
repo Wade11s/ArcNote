@@ -8,6 +8,8 @@ const SHOTS = "design/screenshots/phase3/shell";
 type App = Awaited<ReturnType<typeof open>>;
 type Scheme = "light" | "dark";
 
+const failures: string[] = [];
+
 /** Runs one step; a failure is logged and the walk goes on, so one broken path shows the rest. */
 async function step(app: App, scheme: Scheme, name: string, body: () => Promise<void>): Promise<boolean> {
   try {
@@ -15,6 +17,7 @@ async function step(app: App, scheme: Scheme, name: string, body: () => Promise<
     console.log(`STEP OK ${scheme} ${name}`);
     return true;
   } catch (e) {
+    failures.push(`${scheme} ${name}`);
     console.log(`STEP FAILED ${scheme} ${name}: ${(e as Error)?.message ?? String(e)}`);
     await app.screenshot(`${SHOTS}/${scheme}-failed-${name}.png`).catch(() => undefined);
     return false;
@@ -154,6 +157,8 @@ async function shell(scheme: Scheme) {
     await app.wait(400);
     console.log(`${scheme.toUpperCase()} CAPTURE ENABLED ON ERROR: ${app.enabled("label:Capture page")}`);
     expect(app.enabled("label:Capture page")).toBe(false);
+    expect(app.shows("label:Reload")).toBe(true);
+    expect(app.shows("label:Reload the page again")).toBe(false);
     dump(app, scheme, "WEB ERROR");
     await shot("08-web-error");
     await goExample(app);
@@ -205,7 +210,54 @@ async function shell(scheme: Scheme) {
     await shot("12-note-pane");
   });
 
+  await step(app, scheme, "13-mixed-split", async () => {
+    await openAddMenu(app);
+    await app.press("label:Webpage");
+    await app.wait(1500);
+    expect(app.shows("label:Capture page to raw")).toBe(true);
+    expect(app.texts().join(" ")).toContain("example.com");
+    dump(app, scheme, "NOTE SOURCES WEB SPLIT");
+    await shot("13-mixed-split");
+  });
+
+  await step(app, scheme, "14-mixed-toolbar-capture", async () => {
+    expect(app.enabled("label:Capture page")).toBe(false);
+  });
+
+  await step(app, scheme, "15-mixed-palette-capture", async () => {
+    await app.keyboard.press("mod+k");
+    await app.wait(500);
+    try {
+      expect(app.enabled("role:option[Capture page]")).toBe(false);
+      await shot("15-mixed-palette-capture");
+    } finally {
+      await app.keyboard.press("escape");
+      await app.wait(300);
+    }
+  });
+
+  await step(app, scheme, "16-mixed-shortcut-capture", async () => {
+    const before = sourceCount(app);
+    await app.keyboard.press("mod+shift+a");
+    await app.wait(1500);
+    expect(sourceCount(app)).toBe(before);
+  });
+
+  await step(app, scheme, "17-mixed-sources-capture", async () => {
+    const before = sourceCount(app);
+    await app.press("label:Capture page to raw");
+    await app.wait(1500);
+    expect(sourceCount(app)).toBe(before);
+    dump(app, scheme, "AFTER MIXED CAPTURE ATTEMPTS");
+    await shot("17-mixed-capture-attempts");
+  });
+
   await app.wait(1000);
+  expect(failures.filter((name) => name.startsWith(`${scheme} `))).toEqual([]);
+}
+
+function sourceCount(app: App): string | undefined {
+  return app.texts().find((line) => line.startsWith("Sources ·"));
 }
 
 test("light: shell chrome fixes", async () => {
