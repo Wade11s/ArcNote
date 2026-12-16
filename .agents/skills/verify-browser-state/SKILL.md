@@ -19,20 +19,20 @@ The model is bounded. `TabId` has 2 values, `PaneId` has 5 (one initial plus the
 
 | File | Functions | Sync commit |
 | --- | --- | --- |
-| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `ead8eee` |
-| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `ead8eee` |
-| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `ead8eee` |
-| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx` | `navigate` callers that pass no `paneId`; Note and Chat tab actions | `ead8eee` |
-| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `addKindPane` and `addChatTab` | `ead8eee` |
-| `src/splits/Workspace.tsx` | one host per pane, `setLayout` on resize | `ead8eee` |
+| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `1acad52` |
+| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `1acad52` |
+| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `1acad52` |
+| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx` | `navigate` callers that pass no `paneId`; Note and Chat tab actions | `1acad52` |
+| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `addKindPane` and `addChatTab` | `1acad52` |
+| `src/splits/Workspace.tsx` | one host per pane, `setLayout` on resize | `1acad52` |
 
-Sync commit `ead8eee` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
+Sync commit `1acad52` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
 
 ## Run
 
 Read the model with the `/skill:pstack-statechart` skill in TLA+ mode: spec `model/SpaceState.tla`, config `model/SpaceState.cfg`, output folder new and empty, outside the repo. Copy the spec and config into that scratch folder. Read `report.md` there through that skill. Do not copy TLC flags or paths from an old note; the statechart skill owns them.
 
-## Result on `ead8eee`
+## Result on `1acad52`
 
 TLC explored 2,654,208 states. `ActiveTabMatchesPane`, `StateShape`, and `NoDeadlock` hold. The state count exceeds the chart budget, so the run writes `report.md` without `chart.mmd`.
 
