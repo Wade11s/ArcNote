@@ -47,7 +47,7 @@ Replayed on macOS with `nsh test --target macos`: after opening Wikipedia in pan
 
 Do not weaken the model or the invariant to make this pass. The fix belongs in `src/app/store.ts` and is a product decision.
 
-A second path to the same break, with no `navigate` call: `addPane`, `setPaneTarget` or `updateNav` on the second pane, then `closePane` on pane 0. The active tab keeps pane 0's URL while the new pane 0 shows the second pane's URL.
+A second path to the same break, with no `navigate` call: `addPane`, `setPaneTarget` on the second pane (the WebPane error page's Try again), then `closePane` on pane 0. The active tab keeps pane 0's URL while the new pane 0 shows the second pane's URL. (`updateNav` syncs the active tab, so closing pane 0 after `updateNav` alone keeps the match.)
 
 ## When the covered code changes
 
