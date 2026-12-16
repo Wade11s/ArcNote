@@ -27,7 +27,7 @@ test("citations validate against the Vault", () => {
   expect(resolveCitation({ kind: "wiki", target: "missing" }, resolver).verified).toBe(false);
   expect(resolveCitation({ kind: "source", target: "abc123" }, resolver).verified).toBe(true);
   expect(resolveCitation({ kind: "source", target: "nope" }, resolver).verified).toBe(false);
-  expect(resolveCitation({ kind: "web", target: "https://example.com/" }, resolver).verified).toBe(true);
+  expect(resolveCitation({ kind: "web", target: "https://example.com/" }, resolver).verified).toBe(false);
   expect(resolveCitation({ kind: "web", target: "javascript:alert(1)" }, resolver).verified).toBe(false);
   const all = resolveCitations([
     { kind: "wiki", target: "a" },
