@@ -15,7 +15,7 @@ import {
 } from "./store";
 import { captureToVault } from "../wiki/vaultStore";
 import { focusOmnibox } from "../browser/Omnibox";
-import { domainOf, MAX_SPACES } from "./model";
+import { domainOf, tabTarget, tabTitle } from "./model";
 
 export const paletteOpen = signal(false);
 
@@ -43,8 +43,8 @@ const items = computed<Item[]>(() => {
   for (const tab of space().tabs) {
     out.push({
       id: `tab:${tab.id}`,
-      label: tab.title || domainOf(tab.url),
-      keywords: [tab.url],
+      label: tabTitle(tab),
+      keywords: [tabTarget(tab)],
       group: "Open tabs",
     });
   }

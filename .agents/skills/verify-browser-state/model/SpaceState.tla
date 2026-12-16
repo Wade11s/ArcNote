@@ -1,22 +1,15 @@
 ---- MODULE SpaceState ----
 (***************************************************************************)
 (* A bounded model of one Space's browser state in src/app/store.ts and    *)
-(* src/app/model.ts: its tabs, the active tab, its panes and the URL each  *)
-(* pane is told to show (Pane.target).                                     *)
+(* src/app/model.ts. Tabs contain Web, Note, or Chat content. Pane 0 shows *)
+(* the active tab's kind and target.                                       *)
 (*                                                                         *)
-(* Every action mirrors one store function that the UI can call:           *)
-(*   AddTab, CloseTab, SetActiveTab, NavigateActive, NavigatePane,         *)
-(*   UpdateNav, AddPane, ClosePane, SetPaneTarget.                         *)
-(*                                                                         *)
-(* Bounds: TabId, PaneId and Url are the whole value universe. MaxPanes    *)
-(* is MAX_WEBVIEWS_PER_SPLIT (4 in src/app/model.ts). layout stands for    *)
-(* the number of entries in Split.layout; setLayout rewrites the fractions *)
-(* and keeps the count. History, titles, accent, pane state and tab order  *)
-(* are left out because no rule reads them. Space-level actions            *)
-(* (addSpace, switchSpace, deleteSpace) only pick which Space is active    *)
-(* and do not touch a Space's tabs or panes, so they are out of scope.     *)
-(* parseState and hydrate (loading browser-state.json) are out of scope:   *)
-(* the model starts from the shape newSpace makes.                         *)
+(* Bounds: TabId, PaneId and Url are the whole value universe. Url also    *)
+(* stands for note paths and conversation ids. MaxPanes is                 *)
+(* MAX_WEBVIEWS_PER_SPLIT (4 in src/app/model.ts). layout stands for the   *)
+(* number of entries in Split.layout. History, titles, pane state and tab  *)
+(* order are left out because no rule reads them. Space actions and        *)
+(* parseState are out of scope.                                            *)
 (***************************************************************************)
 EXTENDS Naturals, Sequences, FiniteSets
 
@@ -25,37 +18,74 @@ CONSTANTS TabId, PaneId, Url, MaxPanes
 ASSUME Cardinality(TabId) >= 2 /\ Cardinality(PaneId) >= 1 /\ Cardinality(Url) >= 2
 
 RemoveAt(seq, i) == SubSeq(seq, 1, i - 1) \o SubSeq(seq, i + 1, Len(seq))
+MoveToFront(seq, i) == <<seq[i]>> \o RemoveAt(seq, i)
 
-VARIABLES tabs, activeTabId, tabUrl, panes, target, layout
+VARIABLES tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout
 
-vars == <<tabs, activeTabId, tabUrl, panes, target, layout>>
+vars == <<tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout>>
 
 Init ==
-  /\ tabs = << CHOOSE t \in TabId : TRUE >>
-  /\ activeTabId = CHOOSE t \in TabId : TRUE
-  /\ tabUrl = [t \in TabId |-> CHOOSE u \in Url : TRUE]
-  /\ panes = << CHOOSE p \in PaneId : TRUE >>
-  /\ target = [p \in PaneId |-> CHOOSE u \in Url : TRUE]
-  /\ layout = 1
+  LET t == CHOOSE x \in TabId : TRUE
+      p == CHOOSE x \in PaneId : TRUE
+      u == CHOOSE x \in Url : TRUE
+  IN
+    /\ tabs = <<t>>
+    /\ activeTabId = t
+    /\ tabKind = [x \in TabId |-> "web"]
+    /\ tabTarget = [x \in TabId |-> u]
+    /\ panes = <<p>>
+    /\ paneKind = [x \in PaneId |-> "web"]
+    /\ target = [x \in PaneId |-> u]
+    /\ layout = 1
 
-(* addTab(url) in src/app/store.ts. Append a fresh tab, make it active,    *)
-(* and point pane 0 (activePane) at url.                                   *)
+(* Render t in pane 0. Web replaces pane 0. Note and Chat reuse a matching *)
+(* pane by moving it and its layout position to the front, or replace pane *)
+(* 0 when no match exists. nextKinds and nextTargets permit callers to add *)
+(* a tab in the same action.                                               *)
+ShowTab(t, nextTabs, nextKinds, nextTargets, basePanes) ==
+  LET matches == {i \in 1..Len(basePanes) :
+                    nextKinds[t] # "web" /\
+                    paneKind[basePanes[i]] = nextKinds[t] /\
+                    target[basePanes[i]] = nextTargets[t]}
+  IN
+    /\ tabs' = nextTabs
+    /\ activeTabId' = t
+    /\ tabKind' = nextKinds
+    /\ tabTarget' = nextTargets
+    /\ layout' = Len(basePanes)
+    /\ IF nextKinds[t] = "web" \/ matches = {}
+       THEN
+         /\ panes' = basePanes
+         /\ paneKind' = [paneKind EXCEPT ![basePanes[1]] = nextKinds[t]]
+         /\ target' = [target EXCEPT ![basePanes[1]] = nextTargets[t]]
+       ELSE
+         LET i == CHOOSE x \in matches : TRUE IN
+           /\ panes' = MoveToFront(basePanes, i)
+           /\ paneKind' = paneKind
+           /\ target' = target
+
 AddTab ==
   \E u \in Url :
     LET fresh == TabId \ {tabs[i] : i \in 1..Len(tabs)}
         t == CHOOSE x \in fresh : TRUE
     IN
       Cardinality(fresh) > 0 /\
-      /\ tabs' = Append(tabs, t)
-      /\ activeTabId' = t
-      /\ tabUrl' = [tabUrl EXCEPT ![t] = u]
-      /\ target' = [target EXCEPT ![panes[1]] = u]
-      /\ panes' = panes
-      /\ layout' = layout
+      ShowTab(t, Append(tabs, t), [tabKind EXCEPT ![t] = "web"], [tabTarget EXCEPT ![t] = u], panes)
 
-(* closeTab(tabId) in src/app/store.ts, also reached through closeActiveTab. *)
-(* Remove an existing tab when more than one remains, make the tab at the   *)
-(* same index active (or the last one), and point pane 0 at its URL.        *)
+AddContentTab(k) ==
+  \E u \in Url :
+    LET existing == {i \in 1..Len(tabs) : tabKind[tabs[i]] = k /\ tabTarget[tabs[i]] = u}
+        fresh == TabId \ {tabs[i] : i \in 1..Len(tabs)}
+    IN
+      IF existing # {}
+      THEN
+        LET i == CHOOSE x \in existing : TRUE IN
+          ShowTab(tabs[i], tabs, tabKind, tabTarget, panes)
+      ELSE
+        LET t == CHOOSE x \in fresh : TRUE IN
+          Cardinality(fresh) > 0 /\
+          ShowTab(t, Append(tabs, t), [tabKind EXCEPT ![t] = k], [tabTarget EXCEPT ![t] = u], panes)
+
 CloseTab ==
   \E i \in 1..Len(tabs) :
     Len(tabs) > 1 /\
@@ -63,70 +93,66 @@ CloseTab ==
         nextIdx == IF i <= Len(remaining) THEN i ELSE Len(remaining)
         nextTab == remaining[nextIdx]
     IN
-      /\ tabs' = remaining
-      /\ activeTabId' = nextTab
-      /\ tabUrl' = tabUrl
-      /\ target' = [target EXCEPT ![panes[1]] = tabUrl[nextTab]]
-      /\ panes' = panes
-      /\ layout' = layout
+      IF tabs[i] = activeTabId
+      THEN ShowTab(nextTab, remaining, tabKind, tabTarget, panes)
+      ELSE
+        /\ tabs' = remaining
+        /\ activeTabId' = activeTabId
+        /\ tabKind' = tabKind
+        /\ tabTarget' = tabTarget
+        /\ UNCHANGED <<panes, paneKind, target, layout>>
 
-(* setActiveTab(tabId) in src/app/store.ts. Switch to an existing tab and   *)
-(* point pane 0 at its URL.                                                *)
 SetActiveTab ==
   \E i \in 1..Len(tabs) :
-    LET t == tabs[i] IN
-      /\ tabs' = tabs
-      /\ activeTabId' = t
-      /\ tabUrl' = tabUrl
-      /\ target' = [target EXCEPT ![panes[1]] = tabUrl[t]]
-      /\ panes' = panes
-      /\ layout' = layout
+    ShowTab(tabs[i], tabs, tabKind, tabTarget, panes)
 
-(* navigate(input) in src/app/store.ts, called without a paneId by the      *)
-(* omnibox, the sidebar history, and the command palette. The active tab   *)
-(* URL and pane 0 target both become url.                                  *)
+(* Navigating without a pane id updates an active Web pane. From Note or   *)
+(* Chat content it adds a Web tab, matching navigate's addWebTab branch.   *)
 NavigateActive ==
   \E u \in Url :
-    /\ tabs' = tabs
-    /\ activeTabId' = activeTabId
-    /\ tabUrl' = [tabUrl EXCEPT ![activeTabId] = u]
-    /\ target' = [target EXCEPT ![panes[1]] = u]
-    /\ panes' = panes
-    /\ layout' = layout
+    IF paneKind[panes[1]] = "web"
+    THEN
+      /\ tabs' = tabs
+      /\ activeTabId' = activeTabId
+      /\ tabKind' = tabKind
+      /\ tabTarget' = [tabTarget EXCEPT ![activeTabId] = u]
+      /\ panes' = panes
+      /\ paneKind' = paneKind
+      /\ target' = [target EXCEPT ![panes[1]] = u]
+      /\ layout' = layout
+    ELSE
+      LET fresh == TabId \ {tabs[i] : i \in 1..Len(tabs)}
+          t == CHOOSE x \in fresh : TRUE
+      IN
+        Cardinality(fresh) > 0 /\
+        ShowTab(t, Append(tabs, t), [tabKind EXCEPT ![t] = "web"], [tabTarget EXCEPT ![t] = u], panes)
 
-(* navigate(input, paneId) in src/app/store.ts. The exported function takes *)
-(* an optional paneId; no Phase 0 component passes one. It always rewrites  *)
-(* the active tab URL, and points only the named pane at url.               *)
 NavigatePane ==
   \E i \in 1..Len(panes), u \in Url :
+    paneKind[panes[i]] = "web" /\
     LET p == panes[i] IN
       /\ tabs' = tabs
       /\ activeTabId' = activeTabId
-      /\ tabUrl' = [tabUrl EXCEPT ![activeTabId] = u]
-      /\ target' = [target EXCEPT ![p] = u]
+      /\ tabKind' = tabKind
+      /\ tabTarget' = IF i = 1 THEN [tabTarget EXCEPT ![activeTabId] = u] ELSE tabTarget
       /\ panes' = panes
+      /\ paneKind' = paneKind
+      /\ target' = [target EXCEPT ![p] = u]
       /\ layout' = layout
 
-(* updateNav(paneId, info) in src/app/store.ts, called by WebPane.tsx for   *)
-(* every pane's onNavigationStateChange. When the named pane's target       *)
-(* differs from the reported URL, it points that pane at the URL and        *)
-(* rewrites the active tab URL too. about:blank is not in Url.             *)
 UpdateNav ==
   \E i \in 1..Len(panes), u \in Url :
+    paneKind[panes[i]] = "web" /\
     LET p == panes[i] IN
-      IF target[p] # u
-      THEN
-        /\ tabs' = tabs
-        /\ activeTabId' = activeTabId
-        /\ tabUrl' = [tabUrl EXCEPT ![activeTabId] = u]
-        /\ target' = [target EXCEPT ![p] = u]
-        /\ panes' = panes
-        /\ layout' = layout
-      ELSE UNCHANGED vars
+      /\ tabs' = tabs
+      /\ activeTabId' = activeTabId
+      /\ tabKind' = tabKind
+      /\ tabTarget' = IF i = 1 THEN [tabTarget EXCEPT ![activeTabId] = u] ELSE tabTarget
+      /\ panes' = panes
+      /\ paneKind' = paneKind
+      /\ target' = [target EXCEPT ![p] = u]
+      /\ layout' = layout
 
-(* addPane(url) in src/app/store.ts. Append a fresh pane when the Split is  *)
-(* below MaxPanes and give the new pane target url. The active tab and     *)
-(* pane 0 are unchanged.                                                   *)
 AddPane ==
   LET fresh == PaneId \ {panes[i] : i \in 1..Len(panes)} IN
   \E u \in Url :
@@ -134,61 +160,76 @@ AddPane ==
     LET p == CHOOSE x \in fresh : TRUE IN
       /\ tabs' = tabs
       /\ activeTabId' = activeTabId
-      /\ tabUrl' = tabUrl
+      /\ tabKind' = tabKind
+      /\ tabTarget' = tabTarget
       /\ panes' = Append(panes, p)
+      /\ paneKind' = [paneKind EXCEPT ![p] = "web"]
       /\ target' = [target EXCEPT ![p] = u]
       /\ layout' = layout + 1
 
-(* closePane(paneId) in src/app/store.ts. Remove an existing pane when more *)
-(* than one remains.                                                       *)
+AddKindPane(k) ==
+  LET fresh == PaneId \ {panes[i] : i \in 1..Len(panes)} IN
+  \E u \in Url :
+    k \in {"note", "chat"} /\
+    Len(panes) < MaxPanes /\ Cardinality(fresh) > 0 /\
+    LET p == CHOOSE x \in fresh : TRUE IN
+      /\ tabs' = tabs
+      /\ activeTabId' = activeTabId
+      /\ tabKind' = tabKind
+      /\ tabTarget' = tabTarget
+      /\ panes' = Append(panes, p)
+      /\ paneKind' = [paneKind EXCEPT ![p] = k]
+      /\ target' = [target EXCEPT ![p] = u]
+      /\ layout' = layout + 1
+
 ClosePane ==
   \E i \in 1..Len(panes) :
     Len(panes) > 1 /\
-    /\ tabs' = tabs
-    /\ activeTabId' = activeTabId
-    /\ tabUrl' = tabUrl
-    /\ panes' = RemoveAt(panes, i)
-    /\ target' = target
-    /\ layout' = Len(panes) - 1
+    LET remaining == RemoveAt(panes, i) IN
+      IF i = 1
+      THEN ShowTab(activeTabId, tabs, tabKind, tabTarget, remaining)
+      ELSE
+        /\ tabs' = tabs
+        /\ activeTabId' = activeTabId
+        /\ tabKind' = tabKind
+        /\ tabTarget' = tabTarget
+        /\ panes' = remaining
+        /\ paneKind' = paneKind
+        /\ target' = target
+        /\ layout' = Len(remaining)
 
-(* setPaneTarget(paneId, url) in src/app/store.ts, called by the WebPane    *)
-(* error page's Try again button. Only the active pane (pane 0) syncs the   *)
-(* active tab; another pane changes alone.                                 *)
 SetPaneTarget ==
   \E i \in 1..Len(panes), u \in Url :
+    paneKind[panes[i]] = "web" /\
     LET p == panes[i] IN
       /\ tabs' = tabs
       /\ activeTabId' = activeTabId
+      /\ tabKind' = tabKind
+      /\ tabTarget' = IF i = 1 THEN [tabTarget EXCEPT ![activeTabId] = u] ELSE tabTarget
       /\ panes' = panes
-      /\ layout' = layout
+      /\ paneKind' = paneKind
       /\ target' = [target EXCEPT ![p] = u]
-      /\ tabUrl' = IF p = panes[1]
-                   THEN [tabUrl EXCEPT ![activeTabId] = u]
-                   ELSE tabUrl
+      /\ layout' = layout
 
 Next ==
-  \/ AddTab \/ CloseTab \/ SetActiveTab
+  \/ AddTab \/ AddContentTab("note") \/ AddContentTab("chat")
+  \/ CloseTab \/ SetActiveTab
   \/ NavigateActive \/ NavigatePane \/ UpdateNav
-  \/ AddPane \/ ClosePane \/ SetPaneTarget
+  \/ AddPane \/ AddKindPane("note") \/ AddKindPane("chat")
+  \/ ClosePane \/ SetPaneTarget
 
 Spec == Init /\ [][Next]_vars
 
-(***************************************************************************)
-(* ActiveTabMatchesPane: the active tab URL is the URL pane 0 is told to   *)
-(* show. activePane is split.panes[0] and activeTab is the tab whose id is *)
-(* activeTabId (src/app/model.ts).                                         *)
-(*                                                                         *)
-(* StateShape: one Space keeps 1..MaxPanes panes, one layout entry per     *)
-(* pane, at least one tab, and an activeTabId that names a live tab.       *)
-(***************************************************************************)
-
 ActiveTabMatchesPane ==
-  tabUrl[activeTabId] = target[panes[1]]
+  /\ tabKind[activeTabId] = paneKind[panes[1]]
+  /\ tabTarget[activeTabId] = target[panes[1]]
 
 StateShape ==
   /\ 1 <= Len(tabs)
   /\ activeTabId \in {tabs[i] : i \in 1..Len(tabs)}
   /\ 1 <= Len(panes) /\ Len(panes) <= MaxPanes
   /\ layout = Len(panes)
+  /\ \A i \in 1..Len(tabs) : tabKind[tabs[i]] \in {"web", "note", "chat"}
+  /\ \A i \in 1..Len(panes) : paneKind[panes[i]] \in {"web", "note", "chat"}
 
 ====

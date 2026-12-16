@@ -3,7 +3,7 @@
 import { computed, Text, View } from "nsh";
 import { Icon, Menu, MenuContent, MenuItem, MenuTrigger, Pressable } from "shadcn-nsh";
 
-import { addKindPane, addPane, addSpace, addTab, nav, pane } from "../app/store";
+import { addChatTab, addKindPane, addPane, addSpace, addTab, nav, pane, space, startNewChat } from "../app/store";
 import { captureToVault } from "../wiki/vaultStore";
 import { focusOmnibox, Omnibox } from "./Omnibox";
 import { webRefs } from "./refs";
@@ -14,6 +14,15 @@ import { activeNotePath } from "../wiki/vaultStore";
 
 function currentNotePath(): string {
   return activeNotePath() ?? "";
+}
+
+function addChat() {
+  const current = space();
+  const thread = current.chatThreads.find((t) => t.id === current.activeChatId);
+  const id = thread?.id ?? startNewChat("New chat");
+  const title = thread?.title ?? "New chat";
+  addKindPane("chat", id);
+  addChatTab(id, title);
 }
 
 export function Toolbar() {
@@ -92,7 +101,7 @@ function AddMenu() {
             <Text style={{ color: tokens().foreground, fontSize: 13 }}>Webpage</Text>
           </View>
         </MenuItem>
-        <MenuItem accessibilityLabel="Add Chat" onSelect={() => addKindPane("chat")}>
+        <MenuItem accessibilityLabel="Add Chat" onSelect={addChat}>
           <View class="flex-row items-center gap-2">
             <Icon icon={MessageSquare} size={14} tint={tokens().foreground} />
             <Text style={{ color: tokens().foreground, fontSize: 13 }}>Chat</Text>

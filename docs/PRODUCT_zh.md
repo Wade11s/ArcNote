@@ -78,13 +78,12 @@ ArcNote 的对应关系：
 │ 侧栏 220px         │ 工具栏 52px                                  │
 │ 红绿灯  Space 标题  │ 后退 前进 刷新  地址栏  上下文  图标  + Add   │
 │ 快捷入口            ├──────────────────────────────────────────────┤
-│ Pinned             │                                              │
+│ Tabs               │                                              │
 │ Recents            │ Split 工作区                                 │
-│ Tab groups         │ 面板：Web / Chat / Note / Wiki / Graph       │
-│ Splits             │ Web 面板没有标签条                            │
-│ Wiki               │                                              │
+│ Splits             │ 面板：Web / Chat / Note / Wiki / Graph       │
+│ Wiki               │ Web 面板没有标签条                            │
 │ Notes              │                                              │
-│ Chat history       │                                              │
+│ Chat               │                                              │
 │ Settings           │                                              │
 └────────────────────┴──────────────────────────────────────────────┘
 ```
@@ -97,14 +96,13 @@ ArcNote 的对应关系：
 
 1. Space 切换器。显示当前 Space 名称、主题色点与切换菜单。
 2. 快捷入口。最多四个方形快捷按钮，对应常用 Space 或固定页面。
-3. Pinned。固定标签与固定 Wiki 页面。
-4. Recents。最近标签与最近 Wiki 页面。
-5. Tab groups。标签组与嵌套组，显示颜色与数量。
-6. Splits。已保存的 Split，显示名称与面板数量。
-7. Wiki。入口包括 Index、Sources、Graph、Lint。
-8. Notes。人类笔记列表。
-9. Chat history。历史对话与已归档回答。
-10. 底部是 Settings 与 Theme。
+3. Tabs。Web、Note 与 Chat 标签共用一个列表，并显示类型图标。固定与归档状态保留在标签上。
+4. Recents。Web 导航历史。
+5. Splits。已保存的 Split，显示名称与面板数量。
+6. Wiki。入口包括 Index、Sources、Graph、Lint。
+7. Notes。人类笔记列表。行会创建或选中 Note 标签。
+8. Chat。历史对话。行会创建或选中 Chat 标签。
+9. 底部是 Settings 与 Theme。
 
 侧栏标签表示内容，不只表示 Web 页面。标签可以表示 Web 页面、Markdown Note 或现有 Chat 面板中的 Agent 对话。每个标签显示内容类型与标题。选择标签时，在 Split 工作区激活对应内容。Web 面板不在页面上方显示自己的标签条。
 

@@ -24,14 +24,18 @@ export interface Split {
   panes: Pane[];
 }
 
+export type TabContent =
+  | { kind: "web"; url: string; title: string; favicon: string }
+  | { kind: "note"; notePath: string; title: string }
+  | { kind: "chat"; conversationId: string; title: string };
+
 export interface Tab {
   id: string;
-  url: string;
-  title: string;
-  favicon: string;
+  content: TabContent;
   groupId: string | null;
   pinned: boolean;
   splitId: string;
+  paneId: string;
   archivedAt?: string;
 }
 
@@ -113,14 +117,21 @@ export function newPane(id: string, url: string, kind: PaneKind = "web", target?
   return { id, kind, target: target ?? url, state: { scroll: 0, canGoBack: false, canGoForward: false } };
 }
 
-export function newTab(id: string, url: string, splitId: string): Tab {
-  return { id, url, title: "", favicon: "", groupId: null, pinned: false, splitId };
+export function newTab(id: string, url: string, splitId: string, paneId: string): Tab {
+  return {
+    id,
+    content: { kind: "web", url, title: "", favicon: "" },
+    groupId: null,
+    pinned: false,
+    splitId,
+    paneId,
+  };
 }
 
 export function newSpace(id: string, name: string, accent: string, url: string): Space {
   const splitId = newId("split");
   const pane = newPane(newId("pane"), url);
-  const tab = newTab(newId("tab"), url, splitId);
+  const tab = newTab(newId("tab"), url, splitId, pane.id);
   return {
     id,
     name,
@@ -153,6 +164,26 @@ export function activePane(space: Space): Pane {
 
 export function activeTab(space: Space): Tab {
   return space.tabs.find((t) => t.id === space.activeTabId) ?? space.tabs[0];
+}
+
+export function tabKind(tab: Tab): TabContent["kind"] {
+  return tab.content.kind;
+}
+
+export function tabTarget(tab: Tab): string {
+  switch (tab.content.kind) {
+    case "web": return tab.content.url;
+    case "note": return tab.content.notePath;
+    case "chat": return tab.content.conversationId;
+  }
+}
+
+export function tabTitle(tab: Tab): string {
+  switch (tab.content.kind) {
+    case "web": return tab.content.title || domainOf(tab.content.url);
+    case "note": return tab.content.title || tab.content.notePath.split("/").pop()?.replace(/\.md$/, "") || "Note";
+    case "chat": return tab.content.title || "Chat";
+  }
 }
 
 export function isUrl(text: string): boolean {
@@ -198,16 +229,63 @@ function parsePane(raw: Partial<Pane>): Pane | null {
   };
 }
 
-function parseTab(raw: Partial<Tab>, splitId: string): Tab | null {
-  if (!raw || typeof raw.id !== "string" || typeof raw.url !== "string") return null;
+type RawTab = Omit<Partial<Tab>, "content"> & {
+  content?: {
+    kind?: unknown;
+    url?: unknown;
+    title?: unknown;
+    favicon?: unknown;
+    notePath?: unknown;
+    conversationId?: unknown;
+  };
+  url?: unknown;
+  title?: unknown;
+  favicon?: unknown;
+};
+
+function parseTab(raw: RawTab, splitId: string, paneId: string): Tab | null {
+  if (!raw || typeof raw.id !== "string") return null;
+  let content: TabContent;
+  if (raw.content) {
+    if (raw.content.kind === "web" && typeof raw.content.url === "string") {
+      content = {
+        kind: "web",
+        url: raw.content.url,
+        title: typeof raw.content.title === "string" ? raw.content.title : "",
+        favicon: typeof raw.content.favicon === "string" ? raw.content.favicon : "",
+      };
+    } else if (raw.content.kind === "note" && typeof raw.content.notePath === "string") {
+      content = {
+        kind: "note",
+        notePath: raw.content.notePath,
+        title: typeof raw.content.title === "string" ? raw.content.title : "",
+      };
+    } else if (raw.content.kind === "chat" && typeof raw.content.conversationId === "string") {
+      content = {
+        kind: "chat",
+        conversationId: raw.content.conversationId,
+        title: typeof raw.content.title === "string" ? raw.content.title : "",
+      };
+    } else {
+      return null;
+    }
+  } else if (typeof raw.url === "string") {
+    content = {
+      kind: "web",
+      url: raw.url,
+      title: typeof raw.title === "string" ? raw.title : "",
+      favicon: typeof raw.favicon === "string" ? raw.favicon : "",
+    };
+  } else {
+    return null;
+  }
   return {
     id: raw.id,
-    url: raw.url,
-    title: typeof raw.title === "string" ? raw.title : "",
-    favicon: typeof raw.favicon === "string" ? raw.favicon : "",
+    content,
     groupId: typeof raw.groupId === "string" ? raw.groupId : null,
     pinned: !!raw.pinned,
     splitId: typeof raw.splitId === "string" ? raw.splitId : splitId,
+    paneId: typeof raw.paneId === "string" ? raw.paneId : paneId,
     archivedAt: typeof raw.archivedAt === "string" ? raw.archivedAt : undefined,
   };
 }
@@ -230,9 +308,16 @@ function parseSpace(raw: Partial<Space>): Space | null {
   const panes = split.panes.map(parsePane).filter((p): p is Pane => p !== null);
   if (panes.length === 0) return null;
   const tabs = Array.isArray(raw.tabs)
-    ? raw.tabs.map((t) => parseTab(t, split.id)).filter((t): t is Tab => t !== null)
+    ? raw.tabs.map((t) => parseTab(t, split.id, panes[0].id)).filter((t): t is Tab => t !== null)
     : [];
-  const activeTabId = tabs.some((t) => t.id === raw.activeTabId) ? (raw.activeTabId as string) : (tabs[0]?.id ?? "");
+  if (tabs.length === 0) {
+    const url = panes[0].kind === "web" ? panes[0].target : "https://example.com";
+    tabs.push(newTab(newId("tab"), url, split.id, panes[0].id));
+    panes[0] = { ...panes[0], kind: "web", target: url };
+  }
+  const activeTabId = tabs.some((t) => t.id === raw.activeTabId) ? (raw.activeTabId as string) : tabs[0].id;
+  const selected = tabs.find((t) => t.id === activeTabId)!;
+  panes[0] = { ...panes[0], kind: tabKind(selected), target: tabTarget(selected) };
   const chips: ContextChip[] = Array.isArray(raw.contextChips)
     ? raw.contextChips
         .filter((c) => c && typeof c.target === "string" && typeof c.kind === "string")

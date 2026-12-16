@@ -23,10 +23,13 @@ import {
   normalizeUrl,
   parseState,
   searchUrl,
+  tabKind,
+  tabTarget,
   type BrowserState,
   type Pane,
   type Space,
   type Tab,
+  type TabContent,
 } from "./model";
 
 export interface DownloadItem {
@@ -81,7 +84,10 @@ export function hydrateTheme() {
 
 export const space = computed(() => activeSpace(browserState()));
 export const pane = computed(() => activePane(space()));
-export const nav = computed(() => navByPane()[pane().id] ?? null);
+export const nav = computed(() => {
+  const current = pane();
+  return current.kind === "web" ? (navByPane()[current.id] ?? null) : null;
+});
 export const tabs = computed(() => space().tabs);
 export const activeTab = computed<Tab>(() => pickTab(space()));
 
@@ -130,20 +136,49 @@ function recordHistory(url: string, title: string) {
 function syncActiveTab(sp: Space, url: string, title?: string): Space {
   return {
     ...sp,
-    tabs: sp.tabs.map((t) => (t.id === sp.activeTabId ? { ...t, url, title: title ?? t.title } : t)),
+    tabs: sp.tabs.map((t) => {
+      if (t.id !== sp.activeTabId || t.content.kind !== "web") return t;
+      return { ...t, content: { ...t.content, url, title: title ?? t.content.title } };
+    }),
   };
+}
+
+function activateTab(sp: Space, tab: Tab): Space {
+  const kind = tabKind(tab);
+  const target = tabTarget(tab);
+  let panes = sp.split.panes;
+  let layout = sp.split.layout;
+  if (kind !== "web") {
+    const match = panes.findIndex((p) => p.kind === kind && p.target === target);
+    if (match > 0) {
+      panes = [panes[match], ...panes.filter((_, i) => i !== match)];
+      layout = layout.length === sp.split.panes.length
+        ? [layout[match], ...layout.filter((_, i) => i !== match)]
+        : panes.map(() => 1);
+    }
+  }
+  panes = panes.map((p, i) => (i === 0 ? { ...p, kind, target } : p));
+  const paneId = panes[0].id;
+  const next = {
+    ...sp,
+    activeTabId: tab.id,
+    tabs: sp.tabs.map((t) => (t.id === tab.id ? { ...t, paneId, splitId: sp.split.id } : t)),
+    split: { ...sp.split, panes, layout },
+  };
+  if (kind !== "chat") return next;
+  const thread = sp.chatThreads.find((t) => t.id === target);
+  return thread ? { ...next, activeChatId: thread.id, chat: thread.messages } : { ...next, activeChatId: null, chat: [] };
+}
+
+function addWebTab(sp: Space, url: string): Space {
+  const tab = newTab(newId("tab"), url, sp.split.id, activePane(sp).id);
+  return activateTab({ ...sp, tabs: [...sp.tabs, tab] }, tab);
 }
 
 export function setActiveTab(tabId: string) {
   mutateSpace((sp) => {
     const tab = sp.tabs.find((t) => t.id === tabId);
-    if (!tab) return sp;
-    const active = activePane(sp);
-    return {
-      ...sp,
-      activeTabId: tabId,
-      split: { ...sp.split, panes: sp.split.panes.map((x) => (x.id === active.id ? { ...x, target: tab.url } : x)) },
-    };
+    return tab ? activateTab(sp, tab) : sp;
   });
 }
 
@@ -154,7 +189,9 @@ export function navigate(input: string, paneId?: string) {
   const sp = space();
   const targetId = paneId ?? activePane(sp).id;
   mutateSpace((cur) => {
-    const next = syncActiveTab(cur, url, "");
+    const target = cur.split.panes.find((p) => p.id === targetId);
+    if (!target || target.kind !== "web") return paneId ? cur : addWebTab(cur, url);
+    const next = targetId === activePane(cur).id ? syncActiveTab(cur, url, "") : cur;
     return {
       ...next,
       split: { ...next.split, panes: next.split.panes.map((p) => (p.id === targetId ? { ...p, target: url } : p)) },
@@ -166,38 +203,58 @@ export function updateNav(paneId: string, info: NavInfo) {
   navByPane.update((m) => ({ ...m, [paneId]: info }));
   const sp = space();
   const p = sp.split.panes.find((x) => x.id === paneId);
-  if (!p) return;
-  if (p.target !== info.url && info.url && info.url !== "about:blank") {
-    mutateSpace((cur) => {
-      const next = syncActiveTab(cur, info.url, info.title);
-      return {
-        ...next,
-        split: {
-          ...next.split,
-          panes: next.split.panes.map((x) =>
-            x.id === paneId
-              ? { ...x, target: info.url, state: { scroll: 0, canGoBack: info.canGoBack, canGoForward: info.canGoForward } }
-              : x,
-          ),
-        },
-      };
-    });
-  } else {
-    mutateSpace((cur) => syncActiveTab(cur, cur.tabs.find((t) => t.id === cur.activeTabId)?.url ?? info.url, info.title));
-  }
+  if (!p || p.kind !== "web") return;
+  const changed = p.target !== info.url && !!info.url && info.url !== "about:blank";
+  mutateSpace((cur) => {
+    const current = cur.split.panes.find((x) => x.id === paneId);
+    if (!current || current.kind !== "web") return cur;
+    const isActive = activePane(cur).id === paneId && activePane(cur).kind === "web";
+    const next = isActive ? syncActiveTab(cur, changed ? info.url : current.target, info.title) : cur;
+    if (!changed) return next;
+    return {
+      ...next,
+      split: {
+        ...next.split,
+        panes: next.split.panes.map((x) =>
+          x.id === paneId
+            ? { ...x, target: info.url, state: { scroll: 0, canGoBack: info.canGoBack, canGoForward: info.canGoForward } }
+            : x,
+        ),
+      },
+    };
+  });
   if (!info.loading) recordHistory(info.url, info.title);
 }
 
 export function addTab(url = "https://example.com") {
+  mutateSpace((sp) => addWebTab(sp, url));
+}
+
+function addContentTab(content: TabContent) {
+  const target = content.kind === "web" ? content.url : content.kind === "note" ? content.notePath : content.conversationId;
   mutateSpace((sp) => {
-    const tab = newTab(newId("tab"), url, sp.split.id);
-    return {
-      ...sp,
-      activeTabId: tab.id,
-      tabs: [...sp.tabs, tab],
-      split: { ...sp.split, panes: sp.split.panes.map((p, i) => (i === 0 ? { ...p, target: url } : p)) },
+    const existing = sp.tabs.find((t) => tabKind(t) === content.kind && tabTarget(t) === target);
+    if (existing) return activateTab(sp, existing);
+    const tab: Tab = {
+      id: newId("tab"),
+      content,
+      groupId: null,
+      pinned: false,
+      splitId: sp.split.id,
+      paneId: activePane(sp).id,
     };
+    return activateTab({ ...sp, tabs: [...sp.tabs, tab] }, tab);
   });
+}
+
+export function addNoteTab(notePath: string, title: string) {
+  if (!notePath) return;
+  addContentTab({ kind: "note", notePath, title });
+}
+
+export function addChatTab(conversationId: string, title: string) {
+  if (!conversationId) return;
+  addContentTab({ kind: "chat", conversationId, title });
 }
 
 export function closeActiveTab() {
@@ -208,14 +265,11 @@ export function closeTab(tabId: string) {
   mutateSpace((sp) => {
     if (sp.tabs.length <= 1) return sp;
     const idx = sp.tabs.findIndex((t) => t.id === tabId);
+    if (idx < 0) return sp;
     const remaining = sp.tabs.filter((t) => t.id !== tabId);
-    const nextTab = remaining[Math.min(Math.max(idx, 0), remaining.length - 1)];
-    return {
-      ...sp,
-      activeTabId: nextTab.id,
-      tabs: remaining,
-      split: { ...sp.split, panes: sp.split.panes.map((p, i) => (i === 0 ? { ...p, target: nextTab.url } : p)) },
-    };
+    if (tabId !== sp.activeTabId) return { ...sp, tabs: remaining };
+    const nextTab = remaining[Math.min(idx, remaining.length - 1)];
+    return activateTab({ ...sp, tabs: remaining }, nextTab);
   });
 }
 
@@ -289,16 +343,19 @@ export function closePane(paneId: string) {
     if (idx < 0) return cur;
     const panes = cur.split.panes.filter((p) => p.id !== paneId);
     const layout = cur.split.layout.filter((_, i) => i !== idx);
-    return {
+    const next = {
       ...cur,
       split: { ...cur.split, panes, layout: layout.length === panes.length ? layout : panes.map(() => 1) },
     };
+    return idx === 0 ? activateTab(next, pickTab(next)) : next;
   });
 }
 
 export function setPaneTarget(paneId: string, url: string) {
   mutateSpace((cur) => {
-    const isActive = activePane(cur).id === paneId;
+    const target = cur.split.panes.find((p) => p.id === paneId);
+    if (!target || target.kind !== "web") return cur;
+    const isActive = activePane(cur).id === paneId && activePane(cur).kind === "web";
     const next = isActive ? syncActiveTab(cur, url) : cur;
     return { ...next, split: { ...next.split, panes: next.split.panes.map((p) => (p.id === paneId ? { ...p, target: url } : p)) } };
   });
@@ -404,12 +461,13 @@ export function clearChat() {
   });
 }
 
-export function startNewChat(title: string) {
+export function startNewChat(title: string): string {
+  const id = newId("chat");
   mutateSpace((sp) => {
-    const id = newId("chat");
     const thread = { id, title: title || "New chat", spaceId: sp.id, messages: [], updatedAt: new Date().toISOString() };
     return { ...sp, chat: [], chatThreads: [...sp.chatThreads, thread], activeChatId: id };
   });
+  return id;
 }
 
 export function openChatThread(id: string) {
@@ -440,7 +498,8 @@ export function openSplit(id: string) {
     if (!target) return sp;
     const current: Split = { ...sp.split };
     const savedSplits = sp.savedSplits.map((s) => (s.id === id ? current : s));
-    return { ...sp, split: target, savedSplits };
+    const next = { ...sp, split: target, savedSplits };
+    return activateTab(next, pickTab(next));
   });
 }
 
@@ -503,8 +562,8 @@ export function autoArchiveTabs(days = 14): number {
   mutateSpace((sp) => {
     if (sp.tabs.length <= 1) return sp;
     const tabs = sp.tabs.map((t) => {
-      if (t.id === sp.activeTabId || t.pinned || t.archivedAt) return t;
-      const last = history.find((h) => h.url === t.url)?.visitedAt ?? "";
+      if (t.content.kind !== "web" || t.id === sp.activeTabId || t.pinned || t.archivedAt) return t;
+      const last = history.find((h) => h.url === tabTarget(t))?.visitedAt ?? "";
       const at = last ? Date.parse(last) : 0;
       if (!last || at < cutoff) {
         archived += 1;

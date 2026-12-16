@@ -1,49 +1,55 @@
-# Tabs and omnibox
+# Sidebar tabs and omnibox
 
-Tabs and the omnibox are the address and tab layer of a Space. The omnibox shows the current domain and page title when unfocused, and becomes an input when pressed. Tabs open, switch, close, and reorder; each tab keeps its own URL, and the active tab follows the active pane.
+One sidebar `Tabs` section represents Web pages, Markdown Notes, and Agent conversations. Selecting a tab shows its content in pane 0 of the Split workspace. The omnibox navigates Web content. Web panes have no separate tab strip.
 
 ## Sub-features
 
 - `omnibox-focus` unfocused shows domain plus title; pressing it selects all text in the input.
-- `omnibox-url` a URL in the input navigates the active pane and updates the active tab.
-- `omnibox-search` plain text runs a DuckDuckGo search in the active pane.
-- `tab-open` the tab strip `+` (`Open new tab`) or `⌘T` adds a tab and makes it active.
-- `tab-switch` pressing a tab row makes it active and points pane 0 at its URL.
+- `omnibox-url` a URL in the input navigates the active Web pane and updates the active Web tab.
+- `omnibox-search` plain text runs a DuckDuckGo search in the active Web pane.
+- `tab-open` the sidebar New tab button or `⌘T` adds a Web tab and makes it active.
+- `tab-kinds` the sidebar shows Globe, FileText, and MessageSquare icons for Web, Note, and Chat tabs.
+- `tab-switch` pressing a tab row makes it active and shows its kind and target in pane 0.
+- `tab-note` a Notes row creates or selects the Note tab for that path without duplicating it.
+- `tab-chat` a Chat row creates or selects the Chat tab for that conversation without duplicating it.
 - `tab-close` the tab close button or `⌘W` removes a tab when more than one remains.
-- `tab-reorder` dragging a tab past 24 points moves it by whole tab widths.
-- `history-record` finished navigations add a `RECENTS` row and a history entry.
+- `web-strip-removed` the workspace has no Web tab strip above its panes.
+- `history-record` finished Web navigations add a `Recents` row and a history entry.
 
 ## How to get to it (user POV)
 
 - Press the address bar area (label `Address bar`) to focus the input (label `Address`).
-- Press the `+` at the end of the tab strip (label `Open new tab`), or press `⌘T`.
-- Press a tab row (`id:tab-0`, `id:tab-1`), or press its close button (`id:close-tab-0`).
+- Press the sidebar New tab button (label `Open new tab`), or press `⌘T`.
+- Press a sidebar tab row (`id:tab-0`, `id:tab-1`), or press its close button (`id:close-tab-0`).
+- Press `New note` or a `Note <title>` row in the sidebar Notes section.
+- Press `New chat` or a `Chat <title>` row in the sidebar Chat section.
 - Press `⌘L` to focus the address bar from anywhere.
 - Press `⌘W` to close the active tab.
-- Choose a `RECENTS` row in the sidebar, or a history item in the command palette, to navigate to it.
+- Choose a `Recents` row in the sidebar, or a history item in the command palette, to navigate to it.
 
 ## Driving it with verify-arcnote
 
 Preconditions:
 
 - `doctor.sh` exits `0`.
-- Start from a fresh `open()`: one Space `Work`, one tab, one pane, `1 tab` in the sidebar.
+- Start from a fresh `open()`: one Space `Work`, one Web tab, one pane, `1 tab` in the sidebar.
 - For navigation tests the machine has network access; `https://example.com/` loads and its title is `Example Domain`.
+- Run `bash .agents/skills/verify-arcnote/scripts/drive.sh sidebar-tabs.test.tsx` for the three-content proof.
 
-- **Navigate from the address bar.** Press `label:Address bar`, type `https://example.com/` into `label:Address`, then submit `label:Address`. Run `await app.press("label:Address bar"); await app.wait(200); await app.type("label:Address", "https://example.com/"); await app.submit("label:Address"); await app.wait(800)`. The omnibox shows `example.com` and `Example Domain`, and the sidebar `RECENTS` shows `Example Domain` with `now`.
-- **Type replaces the address.** After pressing `label:Address bar`, the input has its text selected, so typing a new URL replaces it without clearing first. Assert the text dump after submitting shows only the new domain.
-- **Open a tab.** Press `label:Open new tab`. The sidebar shows `2 tabs` and the tab strip gains `id:tab-1`. The new tab opens `https://example.com` and becomes active.
-- **Switch tabs.** Press `id:tab-0`. The active tab label and the sidebar `RECENTS` `now` marker move to the first tab, and pane 0 shows that tab's URL.
-- **Close a tab.** Press `id:close-tab-0`. The sidebar shows `1 tab`, and the remaining tab is active.
+- **Navigate from the address bar.** Press `label:Address bar`, type `https://example.com/` into `label:Address`, then submit `label:Address`. The omnibox shows `example.com` and `Example Domain`, and the sidebar `Recents` shows `Example Domain`.
+- **Open a Web tab.** Press `label:Open new tab`. The sidebar shows `2 tabs` and gains `id:tab-1`. The new tab opens `https://example.com` and becomes active.
+- **Open a Note tab.** Press `label:New note`. The sidebar shows a FileText tab titled `New note`, and the workspace shows `Note · New note`. Press the same Notes row again. The tab count does not increase.
+- **Open a Chat tab.** Press `label:New chat`. The sidebar shows a MessageSquare tab titled `New chat`, and the workspace shows `Chat · New chat`.
+- **Switch content kinds.** Press `id:tab-0`, `id:tab-1`, and `id:tab-2` in order. The workspace shows the Web page, Note editor, and Agent conversation respectively.
+- **Close a tab.** Press `id:close-tab-0`. The sidebar tab count drops by one, and the remaining active tab shows its content in pane 0.
 - **Close refuses the last tab.** With one tab, press `⌘W` (`app.keyboard.press("mod+w")`). The tab count stays `1 tab`.
-- **Search text.** Press `label:Address bar`, type `webkit`, submit. The active pane navigates to `https://duckduckgo.com/?q=webkit`; the omnibox shows `duckduckgo.com`.
-- **Proof.** Screenshot the window after the navigation and after opening the second tab. Confirm `browser-state.json` holds the tab URLs and the history entries.
+- **Proof.** Screenshot each content kind and the reselected Web, Note, and Chat tabs. Confirm there is one `TABS` section and no Web tab strip. Confirm `browser-state.json` holds all three `content` variants and matching pane-0 content.
 
 ## Gotchas
 
 - Navigation goes to the real network through WebKit. A slow or offline network fails the step; wait for the page title with `waitFor` instead of a fixed short wait, and allow up to 5 seconds.
 - The omnibox only commits on submit or blur. `type` alone leaves the draft unsubmitted.
 - The omnibox closes and navigates on blur; pressing elsewhere after typing commits the typed text. To abandon a draft, do not blur.
-- Headless runs never load real pages (no WebView process and no network by default), so the omnibox tests there only see the URL strings, not titles. Use `--target macos` for title assertions.
-- The Add menu in the toolbar also has a `New tab` item, but it has no accessibility label; drive the tab strip `+` or `⌘T` instead.
-- `close-tab-N` indexes the current tab order; after closing tab 0, the remaining tab is `id:tab-0`.
+- Headless runs have no app data directory, so creating a real Note through the sidebar needs `--target macos`. Store tests cover Note tab state in headless runs.
+- `close-tab-N` and `tab-N` indexes follow the current sidebar tab order.
+- Selecting a Note or Chat tab never adds a pane. If its matching pane already exists, that pane moves to index 0 with its layout entry.

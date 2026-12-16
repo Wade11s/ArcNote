@@ -42,6 +42,22 @@ test("new tab, switch tab, close tab", async () => {
   expect(app.texts()).toContain("1 tab");
 });
 
+test("sidebar opens an Agent conversation as a tab", async () => {
+  const app = await open("./App.tsx", { width: 1280, height: 820 });
+  await app.wait(400);
+  await app.press("label:New chat");
+  await app.wait(300);
+  expect(app.texts()).toContain("2 tabs");
+  expect(app.texts()).toContain("Chat · New chat");
+  await app.press("id:tab-0");
+  await app.wait(200);
+  expect(app.texts().join(" ")).toContain("example.com");
+  await app.press("id:tab-1");
+  await app.wait(200);
+  expect(app.texts()).toContain("Chat · New chat");
+  expect(app.shows("id:web-tab-strip")).toBe(false);
+});
+
 test("Spaces keep separate tabs and switch with the menu", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);

@@ -5,7 +5,6 @@ import "./src/theme/dia";
 import { Sidebar } from "./src/app/Sidebar";
 import { CommandPalette, paletteOpen } from "./src/app/CommandPalette";
 import { Toolbar } from "./src/browser/Toolbar";
-import { TabStrip } from "./src/browser/TabStrip";
 import { focusOmnibox } from "./src/browser/Omnibox";
 import { Workspace } from "./src/splits/Workspace";
 import { tokens } from "./src/ui/tokens";
@@ -51,7 +50,6 @@ function App() {
         </If>
         <View class="flex-1" style={{ flexDirection: "column", minWidth: 0 }}>
           <Toolbar />
-          <TabStrip />
           <Workspace />
         </View>
       </View>
