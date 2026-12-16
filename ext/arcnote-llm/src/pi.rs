@@ -247,6 +247,43 @@ async fn http_complete(request: &LlmRequest) -> Result<LlmResponse, String> {
     })
 }
 
+/// Escapes raw control characters inside JSON strings, which some models emit as literal newlines.
+fn escape_control_chars(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 16);
+    let mut in_str = false;
+    let mut escaped = false;
+    for ch in text.chars() {
+        if in_str {
+            if escaped {
+                escaped = false;
+                out.push(ch);
+                continue;
+            }
+            match ch {
+                '\\' => {
+                    escaped = true;
+                    out.push(ch);
+                }
+                '"' => {
+                    in_str = false;
+                    out.push(ch);
+                }
+                '\n' => out.push_str("\\n"),
+                '\r' => out.push_str("\\r"),
+                '\t' => out.push_str("\\t"),
+                c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+                c => out.push(c),
+            }
+        } else {
+            if ch == '"' {
+                in_str = true;
+            }
+            out.push(ch);
+        }
+    }
+    out
+}
+
 /// Extracts the first JSON object from an LLM answer: a fenced json block when present, else
 /// the first balanced {...}.
 pub fn extract_json(text: &str) -> Result<String, String> {
@@ -287,9 +324,13 @@ pub fn extract_json(text: &str) -> Result<String, String> {
                 depth -= 1;
                 if depth == 0 {
                     let candidate = &search[start..=i];
-                    serde_json::from_str::<serde_json::Value>(candidate)
+                    if serde_json::from_str::<serde_json::Value>(candidate).is_ok() {
+                        return Ok(candidate.to_owned());
+                    }
+                    let repaired = escape_control_chars(candidate);
+                    serde_json::from_str::<serde_json::Value>(&repaired)
                         .map_err(|e| format!("invalid JSON in the answer: {e}"))?;
-                    return Ok(candidate.to_owned());
+                    return Ok(repaired);
                 }
             }
             _ => {}

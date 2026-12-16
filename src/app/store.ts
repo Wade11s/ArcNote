@@ -8,6 +8,10 @@ import {
   activeSpace,
   activeTab as pickTab,
   initialState,
+  type ChatCitation,
+  type ChatMessage,
+  type ContextChip,
+  type PaneKind,
   isUrl,
   MAX_SPACES,
   MAX_WEBVIEWS_PER_SPLIT,
@@ -50,6 +54,9 @@ export const sidebarWidth = signal(220);
 export const sidebarVisible = signal(true);
 export const lastCapture = signal<{ path: string; title: string } | null>(null);
 export const captureError = signal("");
+export const vaultRevision = signal(0);
+export const activeSplitId = signal("");
+export const splitPickerOpen = signal(false);
 
 export type ThemeMode = "system" | "light" | "dark";
 export const themeMode = signal<ThemeMode>("system");
@@ -306,6 +313,101 @@ export function recordDownload(e: DownloadItem) {
     if (idx < 0) return [e, ...list];
     return list.map((d) => (d.id === e.id ? { ...d, ...e } : d));
   });
+}
+
+export function bumpVault() {
+  vaultRevision.update((n) => n + 1);
+}
+
+export function addKindPane(kind: PaneKind, target = "", url = "https://example.com"): boolean {
+  const sp = space();
+  if (sp.split.panes.length >= MAX_WEBVIEWS_PER_SPLIT) return false;
+  mutateSpace((cur) => ({
+    ...cur,
+    split: {
+      ...cur.split,
+      layout: [...cur.split.layout, 1],
+      panes: [...cur.split.panes, { id: newId("pane"), kind, target: kind === "web" ? (target || url) : target, state: { scroll: 0, canGoBack: false, canGoForward: false } }],
+    },
+  }));
+  return true;
+}
+
+export function setPaneKind(paneId: string, kind: PaneKind, target: string) {
+  mutateSpace((cur) => ({
+    ...cur,
+    split: {
+      ...cur.split,
+      panes: cur.split.panes.map((p) => (p.id === paneId ? { ...p, kind, target } : p)),
+    },
+  }));
+}
+
+export function setPaneTargetKind(paneId: string, target: string) {
+  mutateSpace((cur) => ({
+    ...cur,
+    split: { ...cur.split, panes: cur.split.panes.map((p) => (p.id === paneId ? { ...p, target } : p)) },
+  }));
+}
+
+export function addContextChip(chip: ContextChip) {
+  mutateSpace((sp) => {
+    if (sp.contextChips.some((c) => c.kind === chip.kind && c.target === chip.target)) return sp;
+    return { ...sp, contextChips: [...sp.contextChips, chip] };
+  });
+}
+
+export function removeContextChip(chip: ContextChip) {
+  mutateSpace((sp) => ({ ...sp, contextChips: sp.contextChips.filter((c) => !(c.kind === chip.kind && c.target === chip.target)) }));
+}
+
+export function clearContextChips() {
+  mutateSpace((sp) => ({ ...sp, contextChips: [] }));
+}
+
+export function addChatMessage(message: ChatMessage) {
+  mutateSpace((sp) => {
+    const messages = [...sp.chat, message];
+    const threads = sp.chatThreads.length > 0
+      ? sp.chatThreads.map((t) => (t.id === sp.activeChatId ? { ...t, messages, updatedAt: message.createdAt } : t))
+      : sp.chatThreads;
+    return { ...sp, chat: messages, chatThreads: threads };
+  });
+}
+
+export function clearChat() {
+  mutateSpace((sp) => {
+    const threads = sp.activeChatId ? sp.chatThreads.map((t) => (t.id === sp.activeChatId ? { ...t, messages: [] } : t)) : sp.chatThreads;
+    return { ...sp, chat: [], chatThreads: threads };
+  });
+}
+
+export function startNewChat(title: string) {
+  mutateSpace((sp) => {
+    const id = newId("chat");
+    const thread = { id, title: title || "New chat", spaceId: sp.id, messages: [], updatedAt: new Date().toISOString() };
+    return { ...sp, chat: [], chatThreads: [...sp.chatThreads, thread], activeChatId: id };
+  });
+}
+
+export function openChatThread(id: string) {
+  mutateSpace((sp) => {
+    const thread = sp.chatThreads.find((t) => t.id === id);
+    if (!thread) return sp;
+    return { ...sp, activeChatId: id, chat: thread.messages };
+  });
+}
+
+export function renameSplit(name: string) {
+  mutateSpace((sp) => ({ ...sp, split: { ...sp.split, name: name.trim() || sp.split.name } }));
+}
+
+export function setSplitTheme(theme: string | null) {
+  mutateSpace((sp) => ({ ...sp, split: { ...sp.split, theme } }));
+}
+
+export function setVaultPath(path: string) {
+  mutateSpace((sp) => ({ ...sp, vaultPath: path.trim() || undefined }));
 }
 
 export function setSidebarWidth(width: number) {

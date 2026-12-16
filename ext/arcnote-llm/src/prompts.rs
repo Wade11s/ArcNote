@@ -124,3 +124,60 @@ mod tests {
         assert!(prompt.contains("change it"));
     }
 }
+
+use nsh_core::prelude::*;
+
+/// A prompt pair crossing to TSX.
+#[derive(Debug, Clone, PartialEq, JsObject)]
+pub struct PromptPair {
+    pub system: String,
+    pub prompt: String,
+}
+
+/// A context page crossing from TSX.
+#[derive(Debug, Clone, PartialEq, JsObject)]
+pub struct ContextPageIn {
+    pub path: String,
+    pub title: String,
+    pub body: String,
+}
+
+fn pair((system, prompt): (String, String)) -> PromptPair {
+    PromptPair { system, prompt }
+}
+
+fn pages(list: Vec<ContextPageIn>) -> Vec<ContextPage> {
+    list.into_iter().map(|p| ContextPage { path: p.path, title: p.title, body: p.body }).collect()
+}
+
+/// Prompt builders for the Wiki operations, callable from TSX.
+#[module]
+pub struct Prompts;
+
+#[module]
+impl Prompts {
+    /// The ingest prompt pair.
+    pub fn ingest(schema: String, index: String, related: Vec<ContextPageIn>, source_id: String, source_title: String, source_url: String, source_body: String) -> PromptPair {
+        pair(ingest_prompt(&schema, &index, &pages(related), &source_id, &source_title, &source_url, &source_body))
+    }
+
+    /// The query prompt pair.
+    pub fn query(schema: String, index: String, pages_in: Vec<ContextPageIn>, web: String, question: String) -> PromptPair {
+        pair(query_prompt(&schema, &index, &pages(pages_in), &web, &question))
+    }
+
+    /// The lint prompt pair.
+    pub fn lint(schema: String, pages_in: Vec<ContextPageIn>) -> PromptPair {
+        pair(lint_prompt(&schema, &pages(pages_in)))
+    }
+
+    /// The file-answer prompt pair.
+    pub fn file_answer(index: String, answer: String, question: String) -> PromptPair {
+        pair(file_answer_prompt(&index, &answer, &question))
+    }
+
+    /// The note-edit prompt pair.
+    pub fn note_edit(note_path: String, note_text: String, instruction: String) -> PromptPair {
+        pair(note_edit_prompt(&note_path, &note_text, &instruction))
+    }
+}

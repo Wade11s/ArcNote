@@ -1,7 +1,7 @@
 // ArcNote Phase 0 browser state: the shapes documented in docs/ARCHITECTURE.md.
 // BrowserState is the single source of truth; every mutation goes through src/app/store.ts.
 
-export type PaneKind = "web" | "chat" | "note" | "wiki" | "graph" | "sources" | "brief";
+export type PaneKind = "web" | "chat" | "note" | "wiki" | "graph" | "sources" | "lint" | "brief";
 
 export interface PaneState {
   scroll: number;
@@ -34,6 +34,35 @@ export interface Tab {
   splitId: string;
 }
 
+export interface ChatCitation {
+  kind: "wiki" | "source" | "web";
+  target: string;
+  verified?: boolean;
+}
+
+export interface ContextChip {
+  kind: "page" | "wiki" | "note" | "source" | "selection";
+  target: string;
+  label: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  citations: ChatCitation[];
+  contextChips: ContextChip[];
+  createdAt: string;
+}
+
+export interface ChatThread {
+  id: string;
+  title: string;
+  spaceId: string;
+  messages: ChatMessage[];
+  updatedAt: string;
+}
+
 export interface Space {
   id: string;
   name: string;
@@ -42,6 +71,11 @@ export interface Space {
   tabs: Tab[];
   activeTabId: string;
   split: Split;
+  vaultPath?: string;
+  contextChips: ContextChip[];
+  chat: ChatMessage[];
+  chatThreads: ChatThread[];
+  activeChatId: string | null;
 }
 
 export interface HistoryEntry {
@@ -64,8 +98,8 @@ export function newId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 }
 
-export function newPane(id: string, url: string): Pane {
-  return { id, kind: "web", target: url, state: { scroll: 0, canGoBack: false, canGoForward: false } };
+export function newPane(id: string, url: string, kind: PaneKind = "web", target?: string): Pane {
+  return { id, kind, target: target ?? url, state: { scroll: 0, canGoBack: false, canGoForward: false } };
 }
 
 export function newTab(id: string, url: string, splitId: string): Tab {
@@ -84,6 +118,10 @@ export function newSpace(id: string, name: string, accent: string, url: string):
     tabs: [tab],
     activeTabId: tab.id,
     split: { id: splitId, name: "Split 1", theme: null, layout: [1], panes: [pane] },
+    contextChips: [],
+    chat: [],
+    chatThreads: [],
+    activeChatId: null,
   };
 }
 
@@ -130,11 +168,14 @@ export function domainOf(url: string): string {
   }
 }
 
+const PANE_KINDS: PaneKind[] = ["web", "chat", "note", "wiki", "graph", "sources", "lint", "brief"];
+
 function parsePane(raw: Partial<Pane>): Pane | null {
   if (!raw || typeof raw.id !== "string" || typeof raw.target !== "string") return null;
+  const kind = PANE_KINDS.includes(raw.kind as PaneKind) ? (raw.kind as PaneKind) : "web";
   return {
     id: raw.id,
-    kind: "web",
+    kind,
     target: raw.target,
     state: {
       scroll: Number(raw.state?.scroll) || 0,
@@ -167,6 +208,26 @@ function parseSpace(raw: Partial<Space>): Space | null {
     ? raw.tabs.map((t) => parseTab(t, split.id)).filter((t): t is Tab => t !== null)
     : [];
   const activeTabId = tabs.some((t) => t.id === raw.activeTabId) ? (raw.activeTabId as string) : (tabs[0]?.id ?? "");
+  const chips: ContextChip[] = Array.isArray(raw.contextChips)
+    ? raw.contextChips
+        .filter((c) => c && typeof c.target === "string" && typeof c.kind === "string")
+        .map((c) => ({ kind: c.kind, target: c.target, label: typeof c.label === "string" ? c.label : c.target }))
+    : [];
+  const chat: ChatMessage[] = Array.isArray(raw.chat) ? raw.chat.filter((m) => m && typeof m.content === "string").map((m) => ({
+    id: typeof m.id === "string" ? m.id : newId("msg"),
+    role: m.role === "user" ? "user" : "assistant",
+    content: m.content,
+    citations: Array.isArray(m.citations) ? m.citations.filter((c) => c && typeof c.target === "string") : [],
+    contextChips: Array.isArray(m.contextChips) ? m.contextChips : [],
+    createdAt: typeof m.createdAt === "string" ? m.createdAt : "",
+  })) : [];
+  const chatThreads: ChatThread[] = Array.isArray(raw.chatThreads) ? raw.chatThreads.filter((t) => t && typeof t.id === "string" && Array.isArray(t.messages)).map((t) => ({
+    id: t.id,
+    title: typeof t.title === "string" ? t.title : "Chat",
+    spaceId: typeof t.spaceId === "string" ? t.spaceId : raw.id!,
+    messages: t.messages.filter((m) => m && typeof m.content === "string"),
+    updatedAt: typeof t.updatedAt === "string" ? t.updatedAt : "",
+  })) : [];
   return {
     id: raw.id,
     name: raw.name,
@@ -174,6 +235,11 @@ function parseSpace(raw: Partial<Space>): Space | null {
     intensity: typeof raw.intensity === "number" ? Math.min(1, Math.max(0, raw.intensity)) : 0.5,
     tabs,
     activeTabId,
+    vaultPath: typeof raw.vaultPath === "string" ? raw.vaultPath : undefined,
+    contextChips: chips,
+    chat,
+    chatThreads,
+    activeChatId: typeof raw.activeChatId === "string" ? raw.activeChatId : null,
     split: {
       id: split.id,
       name: typeof split.name === "string" ? split.name : "Split 1",

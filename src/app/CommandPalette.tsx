@@ -13,7 +13,7 @@ import {
   switchSpace,
   toggleSidebar,
 } from "./store";
-import { capturePage } from "../browser/capture";
+import { captureToVault } from "../wiki/vaultStore";
 import { focusOmnibox } from "../browser/Omnibox";
 import { domainOf, MAX_SPACES } from "./model";
 
@@ -60,7 +60,7 @@ function run(id: string) {
   else if (id === "focus-address") focusOmnibox();
   else if (id === "new-split") addPane();
   else if (id === "toggle-sidebar") toggleSidebar();
-  else if (id === "capture") void capturePage();
+  else if (id === "capture") void captureToVault();
   else if (id.startsWith("space:")) switchSpace(id.slice(6));
   else if (id.startsWith("tab:")) setActiveTab(id.slice(4));
   else if (id.startsWith("history:")) navigate(id.slice(8));

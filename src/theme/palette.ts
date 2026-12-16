@@ -37,7 +37,19 @@ export const light = {
   "browser-sidebar-hover": "oklch(0.93001 0.03513 237.555)",
   "browser-sidebar-selected": "oklch(0.96564 0.02026 224.293)",
   "browser-sidebar-selected-foreground": "oklch(0.21604 0.00365 228.978)",
-  "split-divider": "oklch(0.91183 0.03529 237.57)"
+  "split-divider": "oklch(0.91183 0.03529 237.57)",
+  "chart-1": "oklch(0.55325 0.14213 246.844)",
+  "chart-2": "oklch(0.64585 0.22838 31.999)",
+  "chart-3": "oklch(0.81249 0.1698 76.251)",
+  "chart-4": "oklch(0.6837 0.1365 327.854)",
+  "chart-5": "oklch(0.76703 0.10638 250.953)",
+  "wiki-paper": "oklch(1 0 89.876)",
+  "wiki-link": "oklch(0.55325 0.14213 246.844)",
+  "wiki-tag": "oklch(0.96564 0.02026 224.293)",
+  "chat-user": "oklch(0.95511 0.02434 226.471)",
+  "chat-assistant": "oklch(1 0 89.876)",
+  "graph-node": "oklch(0.55325 0.14213 246.844)",
+  "graph-edge": "oklch(0.82836 0.05232 240.421)"
 } as const;
 
 export const dark = {
@@ -76,5 +88,17 @@ export const dark = {
   "browser-sidebar-hover": "oklch(0.24926 0.00483 219.664)",
   "browser-sidebar-selected": "oklch(0.27008 0.00474 219.647)",
   "browser-sidebar-selected-foreground": "oklch(0.95808 0.00413 91.447)",
-  "split-divider": "oklch(0.29455 0.00464 219.631)"
+  "split-divider": "oklch(0.29455 0.00464 219.631)",
+  "chart-1": "oklch(0.74032 0.13333 263.659)",
+  "chart-2": "oklch(0.7305 0.16685 31.471)",
+  "chart-3": "oklch(0.8625 0.14941 84.653)",
+  "chart-4": "oklch(0.78327 0.17683 329.178)",
+  "chart-5": "oklch(0.75643 0.04176 33.448)",
+  "wiki-paper": "oklch(0.21604 0.00365 228.978)",
+  "wiki-link": "oklch(0.74032 0.13333 263.659)",
+  "wiki-tag": "oklch(0.27008 0.00474 219.647)",
+  "chat-user": "oklch(0.27008 0.00474 219.647)",
+  "chat-assistant": "oklch(0.21604 0.00365 228.978)",
+  "graph-node": "oklch(0.74032 0.13333 263.659)",
+  "graph-edge": "oklch(0.39974 0.02756 238.407)"
 } as const;

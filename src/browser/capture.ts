@@ -9,19 +9,28 @@ const EXTRACT = `(() => {
   try {
     const root = document.querySelector("article, main, [role=main]") || document.body;
     const text = root ? (root.innerText || "") : "";
+    const sel = window.getSelection ? String(window.getSelection()) : "";
     window.nsh.postMessage(JSON.stringify({
       kind: "capture",
       title: document.title || "",
       url: location.href,
       text,
+      selection: sel,
     }));
   } catch (e) {
     window.nsh.postMessage(JSON.stringify({ kind: "capture", error: String(e) }));
   }
 })()`;
 
+export interface CapturedPage {
+  title: string;
+  url: string;
+  text: string;
+  selection: string;
+}
+
 export function handleCaptureMessage(paneId: string, data: string): boolean {
-  let msg: { kind?: string; title?: string; url?: string; text?: string; error?: string };
+  let msg: { kind?: string; title?: string; url?: string; text?: string; selection?: string; error?: string };
   try {
     msg = JSON.parse(data);
   } catch {
@@ -33,11 +42,12 @@ export function handleCaptureMessage(paneId: string, data: string): boolean {
   pendingCaptures.delete(paneId);
   clearTimeout(pending.timer);
   if (msg.error) pending.reject(new Error(msg.error));
-  else pending.resolve({ title: msg.title ?? "", url: msg.url ?? "", text: msg.text ?? "" });
+  else pending.resolve({ title: msg.title ?? "", url: msg.url ?? "", text: msg.text ?? "", selection: msg.selection ?? "" });
   return true;
 }
 
-export async function capturePage(): Promise<string | null> {
+/** Reads the active pane's page text and selection through the injected script. */
+export async function capturePageText(): Promise<CapturedPage | null> {
   captureError.set("");
   const p = pane();
   const web = webRefs.get(p.id);
@@ -45,7 +55,7 @@ export async function capturePage(): Promise<string | null> {
     captureError.set("No page is open to capture");
     return null;
   }
-  const page = await new Promise<{ title: string; url: string; text: string }>((resolve, reject) => {
+  const page = await new Promise<CapturedPage>((resolve, reject) => {
     const timer = setTimeout(() => {
       pendingCaptures.delete(p.id);
       reject(new Error("The page did not answer the capture script"));
@@ -63,12 +73,27 @@ export async function capturePage(): Promise<string | null> {
     return null;
   });
   if (!page) return null;
-  const url = page.url || p.target;
-  const title = page.title || url;
-  const body = `# ${title}\n\nSource: ${url}\n\n${page.text.trim()}\n`;
+  return { ...page, url: page.url || p.target, title: page.title || page.url };
+}
+
+export function pageMarkdown(page: CapturedPage): string {
+  return `# ${page.title}\n\nSource: ${page.url}\n\n${page.text.trim()}\n`;
+}
+
+export async function capturePage(): Promise<string | null> {
+  captureError.set("");
+  const p = pane();
+  const web = webRefs.get(p.id);
+  if (!web) {
+    captureError.set("No page is open to capture");
+    return null;
+  }
+  const page = await capturePageText();
+  if (!page) return null;
+  const body = pageMarkdown(page);
   try {
-    const path = await Capture.write(url, title, new Date().toISOString(), body);
-    lastCapture.set({ path, title });
+    const path = await Capture.write(page.url, page.title, new Date().toISOString(), body);
+    lastCapture.set({ path, title: page.title });
     return path;
   } catch (e) {
     captureError.set(String(e));

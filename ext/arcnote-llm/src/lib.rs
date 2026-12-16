@@ -8,8 +8,9 @@ pub mod prompts;
 pub mod provider;
 
 pub use pi::{Llm, LlmRequest, LlmResponse};
+pub use prompts::{PromptPair, Prompts};
 
 #[native_module("arcnote-llm")]
 fn native(registry: &mut Registry) {
-    registry.module::<Llm>();
+    registry.module::<Llm>().module::<Prompts>();
 }

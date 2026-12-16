@@ -3,13 +3,18 @@
 import { computed, Text, View } from "nsh";
 import { Icon, Menu, MenuContent, MenuItem, MenuTrigger, Pressable } from "shadcn-nsh";
 
-import { addPane, addSpace, addTab, nav, pane } from "../app/store";
-import { capturePage } from "./capture";
+import { addKindPane, addPane, addSpace, addTab, nav, pane } from "../app/store";
+import { captureToVault } from "../wiki/vaultStore";
 import { focusOmnibox, Omnibox } from "./Omnibox";
 import { webRefs } from "./refs";
 import { ChromeIconButton, ChromeIcon } from "../ui/primitives";
 import { tokens } from "../ui/tokens";
-import { ArrowLeft, ArrowRight, FileText, Plus, Reload } from "../ui/icons";
+import { ArrowLeft, ArrowRight, BookOpen, CircleAlert, FileText, MessageSquare, Pencil, Plus, Reload, Share2 } from "../ui/icons";
+import { activeNotePath } from "../wiki/vaultStore";
+
+function currentNotePath(): string {
+  return activeNotePath() ?? "";
+}
 
 export function Toolbar() {
   const currentNav = computed(() => nav());
@@ -44,7 +49,7 @@ export function Toolbar() {
       <View style={{ width: 1, height: 20, backgroundColor: tokens()["browser-divider"] }} />
       <Pressable
         accessibilityLabel="Capture page"
-        onPress={() => void capturePage()}
+        onPress={() => void captureToVault()}
         class="flex-row items-center gap-1 px-2"
         style={{ height: 32, borderRadius: 8 }}
       >
@@ -85,6 +90,42 @@ function AddMenu() {
           <View class="flex-row items-center gap-2">
             <Icon icon={FileText} size={14} tint={tokens().foreground} />
             <Text style={{ color: tokens().foreground, fontSize: 13 }}>Webpage</Text>
+          </View>
+        </MenuItem>
+        <MenuItem accessibilityLabel="Add Chat" onSelect={() => addKindPane("chat")}>
+          <View class="flex-row items-center gap-2">
+            <Icon icon={MessageSquare} size={14} tint={tokens().foreground} />
+            <Text style={{ color: tokens().foreground, fontSize: 13 }}>Chat</Text>
+          </View>
+        </MenuItem>
+        <MenuItem accessibilityLabel="Add Note" onSelect={() => addKindPane("note", currentNotePath())}>
+          <View class="flex-row items-center gap-2">
+            <Icon icon={Pencil} size={14} tint={tokens().foreground} />
+            <Text style={{ color: tokens().foreground, fontSize: 13 }}>Note</Text>
+          </View>
+        </MenuItem>
+        <MenuItem accessibilityLabel="Add Wiki page" onSelect={() => { addKindPane("wiki"); }}>
+          <View class="flex-row items-center gap-2">
+            <Icon icon={BookOpen} size={14} tint={tokens().foreground} />
+            <Text style={{ color: tokens().foreground, fontSize: 13 }}>Wiki page</Text>
+          </View>
+        </MenuItem>
+        <MenuItem accessibilityLabel="Add Sources" onSelect={() => addKindPane("sources")}>
+          <View class="flex-row items-center gap-2">
+            <Icon icon={FileText} size={14} tint={tokens().foreground} />
+            <Text style={{ color: tokens().foreground, fontSize: 13 }}>Sources</Text>
+          </View>
+        </MenuItem>
+        <MenuItem accessibilityLabel="Add Lint" onSelect={() => addKindPane("lint")}>
+          <View class="flex-row items-center gap-2">
+            <Icon icon={CircleAlert} size={14} tint={tokens().foreground} />
+            <Text style={{ color: tokens().foreground, fontSize: 13 }}>Lint</Text>
+          </View>
+        </MenuItem>
+        <MenuItem accessibilityLabel="Add Graph" onSelect={() => addKindPane("graph")}>
+          <View class="flex-row items-center gap-2">
+            <Icon icon={Share2} size={14} tint={tokens().foreground} />
+            <Text style={{ color: tokens().foreground, fontSize: 13 }}>Graph</Text>
           </View>
         </MenuItem>
         <MenuItem onSelect={() => addTab()}>
