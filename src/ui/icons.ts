@@ -80,6 +80,22 @@ export const Share2: IconNode = [
   ["line", { x1: "8.59", x2: "15.42", y1: "13.51", y2: "17.49" }],
   ["line", { x1: "15.41", x2: "8.59", y1: "6.51", y2: "10.49" }],
 ];
+export const Network: IconNode = [
+  ["rect", { x: "16", y: "16", width: "6", height: "6", rx: "1" }],
+  ["rect", { x: "2", y: "16", width: "6", height: "6", rx: "1" }],
+  ["rect", { x: "9", y: "2", width: "6", height: "6", rx: "1" }],
+  ["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" }],
+  ["path", { d: "M12 12V8" }],
+];
+export const Layers: IconNode = [
+  ["path", { d: "m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" }],
+  ["path", { d: "m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" }],
+  ["path", { d: "m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" }],
+];
+export const Inbox: IconNode = [
+  ["polyline", { points: "22 12 16 12 14 15 10 15 8 12 2 12" }],
+  ["path", { d: "M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" }],
+];
 export const ListChecks: IconNode = [
   ["path", { d: "m3 17 2 2 4-4" }],
   ["path", { d: "m3 7 2 2 4-4" }],

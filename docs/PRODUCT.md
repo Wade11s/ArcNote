@@ -191,7 +191,7 @@ Shortcuts:
 | `⌘W` | Close tab or pane |
 | `⌘L` | Focus the address bar |
 | `⌘K` | Command palette |
-| `⌘⇧A` | Ingest the current page to Wiki |
+| `⌘⇧A` | Capture the current page into `raw/` |
 | `⌘⇧S` | New Split |
 | `⌘\` | Toggle sidebar |
 | `⌘1` to `⌘9` | Switch Space |

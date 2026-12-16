@@ -5,9 +5,15 @@ import { Text, View } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 import type { IconNode } from "shadcn-nsh";
 
-import { tokens } from "./tokens";
+import { focusRing, motion, motionDuration, tokens } from "./tokens";
 
-/** An icon-only toolbar button in the chrome ink. Icon-only controls always carry a label. */
+/**
+ * An icon-only toolbar button in the chrome ink. Icon-only controls always carry a label.
+ *
+ * The hover and press washes are chrome tokens, not the library's `accent` fill: the toolbar is
+ * dark in both appearances, so a pale fill would erase the near-white icon. Press sinks to 95%
+ * (THEME section 7) and takes the same wash, which reads deeper once the button shrinks.
+ */
 export function ChromeIconButton(props: {
   label: string;
   icon: IconNode;
@@ -16,18 +22,27 @@ export function ChromeIconButton(props: {
   size?: number;
 }) {
   const side = props.size ?? 28;
+  const wash = () => tokens()["browser-chrome-border"];
   return (
     <Pressable
       accessibilityLabel={props.label}
       onPress={props.onPress}
       disabled={props.disabled}
+      accessibilityState={{ disabled: !!props.disabled }}
+      scale={0.95}
       class="items-center justify-center"
       style={{
         width: side,
         height: side,
         borderRadius: 8,
+        backgroundColor: "transparent",
         opacity: props.disabled ? 0.45 : 1,
+        transitionProperty: "background-color",
+        transitionDuration: motionDuration(motion.hover),
       }}
+      hoverStyle={props.disabled ? undefined : { backgroundColor: wash() }}
+      activeStyle={props.disabled ? undefined : { backgroundColor: wash() }}
+      focusVisibleStyle={focusRing(2)}
     >
       <Icon icon={props.icon} size={16} tint={tokens()["browser-chrome-foreground"]} />
     </Pressable>
@@ -63,12 +78,14 @@ export function SidebarRow(props: {
         borderRadius: 8,
         backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : "transparent",
         transitionProperty: "background-color",
-        transitionDuration: 120,
+        transitionDuration: motionDuration(motion.hover),
       }}
       hoverStyle={{
         backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : tokens()["browser-sidebar-hover"],
       }}
-      activeStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
+      // Rows deepen their fill on a press instead of scaling (THEME section 7).
+      activeStyle={{ backgroundColor: tokens()["browser-sidebar-selected"] }}
+      focusVisibleStyle={focusRing(1)}
     >
       {props.icon ? (
         <Icon
