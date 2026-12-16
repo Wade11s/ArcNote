@@ -41,9 +41,9 @@ copy_new() {
     if [ -f "$d/browser-state.json" ]; then
       cp "$d/browser-state.json" "$evidence/browser-state.json" 2>/dev/null || true
     fi
-    if [ -d "$d/vault/raw" ]; then
-      mkdir -p "$evidence/vault/raw"
-      cp "$d"/vault/raw/*.md "$evidence/vault/raw/" 2>/dev/null || true
+    if [ -d "$d/vault" ]; then
+      mkdir -p "$evidence/vault"
+      cp -R "$d/vault/." "$evidence/vault/" 2>/dev/null || true
     fi
   done
 }

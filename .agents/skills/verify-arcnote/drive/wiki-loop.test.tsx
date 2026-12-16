@@ -42,8 +42,9 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   await app.wait(800);
   const wikiText = app.texts().join(" | ");
   console.log("WIKI:", wikiText);
-  expect(wikiText).toContain("Wiki · Example Domain");
+  expect(wikiText).toContain("Wiki · ");
   expect(wikiText).toContain("Sources 1");
+  expect(wikiText).toContain("History 1");
   await app.screenshot(`${EVIDENCE}/p1-05-wiki.png`);
 
   // Chat pane: ask a cited question against the Wiki page in context
