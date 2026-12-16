@@ -67,7 +67,7 @@ async function drive(scheme: Scheme) {
   await app.wait(1200);
 
   for (let count = 0; count < 3; count++) await add(app, "Webpage");
-  expect(text(app)).toContain("4/4 WebViews");
+  expect(text(app)).toContain("4 of 4 panes");
   expect(app.texts().filter((line) => line.includes("Example Domain")).length).toBeGreaterThan(1);
   dump(app, scheme, "FOUR WEB PANES");
   await shot("01-four-web-panes");
@@ -168,7 +168,7 @@ async function drive(scheme: Scheme) {
   await add(app, "Add Chat");
   await add(app, "Add Sources");
   expect(text(app)).toContain(wikiHeader!);
-  expect(text(app)).toContain("4/4 WebViews");
+  expect(text(app)).toContain("4 of 4 panes");
   expect(namedNode(app, "Save note")?.disabled).toBe(true);
   for (const label of ["Note title", "Note tags", "Chat message"]) {
     expect(namedNode(app, label)?.role).toBe("textbox");
