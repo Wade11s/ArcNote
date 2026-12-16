@@ -42,6 +42,7 @@ import { openSettings } from "./SettingsDialog";
 
 const spaceMenu = signal(false);
 const renameOpen = signal(false);
+export const peekTabId = signal<string | null>(null);
 const renameDraft = signal("");
 
 export function Sidebar() {
@@ -51,6 +52,7 @@ export function Sidebar() {
   const paneInfo = computed(() => pane());
   const width = computed(() => sidebarWidth());
   const recentTabs = computed(() => tabs().slice(0, 6));
+  const peekTab = computed(() => sp().tabs.find((t) => t.id === peekTabId()) ?? null);
 
   return (
     <View style={{ flexDirection: "row", flexShrink: 0 }}>
@@ -229,7 +231,7 @@ export function Sidebar() {
                     <Pressable
                       testID={`peek-tab-${index()}`}
                       accessibilityLabel={`Peek ${tab().title || domainOf(tab().url)}`}
-                      onPress={() => setActiveTab(tab().id)}
+                      onPress={() => peekTabId.set(tab().id)}
                       class="flex-1 px-2"
                       style={{ height: 26, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}
                     >
@@ -410,6 +412,22 @@ export function Sidebar() {
                     <SidebarRow label={d().filename} detail={d().state} icon={Download} onPress={() => {}} />
                   )}
                 </Each>
+              </If>
+
+              <If when={peekTab() != null}>
+                <SidebarLabel label="Peek" />
+                <View class="mx-2 gap-1 p-2" style={{ borderRadius: 10, backgroundColor: tokens().popover, borderWidth: 1, borderColor: tokens().border }}>
+                  <Text style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600, numberOfLines: 1 }}>{peekTab()?.title || domainOf(peekTab()?.url ?? "")}</Text>
+                  <Text style={{ color: tokens()["muted-foreground"], fontSize: 10, numberOfLines: 2 }}>{peekTab()?.url ?? ""}</Text>
+                  <View class="flex-row gap-2">
+                    <Pressable accessibilityLabel="Switch to peeked tab" onPress={() => { const t = peekTab(); if (t) setActiveTab(t.id); peekTabId.set(null); }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
+                      <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Switch to tab</Text>
+                    </Pressable>
+                    <Pressable accessibilityLabel="Close peek" onPress={() => peekTabId.set(null)} class="px-2" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
+                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>Close</Text>
+                    </Pressable>
+                  </View>
+                </View>
               </If>
 
               {/* Space accent */}

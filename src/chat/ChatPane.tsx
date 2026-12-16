@@ -66,6 +66,10 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
             const s = sources().find((x) => x.status === "inbox");
             if (s) addChip({ kind: "source", target: s.id, label: s.title });
           }} />
+          <TextButton label="Add current Note to context" text="+ Note" onPress={() => {
+            const p = activeWikiPage();
+            if (p && p.path.startsWith("notes/")) addChip({ kind: "note", target: p.path, label: p.title });
+          }} />
         </View>
         <Scroll class="flex-1" contentClass="p-3 gap-2">
           <If when={messages().length === 0}>

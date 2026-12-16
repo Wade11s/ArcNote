@@ -138,6 +138,10 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
 
 let editorRef: EditorRef | null = null;
 
+function isNoteChange(message: string): boolean {
+  return message.startsWith("edit:") || message.startsWith("note:") || message.startsWith("note edit:") || message.startsWith("Insert chat");
+}
+
 function LoadDraft(props: { path: string }) {
   const page = activeWikiPage();
   if (page && page.path === props.path) {
