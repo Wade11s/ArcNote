@@ -18,7 +18,7 @@ import {
 import { captureToVault } from "../wiki/vaultStore";
 import { focusOmnibox, Omnibox } from "./Omnibox";
 import { webRefs } from "./refs";
-import { canCapturePage, pageControls, paneStatus, reloadControl, setPaneStatus, type PageControls } from "./status";
+import { activePageControls as activeControls, canCapturePage, paneStatus, reloadControl, setPaneStatus } from "./status";
 import { ChromeIconButton, ChromeIcon } from "../ui/primitives";
 import { focusRing, motion, motionDuration, tokens } from "../ui/tokens";
 import {
@@ -51,15 +51,6 @@ export function addChat() {
   const title = thread?.title ?? "New chat";
   addKindPane("chat", id);
   addChatTab(id, title);
-}
-
-/**
- * Every value the controls show is read inside the expression that draws it, so a pane that starts
- * loading, fails, or changes kind redraws the toolbar.
- */
-function activeControls(): PageControls {
-  const current = pane();
-  return pageControls(current.kind, paneStatus(current.id));
 }
 
 function reloadOrRetry() {
@@ -101,7 +92,7 @@ export function Toolbar() {
       </If>
       <If when={reloadControl(activeControls()) !== "stop"}>
         <ChromeIconButton
-          label={activeControls().failed ? "Reload the page again" : "Reload"}
+          label="Reload"
           icon={Reload}
           disabled={reloadControl(activeControls()) === "none"}
           onPress={reloadOrRetry}
@@ -121,10 +112,10 @@ function CaptureButton() {
   const enabled = () => canCapturePage(controls());
   const reason = () =>
     !controls().web
-      ? "Only a web page can be captured"
+      ? "The active pane is not a web page"
       : controls().failed
-        ? "The page did not load, so there is nothing to capture"
-        : "Capture this page to the Vault";
+        ? "The active page did not load, so there is nothing to capture"
+        : "Capture the active page to the Vault";
   return (
     <Pressable
       accessibilityLabel="Capture page"

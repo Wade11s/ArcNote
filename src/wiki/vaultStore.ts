@@ -6,6 +6,7 @@ import { Vault, type FileWrite, type GitCommit, type Graph, type LintItem, type 
 
 import { browserState, lastCapture, space } from "../app/store";
 import { capturePageText, pageMarkdown } from "../browser/capture";
+import { activePageControls, canCapturePage } from "../browser/status";
 
 export const vaultRoot = signal("");
 export const vaultTree = signal<VaultTree>({ wiki: [], notes: [], raw: [] });
@@ -183,6 +184,7 @@ export function rollbackCommit(sha: string) {
 
 /** Captures the active web pane into raw/ with Source metadata. Returns the Source or null. */
 export async function captureToVault(selection?: string): Promise<Source | null> {
+  if (!canCapturePage(activePageControls())) return null;
   const root = vaultRoot();
   if (!root) {
     vaultError.set("The Vault is not open");

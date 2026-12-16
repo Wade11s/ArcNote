@@ -3,6 +3,7 @@
 import { Capture } from "arcnote-native";
 
 import { lastCapture, pane, space, captureError } from "../app/store";
+import type { Pane } from "../app/model";
 import { pendingCaptures, webRefs } from "./refs";
 
 const EXTRACT = `(() => {
@@ -46,10 +47,20 @@ export function handleCaptureMessage(paneId: string, data: string): boolean {
   return true;
 }
 
-/** Reads the first Web pane's page text and selection through the injected script. */
+/** Reads the active Web pane's page text and selection through the injected script. */
 export async function capturePageText(): Promise<CapturedPage | null> {
+  const active = pane();
+  return capturePaneText(active.kind === "web" ? active : null);
+}
+
+/** Reads the first Web pane for Chat's send context, including one beside the active Chat pane. */
+export async function captureChatPageText(): Promise<CapturedPage | null> {
+  return capturePaneText(space().split.panes.find((candidate) => candidate.kind === "web") ?? null);
+}
+
+async function capturePaneText(p: Pane | null): Promise<CapturedPage | null> {
   captureError.set("");
-  const p = space().split.panes.find((candidate) => candidate.kind === "web") ?? pane();
+  if (!p) return null;
   const web = webRefs.get(p.id);
   if (!web) return null;
   const page = await new Promise<CapturedPage>((resolve, reject) => {

@@ -24,6 +24,7 @@ import { captureToVault, createPage, loadNote } from "../wiki/vaultStore";
 import { focusOmnibox } from "../browser/Omnibox";
 import { domainOf, tabTarget, tabTitle } from "./model";
 import { openSettings } from "./SettingsDialog";
+import { activePageControls, canCapturePage } from "../browser/status";
 
 export const paletteOpen = signal(false);
 
@@ -34,6 +35,7 @@ interface Item {
   group?: string;
   shortcut?: string;
   checked?: boolean;
+  disabled?: boolean;
 }
 
 const THEMES: Array<[ThemeMode, string]> = [
@@ -55,7 +57,7 @@ const items = computed<Item[]>(() => {
     { id: "new-note", label: "New note", group: "Core loop", keywords: ["note", "markdown"] },
     { id: "new-chat", label: "New chat", group: "Core loop", keywords: ["chat", "agent", "ask"] },
     { id: "ingest", label: "Ingest a source", group: "Core loop", keywords: ["sources", "vault", "raw"] },
-    { id: "capture", label: "Capture page", group: "Core loop", shortcut: "mod+shift+a", keywords: ["raw", "save", "clip"] },
+    { id: "capture", label: "Capture page", group: "Core loop", shortcut: "mod+shift+a", keywords: ["raw", "save", "clip"], disabled: !canCapturePage(activePageControls()) },
     { id: "new-tab", label: "New tab", group: "Tabs", shortcut: "mod+t" },
     { id: "close-tab", label: "Close tab", group: "Tabs", shortcut: "mod+w" },
     { id: "focus-address", label: "Focus address bar", group: "Tabs", shortcut: "mod+l" },
@@ -88,7 +90,9 @@ function run(id: string) {
   if (id === "new-note") newNote();
   else if (id === "new-chat") addChat();
   else if (id === "ingest") addKindPane("sources");
-  else if (id === "capture") void captureToVault();
+  else if (id === "capture") {
+    if (canCapturePage(activePageControls())) void captureToVault();
+  }
   else if (id === "new-tab") addTab();
   else if (id === "close-tab") closeActiveTab();
   else if (id === "focus-address") focusOmnibox();

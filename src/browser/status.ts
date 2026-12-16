@@ -2,6 +2,8 @@
 // and needs its loading and error state, which the pane keeps nowhere else.
 import { signal } from "nsh";
 
+import { pane } from "../app/store";
+
 export interface PaneStatus {
   loading: boolean;
   /** What the pane's last load failed with; empty while a page shows. */
@@ -43,6 +45,12 @@ export interface PageControls {
 export function pageControls(kind: string, status: PaneStatus): PageControls {
   const web = kind === "web";
   return { web, loading: web && status.loading, failed: web && status.error !== "" };
+}
+
+/** Page controls for pane 0, the active pane that every page command acts on. */
+export function activePageControls(): PageControls {
+  const current = pane();
+  return pageControls(current.kind, paneStatus(current.id));
 }
 
 /** Reload has a page to reload, Capture has a page to read: an error view has neither. */

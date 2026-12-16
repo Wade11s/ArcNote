@@ -1,7 +1,7 @@
 // The app's compositions over shadcn-nsh: a chrome icon button, a sidebar row, a section label.
 // Library components stay the controls; these only apply the Dia chrome tokens the library's
 // theme contract has no role for (dark toolbar ink on the toolbar, sidebar pills on the gradient).
-import { Text, View } from "nsh";
+import { reduceMotion, Text, View } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 import type { IconNode } from "shadcn-nsh";
 
@@ -12,7 +12,8 @@ import { focusRing, motion, motionDuration, tokens } from "./tokens";
  *
  * The hover and press washes are chrome tokens, not the library's `accent` fill: the toolbar is
  * dark in both appearances, so a pale fill would erase the near-white icon. Press sinks to 95%
- * (THEME section 7) and takes the same wash, which reads deeper once the button shrinks.
+ * unless reduced motion is on (THEME section 7) and takes the same wash, which reads deeper once
+ * the button shrinks.
  */
 export function ChromeIconButton(props: {
   label: string;
@@ -29,7 +30,7 @@ export function ChromeIconButton(props: {
       onPress={props.onPress}
       disabled={props.disabled}
       accessibilityState={{ disabled: !!props.disabled }}
-      scale={0.95}
+      scale={reduceMotion() ? 1 : 0.95}
       class="items-center justify-center"
       style={{
         width: side,

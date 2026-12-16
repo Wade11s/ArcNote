@@ -2,7 +2,9 @@
 // pane that holds no page at all.
 import { expect, test } from "nsh/test";
 
-import { canCapturePage, canReload, pageControls, paneStatus, reloadControl, clearPaneStatus, setPaneStatus } from "./status";
+import { canCapturePage, canReload, activePageControls, pageControls, paneStatus, reloadControl, clearPaneStatus, setPaneStatus } from "./status";
+import { addKindPane, addNoteTab, browserState, space } from "../app/store";
+import { initialState } from "../app/model";
 
 test("a web pane that is loading reloads nothing and captures its page", () => {
   const controls = pageControls("web", { loading: true, error: "" });
@@ -34,6 +36,16 @@ test("a Note or Chat pane has no page controls", () => {
     expect(canReload(controls)).toBe(false);
     expect(canCapturePage(controls)).toBe(false);
   }
+});
+
+test("active page controls ignore a Web pane beside the active Note", () => {
+  browserState.set(initialState());
+  expect(addKindPane("note", "notes/new-note.md")).toBe(true);
+  addNoteTab("notes/new-note.md", "New note");
+  expect(space().split.panes.map((p) => p.kind)).toEqual(["note", "web"]);
+  const controls = activePageControls();
+  expect(controls.web).toBe(false);
+  expect(canCapturePage(controls)).toBe(false);
 });
 
 test("a pane that stopped reporting reads as an idle web page", () => {
