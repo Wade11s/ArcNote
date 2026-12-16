@@ -173,7 +173,7 @@ function CitationChip(props: { citation: ChatCitation }) {
       <HoverCardContent>
         <View style={{ padding: 8, maxWidth: 280 }}>
           <Text style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600 }}>{`${c.kind}: ${c.target}`}</Text>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{c.verified === false ? "Target not found in the Vault" : c.kind === "web" ? "Web link, not checked against the Vault" : "Verified in the Vault"}</Text>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{c.kind === "web" ? "Web link, not checked against the Vault" : c.verified === false ? "Target not found in the Vault" : "Verified in the Vault"}</Text>
         </View>
       </HoverCardContent>
     </HoverCard>

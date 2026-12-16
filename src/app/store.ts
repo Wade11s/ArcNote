@@ -385,10 +385,15 @@ export function clearContextChips() {
 export function addChatMessage(message: ChatMessage) {
   mutateSpace((sp) => {
     const messages = [...sp.chat, message];
-    const threads = sp.chatThreads.length > 0
-      ? sp.chatThreads.map((t) => (t.id === sp.activeChatId ? { ...t, messages, updatedAt: message.createdAt } : t))
-      : sp.chatThreads;
-    return { ...sp, chat: messages, chatThreads: threads };
+    const active = sp.chatThreads.find((t) => t.id === sp.activeChatId);
+    if (active) {
+      const threads = sp.chatThreads.map((t) => (t.id === active.id ? { ...t, messages, updatedAt: message.createdAt } : t));
+      return { ...sp, chat: messages, chatThreads: threads };
+    }
+    const id = newId("chat");
+    const title = messages.find((m) => m.role === "user")?.content.slice(0, 40) || "Chat";
+    const thread = { id, title, spaceId: sp.id, messages, updatedAt: message.createdAt };
+    return { ...sp, chat: messages, chatThreads: [...sp.chatThreads, thread], activeChatId: id };
   });
 }
 

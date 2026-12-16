@@ -6,7 +6,7 @@ import { Badge } from "shadcn-nsh";
 import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
 import { lintItems, loadWikiPage, vaultError } from "./vaultStore";
-import { applyDeterministicFix, applyLintFix, llmLintFixes, operationBusy, operationError, runLlmLint } from "./operations";
+import { applyDeterministicFix, applyLintFix, canAutoFix, llmLintFixes, operationBusy, operationError, runLlmLint } from "./operations";
 
 export function LintPane(props: { paneId: string; canClose: boolean }) {
   const items = computed(() => lintItems());
@@ -53,7 +53,7 @@ export function LintPane(props: { paneId: string; canClose: boolean }) {
               </View>
               <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{item().suggestedFix}</Text>
               <View class="flex-row gap-2 pt-1">
-                <TextButton label={`Fix ${item().id}`} text="One-click fix" primary onPress={() => applyDeterministicFix(item())} />
+                <TextButton label={`Fix ${item().id}`} text={canAutoFix(item()) ? "One-click fix" : "No auto fix"} disabled={!canAutoFix(item())} primary onPress={() => applyDeterministicFix(item())} />
                 <TextButton label={`Open ${item().pages[0] ?? ""}`} text="Open page" disabled={!item().pages[0]} onPress={() => { const p = item().pages[0]; if (p) loadWikiPage(p); }} />
               </View>
             </View>

@@ -20,6 +20,7 @@ import {
   vaultError,
   vaultRoot,
   vaultTree,
+  wikiPages,
 } from "./vaultStore";
 
 export interface IngestPlan {
@@ -352,7 +353,15 @@ export function applyLintFix(fix: LlmLintFix): boolean {
   return applyDeterministicFix(fix.item);
 }
 
-/** Deterministic one-click fixes for the built-in Lint kinds. */
+/** Whether a deterministic one-click fix exists for this Lint item. */
+export function canAutoFix(item: LintItem): boolean {
+  if (item.kind === "missing-page" || item.kind === "missing-link" || item.kind === "stale") return true;
+  if (item.kind === "orphan") return wikiPages().some((p) => p.path !== item.pages[0]);
+  if (item.kind === "gap") return sources().length > 0;
+  return false;
+}
+
+/** Deterministic one-click fixes for the built-in Lint kinds. Every fix leaves a commit. */
 export function applyDeterministicFix(item: LintItem): boolean {
   const root = vaultRoot();
   if (!root) return false;
@@ -381,30 +390,42 @@ export function applyDeterministicFix(item: LintItem): boolean {
       refreshVault();
       return true;
     }
-    if (item.kind === "orphan" || item.kind === "gap") {
+    if (item.kind === "orphan") {
       const pagePath = item.pages[0];
       if (!pagePath) return false;
       const page = Vault.page(root, pagePath);
-      if (item.kind === "orphan") {
-        const index = Vault.readIndex(root);
-        if (!index.toLowerCase().includes(page.title.toLowerCase())) {
-          const next = index.trimEnd() + `\n- [[${page.title}]]\n`;
-          Vault.writeIndex(root, next, "llm");
-          Vault.commit(root, `lint fix: index ${page.title}`);
-          refreshVault();
-          return true;
-        }
+      const others = wikiPages().filter((p) => p.path !== pagePath);
+      const anchor = others.find((p) => p.path !== "wiki/index.md") ?? others[0];
+      if (!anchor) return false;
+      const host = Vault.page(root, anchor.path);
+      const link = `[[${page.title}]]`;
+      if (host.body.includes(link)) {
+        Vault.writePage(root, pagePath, page.title, page.body.trimEnd() + `\n\nSee also [[${host.title}]].\n`, "llm");
+        Vault.commit(root, `lint fix: link ${page.title} from ${host.path}`);
+      } else {
+        Vault.writePage(root, anchor.path, host.title, host.body.trimEnd() + `\n\nSee also ${link}.\n`, "llm");
+        Vault.commit(root, `lint fix: link ${page.title} from ${anchor.path}`);
       }
-      return false;
+      refreshVault();
+      return true;
+    }
+    if (item.kind === "gap") {
+      const pagePath = item.pages[0];
+      if (!pagePath) return false;
+      const newest = sources()[0];
+      if (!newest) return false;
+      const page = Vault.page(root, pagePath);
+      const body = page.body.includes(`[src:${newest.id}]`) ? page.body : page.body.trimEnd() + `\n\nSource: [src:${newest.id}]\n`;
+      Vault.writePage(root, pagePath, page.title, body, "llm");
+      Vault.commit(root, `lint fix: cite a source in ${page.title}`);
+      refreshVault();
+      return true;
     }
     if (item.kind === "stale") {
       const pagePath = item.pages[0];
       if (!pagePath) return false;
       const page = Vault.page(root, pagePath);
-      const body = page.body;
-      Vault.writePage(root, pagePath, page.title, body, "llm");
-      const doc = Vault.page(root, pagePath);
-      void doc;
+      Vault.writePage(root, pagePath, page.title, page.body, "llm");
       Vault.commit(root, `lint fix: refresh ${page.title}`);
       refreshVault();
       return true;

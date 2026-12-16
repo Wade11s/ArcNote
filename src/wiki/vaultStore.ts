@@ -115,7 +115,8 @@ export function savePage(path: string, title: string, body: string, actor: "user
   if (!root) return false;
   try {
     Vault.writePage(root, path, title, body, actor);
-    Vault.commit(root, `edit: ${title || path}`);
+    const commit = Vault.commit(root, `edit: ${title || path}`);
+    lastOperation.set({ message: `edit: ${title || path}`, commit });
     refreshVault();
     return true;
   } catch (e) {
