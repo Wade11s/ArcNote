@@ -18,8 +18,4 @@ ArcNote 是用 NSH 构建的 macOS 浏览器。它的外观与交互接近 Dia�
 
 ## 文档规则
 
-- 阶段与决策只写在 `docs/ROADMAP_zh.md`，其他文件只放链接。
-- 色值只写在 `design/THEME_zh.md`，其他文件只写 token 名。
-- 调研文件已冻结。需要更新时另写一份带日期的文件。
-- 英文是源语言。每个 `_zh.md` 文件与对应英文文件的标题逐一对应。
-- 提交文档改动前运行 `scripts/check-docs.sh`。
+智能体与人遵循同一套规则，见 [AGENTS.md](AGENTS.md)。提交文档改动前运行 `scripts/check-docs.sh`。

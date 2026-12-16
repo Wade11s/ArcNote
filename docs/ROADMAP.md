@@ -26,7 +26,7 @@ Phase 0 runs as a risk spike followed by milestones. Each milestone ends in a ru
 
 The largest Phase 0 risks are in WebView, not in the component library. Each item has a gate. A failed gate changes the plan, so record every result in the decision log before M1.
 
-- [ ] Pick the target site list for R3 and R4 and record it as D12.
+- [x] Target sites for R3 and R4 (D12): GitHub, Wikipedia, MDN, arXiv, Hacker News, a Substack post, a public Notion page, X, YouTube, and Zhihu. They cover static docs, long articles, single-page apps, sign-in walls, and video pages.
 - [ ] R1 Multiple WebViews. Mount 1, 2, and 4 WebViews in one macOS window. Record resident memory for each count. Gate: scrolling stays smooth with 4 WebViews. The numbers set the per-Split WebView limit.
 - [ ] R2 Overlays. Open an NSH popover, a dialog, and the command palette over a WebView on macOS. Gate: all three draw above the web content and take keyboard focus.
 - [ ] R3 Page extraction. Run `WebView.evaluate` on every target site and extract the title, URL, and body text. Gate: the body text is usable on at least 8 of 10 sites. Record each failure.
@@ -93,8 +93,6 @@ Exit: create a two-pane Split, resize it, restart the app, and see the same layo
 Exit: the packaged app runs M1 to M4, all shortcuts work, and the checklist passes or the gaps are listed.
 
 ### M6. Capture without an LLM
-
-This milestone waits on D11.
 
 - [ ] Capture the current page to a `raw/` folder as Markdown, with URL, title, and capture time in frontmatter. Use the extraction from R3.
 - [ ] No LLM, no index, and no Wiki pages.
@@ -177,14 +175,14 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D2 | macOS first. v1 uses NSH WebView, which is WebKit on macOS | Confirmed | 2026-12-16 |
 | D3 | Light theme blue is brighter. Theme changes go through the Customize page only | Done | 2026-12-16, verified in the Customize page |
 | D4 | First demo is the browser shell only. LLM Wiki comes later | Confirmed | 2026-12-16 |
-| D5 | Do not add caoxing9/nsh-shadcn | Proposed | Recommended in `docs/research/nsh-ecosystem-2026-12.md` |
+| D5 | Do not add caoxing9/nsh-shadcn | Confirmed | 2026-12-16. See `docs/research/nsh-ecosystem-2026-12.md` |
 | D6 | UI library: nsh-longbridge or shadcn-nsh | Pending | Decided by spike R5 |
-| D7 | First demo includes Split web panes and the Add menu Webpage item | Pending | Confirm before M4 |
+| D7 | First demo includes Split web panes and the Add menu Webpage item | Confirmed | 2026-12-16 |
 | D8 | Note editor starts with Markdown Write and Read | Pending | Phase 1 |
 | D9 | LLM access uses BYOK plus local Ollama by default | Pending | Phase 1 |
 | D10 | Each Space has its own Vault folder | Pending | Phase 1 |
-| D11 | Phase 0 ends with LLM-free capture to `raw/` (M6) | Proposed | Shows the product difference in the first demo. Does not change D4 |
-| D12 | Target site list for spike R3 and R4 | Pending | Blocks R3 and R4 |
+| D11 | Phase 0 ends with LLM-free capture to `raw/` (M6) | Confirmed | 2026-12-16. Shows the product difference in the first demo. Does not change D4 |
+| D12 | Target site list for spike R3 and R4 | Confirmed | 2026-12-16. Listed in 0.0 |
 | D13 | Daily Brief and Routines move from Phase 2 to Phase 3 | Confirmed | 2026-12-16. They are not on the core loop |
 | D14 | Phase 0 starts with a WebView risk spike, then milestones M1 to M6 | Confirmed | 2026-12-16 |
 

@@ -6,7 +6,7 @@ fail=0
 err() { echo "FAIL $*"; fail=1; }
 
 docs=$(find README.md docs design -name '*.md' -not -name '*_zh.md' | sort)
-all=$(find README*.md docs design -name '*.md' | sort)
+all=$(find README*.md AGENTS.md docs design -name '*.md' | sort)
 
 for f in $all; do
 	if hits=$(grep -n '/var/folders\|/private/tmp\|rex-clipboard' "$f"); then
@@ -37,6 +37,7 @@ for f in $all; do
 		[ -e "$dir/$link" ] || err "broken link $link in $f"
 	done
 	for path in $(grep -o '`\(docs\|design\|scripts\)/[^` ]*`' "$f" | tr -d '`' | sort -u); do
+		case "$path" in *'<'*) continue ;; esac
 		[ -e "$path" ] || err "missing path $path in $f"
 	done
 done

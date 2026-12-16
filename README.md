@@ -18,8 +18,4 @@ No application code exists yet. The current stage and the next step are in [docs
 
 ## Rules for these docs
 
-- Phases and decisions live only in `docs/ROADMAP.md`. Other files link to it.
-- Color values live only in `design/THEME.md`. Other files name tokens.
-- Research files are frozen. Write a new dated file instead of editing one.
-- English is the source. Each `_zh.md` file mirrors its English file heading for heading.
-- Run `scripts/check-docs.sh` before you commit a doc change.
+Agents and people follow the same rules. They are in [AGENTS.md](AGENTS.md). Run `scripts/check-docs.sh` before you commit a doc change.

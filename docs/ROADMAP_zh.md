@@ -26,7 +26,7 @@ Phase 0 先做风险验证原型，再按里程碑推进。每个里程碑结束
 
 Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门槛。门槛失败会改变计划，所以在 M1 之前把每个结果记录到决策日志。
 
-- [ ] 选定 R3 与 R4 使用的目标站点列表，记录为 D12。
+- [x] R3 与 R4 的目标站点（D12）：GitHub、Wikipedia、MDN、arXiv、Hacker News、一篇 Substack 文章、一个公开 Notion 页面、X、YouTube 与知乎。它们覆盖静态文档、长文、单页应用、登录墙与视频页。
 - [ ] R1 多 WebView。在一个 macOS 窗口里分别挂载 1、2、4 个 WebView，记录每种数量下的常驻内存。门槛：4 个 WebView 时滚动仍然流畅。测得的数字决定每个 Split 的 WebView 上限。
 - [ ] R2 浮层。在 macOS 的 WebView 上方打开 NSH 弹出层、对话框与命令面板。门槛：三者都显示在网页内容上方，并能获得键盘焦点。
 - [ ] R3 正文提取。对每个目标站点运行 `WebView.evaluate`，提取标题、URL 与正文。门槛：10 个站点中至少 8 个的正文可用。记录每个失败项。
@@ -93,8 +93,6 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 退出：打包后的应用可运行 M1 到 M4，所有快捷键可用，检查清单通过或列出缺口。
 
 ### M6. 不接 LLM 的页面捕获
-
-本里程碑等待 D11 确认。
 
 - [ ] 把当前页面以 Markdown 写入 `raw/` 文件夹，frontmatter 包含 URL、标题与捕获时间。使用 R3 的提取方式。
 - [ ] 不接 LLM，不建索引，不生成 Wiki 页面。
@@ -177,14 +175,14 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 | D2 | macOS 优先。v1 使用 NSH WebView，在 macOS 上是 WebKit | 已确认 | 2026-12-16 |
 | D3 | Light 主题蓝色调亮。主题调整只通过 Customize 页面 | 已完成 | 2026-12-16，在 Customize 页面验证 |
 | D4 | 第一个演示版本只做浏览器外壳，LLM Wiki 放到后续 | 已确认 | 2026-12-16 |
-| D5 | 不引入 caoxing9/nsh-shadcn | 提议 | 见 `docs/research/nsh-ecosystem-2026-12_zh.md` |
+| D5 | 不引入 caoxing9/nsh-shadcn | 已确认 | 2026-12-16，见 `docs/research/nsh-ecosystem-2026-12_zh.md` |
 | D6 | UI 库：nsh-longbridge 或 shadcn-nsh | 待确认 | 由验证原型 R5 决定 |
-| D7 | 第一个演示版本包含 Split 网页面板与 Add 菜单的 Webpage 项 | 待确认 | M4 前确认 |
+| D7 | 第一个演示版本包含 Split 网页面板与 Add 菜单的 Webpage 项 | 已确认 | 2026-12-16 |
 | D8 | Note 编辑器先做 Markdown Write 与 Read | 待定 | Phase 1 |
 | D9 | LLM 访问默认 BYOK 加本地 Ollama | 待定 | Phase 1 |
 | D10 | 每个 Space 独立一个 Vault 文件夹 | 待定 | Phase 1 |
-| D11 | Phase 0 以不接 LLM 的 `raw/` 捕获收尾（M6） | 提议 | 让第一个演示版本体现产品差异，不改变 D4 |
-| D12 | 验证原型 R3 与 R4 的目标站点列表 | 待确认 | 阻塞 R3 与 R4 |
+| D11 | Phase 0 以不接 LLM 的 `raw/` 捕获收尾（M6） | 已确认 | 2026-12-16，让第一个演示版本体现产品差异，不改变 D4 |
+| D12 | 验证原型 R3 与 R4 的目标站点列表 | 已确认 | 2026-12-16，见 0.0 |
 | D13 | Daily Brief 与 Routines 从 Phase 2 移到 Phase 3 | 已确认 | 2026-12-16，它们不在核心循环上 |
 | D14 | Phase 0 先做 WebView 风险验证原型，再按 M1 到 M6 推进 | 已确认 | 2026-12-16 |
 
