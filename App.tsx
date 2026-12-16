@@ -7,7 +7,7 @@ import { CommandPalette, paletteOpen } from "./src/app/CommandPalette";
 import { Toolbar } from "./src/browser/Toolbar";
 import { focusOmnibox } from "./src/browser/Omnibox";
 import { Workspace } from "./src/splits/Workspace";
-import { tokens } from "./src/ui/tokens";
+import { motion, motionDuration, tokens } from "./src/ui/tokens";
 import { hydrate, hydrateTheme, loaded, pane, sidebarVisible } from "./src/app/store";
 import { hydrateLlmSettings } from "./src/llm/settings";
 import { openVault } from "./src/wiki/vaultStore";
@@ -43,7 +43,16 @@ function App() {
   }
 
   return (
-    <View testID="root" class="flex-1" style={{ backgroundColor: tokens().background }}>
+    // The theme switch cross-fades the surface: THEME section 7, 200ms, instant under reduced motion.
+    <View
+      testID="root"
+      class="flex-1"
+      style={{
+        backgroundColor: tokens().background,
+        transitionProperty: "background-color",
+        transitionDuration: motionDuration(motion.switch),
+      }}
+    >
       <View class="flex-1" style={{ flexDirection: "row" }}>
         <If when={sidebarVisible()}>
           <Sidebar />

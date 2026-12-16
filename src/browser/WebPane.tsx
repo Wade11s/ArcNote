@@ -1,6 +1,6 @@
 // One web pane: a pane header, the WebView, and the error page. The pane mounts exactly one
 // WebView; hidden tabs unmount theirs.
-import { signal, Text, View, WebView, type WebViewRef } from "nsh";
+import { cleanup, computed, Text, View, WebView, type WebViewRef } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 
 import { recordDownload, setPaneTarget, updateNav, closePane } from "../app/store";
@@ -8,6 +8,7 @@ import type { Pane } from "../app/model";
 import { domainOf } from "../app/model";
 import { handleCaptureMessage } from "./capture";
 import { registerWeb } from "./refs";
+import { clearPaneStatus, paneStatus, setPaneStatus } from "./status";
 import { tokens } from "../ui/tokens";
 import { CircleAlert, FileText, Minus, Reload, X } from "../ui/icons";
 
@@ -17,8 +18,13 @@ export interface PaneChrome {
 }
 
 export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
-  const error = signal("");
-  const loading = signal(false);
+  // The pane reports to the shared status the toolbar reads, so Reload, Stop and Capture describe
+  // this pane rather than a guess.
+  const error = computed(() => paneStatus(props.pane.id).error);
+  const loading = computed(() => paneStatus(props.pane.id).loading);
+  const setError = (message: string) => setPaneStatus(props.pane.id, { error: message });
+  const setLoading = (value: boolean) => setPaneStatus(props.pane.id, { loading: value });
+  cleanup(() => clearPaneStatus(props.pane.id));
   let web: WebViewRef | undefined;
 
   return (
@@ -47,7 +53,7 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
         <If when={!loading()}>
           <Pressable
             accessibilityLabel="Reload pane"
-            onPress={() => { error.set(""); web?.reload(); }}
+            onPress={() => { setError(""); web?.reload(); }}
             class="items-center justify-center"
             style={{ width: 20, height: 20, borderRadius: 6 }}
           >
@@ -78,14 +84,13 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
               class="flex-1"
               style={{ flex: 1 }}
               onNavigationStateChange={(n) => {
-                loading.set(n.loading);
                 updateNav(props.pane.id, n);
-                if (n.url && n.url !== "about:blank") error.set("");
+                setLoading(n.loading);
+                if (n.url && n.url !== "about:blank") setError("");
               }}
-              onLoad={() => loading.set(false)}
+              onLoad={() => setLoading(false)}
               onError={(e) => {
-                loading.set(false);
-                error.set(e.message || "The page could not be loaded");
+                setPaneStatus(props.pane.id, { loading: false, error: e.message || "The page could not be loaded" });
               }}
               onMessage={(e) => {
                 handleCaptureMessage(props.pane.id, e.data);
@@ -113,7 +118,7 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
             <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>{props.pane.target}</Text>
             <Pressable
               accessibilityLabel="Try again"
-              onPress={() => { error.set(""); setPaneTarget(props.pane.id, props.pane.target); web?.reload(); }}
+              onPress={() => { setError(""); setPaneTarget(props.pane.id, props.pane.target); web?.reload(); }}
               class="px-3"
               style={{ height: 32, borderRadius: 8, backgroundColor: tokens().primary, alignItems: "center", justifyContent: "center" }}
             >

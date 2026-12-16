@@ -1,9 +1,9 @@
 import type { WebViewRef } from "nsh";
 import { expect, test } from "nsh/test";
 
-import { addChatTab, addKindPane, browserState, captureError, space } from "../app/store";
+import { addChatTab, addKindPane, browserState, captureError, pane, space } from "../app/store";
 import { initialState } from "../app/model";
-import { capturePageText, handleCaptureMessage } from "./capture";
+import { captureChatPageText, capturePageText, handleCaptureMessage } from "./capture";
 import { pendingCaptures, webRefs } from "./refs";
 
 function reset() {
@@ -31,7 +31,7 @@ test("chat capture reads the Web pane beside pane 0", async () => {
     },
   } as unknown as WebViewRef);
 
-  const page = await capturePageText();
+  const page = await captureChatPageText();
 
   expect(page?.text).toBe("Web pane text for askWiki");
   expect(page?.url).toBe("https://example.com/");
@@ -39,12 +39,61 @@ test("chat capture reads the Web pane beside pane 0", async () => {
   webRefs.clear();
 });
 
+test("page capture reads pane 0 when another Web pane is beside it", async () => {
+  reset();
+  const active = pane();
+  expect(addKindPane("web", "https://other.example/")).toBe(true);
+  const other = space().split.panes[1];
+  const mockPage = (p: typeof active, text: string) => webRefs.set(p.id, {
+    injectJavaScript: () => handleCaptureMessage(p.id, JSON.stringify({
+      kind: "capture",
+      title: text,
+      url: p.target,
+      text,
+      selection: "",
+    })),
+  } as unknown as WebViewRef);
+  mockPage(active, "Active page");
+  mockPage(other, "Other page");
+
+  const page = await capturePageText();
+
+  expect(page?.text).toBe("Active page");
+  expect(page?.url).toBe(active.target);
+});
+
+test("page capture refuses a Web pane beside the active non-Web pane", async () => {
+  reset();
+  expect(addKindPane("chat", "chat-1")).toBe(true);
+  addChatTab("chat-1", "Research");
+  const webPane = space().split.panes[1];
+  let injected = false;
+  webRefs.set(webPane.id, {
+    injectJavaScript: () => {
+      injected = true;
+      handleCaptureMessage(webPane.id, JSON.stringify({
+        kind: "capture",
+        title: "Example Domain",
+        url: "https://example.com/",
+        text: "The wrong pane",
+        selection: "",
+      }));
+    },
+  } as unknown as WebViewRef);
+
+  const page = await capturePageText();
+
+  expect(page).toBe(null);
+  expect(injected).toBe(false);
+  expect(captureError()).toBe("");
+});
+
 test("chat capture without a WebView returns null without a visible error", async () => {
   reset();
   expect(addKindPane("chat", "chat-1")).toBe(true);
   addChatTab("chat-1", "Research");
 
-  const page = await capturePageText();
+  const page = await captureChatPageText();
 
   expect(page).toBe(null);
   expect(captureError()).toBe("");

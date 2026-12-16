@@ -1,7 +1,7 @@
 // The Settings dialog: LLM provider, model, base URL and API key (in the platform secret store),
 // the Vault path for the active Space, and the pi model list.
 import { computed, signal, Text, View } from "nsh";
-import { Dialog, DialogContent, Input, Pressable } from "shadcn-nsh";
+import { DataTable, Dialog, DialogContent, Input, Pressable } from "shadcn-nsh";
 
 import { setVaultPath, space } from "../app/store";
 import { tokens } from "../ui/tokens";
@@ -29,10 +29,36 @@ export function openSettings() {
   settingsOpen.set(true);
 }
 
+/** The pi CLI prints its models as fixed-width columns; two or more spaces separate them. */
+interface ModelTable {
+  columns: string[];
+  rows: Record<string, string>[];
+}
+
+function modelTable(): ModelTable {
+  const lines = piModels();
+  if (lines.length === 0) return { columns: [], rows: [] };
+  const cells = (line: string) => line.split(/\s{2,}/).map((c) => c.trim());
+  const columns = cells(lines[0]);
+  // A list without columns is one model per line: name the single column for what it holds.
+  if (columns.length === 1) return { columns: ["model"], rows: lines.map((l) => ({ model: l })) };
+  const rows = lines.slice(1).map((line) => {
+    const parts = cells(line);
+    return Object.fromEntries(columns.map((key, i) => [key, parts[i] ?? ""]));
+  });
+  return { columns, rows };
+}
+
 export function SettingsDialog() {
   const provider = computed(() => settingsProvider());
-  const models = computed(() => (provider() === "pi" ? piModels().slice(0, 12) : []));
+  const table = computed(() => (provider() === "pi" ? modelTable() : { columns: [], rows: [] }));
   const root = computed(() => vaultRoot());
+  /** The model column: the one named 'model', or the second one in a table named otherwise. */
+  const modelKey = () => (table().columns.includes("model") ? "model" : table().columns[1] ?? "model");
+  const selectedRow = computed(() => {
+    const at = table().rows.findIndex((row) => row[modelKey()] === settingsModel());
+    return at < 0 ? null : { row: at };
+  });
   return (
     <Dialog open={settingsOpen()} onOpenChange={(open: boolean) => settingsOpen.set(open)}>
       <DialogContent width={520}>
@@ -56,15 +82,51 @@ export function SettingsDialog() {
           </View>
           <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>Model (empty uses the provider default)</Text>
           <Input value={settingsModel()} onValueChange={(v: string) => settingsModel.set(v)} accessibilityLabel="LLM model" placeholder={provider() === "pi" ? "pi default" : "model id"} />
-          <If when={models().length > 0}>
-            <View class="flex-row flex-wrap gap-1">
-              <Each of={models()}>
-                {(m) => (
-                  <Pressable accessibilityLabel={`Use model ${m()}`} onPress={() => settingsModel.set(m())} class="px-2" style={{ height: 22, borderRadius: 999, backgroundColor: tokens()["wiki-tag"], justifyContent: "center" }}>
-                    <Text style={{ color: tokens().foreground, fontSize: 10 }}>{m()}</Text>
-                  </Pressable>
-                )}
-              </Each>
+          <If when={table().rows.length > 0}>
+            <View class="flex-row items-center gap-2">
+              <Text class="flex-1" style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>
+                Models
+              </Text>
+              <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>
+                {settingsModel() ? `${settingsModel()} chosen` : "Provider default"}
+              </Text>
+            </View>
+            <View
+              style={{
+                height: 180,
+                borderWidth: 1,
+                borderColor: tokens().border,
+                borderRadius: 8,
+                backgroundColor: tokens().card,
+                overflow: "hidden",
+              }}
+            >
+              <DataTable
+                accessibilityLabel="pi models"
+                columns={table().columns.slice(0, 3).map((key, i) => ({
+                  key,
+                  title: key,
+                  width: i === 0 ? 104 : i === 1 ? 150 : 64,
+                  grow: i === 1 ? 1 : null,
+                  align: i === 1 || i === 0 ? "start" : "end",
+                }))}
+                data={table().rows}
+                style={{ flex: 1 }}
+                fontSize={12}
+                rowHeight={26}
+                headerHeight={24}
+                stripe
+                resizableColumns={false}
+                movableColumns={false}
+                horizontalScrollbar={false}
+                selection={selectedRow()}
+                onSelectionChange={(selection: { row?: number | null } | null) => {
+                  const at = selection?.row;
+                  if (at === null || at === undefined) return;
+                  const model = table().rows[at]?.[modelKey()];
+                  if (model) settingsModel.set(model);
+                }}
+              />
             </View>
           </If>
           <If when={provider() !== "pi"}>
