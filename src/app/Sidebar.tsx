@@ -58,7 +58,7 @@ export function Sidebar() {
   const recentTabs = computed(() => tabs().slice(0, 6));
   const peekTab = computed(() => sp().tabs.find((t) => t.id === peekTabId()) ?? null);
   const sidebarHovered = signal(false);
-  let swipe: SwipeAccumulator = { x: 0, y: 0, lastTs: 0, cooldownUntil: 0 };
+  let swipe: SwipeAccumulator = { x: 0, cooldownUntil: 0 };
 
   const handleSidebarWheel = (e: WheelEvent) => {
     const result = swipeStep(swipe, e, Date.now());

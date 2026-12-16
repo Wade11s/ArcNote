@@ -124,7 +124,7 @@ test("theme switch changes the appearance", async () => {
 });
 
 function emptySwipe(): SwipeAccumulator {
-  return { x: 0, y: 0, lastTs: 0, cooldownUntil: 0 };
+  return { x: 0, cooldownUntil: 0 };
 }
 
 function points(x: number, y: number) {
@@ -140,7 +140,7 @@ test("sidebar swipe accumulates to the 60 point threshold", () => {
   expect(second.acc.x).toBe(59);
   const third = swipeStep(second.acc, points(1, 0), 120);
   expect(third.dir).toBe(1);
-  expect(third.acc).toEqual({ x: 0, y: 0, lastTs: 120, cooldownUntil: 470 });
+  expect(third.acc).toEqual({ x: 0, cooldownUntil: 1120 });
 });
 
 test("sidebar swipe direction follows horizontal movement", () => {
@@ -155,22 +155,21 @@ test("vertical sidebar wheel events reset horizontal accumulation", () => {
   const vertical = swipeStep(horizontal.acc, points(20, 30), 110);
   expect(vertical.dir).toBe(0);
   expect(vertical.acc.x).toBe(0);
-  expect(vertical.acc.y).toBe(40);
   expect(swipeStep(vertical.acc, points(60, 0), 120).dir).toBe(1);
 });
 
-test("sidebar swipe cooldown ignores events for 350 milliseconds", () => {
+test("sidebar swipe cooldown ignores events for 1000 milliseconds", () => {
   const triggered = swipeStep(emptySwipe(), points(60, 0), 100);
-  const duringCooldown = swipeStep(triggered.acc, points(-60, 0), 449);
+  const duringCooldown = swipeStep(triggered.acc, points(-60, 0), 1099);
   expect(duringCooldown.dir).toBe(0);
   expect(duringCooldown.acc).toEqual(triggered.acc);
-  const afterCooldown = swipeStep(duringCooldown.acc, points(-60, 0), 450);
+  const afterCooldown = swipeStep(duringCooldown.acc, points(-60, 0), 1100);
   expect(afterCooldown.dir).toBe(-1);
-  expect(afterCooldown.acc.cooldownUntil).toBe(800);
+  expect(afterCooldown.acc.cooldownUntil).toBe(2100);
 });
 
 test("line-mode wheel events do not accumulate or switch Spaces", () => {
-  const acc = { ...emptySwipe(), x: 30, y: 5, lastTs: 100 };
+  const acc = { ...emptySwipe(), x: 30 };
   const result = swipeStep(acc, { delta: { x: 60, y: 0 }, deltaMode: "lines" }, 110);
   expect(result.dir).toBe(0);
   expect(result.acc).toEqual(acc);

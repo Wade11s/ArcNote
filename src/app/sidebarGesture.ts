@@ -1,7 +1,5 @@
 export interface SwipeAccumulator {
   x: number;
-  y: number;
-  lastTs: number;
   cooldownUntil: number;
 }
 
@@ -23,12 +21,12 @@ export function swipeStep(
 
   const horizontal = Math.abs(e.delta.x) >= Math.abs(e.delta.y);
   const x = horizontal ? acc.x + e.delta.x : 0;
-  const next = { x, y: acc.y + e.delta.y, lastTs: now, cooldownUntil: acc.cooldownUntil };
+  const next = { x, cooldownUntil: acc.cooldownUntil };
 
   if (Math.abs(x) < 60) return { dir: 0, acc: next };
 
   return {
     dir: x > 0 ? 1 : -1,
-    acc: { x: 0, y: 0, lastTs: now, cooldownUntil: now + 350 },
+    acc: { x: 0, cooldownUntil: now + 1000 },
   };
 }
