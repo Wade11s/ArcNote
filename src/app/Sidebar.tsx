@@ -1,7 +1,7 @@
 // The full-height sidebar: traffic lights at the top, the Space switcher, quick links, recents,
 // tab groups, Splits, and Settings at the bottom. A drag handle on its right edge resizes it
 // between 200 and 360 px.
-import { computed, Scroll, signal, Text, View } from "nsh";
+import { computed, Scroll, signal, Text, View, type WheelEvent } from "nsh";
 import { Dialog, DialogContent, Icon, Input, Pressable } from "shadcn-nsh";
 import { titleBar } from "nsh/desktop";
 
@@ -26,6 +26,7 @@ import {
   sidebarWidth,
   space,
   switchSpace,
+  switchSpaceByIndex,
   tabs,
   toggleSidebar,
 } from "./store";
@@ -39,6 +40,7 @@ import { addKindPane, openChatThread, startNewChat, setSplitTheme, renameSplit, 
 import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources } from "../wiki/vaultStore";
 import { wikiTab } from "../wiki/WikiPane";
 import { openSettings } from "./SettingsDialog";
+import { nextSpaceIndex, swipeStep, type SwipeAccumulator } from "./sidebarGesture";
 
 const spaceMenu = signal(false);
 const renameOpen = signal(false);
@@ -55,6 +57,17 @@ export function Sidebar() {
   const width = computed(() => sidebarWidth());
   const recentTabs = computed(() => tabs().slice(0, 6));
   const peekTab = computed(() => sp().tabs.find((t) => t.id === peekTabId()) ?? null);
+  const sidebarHovered = signal(false);
+  let swipe: SwipeAccumulator = { x: 0, y: 0, lastTs: 0, cooldownUntil: 0 };
+
+  const handleSidebarWheel = (e: WheelEvent) => {
+    const result = swipeStep(swipe, e, Date.now());
+    swipe = result.acc;
+    if (result.dir === 0) return;
+    const spaces = state().spaces;
+    const current = spaces.findIndex((item) => item.id === sp().id);
+    switchSpaceByIndex(nextSpaceIndex(current, spaces.length, result.dir));
+  };
 
   return (
     <View style={{ flexDirection: "row", flexShrink: 0 }}>
@@ -62,6 +75,9 @@ export function Sidebar() {
         testID="sidebar"
         class="flex-col"
         desktop={{ windowDrag: true }}
+        onMouseEnter={() => sidebarHovered.set(true)}
+        onMouseLeave={() => sidebarHovered.set(false)}
+        onWheel={sidebarHovered() ? handleSidebarWheel : undefined}
         style={{ ...sidebarFill(), width: width(), paddingTop: Math.max(0, titleBar().height - 8) }}
       >
         <View class="flex-row items-center gap-2 px-3" style={{ height: 36 }}>

@@ -1,4 +1,5 @@
 import { expect, open, test } from "nsh/test";
+import { nextSpaceIndex, swipeStep, type SwipeAccumulator } from "./src/app/sidebarGesture";
 
 test("opens the browser shell with one WebView", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
@@ -120,4 +121,63 @@ test("theme switch changes the appearance", async () => {
   await app.press("label:Theme Light");
   await app.wait(400);
   expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#78b4f2ff");
+});
+
+function emptySwipe(): SwipeAccumulator {
+  return { x: 0, y: 0, lastTs: 0, cooldownUntil: 0 };
+}
+
+function points(x: number, y: number) {
+  return { delta: { x, y }, deltaMode: "points" as const };
+}
+
+test("sidebar swipe accumulates to the 60 point threshold", () => {
+  const first = swipeStep(emptySwipe(), points(30, 0), 100);
+  expect(first.dir).toBe(0);
+  expect(first.acc.x).toBe(30);
+  const second = swipeStep(first.acc, points(29, 0), 110);
+  expect(second.dir).toBe(0);
+  expect(second.acc.x).toBe(59);
+  const third = swipeStep(second.acc, points(1, 0), 120);
+  expect(third.dir).toBe(1);
+  expect(third.acc).toEqual({ x: 0, y: 0, lastTs: 120, cooldownUntil: 470 });
+});
+
+test("sidebar swipe direction follows horizontal movement", () => {
+  expect(swipeStep(emptySwipe(), points(60, 0), 100).dir).toBe(1);
+  expect(swipeStep(emptySwipe(), points(-60, 0), 100).dir).toBe(-1);
+});
+
+test("vertical sidebar wheel events reset horizontal accumulation", () => {
+  const horizontal = swipeStep(emptySwipe(), points(50, 10), 100);
+  expect(horizontal.dir).toBe(0);
+  expect(horizontal.acc.x).toBe(50);
+  const vertical = swipeStep(horizontal.acc, points(20, 30), 110);
+  expect(vertical.dir).toBe(0);
+  expect(vertical.acc.x).toBe(0);
+  expect(vertical.acc.y).toBe(40);
+  expect(swipeStep(vertical.acc, points(60, 0), 120).dir).toBe(1);
+});
+
+test("sidebar swipe cooldown ignores events for 350 milliseconds", () => {
+  const triggered = swipeStep(emptySwipe(), points(60, 0), 100);
+  const duringCooldown = swipeStep(triggered.acc, points(-60, 0), 449);
+  expect(duringCooldown.dir).toBe(0);
+  expect(duringCooldown.acc).toEqual(triggered.acc);
+  const afterCooldown = swipeStep(duringCooldown.acc, points(-60, 0), 450);
+  expect(afterCooldown.dir).toBe(-1);
+  expect(afterCooldown.acc.cooldownUntil).toBe(800);
+});
+
+test("line-mode wheel events do not accumulate or switch Spaces", () => {
+  const acc = { ...emptySwipe(), x: 30, y: 5, lastTs: 100 };
+  const result = swipeStep(acc, { delta: { x: 60, y: 0 }, deltaMode: "lines" }, 110);
+  expect(result.dir).toBe(0);
+  expect(result.acc).toEqual(acc);
+});
+
+test("next Space index clamps at both ends", () => {
+  expect(nextSpaceIndex(0, 3, -1)).toBe(0);
+  expect(nextSpaceIndex(1, 3, 1)).toBe(2);
+  expect(nextSpaceIndex(2, 3, 1)).toBe(2);
 });

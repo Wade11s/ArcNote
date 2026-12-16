@@ -10,6 +10,7 @@ A Space is a named workspace with its own tabs, active tab, Split, accent color,
 - `space-delete` `Delete <name>` removes the current Space when more than one exists.
 - `space-cap` the menu hides `New Space` at nine Spaces.
 - `space-keys` `⌘1` through `⌘9` switch to the Space at that index.
+- `space-swipe` a horizontal two-finger trackpad swipe over `id:sidebar` switches to the previous or next Space. Swipes over `id:workspace` or `id:pane-<pane id>` do not switch Spaces.
 - `space-accent` the `Space accent` dots set the Space's accent token; the selected dot has a focus ring on keyboard focus.
 
 ## How to get to it (user POV)
@@ -17,6 +18,7 @@ A Space is a named workspace with its own tabs, active tab, Split, accent color,
 - Press the Space row at the top of the sidebar (label `Switch Space`) to open the menu.
 - Choose `Switch to <name>`, `Rename <name>`, `Delete <name>`, or `New Space` in that menu.
 - Press `⌘1` to `⌘9` to switch by index.
+- Place the pointer over the sidebar (`id:sidebar`) and swipe horizontally with two fingers on the trackpad.
 - Choose `New Space` in the toolbar `Add` menu.
 - Press one of the four `Accent <token>` dots under `SPACE ACCENT`.
 
@@ -32,6 +34,7 @@ Preconditions:
 - **Switch back.** Press `label:Switch Space`, then press `label:Switch to Work`. The sidebar header shows `Work`.
 - **Rename a Space.** Press `label:Switch Space`, press `label:Rename Work`, clear `label:Space name` with `app.clear("label:Space name")`, type `Research` with `app.type("label:Space name", "Research")`, then press `label:Save name`. The sidebar header shows `Research`.
 - **Switch by key.** With two Spaces, press `app.keyboard.press("mod+1")`. The sidebar header shows the first Space (`Work`).
+- **Switch by sidebar swipe, manual macOS check.** With two Spaces, place the pointer over the sidebar and swipe horizontally with two fingers. Each direction switches one Space, clamped at the first and last Space. Repeat over Web content and another pane. The active Space must stay unchanged. Vertical sidebar scrolling must still work. `nsh/test` can hover, scroll, and drag, but it cannot inject a trackpad wheel event.
 - **Delete a Space.** With two Spaces and the second active, press `label:Switch Space`, then `label:Delete Space 2`. The sidebar header shows the remaining Space and the Space count is one. With one Space the `Delete` item is not offered.
 - **Set the accent.** Press `label:Accent info`. The dot's `accessibilityState.selected` becomes true and the Space's `accent` in `browser-state.json` becomes `info`.
 - **Proof.** Screenshot the window with the Space menu open and after the switch. Confirm `browser-state.json` lists the Spaces with their `name`, `accent`, `tabs`, and `activeSpaceId`.
