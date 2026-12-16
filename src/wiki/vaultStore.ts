@@ -14,6 +14,7 @@ export const vaultError = signal("");
 export const activeWikiPath = signal<string | null>(null);
 export const activeNotePath = signal<string | null>(null);
 export const activeWikiPage = signal<WikiPage | null>(null);
+export const activeNotePage = signal<WikiPage | null>(null);
 export const wikiHistory = signal<GitCommit[]>([]);
 export const wikiBacklinks = signal<PageRef[]>([]);
 export const wikiGraph = signal<Graph>({ nodes: [], edges: [] });
@@ -85,9 +86,7 @@ export function loadNote(path: string) {
   if (!root) return;
   activeNotePath.set(path);
   try {
-    activeWikiPage.set(Vault.page(root, path));
-    wikiBacklinks.set(Vault.backlinks(root, path));
-    wikiHistory.set(Vault.history(root, path, 20));
+    activeNotePage.set(Vault.page(root, path));
   } catch (e) {
     vaultError.set(String(e).replace(/^Error:\s*/, ""));
   }
@@ -111,11 +110,12 @@ export function createPage(kind: "wiki" | "note", title: string, body: string): 
   }
 }
 
-export function savePage(path: string, title: string, body: string, actor: "user" | "llm" = "user"): boolean {
+export function savePage(path: string, title: string, body: string, actor: "user" | "llm" = "user", tags?: string[]): boolean {
   const root = vaultRoot();
   if (!root) return false;
   try {
     Vault.writePage(root, path, title, body, actor);
+    if (tags) Vault.setField(root, path, "tags", JSON.stringify(tags), actor);
     const commit = Vault.commit(root, `edit: ${title || path}`);
     lastOperation.set({ message: `edit: ${title || path}`, commit });
     refreshVault();

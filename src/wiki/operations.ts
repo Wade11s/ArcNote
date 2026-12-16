@@ -217,8 +217,22 @@ export interface QueryResult {
   citations: ChatCitation[];
 }
 
+/** Adds the user's message before any capture or model wait begins. */
+export function addUserChatMessage(question: string): ChatMessage {
+  const message: ChatMessage = {
+    id: newId("msg"),
+    role: "user",
+    content: question,
+    citations: [],
+    contextChips: space().contextChips,
+    createdAt: new Date().toISOString(),
+  };
+  addChatMessage(message);
+  return message;
+}
+
 /** Answers a question from the Wiki context, validating every citation. */
-export async function askWiki(question: string, webText = ""): Promise<QueryResult | null> {
+export async function askWiki(question: string, webText = "", userAlreadyAdded = false): Promise<QueryResult | null> {
   operationError.set("");
   operationBusy.set(true);
   try {
@@ -228,18 +242,11 @@ export async function askWiki(question: string, webText = ""): Promise<QueryResu
     const chips = sp.contextChips;
     const pages = contextPages(chips);
     const pair = Prompts.query(schemaText(), Vault.readIndex(root), pages, clip(webText, 4000), question);
+    if (!userAlreadyAdded) addUserChatMessage(question);
     const raw = (await completeJson(pair.system, pair.prompt)) as { answer?: string; citations?: unknown };
     const answer = typeof raw.answer === "string" ? raw.answer.trim() : "";
     if (!answer) throw new Error("The model returned no answer");
     const citations = parseCitations(raw.citations).map(verifyCitation);
-    const userMessage: ChatMessage = {
-      id: newId("msg"),
-      role: "user",
-      content: question,
-      citations: [],
-      contextChips: chips,
-      createdAt: new Date().toISOString(),
-    };
     const assistant: ChatMessage = {
       id: newId("msg"),
       role: "assistant",
@@ -248,7 +255,6 @@ export async function askWiki(question: string, webText = ""): Promise<QueryResu
       contextChips: chips,
       createdAt: new Date().toISOString(),
     };
-    addChatMessage(userMessage);
     addChatMessage(assistant);
     llmCitations.set(citations);
     operationError.set("");
@@ -509,7 +515,7 @@ export function applyNoteEdit(): boolean {
   try {
     Vault.writePage(root, proposal.path, "", proposal.after.replace(/^---[\s\S]*?---\n\n?/, ""), "user");
     const sha = Vault.commit(root, `note edit: ${proposal.summary}`);
-    lastOperation.set({ message: proposal.summary, commit: sha });
+    lastOperation.set({ message: `note edit: ${proposal.summary}`, commit: sha });
     pendingNoteEdit.set(null);
     loadNote(proposal.path);
     refreshVault();
