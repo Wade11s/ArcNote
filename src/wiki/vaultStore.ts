@@ -4,7 +4,7 @@
 import { computed, signal } from "nsh";
 import { Vault, type FileWrite, type GitCommit, type Graph, type LintItem, type PageRef, type Source, type VaultTree, type WikiPage } from "arcnote-core";
 
-import { browserState, space } from "../app/store";
+import { browserState, lastCapture, space } from "../app/store";
 import { capturePageText, pageMarkdown } from "../browser/capture";
 
 export const vaultRoot = signal("");
@@ -191,6 +191,7 @@ export async function captureToVault(selection?: string): Promise<Source | null>
   if (!page) return null;
   try {
     const source = Vault.capture(root, page.url, page.title, new Date().toISOString(), pageMarkdown(page), selection ?? (page.selection || null));
+    lastCapture.set({ path: source.markdownPath, title: source.title });
     refreshVault();
     return source;
   } catch (e) {

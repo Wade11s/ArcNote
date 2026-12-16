@@ -30,13 +30,14 @@ import {
   toggleSidebar,
 } from "./store";
 import { domainOf, MAX_SPACES, MAX_WEBVIEWS_PER_SPLIT } from "./model";
-import { capturePage } from "../browser/capture";
+import { captureToVault } from "../wiki/vaultStore";
 import { paletteOpen } from "./CommandPalette";
 import { SidebarLabel, SidebarRow } from "../ui/primitives";
 import { sidebarFill, tokens } from "../ui/tokens";
 import { BookOpen, Check, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2 } from "../ui/icons";
 import { addKindPane, openChatThread, startNewChat, setSplitTheme, renameSplit } from "./store";
 import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources } from "../wiki/vaultStore";
+import { wikiTab } from "../wiki/WikiPane";
 import { openSettings } from "./SettingsDialog";
 
 const spaceMenu = signal(false);
@@ -165,7 +166,7 @@ export function Sidebar() {
               <QuickLink icon={Search} label="Search" onPress={() => paletteOpen.set(true)} />
               <QuickLink icon={Globe} label="New tab" onPress={() => addTab()} />
               <QuickLink icon={SquareSplitHorizontal} label="New Split" onPress={() => addTab()} />
-              <QuickLink icon={FileText} label="Capture" onPress={() => void capturePage()} />
+              <QuickLink icon={FileText} label="Capture" onPress={() => void captureToVault()} />
             </View>
 
             <View class="px-2">
@@ -241,15 +242,16 @@ export function Sidebar() {
               </View>
 
               <SidebarLabel label="Wiki" />
-              <SidebarRow label="Index" icon={BookOpen} onPress={() => addKindPane("wiki")} />
+              <SidebarRow label="Index" icon={BookOpen} onPress={() => { wikiTab.set("index"); addKindPane("wiki"); }} />
               <SidebarRow label="Sources" icon={FileText} detail={String(sources().length)} onPress={() => addKindPane("sources")} />
               <SidebarRow label="Lint" icon={ListChecks} detail={String(lintItems().length)} onPress={() => { runLint(); addKindPane("lint"); }} />
               <SidebarRow label="Graph" icon={Share2} onPress={() => addKindPane("graph")} />
               <Each of={wikiPages().slice(0, 6)}>
-                {(p) => (
+                {(p, index) => (
                   <SidebarRow
-                    label={p().title}
-                    onPress={() => { loadWikiPage(p().path); addKindPane("wiki"); }}
+                    testID={`wiki-row-${index()}`}
+                    label={`Wiki page ${p().title}`}
+                    onPress={() => { wikiTab.set("page"); loadWikiPage(p().path); addKindPane("wiki"); }}
                   />
                 )}
               </Each>
@@ -257,16 +259,16 @@ export function Sidebar() {
               <SidebarLabel label="Notes" />
               <SidebarRow label="New note" icon={Plus} onPress={() => { const path = createPage("note", "New note", "# New note"); if (path) addKindPane("note", path); }} />
               <Each of={notes()}>
-                {(n) => (
-                  <SidebarRow label={n().title} onPress={() => { loadNote(n().path); addKindPane("note", n().path); }} />
+                {(n, index) => (
+                  <SidebarRow testID={`note-row-${index()}`} label={`Note ${n().title}`} onPress={() => { loadNote(n().path); addKindPane("note", n().path); }} />
                 )}
               </Each>
 
               <SidebarLabel label="Chat history" />
               <SidebarRow label="New chat" icon={MessageSquare} onPress={() => { startNewChat("New chat"); addKindPane("chat"); }} />
               <Each of={sp().chatThreads.slice(-5).reverse()}>
-                {(t) => (
-                  <SidebarRow label={t().title} detail={String(t().messages.length)} onPress={() => { openChatThread(t().id); addKindPane("chat"); }} />
+                {(t, index) => (
+                  <SidebarRow testID={`chat-row-${index()}`} label={`Chat ${t().title}`} detail={String(t().messages.length)} onPress={() => { openChatThread(t().id); addKindPane("chat"); }} />
                 )}
               </Each>
 

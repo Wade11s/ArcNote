@@ -25,7 +25,7 @@ export function GraphPane(props: { paneId: string; canClose: boolean }) {
       edgeHighlight: t["graph-node"],
       edgeText: t["muted-foreground"],
       selection: t["graph-node"],
-      palette: [t["graph-node"], t.info, t.success, t.warning, t.destructive, t["chart-4"], t["chart-5"]],
+      palette: [t["graph-node"], t.info, t.success, t.warning, t.destructive, t["chart-4"], t["chart-5"]].filter((c) => typeof c === "string" && c.length > 0),
       other: t["muted-foreground"],
     };
   });

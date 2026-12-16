@@ -103,14 +103,15 @@ export async function planIngest(source: Source): Promise<IngestPlan | null> {
       index?: string;
       log?: string;
     };
-    const writes: FileWrite[] = [];
+    const byPath = new Map<string, FileWrite>();
     for (const w of raw.writes ?? []) {
       if (!w || typeof w.path !== "string") continue;
-      writes.push({ path: w.path, kind: w.kind === "patch" ? "patch" : "write", content: w.content ?? "", patch: w.patch ?? "" });
+      byPath.set(w.path, { path: w.path, kind: w.kind === "patch" ? "patch" : "write", content: w.content ?? "", patch: w.patch ?? "" });
     }
     if (typeof raw.index === "string" && raw.index.trim() && raw.index.trim() !== Vault.readIndex(root).trim()) {
-      writes.push({ path: "index.md", kind: "write", content: raw.index, patch: "" });
+      byPath.set("index.md", { path: "index.md", kind: "write", content: raw.index, patch: "" });
     }
+    const writes = Array.from(byPath.values());
     const plan: IngestPlan = {
       source,
       summary: raw.summary ?? "Ingested",
