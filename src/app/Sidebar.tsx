@@ -1,12 +1,31 @@
 // The full-height sidebar: traffic lights, the Space switcher, quick links, one tab list,
 // recents, Splits, and Settings. A drag handle on its right edge resizes it
 // between 200 and 360 px.
-import { computed, Scroll, signal, Text, View, type WheelEvent } from "nsh";
-import { Dialog, DialogContent, Icon, Input, Pressable } from "shadcn-nsh";
+import { computed, LayoutAnimation, reduceMotion, Scroll, signal, Text, View, type WheelEvent } from "nsh";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  Icon,
+  Input,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+  Pressable,
+  tooltipBubble,
+  type IconNode,
+  type PressableProps,
+} from "shadcn-nsh";
 import { titleBar } from "nsh/desktop";
 
 import {
   activeTab,
+  addPane,
   addSpace,
   addTab,
   deleteSpace,
@@ -31,20 +50,59 @@ import {
 import { domainOf, MAX_SPACES, MAX_WEBVIEWS_PER_SPLIT, tabKind, tabTitle } from "./model";
 import { captureToVault } from "../wiki/vaultStore";
 import { paletteOpen } from "./CommandPalette";
-import { SidebarLabel, SidebarRow } from "../ui/primitives";
 import { sidebarFill, tokens } from "../ui/tokens";
-import { BookOpen, Check, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2, X } from "../ui/icons";
+import { BookOpen, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2, X } from "../ui/icons";
 import { addChatTab, addKindPane, addNoteTab, closeTab, startNewChat, setSplitTheme, renameSplit, saveSplit, openSplit, deleteSplit, archiveTab, restoreTab, autoArchiveTabs, gatherContextChips } from "./store";
 import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources } from "../wiki/vaultStore";
 import { wikiTab } from "../wiki/WikiPane";
 import { openSettings } from "./SettingsDialog";
 import { nextSpaceIndex, swipeStep, type SwipeAccumulator } from "./sidebarGesture";
 
-const spaceMenu = signal(false);
 const renameOpen = signal(false);
 export const splitRenameOpen = signal(false);
 export const splitRenameDraft = signal("");
 const renameDraft = signal("");
+
+const COLOR_OPTIONS = [
+  { token: "chart-1", name: "Blue" },
+  { token: "chart-2", name: "Rose" },
+  { token: "chart-4", name: "Violet" },
+  { token: "success", name: "Green" },
+] as const;
+
+function canonicalColorToken(current: string | null): string | null {
+  if (current === null) return null;
+  if (current === "browser-add" || current === "primary" || current === "info") return "chart-1";
+  return COLOR_OPTIONS.some((option) => option.token === current) ? current : "chart-1";
+}
+
+function colorSelected(current: string | null, token: string): boolean {
+  return canonicalColorToken(current) === token;
+}
+
+function sidebarFocusRing() {
+  return {
+    outlineWidth: 3,
+    outlineColor: tokens()["browser-sidebar-selected-foreground"],
+    outlineStyle: "solid" as const,
+    outlineOffset: 2,
+  };
+}
+
+function sidebarMotion(duration = 120) {
+  return {
+    transitionProperty: "background-color, opacity, transform",
+    transitionDuration: reduceMotion() ? 0 : duration,
+    transitionTimingFunction: "ease-out" as const,
+  };
+}
+
+function collapseSidebar() {
+  if (!reduceMotion()) {
+    LayoutAnimation.configureNext(LayoutAnimation.create(180, "easeOut", "opacity"));
+  }
+  toggleSidebar();
+}
 
 export function Sidebar() {
   const sp = computed(() => space());
@@ -72,129 +130,75 @@ export function Sidebar() {
         onMouseEnter={() => sidebarHovered.set(true)}
         onMouseLeave={() => sidebarHovered.set(false)}
         onWheel={sidebarHovered() ? handleSidebarWheel : undefined}
-        style={{ ...sidebarFill(), width: width(), paddingTop: Math.max(0, titleBar().height - 8) }}
+        style={{
+          ...sidebarFill(),
+          ...sidebarMotion(200),
+          transitionProperty: "background-color",
+          width: width(),
+          paddingTop: Math.max(0, titleBar().height - 8),
+        }}
       >
-        <View class="flex-row items-center gap-2 px-3" style={{ height: 36 }}>
+        <View
+          testID="sidebar-header"
+          class="flex-row items-center gap-2 px-3"
+          style={{ height: 36, borderBottomWidth: 1, borderBottomColor: tokens().border }}
+        >
           <Text style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 14, fontWeight: 600 }}>ArcNote</Text>
           <View class="flex-1" />
-          <Pressable
+          <SidebarPressable
             accessibilityLabel="Toggle sidebar"
-            onPress={() => toggleSidebar()}
+            tooltip={tooltipBubble("Hide sidebar")}
+            onPress={collapseSidebar}
             class="items-center justify-center"
-            style={{ width: 26, height: 26, borderRadius: 6 }}
+            style={{ width: 28, height: 28, borderRadius: 6 }}
           >
             <Icon icon={SquareSplitHorizontal} size={15} tint={tokens()["browser-sidebar-foreground"]} />
-          </Pressable>
+          </SidebarPressable>
         </View>
 
         <View class="flex-1" style={{ minHeight: 0 }}>
-          <Scroll class="flex-1" contentClass="pb-4">
-            {/* Space switcher */}
-            <View class="px-2 pt-1">
-              <Pressable
-                accessibilityLabel="Switch Space"
-                onPress={() => spaceMenu.update((v) => !v)}
-                class="flex-row items-center gap-2 px-2"
-                style={{ height: 36, borderRadius: 10, backgroundColor: tokens()["browser-sidebar-selected"] }}
-              >
-                <View style={{ width: 8, height: 8, borderRadius: 999, backgroundColor: tokens()["browser-add"] }} />
-                <Text class="flex-1" style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 14, fontWeight: 600, numberOfLines: 1 }}>
-                  {sp().name}
-                </Text>
-                <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11 }}>
-                  {`${sp().tabs.length} ${sp().tabs.length === 1 ? "tab" : "tabs"}`}
-                </Text>
-                <Icon icon={ChevronDown} size={13} tint={tokens()["browser-sidebar-muted"]} />
-              </Pressable>
-              <If when={spaceMenu()}>
-                <View
-                  style={{
-                    marginTop: 4,
-                    backgroundColor: tokens().popover,
-                    borderRadius: 10,
-                    borderWidth: 1,
-                    borderColor: tokens().border,
-                    padding: 4,
-                    gap: 2,
-                  }}
-                >
-                  <Each of={state().spaces}>
-                    {(item) => (
-                      <Pressable
-                        accessibilityLabel={`Switch to ${item().name}`}
-                        onPress={() => { switchSpace(item().id); spaceMenu.set(false); }}
-                        class="flex-row items-center gap-2 px-2"
-                        style={{ height: 30, borderRadius: 6 }}
-                      >
-                        <Text class="flex-1" style={{ color: tokens().foreground, fontSize: 13 }}>{item().name}</Text>
-                        <If when={item().id === sp().id}>
-                          <Icon icon={Check} size={12} tint={tokens().foreground} />
-                        </If>
-                      </Pressable>
-                    )}
-                  </Each>
-                  <Pressable
-                    accessibilityLabel={`Rename ${sp().name}`}
-                    onPress={() => {
-                      renameDraft.set(sp().name);
-                      renameOpen.set(true);
-                      spaceMenu.set(false);
-                    }}
-                    class="flex-row items-center gap-2 px-2"
-                    style={{ height: 30, borderRadius: 6 }}
-                  >
-                    <Icon icon={Pencil} size={12} tint={tokens()["muted-foreground"]} />
-                    <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Rename this Space</Text>
-                  </Pressable>
-                  <If when={state().spaces.length > 1}>
-                    <Pressable
-                      accessibilityLabel={`Delete ${sp().name}`}
-                      onPress={() => { deleteSpace(sp().id); spaceMenu.set(false); }}
-                      class="flex-row items-center gap-2 px-2"
-                      style={{ height: 30, borderRadius: 6 }}
-                    >
-                      <Icon icon={Trash2} size={12} tint={tokens()["muted-foreground"]} />
-                      <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Delete this Space</Text>
-                    </Pressable>
-                  </If>
-                  <Text class="px-2 pt-1" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>
-                    Spaces share sign-in state in v1
-                  </Text>
-                  <If when={state().spaces.length < MAX_SPACES}>
-                    <Pressable
-                      accessibilityLabel="New Space"
-                      onPress={() => { addSpace(""); spaceMenu.set(false); }}
-                      class="flex-row items-center gap-2 px-2"
-                      style={{ height: 30, borderRadius: 6 }}
-                    >
-                      <Icon icon={Plus} size={12} tint={tokens()["muted-foreground"]} />
-                      <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>New Space</Text>
-                    </Pressable>
-                  </If>
-                </View>
-              </If>
-            </View>
+          <Scroll
+            testID="sidebar-scroll"
+            class="flex-1"
+            contentClass="pb-4"
+            scrollbar={{
+              mode: "always",
+              minThumbLength: 24,
+              vertical: {
+                accessibilityLabel: "Sidebar navigation scrollbar",
+                class: "absolute inset-y-0 right-0 w-2 items-end p-1",
+                thumbClass: "rounded-full",
+                thumbStyle: { backgroundColor: tokens()["browser-sidebar-muted"], width: 4 },
+              },
+            }}
+          >
+            <SpaceSwitchMenu />
 
             {/* Quick links */}
             <View class="flex-row gap-2 px-3 pt-3">
-              <QuickLink icon={Search} label="Search" onPress={() => paletteOpen.set(true)} />
+              <QuickLink testID="quick-link-search" icon={Search} label="Search" onPress={() => paletteOpen.set(true)} />
               <QuickLink icon={Globe} label="Open new tab" onPress={() => addTab()} />
-              <QuickLink icon={SquareSplitHorizontal} label="New Split" onPress={() => addTab()} />
-              <QuickLink icon={FileText} label="Capture" onPress={() => void captureToVault()} />
+              <QuickLink icon={SquareSplitHorizontal} label="New Split" tooltip="Add a pane to this Split" onPress={() => addPane()} />
+              <QuickLink icon={FileText} label="Capture" tooltip="Capture current page" onPress={() => void captureToVault()} />
             </View>
 
             <View class="px-2">
-              <SidebarLabel label="Tabs" />
+              <SidebarSectionLabel label="Tabs" />
               <View class="flex-row gap-1 px-2 pb-1">
-                <Pressable accessibilityLabel="Auto-archive old tabs" onPress={() => autoArchiveTabs(14)} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
-                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Auto-archive</Text>
-                </Pressable>
+                <SidebarPressable
+                  accessibilityLabel="Auto-archive old tabs"
+                  onPress={() => autoArchiveTabs(14)}
+                  class="px-2"
+                  style={{ minHeight: 28, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}
+                >
+                  <Text testID="auto-archive-label" style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 12 }}>Auto-archive</Text>
+                </SidebarPressable>
               </View>
               <Each of={sp().tabs} key={(tab) => tab.id}>
                 {(tab, index) => (
                   <View class="flex-row items-center gap-1">
                     <View class="flex-1" style={{ minWidth: 0 }}>
-                      <SidebarRow
+                      <SidebarNavRow
                         testID={`tab-${index()}`}
                         label={tabTitle(tab())}
                         detail={tab().archivedAt ? "archived" : tab().pinned ? "pinned" : undefined}
@@ -204,31 +208,32 @@ export function Sidebar() {
                         onPress={() => setActiveTab(tab().id)}
                       />
                     </View>
-                    <Pressable
+                    <SidebarPressable
                       accessibilityLabel={tab().archivedAt ? `Restore ${tabTitle(tab())}` : `Archive ${tabTitle(tab())}`}
+                      tooltip={tooltipBubble(tab().archivedAt ? "Restore tab" : "Archive tab")}
                       onPress={() => tab().archivedAt ? restoreTab(tab().id) : archiveTab(tab().id)}
-                      class="px-1"
-                      style={{ height: 22, borderRadius: 6, justifyContent: "center" }}
+                      class="items-center justify-center"
+                      style={{ width: 24, height: 28, borderRadius: 6, flexShrink: 0 }}
                     >
-                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>{tab().archivedAt ? "restore" : "archive"}</Text>
-                    </Pressable>
-                    <Pressable
+                      <Icon icon={tab().archivedAt ? History : Download} size={12} tint={tokens()["browser-sidebar-muted"]} />
+                    </SidebarPressable>
+                    <SidebarPressable
                       testID={`close-tab-${index()}`}
                       accessibilityLabel={`Close ${tabTitle(tab())}`}
                       onPress={() => closeTab(tab().id)}
                       class="items-center justify-center"
-                      style={{ width: 20, height: 22, borderRadius: 6 }}
+                      style={{ width: 24, height: 28, borderRadius: 6 }}
                     >
-                      <Icon icon={X} size={11} tint={tokens()["browser-sidebar-muted"]} />
-                    </Pressable>
+                      <Icon icon={X} size={12} tint={tokens()["browser-sidebar-muted"]} />
+                    </SidebarPressable>
                   </View>
                 )}
               </Each>
               <If when={state().history.length > 0}>
-                <SidebarLabel label="Recents" />
+                <SidebarSectionLabel label="Recents" />
                 <Each of={state().history.slice(0, 4)}>
                   {(h) => (
-                    <SidebarRow
+                    <SidebarNavRow
                       label={h().title || domainOf(h().url)}
                       icon={History}
                       onPress={() => navigate(h().url)}
@@ -237,100 +242,116 @@ export function Sidebar() {
                 </Each>
               </If>
 
-              <SidebarLabel label="Splits" />
-              <SidebarRow
-                label={sp().split.name}
-                detail={`${sp().split.panes.length}/${MAX_WEBVIEWS_PER_SPLIT}`}
-                icon={SquareSplitHorizontal}
-                selected
-                onPress={() => {}}
-              />
+              <SidebarSectionLabel label="Splits" />
+              <SidebarCurrentSplit name={sp().split.name} />
               <View class="flex-row gap-1 px-2 pb-1">
-                <Pressable accessibilityLabel="Save Split" onPress={() => saveSplit(sp().split.name)} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
-                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Save Split</Text>
-                </Pressable>
-                <Pressable accessibilityLabel="Gather Split context" onPress={() => {
-                  const t = active();
-                  const title = tabTitle(t);
-                  const url = t.content.kind === "web" ? t.content.url : "";
-                  gatherContextChips(url && title ? [title] : [], url, title);
-                }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
-                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Gather context</Text>
-                </Pressable>
+                <SidebarPressable
+                  accessibilityLabel="Save Split"
+                  onPress={() => saveSplit(sp().split.name)}
+                  class="px-2"
+                  style={{ minHeight: 28, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}
+                >
+                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 12 }}>Save Split</Text>
+                </SidebarPressable>
+                <SidebarPressable
+                  accessibilityLabel="Gather Split context"
+                  onPress={() => {
+                    const t = active();
+                    const title = tabTitle(t);
+                    const url = t.content.kind === "web" ? t.content.url : "";
+                    gatherContextChips(url && title ? [title] : [], url, title);
+                  }}
+                  class="px-2"
+                  style={{ minHeight: 28, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}
+                >
+                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 12 }}>Gather context</Text>
+                </SidebarPressable>
               </View>
               <Each of={sp().savedSplits}>
                 {(saved) => (
                   <View class="flex-row items-center gap-1 px-2">
                     <View class="flex-1">
-                      <SidebarRow
+                      <SidebarNavRow
                         label={`Saved Split ${saved().name}`}
-                        detail={`${saved().panes.length} panes`}
+                        detail={`${saved().panes.length} ${saved().panes.length === 1 ? "pane" : "panes"}`}
                         icon={SquareSplitHorizontal}
                         onPress={() => openSplit(saved().id)}
                       />
                     </View>
-                    <Pressable accessibilityLabel={`Delete Split ${saved().name}`} onPress={() => deleteSplit(saved().id)} class="px-1" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
-                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>×</Text>
-                    </Pressable>
+                    <SidebarPressable
+                      accessibilityLabel={`Delete Split ${saved().name}`}
+                      onPress={() => deleteSplit(saved().id)}
+                      class="items-center justify-center"
+                      style={{ width: 24, height: 28, borderRadius: 6 }}
+                    >
+                      <Icon icon={X} size={12} tint={tokens()["browser-sidebar-muted"]} />
+                    </SidebarPressable>
                   </View>
                 )}
               </Each>
-              <View class="flex-row gap-1 px-2 pb-1">
-                <Pressable accessibilityLabel="Rename Split" onPress={() => { splitRenameDraft.set(sp().split.name); splitRenameOpen.set(true); }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
-                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Rename Split</Text>
-                </Pressable>
-                <Each of={["browser-add", "primary", "info", "success"]}>
-                  {(theme) => (
-                    <Pressable
-                      accessibilityLabel={`Split theme ${theme()}`}
-                      accessibilityState={{ selected: sp().split.theme === theme() }}
-                      onPress={() => setSplitTheme(sp().split.theme === theme() ? null : theme())}
-                      class="items-center justify-center"
-                      style={{ width: 18, height: 18, borderRadius: 999, backgroundColor: (tokens() as Record<string, string>)[theme()] ?? tokens()["browser-add"], borderWidth: sp().split.theme === theme() ? 2 : 0, borderColor: tokens()["browser-sidebar-selected-foreground"] }}
+              <View class="flex-row px-2 pb-1">
+                <SidebarPressable
+                  accessibilityLabel="Rename Split"
+                  onPress={() => { splitRenameDraft.set(sp().split.name); splitRenameOpen.set(true); }}
+                  class="px-2"
+                  style={{ minHeight: 28, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}
+                >
+                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 12 }}>Rename Split</Text>
+                </SidebarPressable>
+              </View>
+              <View class="flex-row gap-2 px-2 pb-1">
+                <Each of={COLOR_OPTIONS}>
+                  {(option) => (
+                    <ColorSwatch
+                      label={`Split theme ${option().name}`}
+                      token={option().token}
+                      selected={colorSelected(sp().split.theme, option().token)}
+                      onPress={() => setSplitTheme(colorSelected(sp().split.theme, option().token) ? null : option().token)}
                     />
                   )}
                 </Each>
               </View>
 
-              <SidebarLabel label="Wiki" />
-              <SidebarRow label="Index" icon={BookOpen} onPress={() => { wikiTab.set("index"); addKindPane("wiki"); }} />
-              <SidebarRow label="Sources" icon={FileText} detail={String(sources().length)} onPress={() => addKindPane("sources")} />
-              <SidebarRow label="Lint" icon={ListChecks} detail={String(lintItems().length)} onPress={() => { runLint(); addKindPane("lint"); }} />
-              <SidebarRow label="Graph" icon={Share2} onPress={() => addKindPane("graph")} />
+              <SidebarSectionLabel label="Wiki" />
+              <SidebarNavRow label="Index" icon={BookOpen} onPress={() => { wikiTab.set("index"); addKindPane("wiki"); }} />
+              <SidebarNavRow label="Sources" icon={FileText} detail={String(sources().length)} onPress={() => addKindPane("sources")} />
+              <SidebarNavRow label="Lint" icon={ListChecks} detail={String(lintItems().length)} onPress={() => { runLint(); addKindPane("lint"); }} />
+              <SidebarNavRow label="Graph" icon={Share2} onPress={() => addKindPane("graph")} />
               <Each of={wikiPages().slice(0, 6)}>
                 {(p, index) => (
-                  <SidebarRow
+                  <SidebarNavRow
                     testID={`wiki-row-${index()}`}
-                    label={`Wiki page ${p().title}`}
+                    label={p().title}
+                    icon={BookOpen}
                     onPress={() => { wikiTab.set("page"); loadWikiPage(p().path); addKindPane("wiki"); }}
                   />
                 )}
               </Each>
 
-              <SidebarLabel label="Notes" />
-              <SidebarRow label="New note" icon={Plus} onPress={() => { const path = createPage("note", "New note", "# New note"); if (path) { loadNote(path); addNoteTab(path, "New note"); } }} />
+              <SidebarSectionLabel label="Notes" />
+              <SidebarNavRow label="New note" icon={Plus} onPress={() => { const path = createPage("note", "New note", "# New note"); if (path) { loadNote(path); addNoteTab(path, "New note"); } }} />
               <Each of={notes()}>
                 {(n, index) => (
-                  <SidebarRow testID={`note-row-${index()}`} label={`Note ${n().title}`} onPress={() => { loadNote(n().path); addNoteTab(n().path, n().title); }} />
+                  <SidebarNavRow testID={`note-row-${index()}`} label={n().title} icon={FileText} onPress={() => { loadNote(n().path); addNoteTab(n().path, n().title); }} />
                 )}
               </Each>
 
-              <SidebarLabel label="Chat" />
-              <SidebarRow label="New chat" icon={MessageSquare} onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
+              <SidebarSectionLabel label="Chat" />
+              <SidebarNavRow label="New chat" icon={MessageSquare} onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
               <Each of={sp().chatThreads.slice(-5).reverse()}>
                 {(t, index) => (
-                  <SidebarRow testID={`chat-row-${index()}`} label={`Chat ${t().title}`} detail={String(t().messages.length)} onPress={() => addChatTab(t().id, t().title)} />
+                  <SidebarNavRow testID={`chat-row-${index()}`} label={t().title} detail={String(t().messages.length)} icon={MessageSquare} onPress={() => addChatTab(t().id, t().title)} />
                 )}
               </Each>
 
               <If when={captureError() !== ""}>
-                <Text class="px-2 py-1" style={{ color: tokens().destructive, fontSize: 11 }}>
+                <Text class="px-2 py-1" style={{ color: tokens().destructive, fontSize: 12 }}>
                   {`Capture failed: ${captureError()}`}
                 </Text>
               </If>
               <If when={lastCapture() != null}>
-                <SidebarLabel label="Captured" />
-                <SidebarRow
+                <SidebarSectionLabel label="Captured" />
+                <SidebarNavRow
                   label={lastCapture()?.title ?? ""}
                   detail={lastCapture()?.path?.split("/").pop()}
                   icon={FileText}
@@ -339,38 +360,24 @@ export function Sidebar() {
               </If>
 
               <If when={downloadList().length > 0}>
-                <SidebarLabel label="Downloads" />
+                <SidebarSectionLabel label="Downloads" />
                 <Each of={downloads().slice(0, 3)}>
                   {(d) => (
-                    <SidebarRow label={d().filename} detail={d().state} icon={Download} onPress={() => {}} />
+                    <SidebarNavRow label={d().filename} detail={d().state} icon={Download} onPress={() => {}} />
                   )}
                 </Each>
               </If>
 
               {/* Space accent */}
-              <SidebarLabel label="Space accent" />
+              <SidebarSectionLabel label="Space accent" />
               <View class="flex-row gap-2 px-2 py-1">
-                <Each of={["browser-add", "primary", "info", "success"]}>
-                  {(token) => (
-                    <Pressable
-                      accessibilityLabel={`Accent ${token()}`}
-                      accessibilityState={{ selected: sp().accent === token() }}
-                      onPress={() => setSpaceAccent(token(), sp().intensity)}
-                      class="items-center justify-center"
-                      style={{
-                        width: 24,
-                        height: 24,
-                        borderRadius: 999,
-                        backgroundColor: (tokens() as Record<string, string>)[token()] ?? tokens()["browser-add"],
-                        borderWidth: sp().accent === token() ? 2 : 0,
-                        borderColor: tokens()["browser-sidebar-selected-foreground"],
-                      }}
-                      focusVisibleStyle={{
-                        outlineWidth: 3,
-                        outlineColor: tokens().ring,
-                        outlineStyle: "solid",
-                        outlineOffset: 2,
-                      }}
+                <Each of={COLOR_OPTIONS}>
+                  {(option) => (
+                    <ColorSwatch
+                      label={`Accent ${option().name}`}
+                      token={option().token}
+                      selected={colorSelected(sp().accent, option().token)}
+                      onPress={() => setSpaceAccent(option().token, sp().intensity)}
                     />
                   )}
                 </Each>
@@ -379,21 +386,107 @@ export function Sidebar() {
           </Scroll>
         </View>
 
-        <Text class="px-3 pb-1" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11 }}>
-          {`${sp().split.panes.length}/${MAX_WEBVIEWS_PER_SPLIT} WebViews`}
-        </Text>
-        <ThemeSwitch />
         <View
-          class="flex-row items-center gap-2 px-3"
-          style={{ height: 44, borderTopWidth: 1, borderTopColor: tokens()["browser-sidebar-muted"] }}
+          testID="sidebar-footer"
+          style={{ ...sidebarFill(), borderTopWidth: 1, borderTopColor: tokens().border }}
         >
-          <SidebarRow label="Settings" icon={Settings} onPress={() => openSettings()} />
+          <Text class="px-3 pb-1 pt-2" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12 }}>
+            {`${sp().split.panes.length} of ${MAX_WEBVIEWS_PER_SPLIT} panes`}
+          </Text>
+          <ThemeSwitch />
+          <View class="flex-row items-center gap-2 px-3" style={{ height: 44 }}>
+            <SidebarNavRow label="Settings" icon={Settings} fill onPress={() => openSettings()} />
+          </View>
         </View>
       </View>
 
       <SidebarResizer />
       <SpaceRenameDialog />
       <SplitRenameDialog />
+    </View>
+  );
+}
+
+function SpaceSwitchMenu() {
+  const sp = computed(() => space());
+  const state = computed(() => browserState());
+  return (
+    <View class="px-2 pt-1">
+      <Menu>
+        <MenuTrigger>
+          <View
+            accessibilityLabel="Switch Space"
+            role="button"
+            class="flex-row items-center gap-2 px-2"
+            style={[
+              sidebarMotion(),
+              { height: 36, borderRadius: 10, backgroundColor: tokens()["browser-sidebar-selected"] },
+            ]}
+            hoverStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
+            activeStyle={{ backgroundColor: tokens()["browser-sidebar-hover"], scale: reduceMotion() ? 1 : 0.97 }}
+            expandedStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
+            focusVisibleStyle={sidebarFocusRing()}
+          >
+            <View
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 999,
+                backgroundColor: tokens()[canonicalColorToken(sp().accent) ?? "chart-1"],
+              }}
+            />
+            <Text class="flex-1" style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 14, fontWeight: 600, numberOfLines: 1 }}>
+              {sp().name}
+            </Text>
+            <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12 }}>
+              {`${sp().tabs.length} ${sp().tabs.length === 1 ? "tab" : "tabs"}`}
+            </Text>
+            <Icon icon={ChevronDown} size={13} tint={tokens()["browser-sidebar-muted"]} />
+          </View>
+        </MenuTrigger>
+        <MenuContent minWidth={220}>
+          <MenuRadioGroup value={sp().id} onValueChange={(id) => switchSpace(id)}>
+            <Each of={state().spaces}>
+              {(item) => (
+                <MenuRadioItem
+                  accessibilityLabel={`Switch to ${item().name}`}
+                  value={item().id}
+                >
+                  {item().name}
+                </MenuRadioItem>
+              )}
+            </Each>
+          </MenuRadioGroup>
+          <MenuSeparator />
+          <MenuItem
+            accessibilityLabel={`Rename ${sp().name}`}
+            icon={Pencil}
+            onSelect={() => {
+              renameDraft.set(sp().name);
+              renameOpen.set(true);
+            }}
+          >
+            Rename this Space
+          </MenuItem>
+          <If when={state().spaces.length > 1}>
+            <MenuItem
+              accessibilityLabel={`Delete ${sp().name}`}
+              icon={Trash2}
+              destructive
+              onSelect={() => deleteSpace(sp().id)}
+            >
+              Delete this Space
+            </MenuItem>
+          </If>
+          <If when={state().spaces.length < MAX_SPACES}>
+            <MenuItem accessibilityLabel="New Space" icon={Plus} onSelect={() => addSpace("")}>
+              New Space
+            </MenuItem>
+          </If>
+          <MenuSeparator />
+          <MenuLabel inset style={{ fontSize: 12 }}>Spaces share sign-in state in v1</MenuLabel>
+        </MenuContent>
+      </Menu>
     </View>
   );
 }
@@ -405,32 +498,30 @@ function ThemeSwitch() {
     ["dark", "Dark"],
   ];
   return (
-    <View class="flex-row items-center gap-1 px-3" style={{ height: 34 }}>
-      <Text class="flex-1" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11, fontWeight: 600, letterSpacing: 0.4 }}>
+    <View class="flex-row items-center gap-1 px-2" style={{ height: 34 }}>
+      <Text
+        class="flex-1"
+        style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12, fontWeight: 600, letterSpacing: 0.4, minWidth: 0, numberOfLines: 1 }}
+      >
         THEME
       </Text>
       <Each of={options}>
         {(opt) => (
-          <Pressable
+          <SidebarPressable
             accessibilityLabel={`Theme ${opt()[1]}`}
             accessibilityState={{ selected: themeMode() === opt()[0] }}
             onPress={() => setThemeMode(opt()[0])}
-            class="items-center justify-center px-2"
+            class="items-center justify-center px-1"
             style={{
-              height: 22,
+              height: 24,
               borderRadius: 6,
               backgroundColor: themeMode() === opt()[0] ? tokens()["browser-sidebar-selected"] : "transparent",
-              transitionProperty: "background-color",
-              transitionDuration: 120,
             }}
-            hoverStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
-            activeStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
-            focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 1 }}
           >
-            <Text style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 11 }}>
+            <Text style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 12 }}>
               {opt()[1]}
             </Text>
-          </Pressable>
+          </SidebarPressable>
         )}
       </Each>
     </View>
@@ -445,12 +536,12 @@ function SplitRenameDialog() {
           <Text style={{ color: tokens().foreground, fontSize: 14, fontWeight: 600 }}>Rename Split</Text>
           <Input autoFocus accessibilityLabel="Split name" value={splitRenameDraft()} onValueChange={(v: string) => splitRenameDraft.set(v)} onSubmit={(e: { text: string }) => { renameSplit(e.text); splitRenameOpen.set(false); }} />
           <View class="flex-row justify-end gap-2">
-            <Pressable accessibilityLabel="Cancel split rename" onPress={() => splitRenameOpen.set(false)} class="px-3" style={{ height: 32, borderRadius: 8, backgroundColor: tokens().secondary, alignItems: "center", justifyContent: "center" }}>
-              <Text style={{ color: tokens()["secondary-foreground"], fontSize: 13 }}>Cancel</Text>
-            </Pressable>
-            <Pressable accessibilityLabel="Save split name" onPress={() => { renameSplit(splitRenameDraft()); splitRenameOpen.set(false); }} class="px-3" style={{ height: 32, borderRadius: 8, backgroundColor: tokens().primary, alignItems: "center", justifyContent: "center" }}>
-              <Text style={{ color: tokens()["primary-foreground"], fontSize: 13 }}>Save</Text>
-            </Pressable>
+            <Button accessibilityLabel="Cancel split rename" variant="secondary" onPress={() => splitRenameOpen.set(false)}>
+              Cancel
+            </Button>
+            <Button accessibilityLabel="Save split name" onPress={() => { renameSplit(splitRenameDraft()); splitRenameOpen.set(false); }}>
+              Save
+            </Button>
           </View>
         </View>
       </DialogContent>
@@ -476,22 +567,12 @@ function SpaceRenameDialog() {
             }}
           />
           <View class="flex-row justify-end gap-2">
-            <Pressable
-              accessibilityLabel="Cancel rename"
-              onPress={() => renameOpen.set(false)}
-              class="px-3"
-              style={{ height: 32, borderRadius: 8, backgroundColor: tokens().secondary, alignItems: "center", justifyContent: "center" }}
-            >
-              <Text style={{ color: tokens()["secondary-foreground"], fontSize: 13 }}>Cancel</Text>
-            </Pressable>
-            <Pressable
-              accessibilityLabel="Save name"
-              onPress={() => { renameSpace(sp().id, renameDraft()); renameOpen.set(false); }}
-              class="px-3"
-              style={{ height: 32, borderRadius: 8, backgroundColor: tokens().primary, alignItems: "center", justifyContent: "center" }}
-            >
-              <Text style={{ color: tokens()["primary-foreground"], fontSize: 13 }}>Save</Text>
-            </Pressable>
+            <Button accessibilityLabel="Cancel rename" variant="secondary" onPress={() => renameOpen.set(false)}>
+              Cancel
+            </Button>
+            <Button accessibilityLabel="Save name" onPress={() => { renameSpace(sp().id, renameDraft()); renameOpen.set(false); }}>
+              Save
+            </Button>
           </View>
         </View>
       </DialogContent>
@@ -499,16 +580,141 @@ function SpaceRenameDialog() {
   );
 }
 
-function QuickLink(props: { icon: any; label: string; onPress: () => void }) {
+function SidebarPressable(props: PressableProps) {
   return (
     <Pressable
+      {...props}
+      scale={reduceMotion() ? 1 : props.scale ?? 0.97}
+      style={[sidebarMotion(), props.style]}
+      hoverStyle={[{ backgroundColor: tokens()["browser-sidebar-hover"] }, props.hoverStyle]}
+      activeStyle={[
+        { backgroundColor: tokens()["browser-sidebar-hover"], scale: reduceMotion() ? 1 : 0.97 },
+        props.activeStyle,
+      ]}
+      focusVisibleStyle={[sidebarFocusRing(), props.focusVisibleStyle]}
+      disabledStyle={[{ opacity: 0.45 }, props.disabledStyle]}
+    />
+  );
+}
+
+function SidebarNavRow(props: {
+  label: string;
+  detail?: string;
+  icon: IconNode;
+  selected?: boolean;
+  fill?: boolean;
+  onPress: () => void;
+  testID?: string;
+}) {
+  return (
+    <SidebarPressable
+      testID={props.testID}
+      onPress={props.onPress}
       accessibilityLabel={props.label}
+      accessibilityState={{ selected: !!props.selected }}
+      class="flex-row items-center gap-2 px-2"
+      style={{
+        flex: props.fill ? 1 : undefined,
+        minWidth: 0,
+        minHeight: 32,
+        borderRadius: 8,
+        backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : "transparent",
+      }}
+      hoverStyle={{
+        backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : tokens()["browser-sidebar-hover"],
+      }}
+    >
+      <View class="items-center justify-center" style={{ width: 16, height: 16 }}>
+        <Icon
+          icon={props.icon}
+          size={15}
+          tint={props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens()["browser-sidebar-foreground"]}
+        />
+      </View>
+      <Text
+        class="flex-1"
+        style={{
+          color: props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens()["browser-sidebar-foreground"],
+          fontSize: 14,
+          minWidth: 0,
+          numberOfLines: 1,
+          textOverflow: "ellipsis",
+        }}
+      >
+        {props.label}
+      </Text>
+      {props.detail ? (
+        <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12, fontVariant: ["tabular-nums"], flexShrink: 0 }}>{props.detail}</Text>
+      ) : null}
+    </SidebarPressable>
+  );
+}
+
+function SidebarSectionLabel(props: { label: string }) {
+  return (
+    <Text
+      role="header"
+      class="px-2 pt-3 pb-1"
+      style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12, fontWeight: 600, letterSpacing: 0.4 }}
+    >
+      {props.label.toUpperCase()}
+    </Text>
+  );
+}
+
+function SidebarCurrentSplit(props: { name: string }) {
+  return (
+    <View
+      testID="current-split"
+      role="text"
+      accessibilityLabel={`Current Split ${props.name}`}
+      class="flex-row items-center gap-2 px-2"
+      style={{ minHeight: 32 }}
+    >
+      <View class="items-center justify-center" style={{ width: 16, height: 16 }}>
+        <Icon icon={SquareSplitHorizontal} size={15} tint={tokens()["browser-sidebar-foreground"]} />
+      </View>
+      <Text class="flex-1" style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 14, numberOfLines: 1 }}>
+        {props.name}
+      </Text>
+    </View>
+  );
+}
+
+function ColorSwatch(props: { label: string; token: string; selected: boolean; onPress: () => void }) {
+  return (
+    <SidebarPressable
+      accessibilityLabel={props.label}
+      accessibilityState={{ selected: props.selected }}
+      tooltip={tooltipBubble(props.label)}
+      onPress={props.onPress}
+      class="items-center justify-center"
+      style={{
+        width: 24,
+        height: 24,
+        borderRadius: 999,
+        backgroundColor: tokens()[props.token],
+        borderWidth: props.selected ? 2 : 1,
+        borderColor: props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens().border,
+      }}
+      hoverStyle={{ backgroundColor: tokens()[props.token], opacity: 0.8 }}
+      activeStyle={{ backgroundColor: tokens()[props.token], scale: reduceMotion() ? 1 : 0.95 }}
+    />
+  );
+}
+
+function QuickLink(props: { icon: IconNode; label: string; onPress: () => void; testID?: string; tooltip?: string }) {
+  return (
+    <SidebarPressable
+      testID={props.testID}
+      accessibilityLabel={props.label}
+      tooltip={tooltipBubble(props.tooltip ?? props.label)}
       onPress={props.onPress}
       class="items-center justify-center"
       style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: tokens()["browser-sidebar-selected"] }}
     >
       <Icon icon={props.icon} size={17} tint={tokens()["browser-sidebar-foreground"]} />
-    </Pressable>
+    </SidebarPressable>
   );
 }
 
