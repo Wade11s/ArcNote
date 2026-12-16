@@ -721,7 +721,29 @@ pub fn apply_writes_at(root: &Path, writes: &[FileWrite], message: &str, log_lin
             pages.push((title, stem));
         }
     }
+    let log_before = fs::read_to_string(root.join("log.md")).ok();
     let mut touched: Vec<String> = Vec::new();
+    let mut restore = |planned: &[(String, String, Option<String>)], log_before: &Option<String>| {
+        for (rel, _, before) in planned {
+            let full = root.join(rel);
+            match before {
+                Some(text) => {
+                    let _ = fs::write(&full, text);
+                }
+                None => {
+                    let _ = fs::remove_file(&full);
+                }
+            }
+        }
+        match log_before {
+            Some(text) => {
+                let _ = fs::write(root.join("log.md"), text);
+            }
+            None => {
+                let _ = fs::remove_file(root.join("log.md"));
+            }
+        }
+    };
     for (rel, after, _) in &planned {
         let full = root.join(rel);
         if let Some(parent) = full.parent() {
@@ -732,11 +754,17 @@ pub fn apply_writes_at(root: &Path, writes: &[FileWrite], message: &str, log_lin
         } else {
             after.clone()
         };
-        fs::write(&full, &after).map_err(|e| format!("cannot write {rel}: {e}"))?;
+        if let Err(e) = fs::write(&full, &after) {
+            restore(&planned, &log_before);
+            return Err(format!("cannot write {rel}: {e}"));
+        }
         touched.push(rel.clone());
     }
     if !log_line.trim().is_empty() {
-        append_log_at(&root, log_line)?;
+        if let Err(e) = append_log_at(&root, log_line) {
+            restore(&planned, &log_before);
+            return Err(e);
+        }
         if !touched.iter().any(|t| t == "log.md") {
             touched.push("log.md".to_owned());
         }
@@ -744,17 +772,7 @@ pub fn apply_writes_at(root: &Path, writes: &[FileWrite], message: &str, log_lin
     match git::commit_all(&root, message) {
         Ok(commit) => Ok(CommitResult { commit, touched }),
         Err(e) => {
-            for (rel, _, before) in &planned {
-                let full = root.join(rel);
-                match before {
-                    Some(text) => {
-                        let _ = fs::write(&full, text);
-                    }
-                    None => {
-                        let _ = fs::remove_file(&full);
-                    }
-                }
-            }
+            restore(&planned, &log_before);
             Err(e)
         }
     }

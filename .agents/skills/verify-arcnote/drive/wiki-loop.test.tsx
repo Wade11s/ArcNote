@@ -64,9 +64,10 @@ test("phase 1 and 2 wiki loop in one window", async () => {
 
   // File the answer to the Wiki and wait for the new page in the sidebar
   await app.press("label:File answer to Wiki");
-  await app.waitFor("text:Filed", { timeout: 120000 }).catch(() => {});
-  await app.wait(12000);
-  console.log("AFTER FILE:", app.texts().join(" | "));
+  await app.waitFor("text:Filed", { timeout: 180000 });
+  const afterFile = app.texts().join(" | ");
+  console.log("AFTER FILE:", afterFile);
+  expect(afterFile).toContain("Filed wiki/");
   await app.screenshot(`${EVIDENCE}/p1-06b-filed.png`);
 
   // Lint pane: replace the Sources pane by closing it first

@@ -36,6 +36,7 @@ export const pendingIngest = signal<IngestPlan | null>(null);
 export const operationBusy = signal(false);
 export const operationError = signal("");
 export const llmCitations = signal<ChatCitation[]>([]);
+export const filedAnswer = signal("");
 
 const MAX_CONTEXT_CHARS = 6000;
 
@@ -123,6 +124,7 @@ export async function planIngest(source: Source): Promise<IngestPlan | null> {
       pages: writes.map((w) => w.path),
     };
     pendingIngest.set(plan);
+    operationError.set("");
     return plan;
   } catch (e) {
     operationError.set(String(e).replace(/^Error:\s*/, ""));
@@ -148,6 +150,7 @@ export function confirmIngest(): boolean {
   const result = applyWrites(writes, `ingest: ${plan.source.title}`, logLine);
   if (!result) return false;
   pendingIngest.set(null);
+  operationError.set("");
   refreshVault();
   return true;
 }
@@ -248,6 +251,7 @@ export async function askWiki(question: string, webText = ""): Promise<QueryResu
     addChatMessage(userMessage);
     addChatMessage(assistant);
     llmCitations.set(citations);
+    operationError.set("");
     return { answer, citations };
   } catch (e) {
     operationError.set(String(e).replace(/^Error:\s*/, ""));
@@ -280,6 +284,8 @@ export async function fileAnswer(question: string, answer: string): Promise<stri
     const logLine = `## [${new Date().toISOString().slice(0, 10)}] ${raw.log?.trim() || `query | ${raw.title ?? raw.path}`}`;
     const result = applyWrites(writes, `file answer: ${raw.title ?? raw.path}`, logLine);
     if (!result) return null;
+    operationError.set("");
+    filedAnswer.set(raw.path);
     return raw.path;
   } catch (e) {
     operationError.set(String(e).replace(/^Error:\s*/, ""));
@@ -333,6 +339,7 @@ export async function runLlmLint(): Promise<number> {
       fixes.push({ item: lint, write });
     });
     llmLintFixes.set(fixes);
+    operationError.set("");
     return fixes.length;
   } catch (e) {
     operationError.set(String(e).replace(/^Error:\s*/, ""));
