@@ -111,6 +111,7 @@ export function Omnibox() {
         <Input
           ref={(r: ViewRef) => { inputRef = r; }}
           autoFocus
+          selectTextOnFocus
           value={omniboxDraft()}
           onValueChange={(v: string) => omniboxDraft.set(v)}
           placeholder="Search or enter a URL"

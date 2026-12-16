@@ -69,7 +69,12 @@ function AddMenu() {
             borderRadius: 999,
             backgroundColor: tokens()["browser-add"],
             paddingHorizontal: 12,
+            transitionProperty: "opacity",
+            transitionDuration: 120,
           }}
+          hoverStyle={{ opacity: 0.9 }}
+          activeStyle={{ opacity: 0.8 }}
+          focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 2 }}
         >
           <Icon icon={Plus} size={14} tint={tokens()["browser-add-foreground"]} />
           <Text style={{ color: tokens()["browser-add-foreground"], fontSize: 13, fontWeight: 600 }}>Add</Text>

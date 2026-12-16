@@ -144,6 +144,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | `browser-sidebar-bottom` | `#A6E4F7` | `#17191A` | 侧栏渐变底部 |
 | `browser-sidebar-foreground` | `#181A1B` | `#EDEBE6` | 侧栏文字 |
 | `browser-sidebar-muted` | `#283B46` | `#9C9A95` | 侧栏分组标题与次要文字 |
+| `browser-sidebar-hover` | `#D3ECFD` | `#1F2223` | 侧栏行悬停底色 |
 | `browser-sidebar-selected` | `#E6F7FE` | `#242728` | 侧栏选中行 |
 | `browser-sidebar-selected-foreground` | `#181A1B` | `#F2F1EE` | 侧栏选中行文字 |
 | `browser-divider` | `#2B2D2F` | `#2A2D2E` | 侧栏与内容之间、工具栏分隔 |

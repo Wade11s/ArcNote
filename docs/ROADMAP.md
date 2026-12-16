@@ -4,14 +4,14 @@ Chinese version: [ROADMAP_zh.md](ROADMAP_zh.md)
 
 Status date: 2026-12-16.
 
-Concept confirmation is complete. The Phase 0 risk spike is done and milestone M1 through M6 are implemented in the app. M5 packaging and the M6 capture are verified on macOS; the Finishing checklist gaps are listed under M5.
+Concept confirmation is complete. Phase 0 is done: the risk spike passed, milestones M1 through M6 are implemented, the packaged macOS app runs the browser shell, and the Finishing checklist gaps were fixed.
 
 ## 1. Status
 
 | Stage | Scope | Status | Entry criteria | Exit criteria |
 |---|---|---|---|---|
 | Concept | Product concept, stack, UI and UX, Dia theme, NSH ecosystem scan | Done | None | Docs reviewed, theme verified in the Customize page, scope confirmed |
-| Phase 0 | Browser shell, first demo | In progress, M1 to M6 built | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
+| Phase 0 | Browser shell, first demo | Done | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
 | Phase 1 | LLM Wiki core | Not started | Phase 0 exit | Ingest, Wiki pages, cited Chat, Lint, Git, and Notes verified |
 | Phase 2 | Dia-style workspace | Not started | Phase 1 exit | Chat and Note panes in Splits, Wiki Graph |
 | Phase 3 | Agent, connectors, and automation | Not started | Phase 2 exit | Autopilot, connectors, Daily Brief, Routines, Deck, Windows |
@@ -26,11 +26,11 @@ Phase 0 runs as a risk spike followed by milestones. Each milestone ends in a ru
 
 The largest Phase 0 risks are in WebView, not in the component library. Each item has a gate. A failed gate changes the plan, so record every result in the decision log before M1.
 
-- [x] Target sites for R3 and R4 (D12): GitHub, Wikipedia, MDN, arXiv, Hacker News, a Substack post, a public Notion page, X, YouTube, and Zhihu. They cover static docs, long articles, single-page apps, sign-in walls, and video pages.
+- [x] Target sites for R3 and R4 (D12, updated by D15): GitHub, Wikipedia, MDN, arXiv, Hacker News, a Substack post, a public Notion page, Bluesky, W3Schools HTML Video, and Ruan Yifeng's blog. They cover static docs, long articles, single-page apps, and video pages. No site requires a login.
 - [x] R1 Multiple WebViews. Mount 1, 2, and 4 WebViews in one macOS window. Record resident memory for each count. Gate: scrolling stays smooth with 4 WebViews. The numbers set the per-Split WebView limit. Result: 183, 236, and 305 MB total (host 112 to 116 MB plus WebKit WebContent processes 75.8, 127.3, and 199.0 MB); four scrolling WebViews held 60 fps. The per-Split WebView limit is 4.
 - [x] R2 Overlays. Open an NSH popover, a dialog, and the command palette over a WebView on macOS. Gate: all three draw above the web content and take keyboard focus. Result: all three draw above the WebView. Dialog and command palette take keyboard focus. Popover input focus over a WebView needs `onOpen` plus `autoFocus`; see the risk table.
-- [x] R3 Page extraction. Run `WebView.evaluate` on every target site and extract the title, URL, and body text. Gate: the body text is usable on at least 8 of 10 sites. Record each failure. Result: `evaluate` is blocked by page CSP on GitHub, MDN, Hacker News, X, and YouTube. `injectedJavaScript` plus `postMessage` extracts title, URL, and body on 9 of 10 sites. Notion's public page renders its body on a canvas and yields no text. Capture uses the injected script.
-- [x] R4 Site compatibility. Sign in to and use each target site in WebKit. Gate: the failing sites are listed in the risk table. Result: all 10 sites load in WebKit. YouTube shows a sign-in-to-confirm-not-a-bot wall, Zhihu redirects to sign-in, X shows the logged-out landing, and Notion renders its body on a canvas. Listed in the risk table.
+- [x] R3 Page extraction. Run `WebView.evaluate` on every target site and extract the title, URL, and body text. Gate: the body text is usable on at least 8 of 10 sites. Record each failure. Result: `evaluate` is blocked by page CSP on GitHub, MDN, and Hacker News. `injectedJavaScript` plus `postMessage` extracts title, URL, and body on 8 of 10 sites. Failures: Notion's public page renders its body on a canvas and yields no text; Bluesky is a single-page app whose text is thin. Capture uses the injected script.
+- [x] R4 Site compatibility. Use each target site in WebKit. Gate: the failing sites are listed in the risk table. Result: all 10 sites load and are usable in WebKit without signing in. Notion renders its body on a canvas and Bluesky is a single-page app with thin text; both are listed in the risk table.
 - [x] R5 UI library. Build the title bar, sidebar, tabs, split pane, and command palette with nsh-longbridge and with shadcn-nsh, in Dia Light and Dark. Compare visual match, theme port effort, API stability, and open issues. Gate: one library is chosen and recorded as D6. Result: shadcn-nsh chosen. It ships TitleBar, DockArea, SplitView, Command, Dialog, and a token theme contract. nsh-longbridge has no TitleBar, DockArea, or SplitView.
 - [x] When R5 changes the library, update `docs/ARCHITECTURE.md` and `design/THEME.md`.
 
@@ -88,7 +88,7 @@ Exit: create a two-pane Split, resize it, restart the app, and see the same layo
 - [x] Shortcuts: `⌘T`, `⌘W`, `⌘L`, `⌘K`, `⌘\`, `⌘1` to `⌘9`, `⌘[`, `⌘]`.
 - [x] Every icon-only control has an `accessibilityLabel`.
 - [x] `nsh package --target macos` builds an app bundle. It launches and writes `browser-state.json` to its data directory.
-- [ ] Run the NSH Design Guides Finishing checklist on Light and Dark in the packaged app. Gaps: the sidebar has no hover state on rows, the theme switch is not wired to a control, and the selected Space accent dot has no focus ring.
+- [x] Run the NSH Design Guides Finishing checklist on Light and Dark in the packaged app. Fixed the three gaps: sidebar rows have a hover wash, the theme switch is a System / Light / Dark control, and the Space accent dots have a focus ring.
 
 Exit: the packaged app runs M1 to M4, all shortcuts work, and the checklist passes or the gaps are listed.
 
@@ -155,9 +155,9 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 
 | Risk | Impact | Response |
 |---|---|---|
-| NSH WebView is WebKit, not Chromium | Some sites behave differently. Chrome extensions cannot be installed | Spike R4 tests the target sites. Evaluate a native Chromium component later |
+| NSH WebView is WebKit, not Chromium | Some sites behave differently. Chrome extensions cannot be installed | Spike R4 tested the target sites: all load without login. Evaluate a native Chromium component later |
 | NSH content may not draw over WebView on macOS | Menus, dialogs, and the command palette are hidden behind pages | Spike R2 passed: overlays draw above the WebView. A popover input over a WebView loses focus on macOS unless it is focused in `onOpen` |
-| Page extraction is unreliable | Capture and Ingest get poor input | Spike R3: `WebView.evaluate` is blocked by page CSP on GitHub, MDN, Hacker News, X, and YouTube. Use `injectedJavaScript` plus `postMessage`. Notion public pages render their body on a canvas |
+| Page extraction is unreliable | Capture and Ingest get poor input | Spike R3: `WebView.evaluate` is blocked by page CSP on GitHub, MDN, and Hacker News. Use `injectedJavaScript` plus `postMessage`. Notion public pages render their body on a canvas; Bluesky is a thin single-page app |
 | Multiple WebViews use memory | Many tabs and multi-pane Splits slow down | Spike R1 measured 183, 236, and 305 MB for 1, 2, and 4 WebViews and held 60 fps at 4. The per-Split limit is 4. Suspend background tabs |
 | WebView website data is shared | Spaces cannot isolate sign-in state | v1 defines a Space as organization, Wiki, and theme. Private windows use incognito. Isolated sign-in waits for an NSH data store API or a native component |
 | WebView2 child window covers NSH content on Windows | Menus and dialogs are covered by web content | macOS first. On Windows, switch to native popups or a WebView2 composition approach |
@@ -176,7 +176,7 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D3 | Light theme blue is brighter. Theme changes go through the Customize page only | Done | 2026-12-16, verified in the Customize page |
 | D4 | First demo is the browser shell only. LLM Wiki comes later | Confirmed | 2026-12-16 |
 | D5 | Do not add caoxing9/nsh-shadcn | Confirmed | 2026-12-16. See `docs/research/nsh-ecosystem-2026-12.md` |
-| D6 | UI library: shadcn-nsh | Confirmed | 2026-12-16, decided by spike R5. See `docs/ARCHITECTURE.md` |
+| D6 | UI library: shadcn-nsh | Confirmed | 2026-12-16, decided by spike R5. shadcn-nsh has TitleBar, DockArea, SplitView, Command, Dialog, and a token theme contract; nsh-longbridge has no TitleBar, DockArea, or SplitView. See `docs/ARCHITECTURE.md` |
 | D7 | First demo includes Split web panes and the Add menu Webpage item | Confirmed | 2026-12-16 |
 | D8 | Note editor starts with Markdown Write and Read | Pending | Phase 1 |
 | D9 | LLM access uses BYOK plus local Ollama by default | Pending | Phase 1 |
@@ -185,6 +185,7 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D12 | Target site list for spike R3 and R4 | Confirmed | 2026-12-16. Listed in 0.0 |
 | D13 | Daily Brief and Routines move from Phase 2 to Phase 3 | Confirmed | 2026-12-16. They are not on the core loop |
 | D14 | Phase 0 starts with a WebView risk spike, then milestones M1 to M6 | Confirmed | 2026-12-16 |
+| D15 | R4 target sites: replace X, YouTube, and Zhihu with Bluesky, W3Schools HTML Video, and Ruan Yifeng's blog | Confirmed | 2026-12-16. The replaced sites need a login account; the new sites load without one |
 
 ## 8. Maintaining this file
 

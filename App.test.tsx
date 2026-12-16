@@ -109,3 +109,15 @@ test("sidebar toggles with mod+backslash", async () => {
   await app.wait(300);
   expect(app.shows("id:sidebar")).toBe(false);
 });
+
+test("theme switch changes the appearance", async () => {
+  const app = await open("./App.tsx", { width: 1280, height: 820 });
+  await app.wait(400);
+  expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#78b4f2ff");
+  await app.press("label:Theme Dark");
+  await app.wait(400);
+  expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#17191aff");
+  await app.press("label:Theme Light");
+  await app.wait(400);
+  expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#78b4f2ff");
+});

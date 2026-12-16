@@ -1,6 +1,6 @@
 // The Phase 0 store: one BrowserState signal, pure reducer functions, and persistence through
 // the Rust core. Components read signals; all writes go through the actions here.
-import { computed, effect, signal } from "nsh";
+import { computed, effect, setColorScheme, signal, Storage } from "nsh";
 import { Store } from "arcnote-native";
 
 import {
@@ -50,6 +50,26 @@ export const sidebarWidth = signal(220);
 export const sidebarVisible = signal(true);
 export const lastCapture = signal<{ path: string; title: string } | null>(null);
 export const captureError = signal("");
+
+export type ThemeMode = "system" | "light" | "dark";
+export const themeMode = signal<ThemeMode>("system");
+
+export function setThemeMode(mode: ThemeMode) {
+  themeMode.set(mode);
+  setColorScheme(mode);
+  Storage.setItem("theme", mode).catch(() => {});
+}
+
+export function hydrateTheme() {
+  Storage.getItem("theme")
+    .then((value) => {
+      if (value === "light" || value === "dark" || value === "system") {
+        themeMode.set(value);
+        setColorScheme(value);
+      }
+    })
+    .catch(() => {});
+}
 
 export const space = computed(() => activeSpace(browserState()));
 export const pane = computed(() => activePane(space()));

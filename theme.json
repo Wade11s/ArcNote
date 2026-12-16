@@ -43,6 +43,7 @@
       "browser-sidebar-bottom": "oklch(0.88332 0.06777 218.776)",
       "browser-sidebar-foreground": "oklch(0.21604 0.00365 228.978)",
       "browser-sidebar-muted": "oklch(0.34086 0.03111 234.29)",
+      "browser-sidebar-hover": "oklch(0.93001 0.03513 237.555)",
       "browser-sidebar-selected": "oklch(0.96564 0.02026 224.293)",
       "browser-sidebar-selected-foreground": "oklch(0.21604 0.00365 228.978)",
       "split-divider": "oklch(0.91183 0.03529 237.57)"
@@ -80,6 +81,7 @@
       "browser-sidebar-bottom": "oklch(0.21167 0.00367 228.984)",
       "browser-sidebar-foreground": "oklch(0.94022 0.00702 88.644)",
       "browser-sidebar-muted": "oklch(0.6864 0.00759 88.665)",
+      "browser-sidebar-hover": "oklch(0.24926 0.00483 219.664)",
       "browser-sidebar-selected": "oklch(0.27008 0.00474 219.647)",
       "browser-sidebar-selected-foreground": "oklch(0.95808 0.00413 91.447)",
       "split-divider": "oklch(0.29455 0.00464 219.631)"

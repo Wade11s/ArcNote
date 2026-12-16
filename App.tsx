@@ -9,7 +9,7 @@ import { TabStrip } from "./src/browser/TabStrip";
 import { focusOmnibox } from "./src/browser/Omnibox";
 import { Workspace } from "./src/splits/Workspace";
 import { tokens } from "./src/ui/tokens";
-import { hydrate, loaded, pane, sidebarVisible } from "./src/app/store";
+import { hydrate, hydrateTheme, loaded, pane, sidebarVisible } from "./src/app/store";
 
 function activePaneId(): string {
   return pane().id;
@@ -22,6 +22,7 @@ function App() {
   if (!shortcutsReady()) {
     shortcutsReady.set(true);
     hydrate();
+    hydrateTheme();
     keymap.bind("mod+k", () => paletteOpen.update((v) => !v));
     keymap.bind("mod+t", () => import("./src/app/store").then((m) => m.addTab()));
     keymap.bind("mod+l", () => focusOmnibox());

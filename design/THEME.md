@@ -144,6 +144,7 @@ These tokens do not belong to nsh-longbridge. They belong to ArcNote browser chr
 | `browser-sidebar-bottom` | `#A6E4F7` | `#17191A` | Sidebar gradient bottom |
 | `browser-sidebar-foreground` | `#181A1B` | `#EDEBE6` | Sidebar text |
 | `browser-sidebar-muted` | `#283B46` | `#9C9A95` | Sidebar group labels and secondary text |
+| `browser-sidebar-hover` | `#D3ECFD` | `#1F2223` | Sidebar row hover wash |
 | `browser-sidebar-selected` | `#E6F7FE` | `#242728` | Selected sidebar row |
 | `browser-sidebar-selected-foreground` | `#181A1B` | `#F2F1EE` | Text on selected sidebar row |
 | `browser-divider` | `#2B2D2F` | `#2A2D2E` | Sidebar to content divider and toolbar dividers |

@@ -39,7 +39,7 @@ export function ChromeIcon(props: { icon: IconNode; size?: number; muted?: boole
   return <Icon icon={props.icon} size={props.size ?? 16} tint={props.muted ? tokens()["browser-chrome-muted"] : tokens()["browser-chrome-foreground"]} />;
 }
 
-/** A sidebar row: 32px high, 8px radius, a light pill when selected. */
+/** A sidebar row: 32px high, 8px radius, a light pill when selected, a quieter wash on hover. */
 export function SidebarRow(props: {
   label: string;
   detail?: string;
@@ -49,17 +49,24 @@ export function SidebarRow(props: {
   testID?: string;
 }) {
   return (
-    <View
+    <Pressable
       testID={props.testID}
       onPress={props.onPress}
       accessibilityLabel={props.label}
-      role="button"
+      accessibilityState={{ selected: !!props.selected }}
+      scale={1}
       class="flex-row items-center gap-2 px-2"
       style={{
         height: 32,
         borderRadius: 8,
         backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : "transparent",
+        transitionProperty: "background-color",
+        transitionDuration: 120,
       }}
+      hoverStyle={{
+        backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : tokens()["browser-sidebar-hover"],
+      }}
+      activeStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
     >
       {props.icon ? (
         <Icon
@@ -84,7 +91,7 @@ export function SidebarRow(props: {
       {props.detail ? (
         <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11 }}>{props.detail}</Text>
       ) : null}
-    </View>
+    </Pressable>
   );
 }
 

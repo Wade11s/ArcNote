@@ -19,6 +19,9 @@ import {
   renameSpace,
   pane,
   setSpaceAccent,
+  setThemeMode,
+  themeMode,
+  type ThemeMode,
   setActiveTab,
   sidebarWidth,
   space,
@@ -249,6 +252,7 @@ export function Sidebar() {
                   {(token) => (
                     <Pressable
                       accessibilityLabel={`Accent ${token()}`}
+                      accessibilityState={{ selected: sp().accent === token() }}
                       onPress={() => setSpaceAccent(token(), sp().intensity)}
                       class="items-center justify-center"
                       style={{
@@ -258,6 +262,12 @@ export function Sidebar() {
                         backgroundColor: (tokens() as Record<string, string>)[token()] ?? tokens()["browser-add"],
                         borderWidth: sp().accent === token() ? 2 : 0,
                         borderColor: tokens()["browser-sidebar-selected-foreground"],
+                      }}
+                      focusVisibleStyle={{
+                        outlineWidth: 3,
+                        outlineColor: tokens().ring,
+                        outlineStyle: "solid",
+                        outlineOffset: 2,
                       }}
                     />
                   )}
@@ -270,6 +280,7 @@ export function Sidebar() {
         <Text class="px-3 pb-1" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11 }}>
           {`${sp().split.panes.length}/${MAX_WEBVIEWS_PER_SPLIT} WebViews`}
         </Text>
+        <ThemeSwitch />
         <View
           class="flex-row items-center gap-2 px-3"
           style={{ height: 44, borderTopWidth: 1, borderTopColor: tokens()["browser-sidebar-muted"] }}
@@ -280,6 +291,45 @@ export function Sidebar() {
 
       <SidebarResizer />
       <SpaceRenameDialog />
+    </View>
+  );
+}
+
+function ThemeSwitch() {
+  const options: Array<[ThemeMode, string]> = [
+    ["system", "System"],
+    ["light", "Light"],
+    ["dark", "Dark"],
+  ];
+  return (
+    <View class="flex-row items-center gap-1 px-3" style={{ height: 34 }}>
+      <Text class="flex-1" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11, fontWeight: 600, letterSpacing: 0.4 }}>
+        THEME
+      </Text>
+      <Each of={options}>
+        {(opt) => (
+          <Pressable
+            accessibilityLabel={`Theme ${opt()[1]}`}
+            accessibilityState={{ selected: themeMode() === opt()[0] }}
+            onPress={() => setThemeMode(opt()[0])}
+            class="items-center justify-center px-2"
+            style={{
+              height: 22,
+              borderRadius: 6,
+              backgroundColor: themeMode() === opt()[0] ? tokens()["browser-sidebar-selected"] : "transparent",
+              transitionProperty: "background-color",
+              transitionDuration: 120,
+            }}
+            hoverStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
+            activeStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
+            focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 1 }}
+          >
+            <Text style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 11 }}>
+              {opt()[1]}
+            </Text>
+          </Pressable>
+        )}
+      </Each>
     </View>
   );
 }
