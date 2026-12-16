@@ -132,7 +132,7 @@ Goal: the Split workspace carries the core loop of browse, ingest, and ask, and 
 - [x] 2.3 Note and Chat read and write each other with patch preview and undo.
 - [x] 2.4 Nested tab groups, auto-archive, Peek previews.
 - [x] 2.5 Wiki Graph with nsh-graph.
-- [x] 2.6 Optional nsh-gpu-lexer, nsh-fonts, and nsh-thinking-orbs.
+- [x] 2.6 Optional nsh-gpu-lexer, nsh-fonts, and nsh-thinking-orbs. Evaluated, not added (D19).
 
 Exit: browse, ingest, ask, and edit a Note inside one Split, then find the result in the Wiki Graph.
 

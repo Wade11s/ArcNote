@@ -10,7 +10,7 @@ import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
 import { Clipboard } from "nsh";
 import { activeNotePath, activeWikiPage, sources, vaultTree } from "../wiki/vaultStore";
-import { askWiki, fileAnswer, operationBusy, operationError, pendingNoteEdit, proposeNoteEdit, llmCitations, addChip, insertIntoNote } from "../wiki/operations";
+import { askWiki, fileAnswer, operationBusy, operationError, pendingNoteEdit, proposeNoteEdit, llmCitations, addChip, insertIntoNote, filedAnswer } from "../wiki/operations";
 import { readSourceBody } from "../wiki/operations";
 import { capturePageText } from "../browser/capture";
 
@@ -81,6 +81,9 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
           <Each of={messages()}>
             {(m, index) => <MessageBubble message={m()} notePath={notePath()} question={previousQuestion(index())} />}
           </Each>
+          <If when={filedAnswer() !== ""}>
+            <Text style={{ color: tokens().success, fontSize: 11 }}>{"Filed " + filedAnswer()}</Text>
+          </If>
           <If when={operationError() !== ""}>
             <Text style={{ color: tokens().destructive, fontSize: 11 }}>{operationError()}</Text>
           </If>

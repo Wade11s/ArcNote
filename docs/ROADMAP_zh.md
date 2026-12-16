@@ -132,7 +132,7 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 - [x] 2.3 Note 与 Chat 互读互写，带补丁预览与撤销。
 - [x] 2.4 嵌套标签组、自动归档、Peek 预览。
 - [x] 2.5 用 nsh-graph 实现 Wiki Graph。
-- [x] 2.6 可选 nsh-gpu-lexer、nsh-fonts 与 nsh-thinking-orbs。
+- [x] 2.6 可选 nsh-gpu-lexer、nsh-fonts 与 nsh-thinking-orbs。已评估，不加入（D19）。
 
 退出：在一个 Split 中完成浏览、Ingest、提问与编辑 Note，然后在 Wiki Graph 中找到结果。
 
@@ -189,6 +189,7 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 | D16 | 应用 LLM 后端使用本地 pi CLI；OpenAI 兼容、Anthropic 与 Ollama 保留为可选 provider | 已确认 | 2026-12-16。用户指定 pi 为后端。API Key 存放在 nsh-secure-storage |
 | D17 | Vault 是普通 Markdown 文件夹并带 Git 历史；LLM 只写 wiki/、notes/、index.md 与 log.md；raw/ 只能新增 | 已确认 | 2026-12-16。由 ext/arcnote-core 的 paths.rs 与 apply_writes 强制 |
 | D18 | 写入时把标题 wikilink 改写为 [[stem|Title]]，让 Obsidian 能解析 | 已确认 | 2026-12-16。用 Obsidian CLI 验证 |
+| D19 | nsh-gpu-lexer、nsh-fonts 与 nsh-thinking-orbs 不加入 v1 | 已确认 | 2026-12-16。P2.6 已评估：内置 Editor 高亮、系统字体与静态思考文本已满足当前界面；为一个 git 依赖换不来可见变化，不值得 |
 
 ## 8. 维护方式
 
