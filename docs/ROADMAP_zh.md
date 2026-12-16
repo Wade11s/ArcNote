@@ -2,7 +2,7 @@
 
 英文版本: [ROADMAP.md](ROADMAP.md)
 
-状态日期: 2026-12-16。
+状态日期: 2026-12-17。
 
 概念确认已经完成。Phase 0 已完成：风险验证原型通过，里程碑 M1 到 M6 已实现，打包后的 macOS 应用可运行浏览器外壳，收尾清单的缺口已补齐。Phase 1 与 Phase 2 已完成：Vault 核心、Ingest、带引用 Chat、Lint、Notes、Wiki Graph 与 Dia 风格工作区已在 macOS 应用中验证。
 
@@ -14,7 +14,8 @@
 | Phase 0 | 浏览器外壳，第一个演示版本 | 已完成 | 概念确认完成，验证原型的每个门槛都有记录结果 | 打包后的 macOS 应用可运行浏览器外壳。不包含 LLM、Wiki、Chat 与 Notes |
 | Phase 1 | LLM Wiki 核心 | 已完成 | Phase 0 退出 | Ingest、Wiki 页面、带引用 Chat、Lint、Git 与 Notes 已验证 |
 | Phase 2 | Dia 式工作区 | 已完成 | Phase 1 退出 | Split 中的 Chat 与 Note 面板、Wiki Graph |
-| Phase 3 | Agent、连接器与自动化 | 未开始 | Phase 2 退出 | Autopilot、连接器、Daily Brief、Routines、Deck、Windows |
+| Phase 3 | 统一侧栏标签、Space 手势与 UI/UX 优化 | 未开始 | Phase 2 退出 | Web、Note 与 Agent 侧栏标签，Web 面板无标签条，侧栏 Space 滑动手势，核心循环体验验证 |
+| Phase 4 | Agent、连接器与自动化 | 未开始 | Phase 3 退出 | Autopilot、连接器、Daily Brief、Routines、Deck、Windows |
 
 ## 2. Phase 0：浏览器外壳（第一个演示版本）
 
@@ -136,22 +137,38 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 
 退出：在一个 Split 中完成浏览、Ingest、提问与编辑 Note，然后在 Wiki Graph 中找到结果。
 
-## 5. Phase 3：Agent、连接器与自动化
+## 5. Phase 3：UI/UX 优化
+
+目标：让 Phase 2 核心循环更容易理解和操作。把 Web、Note 与 Agent 对话标签放进侧栏。增加与 Dia 一致的侧栏 Space 手势，并在增加自动化能力前统一视觉与交互行为。
+
+- [ ] 3.1 在打包后的 macOS 应用中审计浏览、捕获、Ingest、Chat、归档与 Note 编辑。用截图记录每个易用性、视觉与无障碍缺口。
+- [ ] 3.2 扩展侧栏 Tab 模型，使其能表示 Web 页面、Markdown Note 与通过现有 Chat 面板打开的 Agent 对话。选择标签时在 Split 工作区打开对应内容。移除 Web 面板上方自己的标签条。
+- [ ] 3.3 指针悬浮在侧栏上时，触控板双指横向滑动切换到上一个或下一个 Space，与 Dia 一致。指针位于网页内容或其他面板上时，不触发 Space 切换。
+- [ ] 3.4 明确 Browser、Chat、Notes、Wiki、Lint 与 Graph 中的导航、面板上下文、主要操作与结果位置。
+- [ ] 3.5 按 `design/THEME_zh.md` 与 NSH Design Guides 统一布局、间距、字体、颜色、图标与组件变体。删除重复 token 或组件的一次性样式。
+- [ ] 3.6 补齐核心循环的加载、空、错误、成功、禁用、悬停、焦点、确认与撤销状态。
+- [ ] 3.7 优化标签、Space、Split、面板与浮层的动效，并检查减少动态效果的行为。
+- [ ] 3.8 验证键盘导航、焦点顺序、无障碍标签、对比度，以及窗口调整大小后的可读布局。
+- [ ] 3.9 使用 `verify-arcnote` 技能验证打包应用的 Light 与 Dark。覆盖每种侧栏标签、已移除的 Web 标签条与侧栏 Space 滑动手势。记录核心循环的截图，并修复或延后处理每个剩余缺口。
+
+退出：侧栏标签能打开正确的 Web、Note 或 Agent 内容。Web 面板不显示标签条。只有指针悬浮在侧栏上时，双指横向滑动才切换 Space。打包后的 macOS 应用能在 Light 与 Dark 下完成 Phase 2 核心循环，并支持纯键盘导航。没有已知问题阻塞核心循环。其余非阻塞缺口都有延后处理的理由。Light 与 Dark 截图验证结果。
+
+## 6. Phase 4：Agent、连接器与自动化
 
 目标：ArcNote 可以操作网页、连接外部来源，并按计划执行任务。
 
-- [ ] 3.1 Autopilot：在 WebView 中点击、填表、导航，执行前确认。
-- [ ] 3.2 Live sources：GitHub、Notion、Linear 等来源的变更进入收件箱。
-- [ ] 3.3 nsh-oauth2 连接器。
-- [ ] 3.4 Daily Brief：Wiki 变化、待处理来源、Lint 问题、最近标签与 Split。
-- [ ] 3.5 Routines：定时 Ingest 与定时 Lint。
-- [ ] 3.6 从 Wiki 页面生成 Deck。
-- [ ] 3.7 移动端与 Windows。
-- [ ] 3.8 可选 nsh-biometrics 应用锁与 a2ui-nsh 实验。
+- [ ] 4.1 Autopilot：在 WebView 中点击、填表、导航，执行前确认。
+- [ ] 4.2 Live sources：GitHub、Notion、Linear 等来源的变更进入收件箱。
+- [ ] 4.3 nsh-oauth2 连接器。
+- [ ] 4.4 Daily Brief：Wiki 变化、待处理来源、Lint 问题、最近标签与 Split。
+- [ ] 4.5 Routines：定时 Ingest 与定时 Lint。
+- [ ] 4.6 从 Wiki 页面生成 Deck。
+- [ ] 4.7 移动端与 Windows。
+- [ ] 4.8 可选 nsh-biometrics 应用锁与 a2ui-nsh 实验。
 
 退出：Autopilot 完成一个需要确认的任务，连接器把变更带入收件箱，Routine 按计划运行 Lint，从 Wiki 页面生成 Deck。
 
-## 6. 风险
+## 7. 风险
 
 | 风险 | 影响 | 应对 |
 |---|---|---|
@@ -165,9 +182,9 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 | UI 库覆盖不足 | nsh-longbridge 缺少 TitleBar、DockArea、SplitView、Editor、DiffView 与 Chat 组件 | 验证原型 R5 选定 shadcn-nsh（D6）。它缺少可关闭的浏览器标签条与侧栏胶囊行，由应用自己组合 |
 | Markdown 编辑器体验 | 富文本编辑成本高 | 先做 Write 与 Read 两种模式；块编辑器后置 |
 | LLM 输出改动 Vault | 错误修改或路径越界 | 路径白名单；补丁预览；Git 提交；一键回滚；引用校验 |
-| LLM 成本与隐私 | 长文与多次 ingest 消耗大 | 默认 BYOK 或 Ollama；上下文预算；Ingest 前显示将要读取的范围 |
+| LLM 成本与隐私 | 长文与多次 ingest 消耗大 | 默认后端为 pi CLI（D16）；Ollama 保留可选；上下文预算；Ingest 前显示将要读取的范围 |
 
-## 7. 决策日志
+## 8. 决策日志
 
 | ID | 决策 | 状态 | 备注 |
 |---|---|---|---|
@@ -178,28 +195,31 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 | D5 | 不引入 caoxing9/nsh-shadcn | 已确认 | 2026-12-16，见 `docs/research/nsh-ecosystem-2026-12_zh.md` |
 | D6 | UI 库：shadcn-nsh | 已确认 | 2026-12-16，由验证原型 R5 决定。shadcn-nsh 有 TitleBar、DockArea、SplitView、Command、Dialog 与 token 主题契约；nsh-longbridge 没有 TitleBar、DockArea 与 SplitView。见 `docs/ARCHITECTURE_zh.md` |
 | D7 | 第一个演示版本包含 Split 网页面板与 Add 菜单的 Webpage 项 | 已确认 | 2026-12-16 |
-| D8 | Note 编辑器先做 Markdown Write 与 Read | 待定 | Phase 1 |
-| D9 | LLM 访问默认 BYOK 加本地 Ollama | 待定 | Phase 1 |
-| D10 | 每个 Space 独立一个 Vault 文件夹 | 待定 | Phase 1 |
+| D8 | Note 编辑器先做 Markdown Write 与 Read | 已完成 | 2026-12-16。已在 1.8 与 2.3 交付 |
+| D9 | LLM 访问默认 BYOK 加本地 Ollama | 由 D16 取代 | 2026-12-16。1.9 交付了 nsh-secure-storage 中的 API Key 与 OpenAI 兼容、Anthropic、Ollama provider。D16 把默认后端改为 pi CLI |
+| D10 | 每个 Space 独立一个 Vault 文件夹 | 已完成 | 2026-12-16。`src/wiki/vaultStore.ts` 按 Space 解析 Vault 根目录。第一个 Space 沿用 `vault/`，其他 Space 使用 `vault/<spaceId>`，`vaultPath` 可覆盖两者 |
 | D11 | Phase 0 以不接 LLM 的 `raw/` 捕获收尾（M6） | 已确认 | 2026-12-16，让第一个演示版本体现产品差异，不改变 D4 |
 | D12 | 验证原型 R3 与 R4 的目标站点列表 | 已确认 | 2026-12-16，见 0.0 |
-| D13 | Daily Brief 与 Routines 从 Phase 2 移到 Phase 3 | 已确认 | 2026-12-16，它们不在核心循环上 |
+| D13 | Daily Brief 与 Routines 从 Phase 2 移到 Phase 4 | 已确认 | 2026-12-16，它们不在核心循环上。由 D20 更新编号 |
 | D14 | Phase 0 先做 WebView 风险验证原型，再按 M1 到 M6 推进 | 已确认 | 2026-12-16 |
 | D15 | R4 目标站点：用 Bluesky、W3Schools HTML Video 与阮一峰的网络日志替换 X、YouTube 与知乎 | 已确认 | 2026-12-16。被替换的站点需要登录账号；新站点无需登录即可加载 |
 | D16 | 应用 LLM 后端使用本地 pi CLI；OpenAI 兼容、Anthropic 与 Ollama 保留为可选 provider | 已确认 | 2026-12-16。用户指定 pi 为后端。API Key 存放在 nsh-secure-storage |
 | D17 | Vault 是普通 Markdown 文件夹并带 Git 历史；LLM 只写 wiki/、notes/、index.md 与 log.md；raw/ 只能新增 | 已确认 | 2026-12-16。由 ext/arcnote-core 的 paths.rs 与 apply_writes 强制 |
 | D18 | 写入时把标题 wikilink 改写为 [[stem|Title]]，让 Obsidian 能解析 | 已确认 | 2026-12-16。用 Obsidian CLI 验证 |
 | D19 | nsh-gpu-lexer、nsh-fonts 与 nsh-thinking-orbs 不加入 v1 | 已确认 | 2026-12-16。P2.6 已评估：内置 Editor 高亮、系统字体与静态思考文本已满足当前界面；为一个 git 依赖换不来可见变化，不值得 |
+| D20 | 在 Phase 2 与 Agent 阶段之间插入 Phase 3，用于 UI/UX 优化；Agent 阶段顺延为 Phase 4 | 已确认 | 2026-12-17。新阶段先优化 Phase 2 核心循环，再开始连接器与自动化 |
+| D21 | 侧栏标签可表示 Web 页面、Markdown Note 与 Agent 对话。Web 面板不显示自己的标签条 | 已确认 | 2026-12-17。Agent 对话使用现有 Chat 面板。选择侧栏标签时在 Split 工作区打开对应内容 |
+| D22 | 指针悬浮在侧栏上时，触控板双指横向滑动切换 Space | 已确认 | 2026-12-17。与 Dia 一致。指针位于网页内容或其他面板上时，不触发 Space 切换 |
 
-## 8. 维护方式
+## 9. 维护方式
 
 - 阶段开始或结束时更新状态表。
 - 只有退出条件在运行的应用或指定命令中验证通过，才勾选任务。
-- 决策记录在第 7 节。决策改变技术栈或范围时，更新 `docs/ARCHITECTURE_zh.md`。
+- 决策记录在第 8 节。决策改变技术栈或范围时，更新 `docs/ARCHITECTURE_zh.md`。
 - 保持本文件与 `docs/ROADMAP.md` 的标题逐一对应。
 - 提交前运行 `scripts/check-docs.sh`。
 
-## 9. 参考
+## 10. 参考
 
 - 产品：`docs/PRODUCT_zh.md`
 - 架构：`docs/ARCHITECTURE_zh.md`

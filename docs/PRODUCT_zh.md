@@ -81,7 +81,7 @@ ArcNote 的对应关系：
 │ Pinned             │                                              │
 │ Recents            │ Split 工作区                                 │
 │ Tab groups         │ 面板：Web / Chat / Note / Wiki / Graph       │
-│ Splits             │ 每个面板有头部与标签条                        │
+│ Splits             │ Web 面板没有标签条                            │
 │ Wiki               │                                              │
 │ Notes              │                                              │
 │ Chat history       │                                              │
@@ -105,6 +105,8 @@ ArcNote 的对应关系：
 8. Notes。人类笔记列表。
 9. Chat history。历史对话与已归档回答。
 10. 底部是 Settings 与 Theme。
+
+侧栏标签表示内容，不只表示 Web 页面。标签可以表示 Web 页面、Markdown Note 或现有 Chat 面板中的 Agent 对话。每个标签显示内容类型与标题。选择标签时，在 Split 工作区激活对应内容。Web 面板不在页面上方显示自己的标签条。
 
 侧栏背景是 `browser-sidebar-top` 到 `browser-sidebar-bottom` 的竖向渐变。Dark 下两个 token 是同一种炭黑，侧栏呈纯色。色值见 `design/THEME_zh.md`。选中行使用 `browser-sidebar-selected` 胶囊。分组标题使用 `browser-sidebar-muted`。
 
@@ -240,11 +242,13 @@ Ingest、提问与 Lint 三个流程属于 Phase 1 及后续阶段。第一个�
 1. 用户点击 `+ Add`，选择 Webpage、Chat、Note 或 Wiki page。
 2. 新面板出现在当前 Split，或新建 Split。
 3. 创建 Split 时，应用根据当前页面与 Wiki 检索结果自动收集上下文，显示为上下文 chip。
-4. 用户拖拽面板边缘调整大小，拖拽标签到另一面板创建 Split，最小化面板。
+4. 用户拖拽面板边缘调整大小，拖拽侧栏标签到另一面板创建 Split，最小化面板。
 5. 用户命名 Split 并选择主题。Split 布局保存到本地，下次一键打开。
 6. Note 面板与 Chat 面板可以互相读写。Chat 修改 Note 时显示补丁与撤销。
 
 ### Space 切换
+
+指针悬浮在侧栏上时，触控板双指横向滑动切换到上一个或下一个 Space，与 Dia 一致。指针位于网页内容或其他面板上时，不触发 Space 切换。侧栏原有的纵向滚动保持不变。
 
 1. 用户点击 Space 名称或按 `⌘1` 到 `⌘9`。
 2. 侧栏渐变与内容区交叉淡入。标签、Split、Chat 历史、Wiki 根目录切换到新 Space。

@@ -2,7 +2,7 @@
 
 Chinese version: [ROADMAP_zh.md](ROADMAP_zh.md)
 
-Status date: 2026-12-16.
+Status date: 2026-12-17.
 
 Concept confirmation is complete. Phase 0 is done: the risk spike passed, milestones M1 through M6 are implemented, the packaged macOS app runs the browser shell, and the Finishing checklist gaps were fixed. Phase 1 and Phase 2 are done: the Vault core, ingest, cited Chat, Lint, Notes, Wiki Graph and the Dia-style workspace are verified in the macOS app.
 
@@ -14,7 +14,8 @@ Concept confirmation is complete. Phase 0 is done: the risk spike passed, milest
 | Phase 0 | Browser shell, first demo | Done | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
 | Phase 1 | LLM Wiki core | Done | Phase 0 exit | Ingest, Wiki pages, cited Chat, Lint, Git, and Notes verified |
 | Phase 2 | Dia-style workspace | Done | Phase 1 exit | Chat and Note panes in Splits, Wiki Graph |
-| Phase 3 | Agent, connectors, and automation | Not started | Phase 2 exit | Autopilot, connectors, Daily Brief, Routines, Deck, Windows |
+| Phase 3 | Unified sidebar tabs, Space gestures, and UI/UX refinement | Not started | Phase 2 exit | Web, Note, and Agent sidebar tabs, no Web pane tab strip, sidebar Space swipes, and core-loop UX verification |
+| Phase 4 | Agent, connectors, and automation | Not started | Phase 3 exit | Autopilot, connectors, Daily Brief, Routines, Deck, Windows |
 
 ## 2. Phase 0: browser shell (first demo)
 
@@ -136,22 +137,38 @@ Goal: the Split workspace carries the core loop of browse, ingest, and ask, and 
 
 Exit: browse, ingest, ask, and edit a Note inside one Split, then find the result in the Wiki Graph.
 
-## 5. Phase 3: agent, connectors, and automation
+## 5. Phase 3: UI/UX refinement
+
+Goal: make the Phase 2 core loop easier to understand and operate. Put Web, Note, and Agent conversation tabs in the sidebar. Add Dia's sidebar Space gesture and apply one visual and interaction system before adding automation capabilities.
+
+- [ ] 3.1 Audit browsing, capture, ingest, Chat, filing, and Note editing in the packaged macOS app. Record each usability, visual, and accessibility gap with a screenshot.
+- [ ] 3.2 Extend the sidebar Tab model to represent Web pages, Markdown Notes, and Agent conversations through the existing Chat pane. Selecting a tab opens its content in the Split workspace. Remove the tab strip above Web panes.
+- [ ] 3.3 When the pointer hovers over the sidebar, horizontal two-finger trackpad swipes switch to the previous or next Space, matching Dia. Do not switch Spaces when the pointer is over Web content or another pane.
+- [ ] 3.4 Clarify navigation, pane context, primary actions, and result locations across Browser, Chat, Notes, Wiki, Lint, and Graph.
+- [ ] 3.5 Apply `design/THEME.md` and the NSH Design Guides to layout, spacing, typography, color, icons, and component variants. Remove one-off styles that duplicate tokens or components.
+- [ ] 3.6 Complete loading, empty, error, success, disabled, hover, focus, confirmation, and undo states for the core loop.
+- [ ] 3.7 Refine motion for tabs, Spaces, Splits, panes, and overlays. Check reduced-motion behavior.
+- [ ] 3.8 Verify keyboard navigation, focus order, accessibility labels, contrast, and readable layouts in resized windows.
+- [ ] 3.9 Use the `verify-arcnote` skill to verify the packaged app in Light and Dark. Cover every sidebar tab type, the removed Web tab strip, and sidebar Space swipes. Record screenshots of the core loop and fix or defer every remaining gap.
+
+Exit: sidebar tabs open the correct Web, Note, or Agent content. Web panes show no tab strip. Horizontal sidebar swipes switch Spaces only while the pointer hovers over the sidebar. The packaged macOS app completes the Phase 2 core loop in Light and Dark, including keyboard-only navigation. No known issue blocks the core loop. Remaining non-blocking gaps have a recorded reason to defer. Light and Dark screenshots verify the result.
+
+## 6. Phase 4: agent, connectors, and automation
 
 Goal: ArcNote acts on the web, connects to external sources, and runs work on a schedule.
 
-- [ ] 3.1 Autopilot: click, fill forms, and navigate in WebView with confirmation before actions.
-- [ ] 3.2 Live sources: GitHub, Notion, Linear, and other source changes enter the inbox.
-- [ ] 3.3 nsh-oauth2 connectors.
-- [ ] 3.4 Daily Brief: Wiki changes, pending sources, Lint issues, recent tabs and Splits.
-- [ ] 3.5 Routines: scheduled Ingest and scheduled Lint.
-- [ ] 3.6 Deck generation from Wiki pages.
-- [ ] 3.7 Mobile and Windows.
-- [ ] 3.8 Optional nsh-biometrics app lock and a2ui-nsh experiments.
+- [ ] 4.1 Autopilot: click, fill forms, and navigate in WebView with confirmation before actions.
+- [ ] 4.2 Live sources: GitHub, Notion, Linear, and other source changes enter the inbox.
+- [ ] 4.3 nsh-oauth2 connectors.
+- [ ] 4.4 Daily Brief: Wiki changes, pending sources, Lint issues, recent tabs and Splits.
+- [ ] 4.5 Routines: scheduled Ingest and scheduled Lint.
+- [ ] 4.6 Deck generation from Wiki pages.
+- [ ] 4.7 Mobile and Windows.
+- [ ] 4.8 Optional nsh-biometrics app lock and a2ui-nsh experiments.
 
 Exit: Autopilot completes a confirmed task, a connector brings changes into the inbox, a Routine runs Lint on schedule, and a Deck is generated from Wiki pages.
 
-## 6. Risks
+## 7. Risks
 
 | Risk | Impact | Response |
 |---|---|---|
@@ -165,9 +182,9 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | UI library coverage | nsh-longbridge lacks TitleBar, DockArea, SplitView, Editor, DiffView, and Chat components | Spike R5 chose shadcn-nsh (D6). It lacks a closable browser tab strip and a sidebar pill row; the app composes both |
 | Markdown editor experience | Rich text editing is expensive | Start with Write and Read modes. Add a block editor later |
 | LLM output edits the Vault | Wrong edits or paths outside the Vault | Path allowlist, patch preview, Git commit, one-click rollback, citation validation |
-| LLM cost and privacy | Long pages and repeated ingests cost more | BYOK or Ollama by default. Context budget. Show the read scope before ingest |
+| LLM cost and privacy | Long pages and repeated ingests cost more | Default backend is the pi CLI (D16). Ollama stays selectable. Context budget. Show the read scope before ingest |
 
-## 7. Decision log
+## 8. Decision log
 
 | ID | Decision | Status | Notes |
 |---|---|---|---|
@@ -178,28 +195,31 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D5 | Do not add caoxing9/nsh-shadcn | Confirmed | 2026-12-16. See `docs/research/nsh-ecosystem-2026-12.md` |
 | D6 | UI library: shadcn-nsh | Confirmed | 2026-12-16, decided by spike R5. shadcn-nsh has TitleBar, DockArea, SplitView, Command, Dialog, and a token theme contract; nsh-longbridge has no TitleBar, DockArea, or SplitView. See `docs/ARCHITECTURE.md` |
 | D7 | First demo includes Split web panes and the Add menu Webpage item | Confirmed | 2026-12-16 |
-| D8 | Note editor starts with Markdown Write and Read | Pending | Phase 1 |
-| D9 | LLM access uses BYOK plus local Ollama by default | Pending | Phase 1 |
-| D10 | Each Space has its own Vault folder | Pending | Phase 1 |
+| D8 | Note editor starts with Markdown Write and Read | Done | 2026-12-16. Shipped in 1.8 and 2.3 |
+| D9 | LLM access uses BYOK plus local Ollama by default | Superseded by D16 | 2026-12-16. 1.9 shipped the API keys in nsh-secure-storage and the OpenAI-compatible, Anthropic, and Ollama providers. D16 made the pi CLI the default |
+| D10 | Each Space has its own Vault folder | Done | 2026-12-16. `src/wiki/vaultStore.ts` resolves the Vault root per Space. The first Space keeps `vault/`, other Spaces use `vault/<spaceId>`, and `vaultPath` overrides both |
 | D11 | Phase 0 ends with LLM-free capture to `raw/` (M6) | Confirmed | 2026-12-16. Shows the product difference in the first demo. Does not change D4 |
 | D12 | Target site list for spike R3 and R4 | Confirmed | 2026-12-16. Listed in 0.0 |
-| D13 | Daily Brief and Routines move from Phase 2 to Phase 3 | Confirmed | 2026-12-16. They are not on the core loop |
+| D13 | Daily Brief and Routines move from Phase 2 to Phase 4 | Confirmed | 2026-12-16. They are not on the core loop. Renumbered by D20 |
 | D14 | Phase 0 starts with a WebView risk spike, then milestones M1 to M6 | Confirmed | 2026-12-16 |
 | D15 | R4 target sites: replace X, YouTube, and Zhihu with Bluesky, W3Schools HTML Video, and Ruan Yifeng's blog | Confirmed | 2026-12-16. The replaced sites need a login account; the new sites load without one |
 | D16 | The app LLM backend is the local pi CLI; OpenAI-compatible, Anthropic and Ollama stay as selectable providers | Confirmed | 2026-12-16. Operator named pi as the backend. API keys live in nsh-secure-storage |
 | D17 | The Vault is a plain Markdown folder with Git history; the LLM writes only wiki/, notes/, index.md and log.md; raw/ is append-only | Confirmed | 2026-12-16. Enforced in ext/arcnote-core paths.rs and apply_writes |
 | D18 | Title wikilinks are rewritten to [[stem|Title]] on write so Obsidian resolves them | Confirmed | 2026-12-16. Verified with the Obsidian CLI |
 | D19 | nsh-gpu-lexer, nsh-fonts and nsh-thinking-orbs stay out of v1 | Confirmed | 2026-12-16. P2.6 evaluated them: built-in Editor highlighting, system fonts and static thinking text cover the current UI; a git dependency for no visible change does not earn its place |
+| D20 | Insert Phase 3 for UI/UX refinement and move agent work to Phase 4 | Confirmed | 2026-12-17. The new phase refines the Phase 2 core loop before connectors and automation |
+| D21 | Sidebar tabs represent Web pages, Markdown Notes, and Agent conversations. Web panes have no tab strip | Confirmed | 2026-12-17. Agent conversations use the existing Chat pane. Selecting a sidebar tab opens its content in the Split workspace |
+| D22 | Horizontal two-finger trackpad swipes switch Spaces while the pointer hovers over the sidebar | Confirmed | 2026-12-17. Matches Dia. The gesture does not switch Spaces over Web content or other panes |
 
-## 8. Maintaining this file
+## 9. Maintaining this file
 
 - Update the status table when a phase starts or ends.
 - Mark a task complete only when its exit criterion is verified on the running app or by the named command.
-- Record decisions in section 7. Update `docs/ARCHITECTURE.md` when a decision changes the stack or scope.
+- Record decisions in section 8. Update `docs/ARCHITECTURE.md` when a decision changes the stack or scope.
 - Keep `docs/ROADMAP_zh.md` heading for heading with this file.
 - Run `scripts/check-docs.sh` before you commit.
 
-## 9. References
+## 10. References
 
 - Product: `docs/PRODUCT.md`
 - Architecture: `docs/ARCHITECTURE.md`

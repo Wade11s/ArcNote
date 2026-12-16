@@ -156,7 +156,7 @@ Split
 
 Pane
   kind: web | chat | note | wiki | graph | sources | brief
-  target: url | note path | wiki path
+  target: url | note path | wiki path | conversation id
   state: scroll, selection, history
 
 Space
@@ -169,13 +169,30 @@ Space
 
 Tab
   id
-  url
-  title
-  favicon
+  content: WebTab | NoteTab | ChatTab
   groupId
   pinned
   splitId
+  paneId
+
+WebTab
+  kind: web
+  url
+  title
+  favicon
+
+NoteTab
+  kind: note
+  notePath
+  title
+
+ChatTab
+  kind: chat
+  conversationId
+  title
 ```
+
+Phase 3 uses these Tab variants for sidebar content. Agent conversations use ChatTab and the existing `chat` pane. The sidebar reads `Tab.content` to select the icon, title, and target. Each Tab points to one Pane.
 
 ## Boundary rules
 
@@ -190,7 +207,7 @@ Web page content, page script results, and LLM output are external input. They p
 
 ## Directory layout
 
-Phase 0 implemented `src/app`, `src/browser`, `src/splits`, `src/ui`, and the theme. Phase 1 added `src/chat`, `src/wiki`, `src/notes`, `src/llm`, and `ext/arcnote-core`. `src/brief` comes in Phase 3.
+Phase 0 implemented `src/app`, `src/browser`, `src/splits`, `src/ui`, and the theme. Phase 1 added `src/chat`, `src/wiki`, `src/notes`, `src/llm`, `ext/arcnote-core`, and `ext/arcnote-llm`. `src/brief` comes in Phase 4.
 
 ```text
 ArcNote/
@@ -203,6 +220,8 @@ ArcNote/
     chat/           Chat, context, citations
     wiki/           Wiki pages, sources, Lint, Graph
     notes/          Markdown editor
+    llm/            LLM provider settings
+    theme/          Dia theme palette
     brief/          Daily Brief
     ui/             App compositions
   ext/

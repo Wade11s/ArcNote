@@ -81,7 +81,7 @@ The first demo implements the window structure, sidebar, toolbar, and Split work
 │ Quick links        │                                              │
 │ Pinned             │ Split workspace                              │
 │ Recents            │ Panes: Web / Chat / Note / Wiki / Graph      │
-│ Tab groups         │ Each pane has a header and tab strip         │
+│ Tab groups         │ Web panes have no tab strip                  │
 │ Splits             │                                              │
 │ Wiki               │                                              │
 │ Notes              │                                              │
@@ -106,6 +106,8 @@ From top to bottom:
 8. Notes. Human notes.
 9. Chat history. Past conversations and filed answers.
 10. Settings and Theme at the bottom.
+
+Sidebar tabs represent content, not only Web pages. A tab can represent a Web page, a Markdown Note, or an Agent conversation in the existing Chat pane. Each tab shows its content type and title. Selecting a tab activates the matching content in the Split workspace. Web panes do not show a tab strip above the page.
 
 The sidebar background is a vertical gradient from `browser-sidebar-top` to `browser-sidebar-bottom`. In Dark both tokens are the same charcoal, so the sidebar is flat. Values are in `design/THEME.md`. The selected row uses a `browser-sidebar-selected` pill. Group labels use `browser-sidebar-muted`.
 
@@ -241,11 +243,13 @@ The ingest, ask, and lint flows belong to Phase 1 and later. The first demo cove
 1. The user clicks `+ Add` and chooses Webpage, Chat, Note, or Wiki page.
 2. The new pane appears in the current Split, or creates a new Split.
 3. When a Split is created, the app gathers context from the current page and Wiki search results and shows it as context chips.
-4. The user drags pane edges to resize, drags a tab to another pane to create a Split, and minimizes panes.
+4. The user drags pane edges to resize, drags a sidebar tab to another pane to create a Split, and minimizes panes.
 5. The user names the Split and picks a theme. The layout is saved locally and opens with one click next time.
 6. Note panes and Chat panes read and write each other. When Chat edits a Note, the UI shows a patch and an undo action.
 
 ### Space switch
+
+When the pointer hovers over the sidebar, a horizontal two-finger trackpad swipe switches to the previous or next Space, matching Dia. The gesture does not switch Spaces when the pointer is over Web content or another pane. Vertical sidebar scrolling is unchanged.
 
 1. The user clicks the Space name or presses `⌘1` to `⌘9`.
 2. The sidebar gradient and content area crossfade. Tabs, Splits, Chat history, and the Wiki root switch to the new Space.
