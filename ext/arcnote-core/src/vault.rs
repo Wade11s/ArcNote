@@ -701,7 +701,7 @@ pub fn apply_writes_at(root: &Path, writes: &[FileWrite], message: &str, log_lin
         if let Some(parent) = full.parent() {
             let _ = fs::create_dir_all(parent);
         }
-        let after = if rel.starts_with("wiki/") || rel.starts_with("notes/") {
+        let after = if rel == "index.md" || rel == "log.md" || rel.starts_with("wiki/") || rel.starts_with("notes/") {
             rewrite_title_links(after, &pages)
         } else {
             after.clone()
