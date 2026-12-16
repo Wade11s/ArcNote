@@ -176,6 +176,37 @@ test("line-mode wheel events do not accumulate or switch Spaces", () => {
   expect(result.acc).toEqual(acc);
 });
 
+test("sidebar swipe fires once for a flick with a momentum tail", () => {
+  let acc = emptySwipe();
+  let switches = 0;
+  let now = 1000;
+
+  for (let i = 0; i < 6; i++) {
+    const result = swipeStep(acc, points(25, 0), now);
+    acc = result.acc;
+    if (result.dir !== 0) switches++;
+    now += 16;
+  }
+
+  let momentum = 40;
+  for (let i = 0; i < 90; i++) {
+    const result = swipeStep(acc, points(Math.round(momentum), 0), now);
+    acc = result.acc;
+    if (result.dir !== 0) switches++;
+    momentum *= 0.94;
+    now += 16;
+  }
+
+  expect(switches).toBe(1);
+});
+
+test("sidebar swipe allows two deliberate swipes 1.5 seconds apart", () => {
+  const first = swipeStep(emptySwipe(), points(60, 0), 1000);
+  const second = swipeStep(first.acc, points(60, 0), 2500);
+  expect(first.dir).toBe(1);
+  expect(second.dir).toBe(1);
+});
+
 test("next Space index clamps at both ends", () => {
   expect(nextSpaceIndex(0, 3, -1)).toBe(0);
   expect(nextSpaceIndex(1, 3, 1)).toBe(2);
