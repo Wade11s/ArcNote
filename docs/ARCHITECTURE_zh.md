@@ -4,7 +4,7 @@
 
 ## 技术栈确认
 
-本机环境：`nsh 0.9.0`，`cargo 1.102.0`，macOS 已安装 Dia.app 与 Obsidian.app。nsh-longbridge 要求 NSH 0.9，版本匹配。
+本机环境：`nsh 0.9.0`，`cargo 1.102.0`（huacnlee/cargo 0.103.0-3 分支），`rustc 1.99.1`（rustup stable），`uv 0.13.15`，`bun 1.4.5`，macOS 已安装 Dia.app 与 Obsidian.app。nsh-longbridge 要求 NSH 0.9，版本匹配。
 
 | 层 | 选择 | 依据与约束 |
 |---|---|---|
