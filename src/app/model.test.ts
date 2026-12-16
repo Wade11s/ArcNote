@@ -29,6 +29,19 @@ test("parseState lifts legacy Web tabs and drops unknown fields", () => {
   expect(tab && "unknown" in tab).toBe(false);
 });
 
+test("parseState aligns pane 0 with the active Web tab after a legacy Note pane", () => {
+  const state = initialState();
+  const raw = JSON.parse(JSON.stringify(state));
+  raw.spaces[0].split.panes[0].kind = "note";
+  raw.spaces[0].split.panes[0].target = "notes/legacy.md";
+  raw.spaces[0].tabs[0].content.url = "https://example.com/active";
+
+  const parsed = parseState(JSON.stringify(raw));
+
+  expect(parsed?.spaces[0].split.panes[0].kind).toBe("web");
+  expect(parsed?.spaces[0].split.panes[0].target).toBe("https://example.com/active");
+});
+
 test("parseState keeps Note and Chat content variants", () => {
   const state = initialState();
   const raw = JSON.parse(JSON.stringify(state));

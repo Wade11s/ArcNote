@@ -8,6 +8,7 @@ import {
   addNoteTab,
   addPane,
   addTab,
+  autoArchiveTabs,
   browserState,
   closePane,
   closeTab,
@@ -91,6 +92,21 @@ test("only pane 0 navigation rewrites the active Web tab", () => {
   expect(activePane(space()).id).toBe(secondPaneId);
   expect(activePane(space()).target).toBe("https://first.test");
   expect(tabTarget(activeTab())).toBe("https://first.test");
+});
+
+test("auto-archive skips Note and Chat tabs without history URLs", () => {
+  reset();
+  const webId = activeTab().id;
+  addNoteTab("notes/idea.md", "Idea");
+  const noteId = activeTab().id;
+  const chatId = startNewChat("Research");
+  addChatTab(chatId, "Research");
+  const chatTabId = activeTab().id;
+  setActiveTab(webId);
+
+  expect(autoArchiveTabs(14)).toBe(0);
+  expect(space().tabs.find((t) => t.id === noteId)?.archivedAt).toBe(undefined);
+  expect(space().tabs.find((t) => t.id === chatTabId)?.archivedAt).toBe(undefined);
 });
 
 test("closing an active tab selects the next content and keeps the last tab", () => {
