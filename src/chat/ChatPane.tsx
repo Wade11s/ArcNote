@@ -37,7 +37,7 @@ import {
   proposeNoteEdit,
 } from "../wiki/operations";
 import { sourceFileLabel } from "../wiki/pane-format";
-import { capturePageText } from "../browser/capture";
+import { captureChatPageText } from "../browser/capture";
 import { citationLabel, latestAssistantIndex, questionBefore, threadCountLabel, withoutCitationMarkers } from "./chat-pane-utils";
 
 export const chatInput = signal("");
@@ -299,7 +299,7 @@ export async function sendChat() {
   operationBusy.set(true);
   let web = "";
   try {
-    const page = await capturePageText();
+    const page = await captureChatPageText();
     if (page) web = page.text;
   } catch {
     // A chat can use Vault context without a Web page.
