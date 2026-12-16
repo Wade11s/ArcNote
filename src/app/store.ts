@@ -457,6 +457,18 @@ export function assignTabToGroup(tabId: string, groupId: string | null) {
   }));
 }
 
+/** Moves a tab to the next group in the list, or out of groups after the last one. */
+export function cycleTabGroup(tabId: string) {
+  mutateSpace((sp) => {
+    const tab = sp.tabs.find((t) => t.id === tabId);
+    if (!tab) return sp;
+    const ids: Array<string | null> = [...sp.tabGroups.map((g) => g.id), null];
+    const at = ids.indexOf(tab.groupId);
+    const next = ids[(at + 1) % ids.length];
+    return { ...sp, tabs: sp.tabs.map((t) => (t.id === tabId ? { ...t, groupId: next } : t)) };
+  });
+}
+
 export function toggleTabGroup(groupId: string) {
   mutateSpace((sp) => ({
     ...sp,

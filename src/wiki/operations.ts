@@ -146,12 +146,6 @@ export function confirmIngest(): boolean {
   }
   const result = applyWrites(writes, `ingest: ${plan.source.title}`, logLine);
   if (!result) return false;
-  try {
-    Vault.setSourceStatus(root, plan.source.id, "ingested");
-    Vault.commit(root, `ingest: ${plan.source.title}`);
-  } catch (e) {
-    operationError.set(String(e).replace(/^Error:\s*/, ""));
-  }
   pendingIngest.set(null);
   refreshVault();
   return true;

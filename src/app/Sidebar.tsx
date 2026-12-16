@@ -35,7 +35,7 @@ import { paletteOpen } from "./CommandPalette";
 import { SidebarLabel, SidebarRow } from "../ui/primitives";
 import { sidebarFill, tokens } from "../ui/tokens";
 import { BookOpen, Check, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2 } from "../ui/icons";
-import { addKindPane, openChatThread, startNewChat, setSplitTheme, renameSplit, saveSplit, openSplit, deleteSplit, addTabGroup, toggleTabGroup, archiveTab, restoreTab, autoArchiveTabs, gatherContextChips } from "./store";
+import { addKindPane, openChatThread, startNewChat, setSplitTheme, renameSplit, saveSplit, openSplit, deleteSplit, addTabGroup, toggleTabGroup, archiveTab, restoreTab, autoArchiveTabs, gatherContextChips, cycleTabGroup } from "./store";
 import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources } from "../wiki/vaultStore";
 import { wikiTab } from "../wiki/WikiPane";
 import { openSettings } from "./SettingsDialog";
@@ -241,7 +241,7 @@ export function Sidebar() {
                   </View>
                 )}
               </Each>
-              <Each of={sp().tabGroups}>
+              <Each of={sp().tabGroups.filter((g) => g.parentId == null)}>
                 {(g) => (
                   <View class="gap-1 px-2 pt-1">
                     <Pressable accessibilityLabel={`Toggle group ${g().name}`} onPress={() => toggleTabGroup(g().id)} class="flex-row items-center gap-1 px-2" style={{ height: 24, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-hover"] }}>
@@ -251,7 +251,41 @@ export function Sidebar() {
                     <If when={!g().collapsed}>
                       <Each of={sp().tabs.filter((t) => t.groupId === g().id)}>
                         {(tab) => (
-                          <SidebarRow label={tab().title || domainOf(tab().url)} detail={tab().archivedAt ? "archived" : undefined} onPress={() => setActiveTab(tab().id)} />
+                          <View class="flex-row items-center gap-1">
+                            <View class="flex-1">
+                              <SidebarRow label={tab().title || domainOf(tab().url)} detail={tab().archivedAt ? "archived" : undefined} onPress={() => setActiveTab(tab().id)} />
+                            </View>
+                            <Pressable accessibilityLabel={`Move tab to next group ${tab().title || domainOf(tab().url)}`} onPress={() => cycleTabGroup(tab().id)} class="px-1" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
+                              <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>group</Text>
+                            </Pressable>
+                          </View>
+                        )}
+                      </Each>
+                      <Pressable accessibilityLabel={`Add subgroup under ${g().name}`} onPress={() => addTabGroup(`${g().name} child`, g().id)} class="px-2" style={{ height: 20, justifyContent: "center" }}>
+                        <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>+ Subgroup</Text>
+                      </Pressable>
+                      <Each of={sp().tabGroups.filter((child) => child.parentId === g().id)}>
+                        {(child) => (
+                          <View class="gap-1" style={{ paddingLeft: 12 }}>
+                            <Pressable accessibilityLabel={`Toggle group ${child().name}`} onPress={() => toggleTabGroup(child().id)} class="flex-row items-center gap-1 px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"] }}>
+                              <Text class="flex-1" style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 10, fontWeight: 600 }}>{`${child().collapsed ? "▸" : "▾"} ${child().name}`}</Text>
+                              <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>{String(sp().tabs.filter((t) => t.groupId === child().id).length)}</Text>
+                            </Pressable>
+                            <If when={!child().collapsed}>
+                              <Each of={sp().tabs.filter((t) => t.groupId === child().id)}>
+                                {(tab) => (
+                                  <View class="flex-row items-center gap-1">
+                                    <View class="flex-1">
+                                      <SidebarRow label={tab().title || domainOf(tab().url)} onPress={() => setActiveTab(tab().id)} />
+                                    </View>
+                                    <Pressable accessibilityLabel={`Move tab to next group ${tab().title || domainOf(tab().url)}`} onPress={() => cycleTabGroup(tab().id)} class="px-1" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
+                                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>group</Text>
+                                    </Pressable>
+                                  </View>
+                                )}
+                              </Each>
+                            </If>
+                          </View>
                         )}
                       </Each>
                     </If>

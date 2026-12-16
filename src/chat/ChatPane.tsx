@@ -2,7 +2,7 @@
 // surfaces, answers with citation chips (unverified ones marked), citation preview and actions:
 // File to Wiki, Insert into Note, Copy. Input pill with Cmd+Enter send.
 import { computed, Scroll, signal, Text, View } from "nsh";
-import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Pressable } from "shadcn-nsh";
+import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Pressable, TextView } from "shadcn-nsh";
 
 import { removeContextChip, space, startNewChat, clearChat, addKindPane } from "../app/store";
 import { domainOf, type ChatCitation } from "../app/model";
@@ -75,7 +75,7 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
             </View>
           </If>
           <Each of={messages()}>
-            {(m) => <MessageBubble message={m()} notePath={notePath()} />}
+            {(m, index) => <MessageBubble message={m()} notePath={notePath()} question={previousQuestion(index())} />}
           </Each>
           <If when={operationError() !== ""}>
             <Text style={{ color: tokens().destructive, fontSize: 11 }}>{operationError()}</Text>
@@ -125,13 +125,15 @@ function ChatInput() {
 
 import { Input } from "shadcn-nsh";
 
-function MessageBubble(props: { message: { role: string; content: string; citations: ChatCitation[] }; notePath: string }) {
+function MessageBubble(props: { message: { role: string; content: string; citations: ChatCitation[] }; notePath: string; question?: string }) {
   const m = props.message;
   const isUser = m.role === "user";
   return (
     <View class="flex-col gap-1" style={{ alignItems: isUser ? "flex-end" : "flex-start" }}>
       <View style={{ maxWidth: "86%", padding: 10, borderRadius: 12, backgroundColor: isUser ? tokens()["chat-user"] : tokens()["chat-assistant"], borderWidth: 1, borderColor: tokens().border }}>
-        <Text style={{ color: tokens().foreground, fontSize: 13 }}>{m.content}</Text>
+        <If when={isUser} else={<TextView markdown={m.content} selectable links="report" />}>
+          <Text style={{ color: tokens().foreground, fontSize: 13 }}>{m.content}</Text>
+        </If>
       </View>
       <If when={!isUser}>
         <View class="flex-row flex-wrap items-center gap-1">
@@ -140,7 +142,7 @@ function MessageBubble(props: { message: { role: string; content: string; citati
           </Each>
         </View>
         <View class="flex-row gap-1">
-          <TextButton label="File answer to Wiki" text="File to Wiki" onPress={() => void fileAnswer("Question", m.content)} />
+          <TextButton label="File answer to Wiki" text="File to Wiki" onPress={() => void fileAnswer(props.question || "Question", m.content)} />
           <TextButton label="Insert answer into Note" text="Insert into Note" disabled={!props.notePath} onPress={() => insertIntoNote(m.content)} />
           <TextButton label="Copy answer" text="Copy" onPress={() => void Clipboard.writeText(m.content)} />
         </View>
@@ -171,11 +173,19 @@ function CitationChip(props: { citation: ChatCitation }) {
       <HoverCardContent>
         <View style={{ padding: 8, maxWidth: 280 }}>
           <Text style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600 }}>{`${c.kind}: ${c.target}`}</Text>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{c.verified === false ? "Target not found in the Vault" : "Verified in the Vault"}</Text>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{c.verified === false ? "Target not found in the Vault" : c.kind === "web" ? "Web link, not checked against the Vault" : "Verified in the Vault"}</Text>
         </View>
       </HoverCardContent>
     </HoverCard>
   );
+}
+
+function previousQuestion(index: number): string {
+  const list = space().chat;
+  for (let i = index - 1; i >= 0; i--) {
+    if (list[i].role === "user") return list[i].content;
+  }
+  return "Question";
 }
 
 export async function sendChat() {

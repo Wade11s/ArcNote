@@ -182,9 +182,9 @@ impl Vault {
         sources_at(Path::new(&root))
     }
 
-    /// Updates one Source's status line in its frontmatter. The raw body never changes.
-    pub fn set_source_status(root: String, id: String, status: String) -> Result<(), String> {
-        set_source_status_at(Path::new(&root), &id, &status)
+    /// Source status is derived from the wiki pages that cite the Source. raw/ is never edited.
+    pub fn source_status(root: String, id: String) -> String {
+        sources_at(Path::new(&root)).into_iter().find(|s| s.id == id).map(|s| s.status).unwrap_or_else(|| "inbox".to_owned())
     }
 
     /// Pages that link to `path`.
@@ -509,7 +509,7 @@ fn parse_source(rel: &str, text: &str) -> Source {
     let captured_at = markdown::get_one(&doc.fields, "capturedAt").unwrap_or_default();
     let id = markdown::get_one(&doc.fields, "sourceId").unwrap_or_else(|| sha_hex(&format!("{url}|{captured_at}"))[..16].to_owned());
     let content_hash = markdown::get_one(&doc.fields, "contentHash").unwrap_or_default();
-    let status = markdown::get_one(&doc.fields, "status").unwrap_or_else(|| "inbox".to_owned());
+    let status = "inbox".to_owned();
     let selection = markdown::get_one(&doc.fields, "selection");
     let assets = markdown::get(&doc.fields, "assets");
     Source {
@@ -525,54 +525,48 @@ fn parse_source(rel: &str, text: &str) -> Source {
     }
 }
 
+/// Sources in raw/, newest first. A Source is ingested when some wiki page cites its id in its
+/// sources frontmatter or body; raw/ itself is never edited.
 pub fn sources_at(root: &Path) -> Vec<Source> {
+    let pages = page_docs(root, &["wiki", "notes"]);
+    let mut ingested: BTreeSet<String> = BTreeSet::new();
+    for page in &pages {
+        for id in markdown::get(&page.fields, "sources") {
+            ingested.insert(id);
+        }
+        for id in cited_source_ids(&page.body) {
+            ingested.insert(id);
+        }
+    }
     let mut out: Vec<Source> = Vec::new();
     for rel in list_md(&root.join("raw")) {
         let full = format!("raw/{rel}");
         if let Ok(text) = fs::read_to_string(root.join(&full)) {
-            out.push(parse_source(&full, &text));
+            let mut source = parse_source(&full, &text);
+            if ingested.contains(&source.id) {
+                source.status = "ingested".to_owned();
+            }
+            out.push(source);
         }
     }
     out.sort_by(|a, b| b.captured_at.cmp(&a.captured_at));
     out
 }
 
-pub fn set_source_status_at(root: &Path, id: &str, status: &str) -> Result<(), String> {
-    if !matches!(status, "inbox" | "ingested" | "failed") {
-        return Err(format!("unknown source status: {status}"));
-    }
-    let root = root_of(root)?;
-    let source = sources_at(&root).into_iter().find(|s| s.id == id).ok_or_else(|| format!("no such source: {id}"))?;
-    let full = root.join(&source.markdown_path);
-    let text = fs::read_to_string(&full).map_err(|e| e.to_string())?;
-    let mut out = String::new();
-    let mut in_front = false;
-    let mut replaced = false;
-    for (i, line) in text.lines().enumerate() {
-        if i == 0 && line == "---" {
-            in_front = true;
-            out.push_str(line);
-            out.push('\n');
-            continue;
+/// Source ids cited in a body as [src:<id>].
+pub fn cited_source_ids(body: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let mut rest = body;
+    while let Some(at) = rest.find("[src:") {
+        let after = &rest[at + 5..];
+        let end = after.find(']').unwrap_or(0);
+        let id = after[..end].trim().to_owned();
+        if !id.is_empty() && !out.contains(&id) {
+            out.push(id);
         }
-        if in_front && line == "---" {
-            in_front = false;
-            out.push_str(line);
-            out.push('\n');
-            continue;
-        }
-        if in_front && line.starts_with("status:") {
-            out.push_str(&format!("status: \"{status}\"\n"));
-            replaced = true;
-        } else {
-            out.push_str(line);
-            out.push('\n');
-        }
+        rest = &after[end..];
     }
-    if !replaced {
-        return Err("the raw file has no status line".to_owned());
-    }
-    fs::write(&full, out).map_err(|e| e.to_string())
+    out
 }
 
 pub fn backlinks_at(root: &Path, path: &str) -> Vec<PageRef> {
@@ -848,13 +842,13 @@ mod tests {
         assert_eq!(list.len(), 1);
         assert_eq!(list[0].id, s.id);
         let raw_before = fs::read_to_string(root.join(&s.markdown_path)).unwrap();
-        set_source_status_at(&root, &s.id, "ingested").unwrap();
-        let raw_after = fs::read_to_string(root.join(&s.markdown_path)).unwrap();
-        assert_ne!(raw_before, raw_after);
-        assert!(raw_after.contains("status: \"ingested\""));
-        assert!(raw_after.ends_with("# Example Domain\n\nBody\n"));
+        assert_eq!(sources_at(&root)[0].status, "inbox");
+        write_page_at(&root, "wiki/example-domain.md", "Example Domain", &format!("# Example Domain\n\nBody [src:{}].", s.id), "llm").unwrap();
         assert_eq!(sources_at(&root)[0].status, "ingested");
-        assert!(set_source_status_at(&root, &s.id, "weird").is_err());
+        let raw_after = fs::read_to_string(root.join(&s.markdown_path)).unwrap();
+        assert_eq!(raw_before, raw_after);
+        delete_page_at(&root, "wiki/example-domain.md", "llm").unwrap();
+        assert_eq!(sources_at(&root)[0].status, "inbox");
         let _ = fs::remove_dir_all(&root);
     }
 

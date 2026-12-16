@@ -31,7 +31,7 @@ export function resolveCitation(citation: ChatCitation, resolver: CitationResolv
   if (citation.kind === "source") {
     return { ...citation, verified: resolver.hasSource(citation.target) };
   }
-  return { ...citation, verified: /^https?:\/\//i.test(citation.target) };
+  return { ...citation, verified: false };
 }
 
 /** Validates every citation and keeps the unverified ones marked, never dropped. */
