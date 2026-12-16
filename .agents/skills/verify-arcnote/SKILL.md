@@ -26,7 +26,7 @@ With no argument it runs the shipped proof `drive/capture-page.test.tsx`. The sc
 3. copies `browser-state.json` and `vault/raw/*.md` out of the run's fresh `$TMPDIR/nsh-test-<pid>-<n>/` data directory while the run is alive, because `nsh test` removes that directory when the app closes;
 4. writes the test's stdout to `run.log` and returns the test's exit code.
 
-Ready means the window is up and usable: the sidebar shows `ArcNote`, the Space name (`Work` by default), and `1/4 WebViews`. The shipped test asserts this before acting.
+Ready means the window is up and usable: the sidebar shows `ArcNote`, the Space name (`Work` by default), and `1 of 4 panes`. The shipped test asserts this before acting.
 
 For a manual look, `nsh run App.tsx --target macos` opens the same window with hot reload against the real data directory. That is for eyeballing, not for proof. `nsh package --target macos` writes `.nsh/out/ArcNote.app`.
 

@@ -27,7 +27,7 @@ A Space is a named workspace with its own tabs, active tab, Split, accent color,
 Preconditions:
 
 - `doctor.sh` exits `0`.
-- Start from a fresh `open()`: one Space named `Work`, `1 tab`, `1/4 WebViews`.
+- Start from a fresh `open()`: one Space named `Work`, `1 tab`, `1 of 4 panes`.
 - No Space named `Research` exists.
 
 - **Open the menu and add a Space.** Press `label:Switch Space`, then press `label:New Space`. The sidebar header shows `Space 2` and `1 tab`, and the Space menu closes.

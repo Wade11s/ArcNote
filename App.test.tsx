@@ -9,7 +9,7 @@ test("opens the browser shell with one WebView", async () => {
   expect(texts).toContain("Work");
   expect(app.shows("id:sidebar")).toBe(true);
   expect(app.shows("id:workspace")).toBe(true);
-  expect(texts.join(" ")).toContain("1/4 WebViews");
+  expect(texts.join(" ")).toContain("1 of 4 panes");
 });
 
 test("Dark appearance uses the Dia charcoal sidebar", async () => {
@@ -82,7 +82,7 @@ test("Add menu adds a second web pane and enforces the limit", async () => {
     await app.press("label:Webpage");
     await app.wait(300);
   }
-  expect(app.texts().join(" ")).toContain("4/4 WebViews");
+  expect(app.texts().join(" ")).toContain("4 of 4 panes");
 });
 
 test("command palette opens with mod+k and closes with escape", async () => {

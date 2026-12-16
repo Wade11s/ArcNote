@@ -6,7 +6,7 @@ A Split is the work area of a Space. It holds one to four Web, Chat, Note, Wiki,
 
 - `pane-add` the toolbar `Add` menu `Webpage` item adds a pane to the current Split with `https://example.com`.
 - `pane-add-key` `⌘⇧S` or the command palette `New Split` adds a pane.
-- `pane-cap` a fifth pane is refused; the sidebar shows `4/4 WebViews`.
+- `pane-cap` a fifth pane is refused; the sidebar shows `4 of 4 panes`.
 - `pane-close` the pane header minimize button removes a pane when more than one remains.
 - `pane-reload` the pane header reload button reloads that pane.
 - `pane-resize` dragging the divider between panes changes their widths and saves the layout fractions.
@@ -31,12 +31,12 @@ A Split is the work area of a Space. It holds one to four Web, Chat, Note, Wiki,
 Preconditions:
 
 - `doctor.sh` exits `0`.
-- Start from a fresh `open()`: one pane, sidebar shows `1/4 WebViews` and `Split 1 | 1/4`.
+- Start from a fresh `open()`: one pane, sidebar shows `Split 1` and `1 of 4 panes`.
 - The machine has network access for page loads.
 
-- **Add a second pane.** Press `label:Add`, wait for `label:Webpage`, press `label:Webpage`. The sidebar shows `2/4 WebViews` and `Split 1 | 2/4`, and the workspace shows two pane headers with `example.com`.
-- **Add to the cap.** Repeat `Add` then `Webpage` until the sidebar reads `4/4 WebViews`. A fifth press leaves it at `4/4 WebViews` and the pane count unchanged.
-- **Close a pane.** Press `label:Minimize pane` on one pane. The sidebar reads `3/4 WebViews` and the pane count drops by one. With one pane the minimize button is not shown.
+- **Add a second pane.** Press `label:Add`, wait for `label:Webpage`, press `label:Webpage`. The sidebar shows `Split 1` and `2 of 4 panes`, and the workspace shows two pane headers with `example.com`.
+- **Add to the cap.** Repeat `Add` then `Webpage` until the sidebar reads `4 of 4 panes`. A fifth press leaves it at `4 of 4 panes` and the pane count unchanged.
+- **Close a pane.** Press `label:Minimize pane` on one pane. The sidebar reads `3 of 4 panes` and the pane count drops by one. With one pane the minimize button is not shown.
 - **Reload a pane.** Press `label:Reload pane` on the first pane. The page reloads and its header keeps the pane's domain.
 - **Resize panes.** Drag the divider between two panes (`app.drag` from the divider, or use the test host's touch sequence). After the drag the pane widths change and `browser-state.json` holds a `split.layout` with one fraction per pane summing to about 1.
 - **Proof.** Screenshot the window with two panes visible. Confirm `browser-state.json` has one `panes` entry per pane and `split.layout` with the same length.
