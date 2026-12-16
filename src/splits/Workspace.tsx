@@ -14,7 +14,7 @@ import { LintPane } from "../wiki/LintPane";
 import { SourcesPane } from "../wiki/SourcesPane";
 import { WikiPane } from "../wiki/WikiPane";
 import { tokens } from "../ui/tokens";
-import type { Pane } from "../app/model";
+import { tabTitle, type Pane } from "../app/model";
 
 export function Workspace() {
   const sp = computed(() => space());
@@ -42,14 +42,14 @@ export function Workspace() {
 }
 
 function PaneHost(props: { pane: Pane; canClose: boolean; first: boolean }) {
-  const tabTitle = computed(() => activeTab()?.title || "");
+  const currentTabTitle = computed(() => tabTitle(activeTab()));
   const kind = () => props.pane.kind;
   if (kind() === "web") {
     return (
       <WebPane
         pane={props.pane}
         chrome={{
-          label: props.first ? tabTitle() || props.pane.target : props.pane.target,
+          label: props.first ? currentTabTitle() || props.pane.target : props.pane.target,
           canClose: props.canClose,
         }}
       />

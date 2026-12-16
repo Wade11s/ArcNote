@@ -4,7 +4,7 @@
 import { computed, Scroll, signal, Text, View } from "nsh";
 import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Pressable, TextView } from "shadcn-nsh";
 
-import { removeContextChip, space, startNewChat, clearChat, addKindPane } from "../app/store";
+import { addChatTab, removeContextChip, space, startNewChat, clearChat, addKindPane } from "../app/store";
 import { domainOf, type ChatCitation } from "../app/model";
 import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
@@ -18,17 +18,23 @@ export const chatInput = signal("");
 
 export function ChatPane(props: { paneId: string; canClose: boolean }) {
   const sp = computed(() => space());
-  const messages = computed(() => sp().chat);
+  const thread = computed(() => {
+    const current = sp();
+    const target = current.split.panes.find((p) => p.id === props.paneId)?.target;
+    const id = target || current.activeChatId;
+    return current.chatThreads.find((t) => t.id === id) ?? null;
+  });
+  const messages = computed(() => thread()?.messages ?? sp().chat);
   const busy = computed(() => operationBusy());
   const notePath = computed<string>(() => activeNotePath() ?? "");
   return (
     <PaneShell
       paneId={props.paneId}
-      title={`Chat · ${sp().chatThreads.length} threads`}
+      title={`Chat · ${thread()?.title ?? "New chat"}`}
       canClose={props.canClose}
       actions={() => (
         <View class="flex-row gap-1">
-          <TextButton label="New chat" text="New chat" onPress={() => startNewChat("New chat")} />
+          <TextButton label="New chat" text="New chat" onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
           <TextButton label="Clear chat" text="Clear" onPress={() => clearChat()} />
         </View>
       )}
@@ -59,7 +65,8 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
           }} />
           <TextButton label="Add current page to context" text="+ Page" onPress={() => {
             const spc = sp();
-            const target = spc.tabs.find((t) => t.id === spc.activeTabId)?.url ?? "";
+            const tab = spc.tabs.find((t) => t.id === spc.activeTabId);
+            const target = tab?.content.kind === "web" ? tab.content.url : "";
             if (target) addChip({ kind: "page", target, label: domainOf(target) });
           }} />
           <TextButton label="Add inbox source to context" text="+ Source" onPress={() => {

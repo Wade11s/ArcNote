@@ -45,6 +45,7 @@ export function SidebarRow(props: {
   detail?: string;
   icon?: IconNode;
   selected?: boolean;
+  fill?: boolean;
   onPress: () => void;
   testID?: string;
 }) {
@@ -57,6 +58,7 @@ export function SidebarRow(props: {
       scale={1}
       class="flex-row items-center gap-2 px-2"
       style={{
+        flex: props.fill ? 1 : undefined,
         height: 32,
         borderRadius: 8,
         backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : "transparent",

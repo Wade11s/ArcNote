@@ -1,12 +1,14 @@
 // The Note pane: Write mode with the shadcn Editor (Markdown, wikilink completion) and Read mode
 // with TextView. Frontmatter properties (title, tags) are edited above the body. Chat can propose a
 // patch against the note; the patch is previewed and applied or undone from here.
-import { computed, Scroll, signal, Text, View } from "nsh";
+import { computed, effect, Scroll, signal, Text, View } from "nsh";
 import { Badge, Editor, Input, Pressable, TextView, type EditorRef } from "shadcn-nsh";
 
 import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
 import { activeNotePath, activeWikiPage, loadNote, savePage, vaultError, wikiPages, lastOperation } from "../wiki/vaultStore";
+import { space } from "../app/store";
+import { activePane } from "../app/model";
 import { applyNoteEdit, cancelNoteEdit, pendingNoteEdit, undoLastOperation } from "../wiki/operations";
 
 export const noteMode = signal<"write" | "read">("write");
@@ -25,7 +27,15 @@ function loadDraft(path: string) {
 }
 
 export function NotePane(props: { paneId: string; canClose: boolean }) {
-  const path = computed(() => activeNotePath() ?? "");
+  const path = computed(() => {
+    const current = space().split.panes.find((p) => p.id === props.paneId);
+    return current?.kind === "note" && current.target ? current.target : activeNotePath() ?? "";
+  });
+  const primary = computed(() => activePane(space()).id === props.paneId);
+  effect(() => {
+    const target = path();
+    if (primary() && target && activeWikiPage()?.path !== target) loadNote(target);
+  });
   const page = computed(() => activeWikiPage());
   const proposal = computed(() => pendingNoteEdit());
   const last = computed(() => lastOperation());

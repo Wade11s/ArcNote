@@ -5,7 +5,7 @@ import { Input, Pressable } from "shadcn-nsh";
 import type { ViewRef } from "nsh";
 
 import { browserState, navigate, nav, setActiveTab, space } from "../app/store";
-import { domainOf, searchUrl } from "../app/model";
+import { domainOf, searchUrl, tabKind, tabTarget, tabTitle } from "../app/model";
 import { tokens } from "../ui/tokens";
 import { Globe, Search } from "../ui/icons";
 
@@ -54,11 +54,13 @@ const suggestions = computed<Suggestion[]>(() => {
   const out: Suggestion[] = [];
   const seen = new Set<string>();
   for (const tab of sp.tabs) {
-    const label = tab.title || domainOf(tab.url);
-    if (!q || label.toLowerCase().includes(q) || tab.url.toLowerCase().includes(q)) {
-      if (seen.has(tab.url)) continue;
-      seen.add(tab.url);
-      out.push({ kind: "tab", label, detail: tab.url, run: () => setActiveTab(tab.id) });
+    const label = tabTitle(tab);
+    const target = tabTarget(tab);
+    if (!q || label.toLowerCase().includes(q) || target.toLowerCase().includes(q)) {
+      const key = `${tabKind(tab)}:${target}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ kind: "tab", label, detail: target, run: () => setActiveTab(tab.id) });
     }
   }
   for (const h of s.history) {

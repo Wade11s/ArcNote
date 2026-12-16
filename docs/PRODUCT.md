@@ -79,13 +79,12 @@ The first demo implements the window structure, sidebar, toolbar, and Split work
 │ Traffic lights     │ Back Forward Reload  Address  Context  + Add │
 │ Space title        ├──────────────────────────────────────────────┤
 │ Quick links        │                                              │
-│ Pinned             │ Split workspace                              │
+│ Tabs               │ Split workspace                              │
 │ Recents            │ Panes: Web / Chat / Note / Wiki / Graph      │
-│ Tab groups         │ Web panes have no tab strip                  │
-│ Splits             │                                              │
+│ Splits             │ Web panes have no tab strip                  │
 │ Wiki               │                                              │
 │ Notes              │                                              │
-│ Chat history       │                                              │
+│ Chat               │                                              │
 │ Settings           │                                              │
 └────────────────────┴──────────────────────────────────────────────┘
 ```
@@ -98,14 +97,13 @@ From top to bottom:
 
 1. Space switcher. Shows the current Space name, theme color dot, and switch menu.
 2. Quick links. Up to four square shortcut buttons for common Spaces or pinned pages.
-3. Pinned. Pinned tabs and pinned Wiki pages.
-4. Recents. Recent tabs and recent Wiki pages.
-5. Tab groups. Tab groups and nested groups with color and count.
-6. Splits. Saved Splits with name and pane count.
-7. Wiki. Entries for Index, Sources, Graph, and Lint.
-8. Notes. Human notes.
-9. Chat history. Past conversations and filed answers.
-10. Settings and Theme at the bottom.
+3. Tabs. One list of Web, Note, and Chat tabs with kind icons. Pinned and archived states stay on their tabs.
+4. Recents. Web navigation history.
+5. Splits. Saved Splits with name and pane count.
+6. Wiki. Entries for Index, Sources, Graph, and Lint.
+7. Notes. Human notes. Rows create or select Note tabs.
+8. Chat. Past conversations. Rows create or select Chat tabs.
+9. Settings and Theme at the bottom.
 
 Sidebar tabs represent content, not only Web pages. A tab can represent a Web page, a Markdown Note, or an Agent conversation in the existing Chat pane. Each tab shows its content type and title. Selecting a tab activates the matching content in the Split workspace. Web panes do not show a tab strip above the page.
 

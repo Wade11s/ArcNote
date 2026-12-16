@@ -1,5 +1,5 @@
-// The full-height sidebar: traffic lights at the top, the Space switcher, quick links, recents,
-// tab groups, Splits, and Settings at the bottom. A drag handle on its right edge resizes it
+// The full-height sidebar: traffic lights, the Space switcher, quick links, one tab list,
+// recents, Splits, and Settings. A drag handle on its right edge resizes it
 // between 200 and 360 px.
 import { computed, Scroll, signal, Text, View, type WheelEvent } from "nsh";
 import { Dialog, DialogContent, Icon, Input, Pressable } from "shadcn-nsh";
@@ -17,7 +17,6 @@ import {
   lastCapture,
   navigate,
   renameSpace,
-  pane,
   setSpaceAccent,
   setThemeMode,
   themeMode,
@@ -27,16 +26,15 @@ import {
   space,
   switchSpace,
   switchSpaceByIndex,
-  tabs,
   toggleSidebar,
 } from "./store";
-import { domainOf, MAX_SPACES, MAX_WEBVIEWS_PER_SPLIT } from "./model";
+import { domainOf, MAX_SPACES, MAX_WEBVIEWS_PER_SPLIT, tabKind, tabTitle } from "./model";
 import { captureToVault } from "../wiki/vaultStore";
 import { paletteOpen } from "./CommandPalette";
 import { SidebarLabel, SidebarRow } from "../ui/primitives";
 import { sidebarFill, tokens } from "../ui/tokens";
-import { BookOpen, Check, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2 } from "../ui/icons";
-import { addKindPane, openChatThread, startNewChat, setSplitTheme, renameSplit, saveSplit, openSplit, deleteSplit, addTabGroup, toggleTabGroup, archiveTab, restoreTab, autoArchiveTabs, gatherContextChips, cycleTabGroup } from "./store";
+import { BookOpen, Check, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2, X } from "../ui/icons";
+import { addChatTab, addKindPane, addNoteTab, closeTab, startNewChat, setSplitTheme, renameSplit, saveSplit, openSplit, deleteSplit, archiveTab, restoreTab, autoArchiveTabs, gatherContextChips } from "./store";
 import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources } from "../wiki/vaultStore";
 import { wikiTab } from "../wiki/WikiPane";
 import { openSettings } from "./SettingsDialog";
@@ -44,7 +42,6 @@ import { nextSpaceIndex, swipeStep, type SwipeAccumulator } from "./sidebarGestu
 
 const spaceMenu = signal(false);
 const renameOpen = signal(false);
-export const peekTabId = signal<string | null>(null);
 export const splitRenameOpen = signal(false);
 export const splitRenameDraft = signal("");
 const renameDraft = signal("");
@@ -53,10 +50,7 @@ export function Sidebar() {
   const sp = computed(() => space());
   const state = computed(() => browserState());
   const active = computed(() => activeTab());
-  const paneInfo = computed(() => pane());
   const width = computed(() => sidebarWidth());
-  const recentTabs = computed(() => tabs().slice(0, 6));
-  const peekTab = computed(() => sp().tabs.find((t) => t.id === peekTabId()) ?? null);
   const sidebarHovered = signal(false);
   let swipe: SwipeAccumulator = { x: 0, cooldownUntil: 0 };
 
@@ -184,39 +178,54 @@ export function Sidebar() {
             {/* Quick links */}
             <View class="flex-row gap-2 px-3 pt-3">
               <QuickLink icon={Search} label="Search" onPress={() => paletteOpen.set(true)} />
-              <QuickLink icon={Globe} label="New tab" onPress={() => addTab()} />
+              <QuickLink icon={Globe} label="Open new tab" onPress={() => addTab()} />
               <QuickLink icon={SquareSplitHorizontal} label="New Split" onPress={() => addTab()} />
               <QuickLink icon={FileText} label="Capture" onPress={() => void captureToVault()} />
             </View>
 
             <View class="px-2">
-              <SidebarLabel label="Pinned" />
-              <Each of={sp().tabs.filter((t) => t.pinned)}>
-                {(tab) => (
-                  <SidebarRow
-                    label={tab().title || domainOf(tab().url)}
-                    icon={Globe}
-                    selected={active()?.id === tab().id}
-                    onPress={() => setActiveTab(tab().id)}
-                  />
-                )}
-              </Each>
-              <If when={sp().tabs.every((t) => !t.pinned)}>
-                <Text class="px-2" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11 }}>No pinned tabs</Text>
-              </If>
-
-              <SidebarLabel label="Recents" />
-              <Each of={recentTabs()}>
-                {(tab) => (
-                  <SidebarRow
-                    label={tab().title || domainOf(tab().url)}
-                    detail={tab().id === active()?.id ? "now" : undefined}
-                    selected={active()?.id === tab().id}
-                    onPress={() => setActiveTab(tab().id)}
-                  />
+              <SidebarLabel label="Tabs" />
+              <View class="flex-row gap-1 px-2 pb-1">
+                <Pressable accessibilityLabel="Auto-archive old tabs" onPress={() => autoArchiveTabs(14)} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
+                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Auto-archive</Text>
+                </Pressable>
+              </View>
+              <Each of={sp().tabs} key={(tab) => tab.id}>
+                {(tab, index) => (
+                  <View class="flex-row items-center gap-1">
+                    <View class="flex-1" style={{ minWidth: 0 }}>
+                      <SidebarRow
+                        testID={`tab-${index()}`}
+                        label={tabTitle(tab())}
+                        detail={tab().archivedAt ? "archived" : tab().pinned ? "pinned" : undefined}
+                        fill
+                        icon={tabKind(tab()) === "web" ? Globe : tabKind(tab()) === "note" ? FileText : MessageSquare}
+                        selected={active()?.id === tab().id}
+                        onPress={() => setActiveTab(tab().id)}
+                      />
+                    </View>
+                    <Pressable
+                      accessibilityLabel={tab().archivedAt ? `Restore ${tabTitle(tab())}` : `Archive ${tabTitle(tab())}`}
+                      onPress={() => tab().archivedAt ? restoreTab(tab().id) : archiveTab(tab().id)}
+                      class="px-1"
+                      style={{ height: 22, borderRadius: 6, justifyContent: "center" }}
+                    >
+                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>{tab().archivedAt ? "restore" : "archive"}</Text>
+                    </Pressable>
+                    <Pressable
+                      testID={`close-tab-${index()}`}
+                      accessibilityLabel={`Close ${tabTitle(tab())}`}
+                      onPress={() => closeTab(tab().id)}
+                      class="items-center justify-center"
+                      style={{ width: 20, height: 22, borderRadius: 6 }}
+                    >
+                      <Icon icon={X} size={11} tint={tokens()["browser-sidebar-muted"]} />
+                    </Pressable>
+                  </View>
                 )}
               </Each>
               <If when={state().history.length > 0}>
+                <SidebarLabel label="Recents" />
                 <Each of={state().history.slice(0, 4)}>
                   {(h) => (
                     <SidebarRow
@@ -227,101 +236,6 @@ export function Sidebar() {
                   )}
                 </Each>
               </If>
-
-              <SidebarLabel label="Tab groups" />
-              <View class="flex-row gap-1 px-2 pb-1">
-                <Pressable accessibilityLabel="New tab group" onPress={() => addTabGroup(`Group ${sp().tabGroups.length + 1}`)} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
-                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>New group</Text>
-                </Pressable>
-                <Pressable accessibilityLabel="Auto-archive old tabs" onPress={() => autoArchiveTabs(14)} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
-                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Auto-archive</Text>
-                </Pressable>
-              </View>
-              <SidebarRow
-                label={`${sp().name} tabs`}
-                detail={String(sp().tabs.filter((t) => !t.archivedAt).length)}
-                icon={FileText}
-                onPress={() => setActiveTab(sp().tabs[0]?.id ?? "")}
-              />
-              <Each of={sp().tabs.filter((t) => !t.archivedAt)}>
-                {(tab, index) => (
-                  <View class="flex-row items-center gap-1 px-2">
-                    <Pressable
-                      testID={`peek-tab-${index()}`}
-                      accessibilityLabel={`Peek ${tab().title || domainOf(tab().url)}`}
-                      onPress={() => peekTabId.set(tab().id)}
-                      class="flex-1 px-2"
-                      style={{ height: 26, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}
-                    >
-                      <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 11, numberOfLines: 1 }}>{tab().title || domainOf(tab().url)}</Text>
-                    </Pressable>
-                    <Pressable accessibilityLabel={`Archive ${tab().title || domainOf(tab().url)}`} onPress={() => archiveTab(tab().id)} class="px-1" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
-                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>archive</Text>
-                    </Pressable>
-                  </View>
-                )}
-              </Each>
-              <Each of={sp().tabGroups.filter((g) => g.parentId == null)}>
-                {(g) => (
-                  <View class="gap-1 px-2 pt-1">
-                    <Pressable accessibilityLabel={`Toggle group ${g().name}`} onPress={() => toggleTabGroup(g().id)} class="flex-row items-center gap-1 px-2" style={{ height: 24, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-hover"] }}>
-                      <Text class="flex-1" style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 11, fontWeight: 600 }}>{`${g().collapsed ? "▸" : "▾"} ${g().name}`}</Text>
-                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>{String(sp().tabs.filter((t) => t.groupId === g().id).length)}</Text>
-                    </Pressable>
-                    <If when={!g().collapsed}>
-                      <Each of={sp().tabs.filter((t) => t.groupId === g().id)}>
-                        {(tab) => (
-                          <View class="flex-row items-center gap-1">
-                            <View class="flex-1">
-                              <SidebarRow label={tab().title || domainOf(tab().url)} detail={tab().archivedAt ? "archived" : undefined} onPress={() => setActiveTab(tab().id)} />
-                            </View>
-                            <Pressable accessibilityLabel={`Move tab to next group ${tab().title || domainOf(tab().url)}`} onPress={() => cycleTabGroup(tab().id)} class="px-1" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
-                              <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>group</Text>
-                            </Pressable>
-                          </View>
-                        )}
-                      </Each>
-                      <Pressable accessibilityLabel={`Add subgroup under ${g().name}`} onPress={() => addTabGroup(`${g().name} child`, g().id)} class="px-2" style={{ height: 20, justifyContent: "center" }}>
-                        <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>+ Subgroup</Text>
-                      </Pressable>
-                      <Each of={sp().tabGroups.filter((child) => child.parentId === g().id)}>
-                        {(child) => (
-                          <View class="gap-1" style={{ paddingLeft: 12 }}>
-                            <Pressable accessibilityLabel={`Toggle group ${child().name}`} onPress={() => toggleTabGroup(child().id)} class="flex-row items-center gap-1 px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"] }}>
-                              <Text class="flex-1" style={{ color: tokens()["browser-sidebar-foreground"], fontSize: 10, fontWeight: 600 }}>{`${child().collapsed ? "▸" : "▾"} ${child().name}`}</Text>
-                              <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>{String(sp().tabs.filter((t) => t.groupId === child().id).length)}</Text>
-                            </Pressable>
-                            <If when={!child().collapsed}>
-                              <Each of={sp().tabs.filter((t) => t.groupId === child().id)}>
-                                {(tab) => (
-                                  <View class="flex-row items-center gap-1">
-                                    <View class="flex-1">
-                                      <SidebarRow label={tab().title || domainOf(tab().url)} onPress={() => setActiveTab(tab().id)} />
-                                    </View>
-                                    <Pressable accessibilityLabel={`Move tab to next group ${tab().title || domainOf(tab().url)}`} onPress={() => cycleTabGroup(tab().id)} class="px-1" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
-                                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>group</Text>
-                                    </Pressable>
-                                  </View>
-                                )}
-                              </Each>
-                            </If>
-                          </View>
-                        )}
-                      </Each>
-                    </If>
-                  </View>
-                )}
-              </Each>
-              <Each of={sp().tabs.filter((t) => t.archivedAt && t.groupId == null)}>
-                {(tab) => (
-                  <View class="flex-row items-center gap-1 px-2">
-                    <Text class="flex-1" style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11, numberOfLines: 1 }}>{`Archived: ${tab().title || domainOf(tab().url)}`}</Text>
-                    <Pressable accessibilityLabel={`Restore ${tab().title || domainOf(tab().url)}`} onPress={() => restoreTab(tab().id)} class="px-1" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
-                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>restore</Text>
-                    </Pressable>
-                  </View>
-                )}
-              </Each>
 
               <SidebarLabel label="Splits" />
               <SidebarRow
@@ -337,8 +251,9 @@ export function Sidebar() {
                 </Pressable>
                 <Pressable accessibilityLabel="Gather Split context" onPress={() => {
                   const t = active();
-                  const title = t?.title ?? "";
-                  gatherContextChips(title ? [title] : [], t?.url ?? "", title);
+                  const title = tabTitle(t);
+                  const url = t.content.kind === "web" ? t.content.url : "";
+                  gatherContextChips(url && title ? [title] : [], url, title);
                 }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
                   <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Gather context</Text>
                 </Pressable>
@@ -393,18 +308,18 @@ export function Sidebar() {
               </Each>
 
               <SidebarLabel label="Notes" />
-              <SidebarRow label="New note" icon={Plus} onPress={() => { const path = createPage("note", "New note", "# New note"); if (path) addKindPane("note", path); }} />
+              <SidebarRow label="New note" icon={Plus} onPress={() => { const path = createPage("note", "New note", "# New note"); if (path) { loadNote(path); addNoteTab(path, "New note"); } }} />
               <Each of={notes()}>
                 {(n, index) => (
-                  <SidebarRow testID={`note-row-${index()}`} label={`Note ${n().title}`} onPress={() => { loadNote(n().path); addKindPane("note", n().path); }} />
+                  <SidebarRow testID={`note-row-${index()}`} label={`Note ${n().title}`} onPress={() => { loadNote(n().path); addNoteTab(n().path, n().title); }} />
                 )}
               </Each>
 
-              <SidebarLabel label="Chat history" />
-              <SidebarRow label="New chat" icon={MessageSquare} onPress={() => { startNewChat("New chat"); addKindPane("chat"); }} />
+              <SidebarLabel label="Chat" />
+              <SidebarRow label="New chat" icon={MessageSquare} onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
               <Each of={sp().chatThreads.slice(-5).reverse()}>
                 {(t, index) => (
-                  <SidebarRow testID={`chat-row-${index()}`} label={`Chat ${t().title}`} detail={String(t().messages.length)} onPress={() => { openChatThread(t().id); addKindPane("chat"); }} />
+                  <SidebarRow testID={`chat-row-${index()}`} label={`Chat ${t().title}`} detail={String(t().messages.length)} onPress={() => addChatTab(t().id, t().title)} />
                 )}
               </Each>
 
@@ -430,22 +345,6 @@ export function Sidebar() {
                     <SidebarRow label={d().filename} detail={d().state} icon={Download} onPress={() => {}} />
                   )}
                 </Each>
-              </If>
-
-              <If when={peekTab() != null}>
-                <SidebarLabel label="Peek" />
-                <View class="mx-2 gap-1 p-2" style={{ borderRadius: 10, backgroundColor: tokens().popover, borderWidth: 1, borderColor: tokens().border }}>
-                  <Text style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600, numberOfLines: 1 }}>{peekTab()?.title || domainOf(peekTab()?.url ?? "")}</Text>
-                  <Text style={{ color: tokens()["muted-foreground"], fontSize: 10, numberOfLines: 2 }}>{peekTab()?.url ?? ""}</Text>
-                  <View class="flex-row gap-2">
-                    <Pressable accessibilityLabel="Switch to peeked tab" onPress={() => { const t = peekTab(); if (t) setActiveTab(t.id); peekTabId.set(null); }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
-                      <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Switch to tab</Text>
-                    </Pressable>
-                    <Pressable accessibilityLabel="Close peek" onPress={() => peekTabId.set(null)} class="px-2" style={{ height: 22, borderRadius: 6, justifyContent: "center" }}>
-                      <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 10 }}>Close</Text>
-                    </Pressable>
-                  </View>
-                </View>
               </If>
 
               {/* Space accent */}
