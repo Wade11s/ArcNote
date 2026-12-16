@@ -92,8 +92,7 @@ export async function complete(system: string, prompt: string, timeoutMs?: numbe
 }
 
 export async function completeJson(system: string, prompt: string, timeoutMs?: number): Promise<unknown> {
-  const text = await complete(system, prompt, timeoutMs);
-  const json = await Llm.completeJson({
+  const request = async () => Llm.completeJson({
     provider: llmSettings().provider,
     model: llmSettings().model.trim() ? llmSettings().model.trim() : null,
     apiKey: (await readApiKey(llmSettings().provider)) || null,
@@ -104,7 +103,15 @@ export async function completeJson(system: string, prompt: string, timeoutMs?: n
     temperature: null,
     timeoutMs: timeoutMs ?? 180000,
   });
-  return JSON.parse(json);
+  let lastError = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return JSON.parse(await request());
+    } catch (e) {
+      lastError = String(e);
+    }
+  }
+  throw new Error(lastError);
 }
 
 export function piModels(): string[] {

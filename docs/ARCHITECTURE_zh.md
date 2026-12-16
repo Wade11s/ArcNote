@@ -212,7 +212,6 @@ ArcNote/
   design/
     dia-theme.json
     THEME.md
-  vault/            默认示例 Vault
 ```
 
 ## 浏览器层
@@ -230,7 +229,7 @@ ArcNote/
 - Vault 是普通文件夹，Markdown 文件是唯一事实来源。索引与链接图可以从文件重建。
 - Rust 负责文件监听、解析、链接图、搜索、Git 提交与回滚。
 - LLM provider 接口支持 OpenAI 兼容 API、Anthropic 与 Ollama，默认后端是本地 pi CLI（D16）。API Key 通过 nsh-secure-storage 存放在系统密钥库。
-- LLM 调用不带工具：它读取 Schema、索引与上下文页面，返回 JSON 计划。计划里的文件写入经过 \`Vault.apply_writes\`，先按允许列表检查每个路径，再写入全部文件、追加日志并创建一次 Git 提交；任何错误都不写入。
+- LLM 调用不带工具：它读取 Schema、索引与上下文页面，返回 JSON 计划。计划里的文件写入经过 `Vault.apply_writes`，先按允许列表检查每个路径，再写入全部文件、追加日志并创建一次 Git 提交；校验错误时不写入任何文件。
 - 上下文组装顺序：Schema 摘要、`index.md`、检索到的页面、当前网页内容、用户问题。超出预算时先裁剪网页正文，再裁剪低相关页面。
 - 回答引用在写入界面前校验目标是否存在。
 

@@ -212,7 +212,6 @@ ArcNote/
   design/
     dia-theme.json
     THEME.md
-  vault/            Default sample Vault
 ```
 
 ## Browser layer
@@ -230,7 +229,7 @@ ArcNote/
 - The Vault is a plain folder. Markdown files are the only source of truth. The index and link graph can be rebuilt from files.
 - Rust handles file watching, parsing, the link graph, search, Git commits, and rollback.
 - The LLM provider interface supports OpenAI-compatible APIs, Anthropic, and Ollama, and the local pi CLI as the default backend (D16). API keys live in the system secret store through nsh-secure-storage.
-- The LLM is called without tools: it receives the Schema, index and context pages, and returns a JSON plan. The plan's file writes go through \`Vault.apply_writes\`, which checks every path against the allowlist, writes all files, appends the log and makes one Git commit, or writes nothing on any error.
+- The LLM is called without tools: it receives the Schema, index and context pages, and returns a JSON plan. The plan's file writes go through `Vault.apply_writes`, which checks every path against the allowlist, writes all files, appends the log and makes one Git commit, or writes nothing on a validation error.
 - Context order: Schema summary, `index.md`, retrieved pages, current web page content, user question. When the budget is exceeded, trim web page content first, then low-relevance pages.
 - Validate answer citations before rendering. When a target does not exist, mark the citation as unverified.
 

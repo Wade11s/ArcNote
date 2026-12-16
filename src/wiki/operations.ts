@@ -370,7 +370,15 @@ export function applyDeterministicFix(item: LintItem): boolean {
       const match = item.evidence.match(/\[\[([^\]]+)\]\]/);
       const title = match ? match[1] : "Page";
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "page";
-      const page = Vault.writePage(root, `wiki/${slug}.md`, title, `# ${title}\n\nCreated from a Lint fix. Links: [[${item.pages[0] ?? ""}]].\n`, "llm");
+      const origin = item.pages[0] ?? "";
+      let originTitle = "";
+      try {
+        originTitle = origin ? Vault.page(root, origin).title : "";
+      } catch {
+        originTitle = "";
+      }
+      const backlink = originTitle ? ` Links: [[${originTitle}]].` : "";
+      const page = Vault.writePage(root, `wiki/${slug}.md`, title, `# ${title}\n\nCreated from a Lint fix.${backlink}\n`, "llm");
       Vault.commit(root, `lint fix: create ${page.path}`);
       refreshVault();
       return true;
@@ -417,6 +425,7 @@ export function applyDeterministicFix(item: LintItem): boolean {
       const page = Vault.page(root, pagePath);
       const body = page.body.includes(`[src:${newest.id}]`) ? page.body : page.body.trimEnd() + `\n\nSource: [src:${newest.id}]\n`;
       Vault.writePage(root, pagePath, page.title, body, "llm");
+      Vault.setField(root, pagePath, "sources", JSON.stringify([newest.id]), "llm");
       Vault.commit(root, `lint fix: cite a source in ${page.title}`);
       refreshVault();
       return true;
@@ -425,7 +434,7 @@ export function applyDeterministicFix(item: LintItem): boolean {
       const pagePath = item.pages[0];
       if (!pagePath) return false;
       const page = Vault.page(root, pagePath);
-      Vault.writePage(root, pagePath, page.title, page.body, "llm");
+      Vault.setField(root, pagePath, "status", JSON.stringify("current"), "llm");
       Vault.commit(root, `lint fix: refresh ${page.title}`);
       refreshVault();
       return true;

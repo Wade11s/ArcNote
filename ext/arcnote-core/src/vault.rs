@@ -172,6 +172,12 @@ impl Vault {
         write_index_at(Path::new(&root), &text, &actor)
     }
 
+    /// Sets one frontmatter field of a page from a JSON string or array of strings, as the
+    /// LLM or the user. Other fields and the body stay as they are.
+    pub fn set_field(root: String, path: String, key: String, value_json: String, actor: String) -> Result<WikiPage, String> {
+        set_field_at(Path::new(&root), &path, &key, &value_json, &actor)
+    }
+
     /// Writes a captured page to raw/ and returns its Source record. raw/ is append-only.
     pub fn capture(root: String, url: String, title: String, captured_at: String, markdown_body: String, selection: Option<String>) -> Result<Source, String> {
         capture_at(Path::new(&root), &url, &title, &captured_at, &markdown_body, selection.as_deref())
@@ -405,6 +411,32 @@ pub fn write_page_at(root: &Path, path: &str, title: &str, body: &str, actor: &s
     }
     let pages = page_title_stems(&root);
     let text = rewrite_title_links(&markdown::render(&fields, body), &pages);
+    fs::write(&full, text).map_err(|e| e.to_string())?;
+    page_at(&root, &rel)
+}
+
+pub fn set_field_at(root: &Path, path: &str, key: &str, value_json: &str, actor: &str) -> Result<WikiPage, String> {
+    let root = root_of(root)?;
+    let rel = match actor {
+        "llm" => paths::allow_llm_write(path)?,
+        _ => paths::allow_user_write(path)?,
+    };
+    if !matches!(key, "status" | "sources" | "tags" | "type" | "title" | "aliases" | "updatedAt") {
+        return Err(format!("frontmatter field {key} is not editable"));
+    }
+    let value: serde_json::Value = serde_json::from_str(value_json).map_err(|e| format!("invalid value: {e}"))?;
+    let values: Vec<String> = match value {
+        serde_json::Value::String(s) => vec![s],
+        serde_json::Value::Array(items) => items.into_iter().filter_map(|v| v.as_str().map(|s| s.to_owned())).collect(),
+        _ => return Err("value must be a string or an array of strings".to_owned()),
+    };
+    let full = root.join(&rel);
+    let mut fields = read_doc(&root, &rel)?.fields;
+    markdown::set(&mut fields, key, values);
+    markdown::set(&mut fields, "updatedAt", vec![now_iso()]);
+    let doc = read_doc(&root, &rel)?;
+    let pages = page_title_stems(&root);
+    let text = rewrite_title_links(&markdown::render(&fields, &doc.body), &pages);
     fs::write(&full, text).map_err(|e| e.to_string())?;
     page_at(&root, &rel)
 }
@@ -895,6 +927,24 @@ mod tests {
         write_page_at(&root, "wiki/overview.md", "Overview", "# Overview\n\nSee [[Example Domain]].", "llm").unwrap();
         let text = fs::read_to_string(root.join("wiki/overview.md")).unwrap();
         assert!(text.contains("[[example-domain|Example Domain]]"), "got: {text}");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn sets_frontmatter_fields() {
+        let root = temp_root("fields");
+        init_at(&root).unwrap();
+        write_page_at(&root, "wiki/a.md", "Alpha", "# Alpha\n\nBody.", "llm").unwrap();
+        let page = set_field_at(&root, "wiki/a.md", "sources", "[\"abc123\"]", "llm").unwrap();
+        assert_eq!(page.sources, vec!["abc123".to_owned()]);
+        assert!(page.body.contains("Body."));
+        let page = set_field_at(&root, "wiki/a.md", "status", "\"stale\"", "llm").unwrap();
+        assert_eq!(page.status, "stale");
+        let page = set_field_at(&root, "wiki/a.md", "status", "\"current\"", "llm").unwrap();
+        assert_eq!(page.status, "current");
+        assert!(set_field_at(&root, "wiki/a.md", "status", "\"x\"", "llm").is_ok());
+        assert!(set_field_at(&root, "raw/x.md", "status", "\"x\"", "llm").is_err());
+        assert!(set_field_at(&root, "wiki/a.md", "evil", "\"x\"", "llm").is_err());
         let _ = fs::remove_dir_all(&root);
     }
 
