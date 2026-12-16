@@ -10,6 +10,9 @@ import { focusOmnibox } from "./src/browser/Omnibox";
 import { Workspace } from "./src/splits/Workspace";
 import { tokens } from "./src/ui/tokens";
 import { hydrate, hydrateTheme, loaded, pane, sidebarVisible } from "./src/app/store";
+import { hydrateLlmSettings } from "./src/llm/settings";
+import { openVault } from "./src/wiki/vaultStore";
+import { SettingsDialog, settingsOpen } from "./src/app/SettingsDialog";
 
 function activePaneId(): string {
   return pane().id;
@@ -23,6 +26,8 @@ function App() {
     shortcutsReady.set(true);
     hydrate();
     hydrateTheme();
+    hydrateLlmSettings();
+    openVault();
     keymap.bind("mod+k", () => paletteOpen.update((v) => !v));
     keymap.bind("mod+t", () => import("./src/app/store").then((m) => m.addTab()));
     keymap.bind("mod+l", () => focusOmnibox());
@@ -30,6 +35,8 @@ function App() {
     keymap.bind("mod+shift+s", () => import("./src/app/store").then((m) => m.addPane()));
     keymap.bind("mod+w", () => import("./src/app/store").then((m) => m.closeActiveTab()));
     keymap.bind("mod+[", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goBack()));
+    keymap.bind("mod+shift+a", () => import("./src/wiki/vaultStore").then((m) => m.captureToVault()));
+    keymap.bind("mod+,", () => settingsOpen.set(true));
     keymap.bind("mod+]", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goForward()));
     for (let i = 1; i <= 9; i++) {
       keymap.bind(`mod+${i}`, () => import("./src/app/store").then((m) => m.switchSpaceByIndex(i - 1)));
@@ -49,6 +56,7 @@ function App() {
         </View>
       </View>
       <CommandPalette />
+      <SettingsDialog />
     </View>
   );
 }

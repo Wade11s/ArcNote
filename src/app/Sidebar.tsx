@@ -34,7 +34,10 @@ import { capturePage } from "../browser/capture";
 import { paletteOpen } from "./CommandPalette";
 import { SidebarLabel, SidebarRow } from "../ui/primitives";
 import { sidebarFill, tokens } from "../ui/tokens";
-import { Check, ChevronDown, Download, FileText, Globe, History, Pencil, Plus, Search, Settings, SquareSplitHorizontal, Trash2 } from "../ui/icons";
+import { BookOpen, Check, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2 } from "../ui/icons";
+import { addKindPane, openChatThread, startNewChat, setSplitTheme, renameSplit } from "./store";
+import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources } from "../wiki/vaultStore";
+import { openSettings } from "./SettingsDialog";
 
 const spaceMenu = signal(false);
 const renameOpen = signal(false);
@@ -220,6 +223,52 @@ export function Sidebar() {
                 selected
                 onPress={() => {}}
               />
+              <View class="flex-row gap-1 px-2 pb-1">
+                <Pressable accessibilityLabel="Rename Split" onPress={() => { const next = sp().split.name === "Split 1" ? "Research Split" : "Split 1"; renameSplit(next); }} class="px-2" style={{ height: 22, borderRadius: 6, backgroundColor: tokens()["browser-sidebar-selected"], justifyContent: "center" }}>
+                  <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 10 }}>Rename Split</Text>
+                </Pressable>
+                <Each of={["browser-add", "primary", "info", "success"]}>
+                  {(theme) => (
+                    <Pressable
+                      accessibilityLabel={`Split theme ${theme()}`}
+                      accessibilityState={{ selected: sp().split.theme === theme() }}
+                      onPress={() => setSplitTheme(sp().split.theme === theme() ? null : theme())}
+                      class="items-center justify-center"
+                      style={{ width: 18, height: 18, borderRadius: 999, backgroundColor: (tokens() as Record<string, string>)[theme()] ?? tokens()["browser-add"], borderWidth: sp().split.theme === theme() ? 2 : 0, borderColor: tokens()["browser-sidebar-selected-foreground"] }}
+                    />
+                  )}
+                </Each>
+              </View>
+
+              <SidebarLabel label="Wiki" />
+              <SidebarRow label="Index" icon={BookOpen} onPress={() => addKindPane("wiki")} />
+              <SidebarRow label="Sources" icon={FileText} detail={String(sources().length)} onPress={() => addKindPane("sources")} />
+              <SidebarRow label="Lint" icon={ListChecks} detail={String(lintItems().length)} onPress={() => { runLint(); addKindPane("lint"); }} />
+              <SidebarRow label="Graph" icon={Share2} onPress={() => addKindPane("graph")} />
+              <Each of={wikiPages().slice(0, 6)}>
+                {(p) => (
+                  <SidebarRow
+                    label={p().title}
+                    onPress={() => { loadWikiPage(p().path); addKindPane("wiki"); }}
+                  />
+                )}
+              </Each>
+
+              <SidebarLabel label="Notes" />
+              <SidebarRow label="New note" icon={Plus} onPress={() => { const path = createPage("note", "New note", "# New note"); if (path) addKindPane("note", path); }} />
+              <Each of={notes()}>
+                {(n) => (
+                  <SidebarRow label={n().title} onPress={() => { loadNote(n().path); addKindPane("note", n().path); }} />
+                )}
+              </Each>
+
+              <SidebarLabel label="Chat history" />
+              <SidebarRow label="New chat" icon={MessageSquare} onPress={() => { startNewChat("New chat"); addKindPane("chat"); }} />
+              <Each of={sp().chatThreads.slice(-5).reverse()}>
+                {(t) => (
+                  <SidebarRow label={t().title} detail={String(t().messages.length)} onPress={() => { openChatThread(t().id); addKindPane("chat"); }} />
+                )}
+              </Each>
 
               <If when={captureError() !== ""}>
                 <Text class="px-2 py-1" style={{ color: tokens().destructive, fontSize: 11 }}>
@@ -285,7 +334,7 @@ export function Sidebar() {
           class="flex-row items-center gap-2 px-3"
           style={{ height: 44, borderTopWidth: 1, borderTopColor: tokens()["browser-sidebar-muted"] }}
         >
-          <SidebarRow label="Settings" icon={Settings} onPress={() => paletteOpen.set(true)} />
+          <SidebarRow label="Settings" icon={Settings} onPress={() => openSettings()} />
         </View>
       </View>
 

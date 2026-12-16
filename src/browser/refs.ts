@@ -4,7 +4,7 @@ import type { WebViewRef } from "nsh";
 export const webRefs = new Map<string, WebViewRef>();
 
 interface PendingCapture {
-  resolve: (value: { title: string; url: string; text: string }) => void;
+  resolve: (value: { title: string; url: string; text: string; selection: string }) => void;
   reject: (reason: Error) => void;
   timer: number;
 }
