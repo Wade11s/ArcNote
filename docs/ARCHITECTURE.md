@@ -4,7 +4,7 @@ Chinese version: [ARCHITECTURE_zh.md](ARCHITECTURE_zh.md)
 
 ## Technology stack confirmation
 
-Local environment: `nsh 0.9.0`, `cargo 1.102.0` from the huacnlee/cargo 0.103.0-3 fork, `rustc 1.99.1` from rustup stable, `uv 0.13.15`, `bun 1.4.5`, macOS with Dia.app and Obsidian.app installed. nsh-longbridge requires NSH 0.9, so the versions match.
+Local environment: `nsh 0.9.0`, `cargo 1.102.0` from the huacnlee/cargo 0.103.0-3 fork, `rustc 1.99.1` from rustup stable, `uv 0.13.15`, `bun 1.4.5`, macOS with Dia.app and Obsidian.app installed. nsh-longbridge requires NSH 0.9, so the versions match. On 2026-12-16 a minimal `nsh init --template mixed` app passed `nsh check` and `nsh test` with the cargo fork and rustc 1.99.1. The first cold build takes about 5 minutes.
 
 | Layer | Choice | Evidence and constraints |
 |---|---|---|

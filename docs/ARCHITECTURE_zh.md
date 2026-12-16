@@ -4,7 +4,7 @@
 
 ## 技术栈确认
 
-本机环境：`nsh 0.9.0`，`cargo 1.102.0`（huacnlee/cargo 0.103.0-3 分支），`rustc 1.99.1`（rustup stable），`uv 0.13.15`，`bun 1.4.5`，macOS 已安装 Dia.app 与 Obsidian.app。nsh-longbridge 要求 NSH 0.9，版本匹配。
+本机环境：`nsh 0.9.0`，`cargo 1.102.0`（huacnlee/cargo 0.103.0-3 分支），`rustc 1.99.1`（rustup stable），`uv 0.13.15`，`bun 1.4.5`，macOS 已安装 Dia.app 与 Obsidian.app。nsh-longbridge 要求 NSH 0.9，版本匹配。 2026-12-16 用 `nsh init --template mixed` 生成的最小应用在 cargo 分支与 rustc 1.99.1 下通过了 `nsh check` 与 `nsh test`。首次冷编译约 5 分钟。
 
 | 层 | 选择 | 依据与约束 |
 |---|---|---|
