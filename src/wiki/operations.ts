@@ -147,7 +147,7 @@ export function confirmIngest(): boolean {
     operationError.set("The plan has no writes");
     return false;
   }
-  const result = applyWrites(writes, `ingest: ${plan.source.title}`, logLine);
+  const result = applyWrites(writes, `ingest: ${plan.source.title}`, logLine, "other");
   if (!result) return false;
   pendingIngest.set(null);
   operationError.set("");
@@ -288,7 +288,7 @@ export async function fileAnswer(question: string, answer: string): Promise<stri
       writes.push({ path: "index.md", kind: "write", content: raw.index, patch: "" });
     }
     const logLine = `## [${new Date().toISOString().slice(0, 10)}] ${raw.log?.trim() || `query | ${raw.title ?? raw.path}`}`;
-    const result = applyWrites(writes, `file answer: ${raw.title ?? raw.path}`, logLine);
+    const result = applyWrites(writes, `file answer: ${raw.title ?? raw.path}`, logLine, "other");
     if (!result) return null;
     operationError.set("");
     filedAnswer.set(raw.path);
@@ -358,7 +358,7 @@ export async function runLlmLint(): Promise<number> {
 /** Applies one Lint fix (LLM write or a deterministic repair). */
 export function applyLintFix(fix: LlmLintFix): boolean {
   if (fix.write) {
-    const result = applyWrites([fix.write], `lint fix: ${fix.item.kind}`, `## [${new Date().toISOString().slice(0, 10)}] lint | ${fix.item.kind}: ${fix.item.suggestedFix}`);
+    const result = applyWrites([fix.write], `lint fix: ${fix.item.kind}`, `## [${new Date().toISOString().slice(0, 10)}] lint | ${fix.item.kind}: ${fix.item.suggestedFix}`, "wiki");
     if (!result) return false;
     llmLintFixes.update((list) => list.filter((f) => f.item.id !== fix.item.id));
     return true;
@@ -515,7 +515,7 @@ export function applyNoteEdit(): boolean {
   try {
     Vault.writePage(root, proposal.path, "", proposal.after.replace(/^---[\s\S]*?---\n\n?/, ""), "user");
     const sha = Vault.commit(root, `note edit: ${proposal.summary}`);
-    lastOperation.set({ message: `note edit: ${proposal.summary}`, commit: sha });
+    lastOperation.set({ message: `note edit: ${proposal.summary}`, commit: sha, kind: "note" });
     pendingNoteEdit.set(null);
     loadNote(proposal.path);
     refreshVault();

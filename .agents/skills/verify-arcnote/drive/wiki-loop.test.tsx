@@ -54,21 +54,43 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   await app.wait(500);
   await app.press("label:Add current Wiki page to context");
   await app.wait(200);
-  await app.type("label:Chat message", "What does this page say?");
+  await app.type("label:Chat message", "What does this page say? Include this exact sentence verbatim: Call init() before reading.");
   await app.press("label:Send chat message");
   await app.waitFor("text:File to Wiki", { timeout: 180000 });
   const chatText = app.texts().join(" | ");
   console.log("CHAT:", chatText);
   expect(chatText).toContain("File to Wiki");
+  expect(chatText).toContain("Call init() before reading.");
+  expect(chatText).not.toContain("Call init before reading.");
+  expect(chatText).not.toContain("**** remains");
+  expect(chatText).not.toContain("`` citations");
   await app.screenshot(`${EVIDENCE}/p1-06-chat.png`);
 
-  // File the answer to the Wiki and wait for the new page in the sidebar
+  // File the answer and prove both the visible result and the new Vault page.
+  const beforeFiling = app.texts().filter((line) => line.startsWith("Wiki page "));
   await app.press("label:File answer to Wiki");
-  await app.waitUntil(() => app.texts().join(" ").includes("Filed wiki/"), { timeout: 180000 });
+  await app.waitUntil(() => app.texts().join(" ").includes("Filed ") && app.texts().join(" ").includes("Open page"), { timeout: 180000 });
   const afterFile = app.texts().join(" | ");
   console.log("AFTER FILE:", afterFile);
-  expect(afterFile).toContain("Filed wiki/");
+  expect(afterFile).toMatch(/Filed [^|]+/);
+  expect(afterFile).not.toContain("Filed wiki/");
+  const filedRows = app.texts().filter((line) => line.startsWith("Wiki page ") && !beforeFiling.includes(line));
+  expect(filedRows.length).toBe(1);
+  const filedTitle = filedRows[0].slice("Wiki page ".length);
+  expect(filedTitle.length).toBeGreaterThan(0);
   await app.screenshot(`${EVIDENCE}/p1-06b-filed.png`);
+
+  await app.press("label:Open filed page");
+  await app.waitFor(`text:Wiki · ${filedTitle}`, { timeout: 10000 });
+
+  const cleanedWiki = app.texts().join(" | ");
+  console.log("CLEANED WIKI:", cleanedWiki);
+  expect(cleanedWiki).toContain("Call init() before reading.");
+  expect(cleanedWiki).not.toContain("[src:");
+  expect(cleanedWiki).not.toContain("[wiki:");
+  expect(cleanedWiki).not.toContain("**** remains");
+  expect(cleanedWiki).not.toContain("`` citations");
+  expect(cleanedWiki).not.toContain("Call init before reading.");
 
   // Lint pane: replace the Sources pane by closing it first
   const closes = await app.shows("label:Close pane");
@@ -114,6 +136,7 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   const noteText = app.texts().join(" | ");
   console.log("NOTE:", noteText);
   expect(noteText).toContain("Note · New note");
+  expect(noteText).not.toContain("Last Note change:");
   await app.screenshot(`${EVIDENCE}/p1-09-note.png`);
   await app.clear("label:Note body");
   await app.type("label:Note body", "# New note, edited in the drive.");
@@ -125,6 +148,8 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   const noteAfter = app.texts().join(" | ");
   console.log("NOTE AFTER:", noteAfter);
   expect(noteAfter).toContain("Note · New note");
+  expect(noteAfter).toContain("Last Note change: edit: New note");
+  expect(noteAfter).toContain("Undo");
   await app.screenshot(`${EVIDENCE}/p1-09b-note-read.png`);
   await app.wait(1500);
 }, 240000);

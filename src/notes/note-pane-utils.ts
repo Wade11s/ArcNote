@@ -1,3 +1,5 @@
+import type { LastOperation } from "../wiki/vaultStore";
+
 export interface NoteDraft {
   title: string;
   body: string;
@@ -14,6 +16,6 @@ export function noteChanged(page: { title: string; body: string; tags: string[] 
 }
 
 /** Undo belongs to Note edits, not unrelated Vault operations such as filing an answer. */
-export function isNoteChange(message: string): boolean {
-  return message.startsWith("edit:") || message.startsWith("note:") || message.startsWith("note edit:") || message.startsWith("Insert chat");
+export function isNoteChange(operation: LastOperation | null): boolean {
+  return operation?.kind === "note";
 }

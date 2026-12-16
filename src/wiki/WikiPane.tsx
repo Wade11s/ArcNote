@@ -104,7 +104,7 @@ function PageView(props: { paneId: string }) {
               const p = page();
               if (!p) return;
               if (wikiEditing()) {
-                const ok = savePage(p.path, wikiDraftTitle(), wikiDraftBody(), "user");
+                const ok = savePage(p.path, wikiDraftTitle(), wikiDraftBody(), "wiki", "user");
                 if (ok) wikiEditing.set(false);
               } else {
                 wikiDraftTitle.set(p.title);

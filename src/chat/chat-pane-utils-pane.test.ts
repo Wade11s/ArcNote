@@ -10,9 +10,13 @@ const messages: ChatMessage[] = [
   { id: "a2", role: "assistant", content: "Latest answer", citations: [], contextChips: [], createdAt: "" },
 ];
 
-test("answer Markdown does not expose serialized citations", () => {
-  expect(withoutCitationMarkers("A claim [wiki:wiki/example-domain.md] with a source [src:88f5abc].")).toBe("A claim with a source.");
+test("answer Markdown removes citations without mangling readable prose", () => {
+  expect(withoutCitationMarkers("A claim [wiki:wiki/example-domain.md] with a source [src:88f5abc].")).toBe("A claim  with a source .");
   expect(withoutCitationMarkers("Keep [[ordinary wikilinks]] intact.")).toBe("Keep [[ordinary wikilinks]] intact.");
+  expect(withoutCitationMarkers("Source page for [src:id] (https://example.com/).")).toBe("Source page for  (https://example.com/).");
+  expect(withoutCitationMarkers("Call init() before reading.")).toBe("Call init() before reading.");
+  expect(withoutCitationMarkers("**[wiki:wiki/a.md]** remains")).toBe(" remains");
+  expect(withoutCitationMarkers("`[src:<id>]` citations")).toBe(" citations");
 });
 
 test("citation labels use page and source names", () => {

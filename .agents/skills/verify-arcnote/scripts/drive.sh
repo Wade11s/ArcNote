@@ -65,6 +65,11 @@ rm -f "$scratch/watching"
 kill "$watcher" 2>/dev/null || true
 wait "$watcher" 2>/dev/null || true
 
+assertion="${testfile%.test.tsx}.assert.ts"
+if [ "$status" -eq 0 ] && [ -f "$assertion" ]; then
+  bun run "$assertion" "$evidence" || status=$?
+fi
+
 echo "evidence: $evidence"
 find "$evidence" -type f | sort
 exit "$status"

@@ -50,7 +50,7 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
             disabled={!path() || !dirty()}
             onPress={() => {
               if (!path() || !dirty()) return;
-              savePage(path(), noteDraftTitle(), noteDraftBody(), "user", parseNoteTags(noteDraftTags()));
+              savePage(path(), noteDraftTitle(), noteDraftBody(), "note", "user", parseNoteTags(noteDraftTags()));
             }}
           />
         </>
@@ -138,7 +138,7 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
                 </Scroll>
               </If>
             </View>
-            <If when={last() != null && last()?.commit != null && isNoteChange(last()?.message ?? "")}>
+            <If when={last() != null && last()?.commit != null && isNoteChange(last())}>
               <View class="flex-col gap-1 px-4 pb-2" style={{ flexShrink: 0 }}>
                 <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 2 }}>Last Note change: {last()?.message ?? ""}</Text>
                 <TextButton label="Undo last note change" text="Undo" onPress={() => undoLastOperation(last()?.commit ?? null)} />

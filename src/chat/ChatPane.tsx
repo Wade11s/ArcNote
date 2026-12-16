@@ -142,7 +142,7 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
             </View>
           </If>
           <Each of={messages()}>
-            {(message) => <MessageBubble message={message()} />}
+            {(message) => <MessageBubble message={message()} latest={message().id === latestAnswer()?.id} />}
           </Each>
           <If when={waiting()}>
             <View accessibilityLabel="Waiting for answer" class="rounded-lg border border-border bg-card p-3">
@@ -222,15 +222,20 @@ function ChatInput() {
   );
 }
 
-function MessageBubble(props: { message: ChatMessage }) {
+function MessageBubble(props: { message: ChatMessage; latest: boolean }) {
   const message = props.message;
   const isUser = message.role === "user";
   const motion = createMotion({ enter: "fadeInUp", duration: 160 });
   return (
     <View class="flex-col gap-1" style={[{ alignItems: isUser ? "flex-end" : "flex-start" }, reduceMotion() ? null : motion.style]}>
       <View
+        testID={!isUser && props.latest ? "chat-assistant-answer" : `chat-${message.role}-${message.id}`}
         class="rounded-xl border border-border p-3"
-        style={{ maxWidth: "100%", backgroundColor: isUser ? tokens()["chat-user"] : tokens().card }}
+        style={{
+          maxWidth: "100%",
+          backgroundColor: isUser ? tokens()["chat-user"] : tokens()["chat-assistant"],
+          borderColor: isUser ? tokens().border : tokens()["chat-assistant-border"],
+        }}
       >
         <If when={isUser} else={<TextView markdown={withoutCitationMarkers(message.content)} selectable links="report" />}>
           <Text style={{ color: tokens().foreground, fontSize: 13 }}>{message.content}</Text>

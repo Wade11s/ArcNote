@@ -8,11 +8,20 @@ test("source metadata hides directories and keeps a useful file label", () => {
   expect(pageLabel("wiki/example-domain.md")).toBe("example domain");
 });
 
-test("Wiki and Chat Markdown hide serialized source ids", () => {
-  expect(markdownWithoutCitations("Summary of [src:88f5abc] — https://example.com/.")).toBe("Summary of — https://example.com/.");
-  expect(markdownWithoutCitations("A claim [wiki:wiki/example.md].")).toBe("A claim.");
-  expect(markdownWithoutCitations("A web claim [web:https://example.com/].")).toBe("A web claim.");
-  expect(markdownWithoutCitations("The page [[Example Domain]] ([wiki:wiki/example.md])")).toBe("The page [[Example Domain]]");
+test("Wiki and Chat Markdown remove only serialized citation constructs", () => {
+  expect(markdownWithoutCitations("Summary of [src:88f5abc] — https://example.com/.")).toBe("Summary of  — https://example.com/.");
+  expect(markdownWithoutCitations("A claim [wiki:wiki/example.md].")).toBe("A claim .");
+  expect(markdownWithoutCitations("A web claim [web:https://example.com/].")).toBe("A web claim .");
+  expect(markdownWithoutCitations("The page [[Example Domain]] ([wiki:wiki/example.md])")).toBe("The page [[Example Domain]] ");
+  expect(markdownWithoutCitations("Read [src:88f5abc](https://example.com/) next.")).toBe("Read  next.");
+});
+
+test("citation cleanup preserves prose and removes empty citation wrappers", () => {
+  expect(markdownWithoutCitations("Source page for [src:id] (https://example.com/).")).toBe("Source page for  (https://example.com/).");
+  expect(markdownWithoutCitations("Call init() before reading.")).toBe("Call init() before reading.");
+  expect(markdownWithoutCitations("**[wiki:wiki/a.md]** remains")).toBe(" remains");
+  expect(markdownWithoutCitations("`[src:<id>]` citations")).toBe(" citations");
+  expect(markdownWithoutCitations("Use `Call [src:id] init()` unchanged.")).toBe("Use `Call [src:id] init()` unchanged.");
 });
 
 test("capture timestamps use human local time", () => {

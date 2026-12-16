@@ -20,9 +20,15 @@ export const wikiBacklinks = signal<PageRef[]>([]);
 export const wikiGraph = signal<Graph>({ nodes: [], edges: [] });
 export const lintItems = signal<LintItem[]>([]);
 export const vaultHistory = signal<GitCommit[]>([]);
+export type VaultOperationKind = "note" | "wiki" | "other";
+export interface LastOperation {
+  message: string;
+  commit: string | null;
+  kind: VaultOperationKind;
+}
 export const searchQuery = signal("");
 export const searchHits = signal<Array<{ path: string; title: string; snippet: string; score: number }>>([]);
-export const lastOperation = signal<{ message: string; commit: string | null } | null>(null);
+export const lastOperation = signal<LastOperation | null>(null);
 export const ingestBusy = signal(false);
 
 export function vaultRootFor(spaceId: string, vaultPath: string | undefined): string {
@@ -110,14 +116,14 @@ export function createPage(kind: "wiki" | "note", title: string, body: string): 
   }
 }
 
-export function savePage(path: string, title: string, body: string, actor: "user" | "llm" = "user", tags?: string[]): boolean {
+export function savePage(path: string, title: string, body: string, kind: VaultOperationKind, actor: "user" | "llm" = "user", tags?: string[]): boolean {
   const root = vaultRoot();
   if (!root) return false;
   try {
     Vault.writePage(root, path, title, body, actor);
     if (tags) Vault.setField(root, path, "tags", JSON.stringify(tags), actor);
     const commit = Vault.commit(root, `edit: ${title || path}`);
-    lastOperation.set({ message: `edit: ${title || path}`, commit });
+    lastOperation.set({ message: `edit: ${title || path}`, commit, kind });
     refreshVault();
     return true;
   } catch (e) {
@@ -176,7 +182,7 @@ export function rollbackCommit(sha: string) {
   try {
     Vault.rollback(root, sha);
     refreshVault();
-    lastOperation.set({ message: "Rolled back a commit", commit: sha });
+    lastOperation.set({ message: "Rolled back a commit", commit: sha, kind: "other" });
   } catch (e) {
     vaultError.set(String(e).replace(/^Error:\s*/, ""));
   }
@@ -227,13 +233,13 @@ export function runLint() {
   }
 }
 
-export function applyWrites(writes: FileWrite[], message: string, logLine: string) {
+export function applyWrites(writes: FileWrite[], message: string, logLine: string, kind: VaultOperationKind) {
   const root = vaultRoot();
   if (!root) return null;
   try {
     const result = Vault.applyWrites(root, writes, message, logLine);
     refreshVault();
-    lastOperation.set({ message, commit: result.commit ?? null });
+    lastOperation.set({ message, commit: result.commit ?? null, kind });
     return result;
   } catch (e) {
     vaultError.set(String(e).replace(/^Error:\s*/, ""));

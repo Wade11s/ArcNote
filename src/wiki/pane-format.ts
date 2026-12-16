@@ -1,14 +1,20 @@
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** Removes serialized citations from Markdown. Readable chips name the same sources elsewhere. */
+/** Removes citation constructs without changing the surrounding Markdown. */
 export function markdownWithoutCitations(content: string): string {
-  return content
-    .replace(/\[(?:wiki|src|source|web):[^\]\r\n]+\]/gi, "")
-    .replace(/\s*\(\s*\)/g, "")
-    .replace(/[ \t]{2,}/g, " ")
-    .replace(/[ \t]+\n/g, "\n")
-    .replace(/\s+([.,;:!?])/g, "$1")
-    .trim();
+  const citation = String.raw`\[(?:wiki|src|source|web):[^\]\r\n]+\]`;
+  const citationOnly = new RegExp(`^${citation}$`, "i");
+  const construct = new RegExp(
+    "(`+)([\\s\\S]*?)\\1" +
+      `|\\(\\s*${citation}\\s*\\)` +
+      `|(\\*\\*|__)${citation}\\3` +
+      `|${citation}(?:\\([^)\\r\\n]*\\))?`,
+    "gi",
+  );
+  return content.replace(construct, (match: string, ticks: string | undefined, code: string | undefined) => {
+    if (!ticks) return "";
+    return citationOnly.test(code?.trim() ?? "") ? "" : match;
+  });
 }
 
 /** A readable file label without a Vault directory or Markdown extension. */

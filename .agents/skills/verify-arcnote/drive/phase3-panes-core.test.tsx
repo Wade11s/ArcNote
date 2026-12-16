@@ -26,6 +26,19 @@ function namedNode(app: App, label: string): any {
   return walk(app.accessibility());
 }
 
+function nodeWithLabelPrefix(app: App, prefix: string): any {
+  const walk = (node: any): any => {
+    if (!node) return null;
+    if (typeof node.label === "string" && node.label.startsWith(prefix)) return node;
+    for (const child of node.children ?? []) {
+      const hit = walk(child);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  return walk(app.accessibility());
+}
+
 async function openAddMenu(app: App) {
   for (let attempt = 0; attempt < 4; attempt++) {
     await app.press("label:Add");
@@ -119,6 +132,11 @@ async function drive(scheme: Scheme) {
   expect(text(app)).not.toContain("[src:");
   expect(text(app)).toContain("Insert into Note");
   expect(text(app)).toContain("Copy");
+  const assistantStyle = app.viewStyle("id:chat-assistant-answer");
+  expect(assistantStyle).toBeDefined();
+  const workspaceStyle = app.viewStyle("id:workspace");
+  expect(workspaceStyle?.backgroundColor).toBeDefined();
+  console.log(`${scheme.toUpperCase()} ASSISTANT STYLE: ${JSON.stringify(assistantStyle)}; workspace: ${JSON.stringify(workspaceStyle)}`);
   dump(app, scheme, "CHAT ANSWER");
   await shot("08-chat-answer");
 
@@ -156,6 +174,24 @@ async function drive(scheme: Scheme) {
     expect(namedNode(app, label)?.role).toBe("textbox");
   }
   expect(namedNode(app, "Note body")?.label).toBe("Note body");
+  expect(text(app)).not.toContain("Last Note change:");
+
+  await app.press("label:Edit page");
+  await app.waitFor("label:Page body", { timeout: 5000 });
+  await app.clear("label:Page body");
+  await app.type("label:Page body", "Wiki edit must not offer Note undo.");
+  await app.press("label:Save page");
+  await app.wait(500);
+  expect(text(app)).not.toContain("Last Note change:");
+  await app.press("label:History tab");
+  const rollback = nodeWithLabelPrefix(app, "Rollback ");
+  expect(rollback).not.toBeNull();
+  await app.press(`label:${rollback.label}`);
+  await app.wait(500);
+  await app.press("label:Wiki page tab");
+  expect(text(app)).not.toContain("Wiki edit must not offer Note undo.");
+  expect(text(app)).not.toContain("Last Note change:");
+
   console.log(`${scheme.toUpperCase()} DEFERRED Note body role: nsh/base Editor keyboard sink does not expose its host role`);
   dump(app, scheme, "FOUR MIXED PANES");
   await shot("11-four-mixed-panes");
@@ -166,6 +202,8 @@ async function drive(scheme: Scheme) {
   await app.press("label:Save note");
   await app.wait(1000);
   expect(namedNode(app, "Save note")?.disabled).toBe(true);
+  expect(text(app)).toContain("Last Note change: edit: New note");
+  expect(namedNode(app, "Undo last note change")).not.toBeNull();
   await app.press("label:Read mode");
   await app.wait(300);
   expect(namedNode(app, "Read mode")?.selected).toBe(true);

@@ -154,6 +154,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | `wiki-tag` | `#E6F7FE` | `#242728` | 标签与属性胶囊 |
 | `chat-user` | `#E0F4FD` | `#242728` | 用户消息气泡 |
 | `chat-assistant` | `#FFFFFF` | `#181A1B` | 助手回答表面 |
+| `chat-assistant-border` | `#CDE6F7` | `#646A6D` | 助手回答边界 |
 | `graph-node` | `#0977C0` | `#7FA9FF` | 图谱节点 |
 | `graph-edge` | `#A9CCE6` | `#3A4A55` | 图谱连线 |
 

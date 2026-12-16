@@ -211,7 +211,8 @@ async function audit(scheme: Scheme) {
     await step(app, scheme, "13-filed", async () => {
       await app.press("label:File answer to Wiki");
       await app.wait(400);
-      await app.waitUntil(() => app.texts().join(" ").includes("Filed wiki/"), { timeout: 180000 });
+      await app.waitUntil(() => app.texts().join(" ").includes("Filed ") && app.texts().join(" ").includes("Open page"), { timeout: 180000 });
+      expect(app.texts().join(" | ")).not.toContain("Filed wiki/");
       await app.wait(400);
       dump(app, scheme, "FILED");
       await shot("13-filed");
