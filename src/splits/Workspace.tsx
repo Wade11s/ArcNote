@@ -104,13 +104,14 @@ function PaneHost(props: { pane: Pane; canClose: boolean; first: boolean }) {
     const match = space().tabs.find((tab) => tab.paneId === props.pane.id && tab.content.kind === "web" && tab.content.url === props.pane.target);
     return match ? tabTitle(match) : "";
   });
+  const pageTitle = computed(() => navTitle() || paneTabTitle());
   const kind = () => props.pane.kind;
   if (kind() === "web") {
     return (
       <WebPane
         pane={props.pane}
         chrome={{
-          label: props.first ? currentTabTitle() || domainOf(props.pane.target) : navTitle() || paneTabTitle() || domainOf(props.pane.target),
+          label: props.first ? currentTabTitle() || domainOf(props.pane.target) : `${domainOf(props.pane.target)}${pageTitle() ? ` · ${pageTitle()}` : ""}`,
           canClose: props.canClose,
         }}
       />

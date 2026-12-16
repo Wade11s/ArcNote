@@ -78,7 +78,7 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
       canClose={props.canClose}
       actions={() => (
         <>
-          <TextButton label="New chat" text="New chat" onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
+          <TextButton label="Start new chat" text="New chat" onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
           <AlertDialog onAction={({ action }) => { if (action === "clear") clearChat(); }}>
             <AlertDialogTrigger variant="destructive" accessibilityLabel="Clear chat" disabled={messages().length === 0 || busy()}>
               Clear

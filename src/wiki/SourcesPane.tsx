@@ -49,7 +49,7 @@ export function SourcesPane(props: { paneId: string; canClose: boolean }) {
           <TextButton label="All sources" text="All" selected={sourcesFilter() === "all"} onPress={() => sourcesFilter.set("all")} />
           <TextButton label="Inbox sources" text="Inbox" selected={sourcesFilter() === "inbox"} onPress={() => sourcesFilter.set("inbox")} />
           <TextButton label="Ingested sources" text="Ingested" selected={sourcesFilter() === "ingested"} onPress={() => sourcesFilter.set("ingested")} />
-          <TextButton label="Capture page" text={capturing() ? "Capturing…" : "Capture"} loading={capturing()} onPress={() => void capture()} />
+          <TextButton label="Capture page to raw" text={capturing() ? "Capturing…" : "Capture"} loading={capturing()} onPress={() => void capture()} />
         </>
       )}
     >
