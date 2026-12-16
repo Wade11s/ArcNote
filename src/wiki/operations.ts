@@ -8,6 +8,7 @@ import { Prompts, type ContextPageIn } from "arcnote-llm";
 import { addChatMessage, addContextChip, space, removeContextChip } from "../app/store";
 import { newId, type ChatCitation, type ChatMessage, type ContextChip } from "../app/model";
 import { completeJson, complete } from "../llm/settings";
+import { parseCitations as parseCitationList, resolveCitation } from "./citations";
 import {
   activeNotePath,
   applyWrites,
