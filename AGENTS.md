@@ -1,6 +1,6 @@
 # Agent rules for ArcNote
 
-ArcNote is in Phase 0. The repository holds the docs, the theme, and the Phase 0 browser shell (`App.tsx`, `src/`, `ext/arcnote-native/`).
+The current phase is the status table in section 1 of `docs/ROADMAP.md`. The repository holds the docs, the theme, the NSH app (`App.tsx`, `src/`), and the Rust crates in `ext/` (`arcnote-core`, `arcnote-llm`, `arcnote-native`).
 
 ## Where each fact lives
 
@@ -37,6 +37,8 @@ English is the source. Edit the English file first, then its `_zh.md` file. Both
 | TS and JS tooling | bun | Run standalone scripts with `bun run` and tools with `bunx`. Add packages with `bun add`. Do not use npm, npx, yarn, or pnpm |
 | Rust | cargo, huacnlee/cargo fork | `cargo -V` must show `huacnlee/cargo`. rustc comes from rustup stable |
 | Checks and hooks | bash | Keep them dependency-free |
+
+pstack reads its model roles from this repository's `.pi/pstack-models.json`. Do not use `~/.pi/agent/pstack-models.json` here. Change roles with `/skill:setup-pstack`.
 
 ## Style
 

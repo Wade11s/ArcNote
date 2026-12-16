@@ -156,7 +156,7 @@ Split
 
 Pane
   kind: web | chat | note | wiki | graph | sources | brief
-  target: url | note path | wiki path
+  target: url | note path | wiki path | conversation id
   state: scroll, selection, history
 
 Space
@@ -169,13 +169,30 @@ Space
 
 Tab
   id
-  url
-  title
-  favicon
+  content: WebTab | NoteTab | ChatTab
   groupId
   pinned
   splitId
+  paneId
+
+WebTab
+  kind: web
+  url
+  title
+  favicon
+
+NoteTab
+  kind: note
+  notePath
+  title
+
+ChatTab
+  kind: chat
+  conversationId
+  title
 ```
+
+Phase 3 使用这些 Tab 变体表示侧栏内容。Agent 对话使用 ChatTab 与现有 `chat` 面板。侧栏读取 `Tab.content`，确定图标、标题与目标。每个 Tab 指向一个 Pane。
 
 ## 边界规则
 
@@ -190,7 +207,7 @@ Tab
 
 ## 目录
 
-Phase 0 实现了 `src/app`、`src/browser`、`src/splits`、`src/ui` 与主题。Phase 1 增加了 `src/chat`、`src/wiki`、`src/notes`、`src/llm` 与 `ext/arcnote-core`。`src/brief` 放到 Phase 3。
+Phase 0 实现了 `src/app`、`src/browser`、`src/splits`、`src/ui` 与主题。Phase 1 增加了 `src/chat`、`src/wiki`、`src/notes`、`src/llm`、`ext/arcnote-core` 与 `ext/arcnote-llm`。`src/brief` 放到 Phase 4。
 
 ```text
 ArcNote/
@@ -203,6 +220,8 @@ ArcNote/
     chat/           Chat、上下文、引用
     wiki/           Wiki 页面、来源、Lint、Graph
     notes/          Markdown 编辑器
+    llm/            LLM provider 设置
+    theme/          Dia 主题色板
     brief/          Daily Brief
     ui/             应用组合组件
   ext/
