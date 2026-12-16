@@ -1,10 +1,10 @@
 // The Split workspace: the Space's Split laid out as panes with draggable dividers. Web panes
 // mount one WebView each; Chat, Note, Wiki, Sources, Lint and Graph panes render inside the same
 // Split. A Split mounts at most four panes (R1).
-import { computed, Text, View } from "nsh";
-import { Pressable, ResizablePanel, ResizablePanelGroup } from "shadcn-nsh";
+import { computed, createMotion, reduceMotion, Text, View, type JSX } from "nsh";
+import { Icon, Pressable, ResizablePanel, ResizablePanelGroup } from "shadcn-nsh";
 
-import { addKindPane, setLayout, space } from "../app/store";
+import { addKindPane, lastCapture, navByPane, setLayout, space } from "../app/store";
 import { activeTab } from "../app/store";
 import { WebPane } from "../browser/WebPane";
 import { ChatPane } from "../chat/ChatPane";
@@ -13,8 +13,10 @@ import { GraphPane } from "../wiki/GraphPane";
 import { LintPane } from "../wiki/LintPane";
 import { SourcesPane } from "../wiki/SourcesPane";
 import { WikiPane } from "../wiki/WikiPane";
+import { domainOf, tabTitle, type Pane } from "../app/model";
+import { PaneShell, TextButton } from "../ui/PaneShell";
 import { tokens } from "../ui/tokens";
-import { tabTitle, type Pane } from "../app/model";
+import { X } from "../ui/icons";
 
 export function Workspace() {
   const sp = computed(() => space());
@@ -29,27 +31,86 @@ export function Workspace() {
       >
         <Each of={sp().split.panes}>
           {(pane, index) => (
-            <ResizablePanel minSize={180}>
-              <View class="flex-1" style={{ paddingLeft: index() === 0 ? 0 : 1, paddingRight: index() === sp().split.panes.length - 1 ? 0 : 1 }}>
-                <PaneHost pane={pane()} canClose={sp().split.panes.length > 1} first={index() === 0} />
-              </View>
+            <ResizablePanel minSize={96}>
+              <PaneEntrance kind={pane().kind}>
+                <View class="flex-1" style={{ paddingLeft: index() === 0 ? 0 : 1, paddingRight: index() === sp().split.panes.length - 1 ? 0 : 1, minWidth: 0 }}>
+                  <PaneHost pane={pane()} canClose={sp().split.panes.length > 1} first={index() === 0} />
+                </View>
+              </PaneEntrance>
             </ResizablePanel>
           )}
         </Each>
       </ResizablePanelGroup>
+      <CaptureResult />
     </View>
+  );
+}
+
+function PaneEntrance(props: { kind: string; children: JSX.Element }) {
+  const motion = createMotion({ enter: "fadeInUp", duration: 180 });
+  return <View testID={`pane-entrance-${props.kind}`} class="flex-1" style={[{ minWidth: 0 }, reduceMotion() ? null : motion.style]}>{props.children}</View>;
+}
+
+export function captureFileName(path: string): string {
+  return path.split("/").pop() || path;
+}
+
+function CaptureResult() {
+  const capture = computed(() => lastCapture());
+  const motion = createMotion({ enter: "fadeInUp", duration: 160 });
+  return (
+    <If when={capture() != null}>
+      <View
+        accessibilityLabel="Capture result"
+        class="gap-2 rounded-xl border border-border bg-popover p-3 shadow-lg"
+        style={[
+          {
+            position: "absolute",
+            top: 40,
+            right: 12,
+            width: 280,
+            maxWidth: "80%",
+          },
+          reduceMotion() ? null : motion.style,
+        ]}
+      >
+        <View class="flex-row items-start gap-2">
+          <View class="flex-1 gap-1" style={{ minWidth: 0 }}>
+            <Text style={{ color: tokens().foreground, fontSize: 13, fontWeight: 600 }}>Captured {capture()?.title ?? "page"}</Text>
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 2 }}>{captureFileName(capture()?.path ?? "")}</Text>
+          </View>
+          <Pressable
+            accessibilityLabel="Dismiss capture result"
+            onPress={() => lastCapture.set(null)}
+            class="items-center justify-center"
+            style={{ width: 24, height: 24, borderRadius: 6, flexShrink: 0 }}
+            hoverStyle={{ backgroundColor: tokens().accent }}
+            activeStyle={{ backgroundColor: tokens().accent, opacity: 0.8 }}
+            focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 1 }}
+          >
+            <Icon icon={X} size={14} tint={tokens()["muted-foreground"]} />
+          </Pressable>
+        </View>
+        <TextButton label="Show captured Sources" text="Show Sources" onPress={() => addKindPane("sources", capture()?.path ?? "")} />
+      </View>
+    </If>
   );
 }
 
 function PaneHost(props: { pane: Pane; canClose: boolean; first: boolean }) {
   const currentTabTitle = computed(() => tabTitle(activeTab()));
+  const navTitle = computed(() => navByPane()[props.pane.id]?.title ?? "");
+  const paneTabTitle = computed(() => {
+    const match = space().tabs.find((tab) => tab.paneId === props.pane.id && tab.content.kind === "web" && tab.content.url === props.pane.target);
+    return match ? tabTitle(match) : "";
+  });
   const kind = () => props.pane.kind;
   if (kind() === "web") {
     return (
       <WebPane
         pane={props.pane}
         chrome={{
-          label: props.first ? currentTabTitle() || props.pane.target : props.pane.target,
+          label: props.first ? currentTabTitle() || domainOf(props.pane.target) : navTitle() || paneTabTitle() || domainOf(props.pane.target),
           canClose: props.canClose,
         }}
       />
@@ -67,15 +128,11 @@ function OtherPane(props: { pane: Pane; canClose: boolean }) {
   if (kind() === "lint") return <LintPane paneId={props.pane.id} canClose={props.canClose} />;
   if (kind() === "graph") return <GraphPane paneId={props.pane.id} canClose={props.canClose} />;
   return (
-    <View testID={`pane-${props.pane.id}`} class="flex-1 items-center justify-center p-8">
-      <View class="flex-row gap-2">
-        <Pressable accessibilityLabel="Open chat pane" onPress={() => addKindPane("chat")} class="px-3" style={{ height: 32, borderRadius: 8, backgroundColor: tokens().primary, justifyContent: "center" }}>
-          <Text style={{ color: tokens()["primary-foreground"], fontSize: 12 }}>Chat</Text>
-        </Pressable>
-        <Pressable accessibilityLabel="Open wiki pane" onPress={() => addKindPane("wiki")} class="px-3" style={{ height: 32, borderRadius: 8, backgroundColor: tokens().secondary, justifyContent: "center" }}>
-          <Text style={{ color: tokens()["secondary-foreground"], fontSize: 12 }}>Wiki</Text>
-        </Pressable>
+    <PaneShell paneId={props.pane.id} title="Add a pane" canClose={props.canClose}>
+      <View class="flex-1 items-center justify-center gap-2 p-4">
+        <TextButton label="Open chat pane" text="Chat" primary onPress={() => addKindPane("chat")} />
+        <TextButton label="Open wiki pane" text="Wiki" onPress={() => addKindPane("wiki")} />
       </View>
-    </View>
+    </PaneShell>
   );
 }
