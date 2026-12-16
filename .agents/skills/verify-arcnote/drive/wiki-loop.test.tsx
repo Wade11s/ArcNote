@@ -62,6 +62,13 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   expect(chatText).toContain("File to Wiki");
   await app.screenshot(`${EVIDENCE}/p1-06-chat.png`);
 
+  // File the answer to the Wiki and wait for the new page in the sidebar
+  await app.press("label:File answer to Wiki");
+  await app.waitFor("text:Filed", { timeout: 120000 }).catch(() => {});
+  await app.wait(12000);
+  console.log("AFTER FILE:", app.texts().join(" | "));
+  await app.screenshot(`${EVIDENCE}/p1-06b-filed.png`);
+
   // Lint pane: replace the Sources pane by closing it first
   const closes = await app.shows("label:Close pane");
   expect(closes).toBe(true);
@@ -75,6 +82,12 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   console.log("LINT:", lintText);
   expect(lintText).toContain("Lint ·");
   await app.screenshot(`${EVIDENCE}/p1-07-lint.png`);
+  if (app.texts().join(" | ").includes("One-click fix")) {
+    await app.press("label:Fix lint-1");
+    await app.wait(1500);
+    console.log("AFTER LINT FIX:", app.texts().join(" | "));
+    await app.screenshot(`${EVIDENCE}/p1-07b-lint-fixed.png`);
+  }
 
   // Graph pane: close the chat pane, then add Graph
   await app.press("label:Close pane >> nth=2");
@@ -97,5 +110,15 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   console.log("NOTE:", noteText);
   expect(noteText).toContain("Note · New note");
   await app.screenshot(`${EVIDENCE}/p1-09-note.png`);
+  await app.type("label:Note body", " Edited in the drive.");
+  await app.wait(400);
+  await app.press("label:Save note");
+  await app.wait(1000);
+  await app.press("label:Read mode");
+  await app.wait(600);
+  const noteAfter = app.texts().join(" | ");
+  console.log("NOTE AFTER:", noteAfter);
+  expect(noteAfter).toContain("Note · New note");
+  await app.screenshot(`${EVIDENCE}/p1-09b-note-read.png`);
   await app.wait(1500);
 }, 240000);
