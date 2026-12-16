@@ -9,7 +9,7 @@
 | 层 | 选择 | 依据与约束 |
 |---|---|---|
 | UI 框架 | NSH 0.9.0，mixed 模式 | UI 用 TSX，保留热更新；重计算放 Rust nshm crate。macOS 14 或更高版本。 |
-| 组件库 | nsh-longbridge | 官方社区组件库，作为 ArcNote 的 `ui` 层。已有 Button、ResizablePanelGroup、Tree、Tabs、Command、Dialog、Sheet、Toast、ScrollArea、DataTable 等组件。 |
+| 组件库 | shadcn-nsh | 由验证原型 R5 选定（D6），作为 ArcNote 的 `ui` 层。已有 TitleBar、DockArea、SplitView、Tabs、ResizablePanelGroup、Command、Dialog、Popover、Menu、Tree、DataTable、Editor、DiffView 与 Chat 组件族。它只有 TSX，Rust 核心不导出组件。 |
 | 图标 | nsh-icon 与 nsh-icon-lucide | 图标以矢量绘制，跟随文字颜色与尺寸，只把用到的图标打进包。需要时加 Phosphor 或 Tabler。 |
 | 桌面窗口 | nsh/desktop | 提供 Window、自定义标题栏、应用菜单、全局快捷键与窗口状态。 |
 | 网页内容 | NSH WebView | macOS 使用 WKWebView，Windows 使用 WebView2，Linux 使用 WebKitGTK。支持导航事件、前进后退、刷新、注入脚本、postMessage、下载事件和 incognito。 |
@@ -27,19 +27,72 @@
 
 模式选择：UI 与页面组合用 TSX，Vault 文件操作、Markdown 解析、链接图、搜索、Git 和 LLM 工具循环用 Rust。纯 TSX 会让文件与索引逻辑受 QuickJS 能力和性能限制。纯 Rust 会拖慢界面迭代，也失去 TSX 热更新和组件库的 TSX 体验。
 
-UI 库决策：当前基线是 nsh-longbridge。`docs/research/nsh-ecosystem-2026-12_zh.md` 的生态扫描建议在 Phase 0 脚手架前做一个短的 macOS 验证原型，对比 nsh-longbridge 与 shadcn-nsh。shadcn-nsh 拥有 nsh-longbridge 缺少的 TitleBar、DockArea、SplitView、Editor、Rich Editor、DiffView、Tree、DataTable 与 Chat 组件。不引入 nsh-shadcn。应用中只使用一套组件库。
+UI 库决策：验证原型 R5 用两套库实现同一个浏览器外壳切片，选定 shadcn-nsh（D6）。它提供 TitleBar、DockArea、SplitView、Command、Dialog 与 token 主题契约，nsh-longbridge 没有 TitleBar、DockArea、SplitView，主题是靠 Customize 页面生成的 JSON 文件。不引入 nsh-shadcn。应用中只使用一套组件库。它的组件只在样式和文本表达式里读主题值，不要提前存到 const：组件函数体只执行一次。
 
 安装方式在脚手架阶段执行：
 
 ```sh
-nsh add github:longbridge/nsh-longbridge
+nsh add github:aningdev/shadcn-nsh
 nsh add nsh-icon
 nsh add nsh-icon-lucide
+nsh add nsh-browsers
+nsh add github:AkaraChen/nsh-directories
 ```
 
 ## 数据形状
 
 先确定数据形状，再写逻辑。
+
+### Phase 0 浏览器状态
+
+Phase 0 保存一个 Space、它的标签、一个带网页面板的 Split，以及浏览历史。`Pane.kind` 在 Phase 0 只有 `web`，下表里的其他类型留给 Phase 1 及以后。一个 Split 最多挂载四个 WebView（R1）。隐藏的标签保留 URL、标题与前进后退状态，卸载它的 WebView。
+
+持久化文件是 `process.dataDir/browser-state.json`（通过 `capabilities.fs`）。应用在每次有意义的变更后防抖写入完整状态，启动时恢复。Phase 0 不读写 Vault。
+
+```text
+BrowserState
+  version: 1
+  activeSpaceId: Space.id
+  spaces: list of Space
+  history: list of HistoryEntry
+
+HistoryEntry
+  url
+  title
+  visitedAt
+
+Space
+  id
+  name
+  accent: token name, e.g. browser-add
+  intensity: 0..1
+  tabs: list of Tab
+  split: Split
+
+Tab
+  id
+  url
+  title
+  favicon
+  groupId: null in Phase 0
+  pinned: false in Phase 0
+  splitId: Split.id
+
+Split
+  id
+  name
+  theme: token name or null
+  layout: sizes as a list of fractions, one per pane
+  panes: list of Pane
+
+Pane
+  id
+  kind: web
+  target: url
+  state: scroll offset, canGoBack, canGoForward
+```
+
+读取 `browser-state.json` 时把它当外部输入：在边界解析，丢弃未知字段，文件缺失或格式错误时回退到全新状态。
 
 ```text
 Vault
@@ -171,9 +224,10 @@ ArcNote/
 - 每个活动面板挂载一个 NSH WebView。后台标签保留 URL、标题、favicon、前进后退栈与滚动位置，切回时恢复。
 - `onNavigationStateChange` 更新标签标题、URL、加载状态与前进后退可用性。
 - `onDownload` 管理下载。`onError` 显示错误页。`incognito` 用于无痕窗口。
-- macOS 使用 `WebView.evaluate` 提取正文、选中文本与元数据。Windows 与 Linux 通过 `injectedJavaScript` 加 `postMessage` 回传。
-- 页面正文提取优先使用可读性算法，失败时回退到正文选择器或选区文本。
-- 标签数量多时挂起后台 WebView，只保留状态。Split 同时挂载多个 WebView，需要限制每个 Split 的 WebView 数量。
+- 所有平台都用 `injectedJavaScript` 加 `postMessage` 提取。验证原型 R3 发现 `WebView.evaluate` 在 GitHub、MDN、Hacker News、X 与 YouTube 上被页面 CSP 拦截，而注入脚本到处都能运行。`evaluate` 保留为可用时的次要路径。
+- 页面正文提取优先使用可读性算法，失败时回退到正文选择器或选区文本。正文由 canvas 渲染的页面（例如公开 Notion 页面）提取不到多少文本。
+- 标签数量多时挂起后台 WebView，只保留状态。Split 同时挂载多个 WebView，R1 把每个 Split 的上限定为四个。R1 在 macOS 上测得 1、2、4 个 WebView 总内存分别为 183、236、305 MB，四个同时滚动保持 60 fps。
+- macOS 上 NSH 弹出层、对话框与命令面板显示在 WebView 内容上方，并获得键盘焦点（R2）。
 
 ## Vault 与 LLM
 

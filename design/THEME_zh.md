@@ -2,7 +2,7 @@
 
 英文版本: [THEME.md](THEME.md)
 
-本文件是概念阶段的 UI 参考。应用代码尚未创建。颜色、字号、动效数值来自 Dia 截图采样、Dia 官网样式和 nsh-longbridge Customize 页面。
+本文件是 UI 参考。颜色、字号、动效数值来自 Dia 截图采样、Dia 官网样式和 nsh-longbridge Customize 页面。UI 库自验证原型 R5 起是 shadcn-nsh（D6）。
 
 ## 1. 来源
 
@@ -22,7 +22,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 - 正文 `#F2F1EE`，次要文字 `#9C9A95`。
 - 截图中的 `+ Add` 按钮是莓红色 `#872D4B`。它作为 Dark 默认 Space 强调色写入应用 token。
 
-主题文件在 `design/dia-theme.json`。它由 nsh-longbridge Customize 页面生成，并在页面预览中验证。主题调整只通过 Customize 页面进行，不要手改 JSON。文件从页面输出原样复制，`name` 字段是 `my-theme`。截图在 `design/screenshots/theme-light.png` 与 `design/screenshots/theme-dark.png`。Customize 页面只覆盖 nsh-longbridge 的库组件，浏览器外框的 token 见第 4 节，放在应用自己的 token 模块里，不写入主题文件。
+概念阶段的主题文件 `design/dia-theme.json` 由 nsh-longbridge Customize 页面生成并在页面预览中验证，作为 Dia 调色板的设计记录保留。应用主题是仓库根目录的 `theme.json`，由 `scripts/gen-theme.ts` 用同一组 Dia 颜色编译成 shadcn-nsh 的 `cssVars` 契约。主题调整修改 `scripts/gen-theme.ts` 里的色值，再运行 `bun run scripts/gen-theme.ts` 重写 `theme.json` 与 `src/theme/palette.ts`。`src/theme/dia.ts` 把这些 token 与 Light 侧栏渐变补进 `shadcn` 主题 spec。截图在 `design/screenshots/phase0-light.png`、`design/screenshots/phase0-dark.png` 与 `design/screenshots/phase0-split.png`。Customize 页面只覆盖 nsh-longbridge 的库组件，浏览器外框的 token 见第 4 节，放在应用 token 模块 `src/ui/tokens.ts`，同时编译进 `theme.json` 供库组件使用。
 
 ## 2. 种子
 
@@ -224,7 +224,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 
 ## 9. 应用方式
 
-脚手架建立后，在 `nsh.json` 写 `"theme": "design/dia-theme.json"`。Space 强调色通过 `ThemeScope` 覆盖 `browser-add` 与侧栏选中色。展示代码只读 token，不写十六进制颜色。主题文件来自 Customize 页面输出。需要调整时在页面里修改，再重新复制输出，不要手改 JSON。
+`nsh.json` 设置 `"theme": "./theme.json"`，`src/theme/dia.ts` 在导入时调用 `selectTheme(dia)`。Space 强调色通过 `setSpaceAccent` 选择 token，应用到 `+ Add` 与侧栏圆点。展示代码只读 token（`src/ui/tokens.ts` 的 `tokens()` 或库的 `colors` / `surface`），不写十六进制颜色。调整主题时修改 `scripts/gen-theme.ts` 的色值，再运行 `bun run scripts/gen-theme.ts` 重写 `theme.json` 与 `src/theme/palette.ts`，不要手改 `theme.json`。
 
 Customize 页面的验证步骤：
 
@@ -233,4 +233,4 @@ Customize 页面的验证步骤：
 3. 读取页面生成的 `my-theme.json`，确认 `light` 与 `dark` 段。
 4. 用顶部外观按钮切换预览，检查 Light 与 Dark 截图。
 
-本阶段验证的是库组件主题。浏览器外框、Split 分隔线、Chat 气泡和 Wiki 纸面的 token 还没有在真实应用中渲染，进入脚手架阶段后需要按 NSH Design Guides 的 Finishing checklist 重新检查 Light 与 Dark。
+验证原型 R5 与里程碑 M1 在运行的应用中渲染了主题。Light、Dark 与 Split 截图在 `design/screenshots/phase0-light.png`、`phase0-dark.png` 与 `phase0-split.png`。已按收尾清单检查，缺口列在 `docs/ROADMAP.md` 的 M5。Chat 气泡与 Wiki 纸面 token 还没有在真实应用中渲染。

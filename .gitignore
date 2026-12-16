@@ -1,3 +1,5 @@
 .pstack/
 .DS_Store
 .venv/
+.nsh/
+target/

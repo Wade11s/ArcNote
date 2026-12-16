@@ -1,0 +1,305 @@
+// The Phase 0 store: one BrowserState signal, pure reducer functions, and persistence through
+// the Rust core. Components read signals; all writes go through the actions here.
+import { computed, effect, signal } from "nsh";
+import { Store } from "arcnote-native";
+
+import {
+  activePane,
+  activeSpace,
+  activeTab as pickTab,
+  initialState,
+  isUrl,
+  MAX_SPACES,
+  MAX_WEBVIEWS_PER_SPLIT,
+  newId,
+  newPane,
+  newSpace,
+  newTab,
+  normalizeUrl,
+  parseState,
+  searchUrl,
+  type BrowserState,
+  type Pane,
+  type Space,
+  type Tab,
+} from "./model";
+
+export interface DownloadItem {
+  id: string;
+  filename: string;
+  url: string;
+  path: string;
+  state: "started" | "finished" | "failed" | "cancelled";
+  bytes?: number;
+  message?: string;
+}
+
+export interface NavInfo {
+  url: string;
+  title: string;
+  loading: boolean;
+  canGoBack: boolean;
+  canGoForward: boolean;
+}
+
+export const browserState = signal<BrowserState>(initialState());
+export const loaded = signal(false);
+export const navByPane = signal<Record<string, NavInfo>>({});
+export const downloads = signal<DownloadItem[]>([]);
+export const sidebarWidth = signal(220);
+export const sidebarVisible = signal(true);
+export const lastCapture = signal<{ path: string; title: string } | null>(null);
+export const captureError = signal("");
+
+export const space = computed(() => activeSpace(browserState()));
+export const pane = computed(() => activePane(space()));
+export const nav = computed(() => navByPane()[pane().id] ?? null);
+export const tabs = computed(() => space().tabs);
+export const activeTab = computed<Tab>(() => pickTab(space()));
+
+function mutate(fn: (state: BrowserState) => BrowserState) {
+  browserState.update(fn);
+}
+
+function mutateSpace(fn: (space: Space) => Space) {
+  mutate((s) => ({
+    ...s,
+    spaces: s.spaces.map((sp) => (sp.id === s.activeSpaceId ? fn(sp) : sp)),
+  }));
+}
+
+export function hydrate() {
+  const raw = Store.load();
+  if (raw) {
+    const parsed = parseState(raw);
+    if (parsed) browserState.set(parsed);
+  }
+  loaded.set(true);
+}
+
+let saveTimer: number | undefined;
+effect(() => {
+  const state = browserState();
+  if (!loaded()) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      Store.save(JSON.stringify(state));
+    } catch (e) {
+      console.error("save failed", e);
+    }
+  }, 250);
+});
+
+function recordHistory(url: string, title: string) {
+  mutate((s) => {
+    if (!url || url === "about:blank") return s;
+    const rest = s.history.filter((h) => h.url !== url);
+    return { ...s, history: [{ url, title, visitedAt: new Date().toISOString() }, ...rest].slice(0, 200) };
+  });
+}
+
+function syncActiveTab(sp: Space, url: string, title?: string): Space {
+  return {
+    ...sp,
+    tabs: sp.tabs.map((t) => (t.id === sp.activeTabId ? { ...t, url, title: title ?? t.title } : t)),
+  };
+}
+
+export function setActiveTab(tabId: string) {
+  mutateSpace((sp) => {
+    const tab = sp.tabs.find((t) => t.id === tabId);
+    if (!tab) return sp;
+    const active = activePane(sp);
+    return {
+      ...sp,
+      activeTabId: tabId,
+      split: { ...sp.split, panes: sp.split.panes.map((x) => (x.id === active.id ? { ...x, target: tab.url } : x)) },
+    };
+  });
+}
+
+export function navigate(input: string, paneId?: string) {
+  const text = input.trim();
+  if (!text) return;
+  const url = isUrl(text) ? normalizeUrl(text) : searchUrl(text);
+  const sp = space();
+  const targetId = paneId ?? activePane(sp).id;
+  mutateSpace((cur) => {
+    const next = syncActiveTab(cur, url, "");
+    return {
+      ...next,
+      split: { ...next.split, panes: next.split.panes.map((p) => (p.id === targetId ? { ...p, target: url } : p)) },
+    };
+  });
+}
+
+export function updateNav(paneId: string, info: NavInfo) {
+  navByPane.update((m) => ({ ...m, [paneId]: info }));
+  const sp = space();
+  const p = sp.split.panes.find((x) => x.id === paneId);
+  if (!p) return;
+  if (p.target !== info.url && info.url && info.url !== "about:blank") {
+    mutateSpace((cur) => {
+      const next = syncActiveTab(cur, info.url, info.title);
+      return {
+        ...next,
+        split: {
+          ...next.split,
+          panes: next.split.panes.map((x) =>
+            x.id === paneId
+              ? { ...x, target: info.url, state: { scroll: 0, canGoBack: info.canGoBack, canGoForward: info.canGoForward } }
+              : x,
+          ),
+        },
+      };
+    });
+  } else {
+    mutateSpace((cur) => syncActiveTab(cur, cur.tabs.find((t) => t.id === cur.activeTabId)?.url ?? info.url, info.title));
+  }
+  if (!info.loading) recordHistory(info.url, info.title);
+}
+
+export function addTab(url = "https://example.com") {
+  mutateSpace((sp) => {
+    const tab = newTab(newId("tab"), url, sp.split.id);
+    return {
+      ...sp,
+      activeTabId: tab.id,
+      tabs: [...sp.tabs, tab],
+      split: { ...sp.split, panes: sp.split.panes.map((p, i) => (i === 0 ? { ...p, target: url } : p)) },
+    };
+  });
+}
+
+export function closeActiveTab() {
+  closeTab(activeTab().id);
+}
+
+export function closeTab(tabId: string) {
+  mutateSpace((sp) => {
+    if (sp.tabs.length <= 1) return sp;
+    const idx = sp.tabs.findIndex((t) => t.id === tabId);
+    const remaining = sp.tabs.filter((t) => t.id !== tabId);
+    const nextTab = remaining[Math.min(Math.max(idx, 0), remaining.length - 1)];
+    return {
+      ...sp,
+      activeTabId: nextTab.id,
+      tabs: remaining,
+      split: { ...sp.split, panes: sp.split.panes.map((p, i) => (i === 0 ? { ...p, target: nextTab.url } : p)) },
+    };
+  });
+}
+
+export function moveTab(tabId: string, toIndex: number) {
+  mutateSpace((sp) => {
+    const from = sp.tabs.findIndex((t) => t.id === tabId);
+    if (from < 0) return sp;
+    const list = [...sp.tabs];
+    const [item] = list.splice(from, 1);
+    list.splice(Math.max(0, Math.min(toIndex, list.length)), 0, item);
+    return { ...sp, tabs: list };
+  });
+}
+
+export function addSpace(name: string) {
+  mutate((s) => {
+    if (s.spaces.length >= MAX_SPACES) return s;
+    const accents = ["browser-add", "primary", "info", "success"];
+    const accent = accents[s.spaces.length % accents.length];
+    const sp = newSpace(newId("space"), name.trim() || `Space ${s.spaces.length + 1}`, accent, "https://example.com");
+    return { ...s, spaces: [...s.spaces, sp], activeSpaceId: sp.id };
+  });
+}
+
+export function switchSpace(id: string) {
+  mutate((s) => (s.spaces.some((sp) => sp.id === id) ? { ...s, activeSpaceId: id } : s));
+}
+
+export function switchSpaceByIndex(index: number) {
+  const s = browserState();
+  if (s.spaces[index]) switchSpace(s.spaces[index].id);
+}
+
+export function renameSpace(id: string, name: string) {
+  mutate((s) => ({
+    ...s,
+    spaces: s.spaces.map((sp) => (sp.id === id ? { ...sp, name: name.trim() || sp.name } : sp)),
+  }));
+}
+
+export function deleteSpace(id: string) {
+  mutate((s) => {
+    if (s.spaces.length <= 1) return s;
+    const spaces = s.spaces.filter((sp) => sp.id !== id);
+    return { ...s, spaces, activeSpaceId: s.activeSpaceId === id ? spaces[0].id : s.activeSpaceId };
+  });
+}
+
+export function setSpaceAccent(accent: string, intensity: number) {
+  mutateSpace((sp) => ({ ...sp, accent, intensity }));
+}
+
+export function addPane(url = "https://example.com"): boolean {
+  const sp = space();
+  if (sp.split.panes.length >= MAX_WEBVIEWS_PER_SPLIT) return false;
+  mutateSpace((cur) => ({
+    ...cur,
+    split: {
+      ...cur.split,
+      layout: [...cur.split.layout, 1],
+      panes: [...cur.split.panes, newPane(newId("pane"), url)],
+    },
+  }));
+  return true;
+}
+
+export function closePane(paneId: string) {
+  mutateSpace((cur) => {
+    if (cur.split.panes.length <= 1) return cur;
+    const idx = cur.split.panes.findIndex((p) => p.id === paneId);
+    if (idx < 0) return cur;
+    const panes = cur.split.panes.filter((p) => p.id !== paneId);
+    const layout = cur.split.layout.filter((_, i) => i !== idx);
+    return {
+      ...cur,
+      split: { ...cur.split, panes, layout: layout.length === panes.length ? layout : panes.map(() => 1) },
+    };
+  });
+}
+
+export function setPaneTarget(paneId: string, url: string) {
+  mutateSpace((cur) => {
+    const isActive = activePane(cur).id === paneId;
+    const next = isActive ? syncActiveTab(cur, url) : cur;
+    return { ...next, split: { ...next.split, panes: next.split.panes.map((p) => (p.id === paneId ? { ...p, target: url } : p)) } };
+  });
+}
+
+export function setLayout(sizes: number[]) {
+  mutateSpace((cur) => ({ ...cur, split: { ...cur.split, layout: sizes } }));
+}
+
+export function recordDownload(e: DownloadItem) {
+  downloads.update((list) => {
+    const idx = list.findIndex((d) => d.id === e.id);
+    if (idx < 0) return [e, ...list];
+    return list.map((d) => (d.id === e.id ? { ...d, ...e } : d));
+  });
+}
+
+export function setSidebarWidth(width: number) {
+  sidebarWidth.set(Math.min(360, Math.max(200, Math.round(width))));
+}
+
+export function toggleSidebar() {
+  sidebarVisible.update((v) => !v);
+}
+
+export function removeHistory(url: string) {
+  mutate((s) => ({ ...s, history: s.history.filter((h) => h.url !== url) }));
+}
+
+export function clearHistory() {
+  mutate((s) => ({ ...s, history: [] }));
+}

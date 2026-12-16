@@ -4,7 +4,7 @@ Chinese version: [README_zh.md](README_zh.md)
 
 ArcNote is a macOS browser built with NSH. It looks and behaves like Dia, and it compiles what you browse and ask into a local Markdown Wiki that an LLM maintains.
 
-No application code exists yet. The current stage and the next step are in [docs/ROADMAP.md](docs/ROADMAP.md).
+The Phase 0 browser shell is in this repository: `App.tsx`, `src/`, `ext/arcnote-native/`, and the shadcn-nsh theme in `theme.json`. The current stage and the next step are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Documents
 

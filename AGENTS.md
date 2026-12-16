@@ -1,6 +1,6 @@
 # Agent rules for ArcNote
 
-ArcNote is in the concept stage. The repository holds docs and a theme. No application code exists yet.
+ArcNote is in Phase 0. The repository holds the docs, the theme, and the Phase 0 browser shell (`App.tsx`, `src/`, `ext/arcnote-native/`).
 
 ## Where each fact lives
 

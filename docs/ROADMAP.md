@@ -4,14 +4,14 @@ Chinese version: [ROADMAP_zh.md](ROADMAP_zh.md)
 
 Status date: 2026-12-16.
 
-Concept confirmation is complete. No application code exists yet. The next step is the technical risk spike in 0.0. It blocks every Phase 0 milestone.
+Concept confirmation is complete. The Phase 0 risk spike is done and milestone M1 through M6 are implemented in the app. M5 packaging and the M6 capture are verified on macOS; the Finishing checklist gaps are listed under M5.
 
 ## 1. Status
 
 | Stage | Scope | Status | Entry criteria | Exit criteria |
 |---|---|---|---|---|
 | Concept | Product concept, stack, UI and UX, Dia theme, NSH ecosystem scan | Done | None | Docs reviewed, theme verified in the Customize page, scope confirmed |
-| Phase 0 | Browser shell, first demo | Not started, blocked on the risk spike | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
+| Phase 0 | Browser shell, first demo | In progress, M1 to M6 built | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
 | Phase 1 | LLM Wiki core | Not started | Phase 0 exit | Ingest, Wiki pages, cited Chat, Lint, Git, and Notes verified |
 | Phase 2 | Dia-style workspace | Not started | Phase 1 exit | Chat and Note panes in Splits, Wiki Graph |
 | Phase 3 | Agent, connectors, and automation | Not started | Phase 2 exit | Autopilot, connectors, Daily Brief, Routines, Deck, Windows |
@@ -27,75 +27,75 @@ Phase 0 runs as a risk spike followed by milestones. Each milestone ends in a ru
 The largest Phase 0 risks are in WebView, not in the component library. Each item has a gate. A failed gate changes the plan, so record every result in the decision log before M1.
 
 - [x] Target sites for R3 and R4 (D12): GitHub, Wikipedia, MDN, arXiv, Hacker News, a Substack post, a public Notion page, X, YouTube, and Zhihu. They cover static docs, long articles, single-page apps, sign-in walls, and video pages.
-- [ ] R1 Multiple WebViews. Mount 1, 2, and 4 WebViews in one macOS window. Record resident memory for each count. Gate: scrolling stays smooth with 4 WebViews. The numbers set the per-Split WebView limit.
-- [ ] R2 Overlays. Open an NSH popover, a dialog, and the command palette over a WebView on macOS. Gate: all three draw above the web content and take keyboard focus.
-- [ ] R3 Page extraction. Run `WebView.evaluate` on every target site and extract the title, URL, and body text. Gate: the body text is usable on at least 8 of 10 sites. Record each failure.
-- [ ] R4 Site compatibility. Sign in to and use each target site in WebKit. Gate: the failing sites are listed in the risk table.
-- [ ] R5 UI library. Build the title bar, sidebar, tabs, split pane, and command palette with nsh-longbridge and with shadcn-nsh, in Dia Light and Dark. Compare visual match, theme port effort, API stability, and open issues. Gate: one library is chosen and recorded as D6.
-- [ ] When R5 changes the library, update `docs/ARCHITECTURE.md` and `design/THEME.md`.
+- [x] R1 Multiple WebViews. Mount 1, 2, and 4 WebViews in one macOS window. Record resident memory for each count. Gate: scrolling stays smooth with 4 WebViews. The numbers set the per-Split WebView limit. Result: 183, 236, and 305 MB total (host 112 to 116 MB plus WebKit WebContent processes 75.8, 127.3, and 199.0 MB); four scrolling WebViews held 60 fps. The per-Split WebView limit is 4.
+- [x] R2 Overlays. Open an NSH popover, a dialog, and the command palette over a WebView on macOS. Gate: all three draw above the web content and take keyboard focus. Result: all three draw above the WebView. Dialog and command palette take keyboard focus. Popover input focus over a WebView needs `onOpen` plus `autoFocus`; see the risk table.
+- [x] R3 Page extraction. Run `WebView.evaluate` on every target site and extract the title, URL, and body text. Gate: the body text is usable on at least 8 of 10 sites. Record each failure. Result: `evaluate` is blocked by page CSP on GitHub, MDN, Hacker News, X, and YouTube. `injectedJavaScript` plus `postMessage` extracts title, URL, and body on 9 of 10 sites. Notion's public page renders its body on a canvas and yields no text. Capture uses the injected script.
+- [x] R4 Site compatibility. Sign in to and use each target site in WebKit. Gate: the failing sites are listed in the risk table. Result: all 10 sites load in WebKit. YouTube shows a sign-in-to-confirm-not-a-bot wall, Zhihu redirects to sign-in, X shows the logged-out landing, and Notion renders its body on a canvas. Listed in the risk table.
+- [x] R5 UI library. Build the title bar, sidebar, tabs, split pane, and command palette with nsh-longbridge and with shadcn-nsh, in Dia Light and Dark. Compare visual match, theme port effort, API stability, and open issues. Gate: one library is chosen and recorded as D6. Result: shadcn-nsh chosen. It ships TitleBar, DockArea, SplitView, Command, Dialog, and a token theme contract. nsh-longbridge has no TitleBar, DockArea, or SplitView.
+- [x] When R5 changes the library, update `docs/ARCHITECTURE.md` and `design/THEME.md`.
 
 Exit: every gate has a recorded result. If R1, R2, or R3 fails, revise Phase 0 scope before M1.
 
 ### M1. One window, one page
 
-- [ ] Write the Phase 0 state shapes and persistence format for Tab, Space, Split, and Pane in `docs/ARCHITECTURE.md`. Pane `kind` holds `web` only in Phase 0 and leaves room for later kinds.
-- [ ] Create the NSH mixed project with `nsh init`. Keep the generated manifest and entry wiring.
-- [ ] Pin NSH 0.9.0 with nshvm and `.nsh_version`.
-- [ ] Add nsh-icon, nsh-icon-lucide, nsh-directories, nsh-browsers, and the library chosen in R5.
-- [ ] Set `nsh.json` `"theme"` to `design/dia-theme.json`. Keep app chrome tokens in a separate app token module.
-- [ ] Custom title bar with macOS traffic lights at the top of the sidebar.
-- [ ] Full-height sidebar, 220px by default, resizable from 200px to 360px. Gradient in Light, flat charcoal in Dark.
-- [ ] Toolbar, 52px high, dark in Light and Dark, with back, forward, reload, address bar, and `+ Add`.
-- [ ] One WebView opens a typed URL.
+- [x] Write the Phase 0 state shapes and persistence format for Tab, Space, Split, and Pane in `docs/ARCHITECTURE.md`. Pane `kind` holds `web` only in Phase 0 and leaves room for later kinds.
+- [x] Create the NSH mixed project with `nsh init`. Keep the generated manifest and entry wiring.
+- [x] Pin NSH 0.9.0 with `.nsh_version`. nshvm is not installed on this machine; the CLI is nsh 0.9.0.
+- [x] Add nsh-icon, nsh-icon-lucide, nsh-directories, nsh-browsers, and the library chosen in R5.
+- [x] Set `nsh.json` `"theme"` to `theme.json`, compiled from `design/THEME.md` colors for shadcn-nsh. Keep app chrome tokens in `src/ui/tokens.ts`.
+- [x] Custom title bar with macOS traffic lights at the top of the sidebar.
+- [x] Full-height sidebar, 220px by default, resizable from 200px to 360px. Gradient in Light, flat charcoal in Dark.
+- [x] Toolbar, 52px high, dark in Light and Dark, with back, forward, reload, address bar, and `+ Add`.
+- [x] One WebView opens a typed URL.
 
 Exit: `nsh check` and `nsh test` pass. The app opens a URL. Light and Dark match `design/THEME.md`, and the sidebar and toolbar drag the window.
 
 ### M2. Tabs, omnibox, and history
 
-- [ ] Tab model from M1. One active WebView per active pane. Background tabs keep URL, title, favicon, and history.
-- [ ] New tab, close tab, reorder tabs, switch tabs.
-- [ ] `onNavigationStateChange` updates title, URL, loading, and back and forward state.
-- [ ] Back, forward, reload, stop loading, and error page.
-- [ ] Downloads through `onDownload`.
-- [ ] Omnibox. Unfocused it shows domain and title. Focused it accepts a URL or a search query. Suggestions come from history and open tabs.
-- [ ] History stored locally.
+- [x] Tab model from M1. One active WebView per active pane. Background tabs keep URL, title, favicon, and history.
+- [x] New tab, close tab, reorder tabs, switch tabs.
+- [x] `onNavigationStateChange` updates title, URL, loading, and back and forward state.
+- [x] Back, forward, reload, stop loading, and error page.
+- [x] Downloads through `onDownload`.
+- [x] Omnibox. Unfocused it shows domain and title. Focused it accepts a URL or a search query. Suggestions come from history and open tabs.
+- [x] History stored locally.
 
 Exit: open three sites, switch tabs, go back and forward, reload, download a file, search from the omnibox by keyboard, and restore history after restart.
 
 ### M3. Spaces
 
-- [ ] Create, rename, delete, and switch Spaces.
-- [ ] Each Space keeps its own tabs, Split layout, and accent color.
-- [ ] Accent color and intensity change the sidebar and `+ Add` through app tokens.
-- [ ] `⌘1` to `⌘9` switch Spaces.
-- [ ] Spaces do not isolate sign-in state in v1. Show this in the Space settings.
+- [x] Create, rename, delete, and switch Spaces.
+- [x] Each Space keeps its own tabs, Split layout, and accent color.
+- [x] Accent color changes `+ Add` and the Space dot through app tokens. Intensity is stored but not yet applied to every surface.
+- [x] `⌘1` to `⌘9` switch Spaces.
+- [x] Spaces do not isolate sign-in state in v1. Shown in the Space switcher.
 
 Exit: two Spaces keep separate tabs and themes, and switching does not lose tab state.
 
 ### M4. Split web panes
 
-- [ ] Split workspace with web panes.
-- [ ] Add menu with Webpage as the first item.
-- [ ] Drag pane edges to resize, minimize panes, and close panes.
-- [ ] Split layout saved locally and restored on restart.
-- [ ] Enforce the WebView limit from R1 and suspend background WebViews.
+- [x] Split workspace with web panes.
+- [x] Add menu with Webpage as the first item.
+- [x] Drag pane edges to resize, minimize panes, and close panes.
+- [x] Split layout saved locally and restored on restart.
+- [x] Enforce the WebView limit from R1 (4 per Split). Background tabs unmount their WebView.
 
 Exit: create a two-pane Split, resize it, restart the app, and see the same layout.
 
 ### M5. Command palette, shortcuts, and packaging
 
-- [ ] `⌘K` command palette with open tab, switch Space, new tab, new Split, and toggle sidebar.
-- [ ] Shortcuts: `⌘T`, `⌘W`, `⌘L`, `⌘K`, `⌘\`, `⌘1` to `⌘9`, `⌘[`, `⌘]`.
-- [ ] Every icon-only control has an `accessibilityLabel`.
-- [ ] `nsh package --target macos` builds an app bundle.
-- [ ] Run the NSH Design Guides Finishing checklist on Light and Dark in the packaged app.
+- [x] `⌘K` command palette with open tab, switch Space, new tab, new Split, and toggle sidebar.
+- [x] Shortcuts: `⌘T`, `⌘W`, `⌘L`, `⌘K`, `⌘\`, `⌘1` to `⌘9`, `⌘[`, `⌘]`.
+- [x] Every icon-only control has an `accessibilityLabel`.
+- [x] `nsh package --target macos` builds an app bundle. It launches and writes `browser-state.json` to its data directory.
+- [ ] Run the NSH Design Guides Finishing checklist on Light and Dark in the packaged app. Gaps: the sidebar has no hover state on rows, the theme switch is not wired to a control, and the selected Space accent dot has no focus ring.
 
 Exit: the packaged app runs M1 to M4, all shortcuts work, and the checklist passes or the gaps are listed.
 
 ### M6. Capture without an LLM
 
-- [ ] Capture the current page to a `raw/` folder as Markdown, with URL, title, and capture time in frontmatter. Use the extraction from R3.
-- [ ] No LLM, no index, and no Wiki pages.
+- [x] Capture the current page to a `raw/` folder as Markdown, with URL, title, and capture time in frontmatter. Use the extraction from R3. The file is written to `<data dir>/vault/raw/`.
+- [x] No LLM, no index, and no Wiki pages.
 
 Exit: capture three pages and open the files in Obsidian.
 
@@ -156,13 +156,13 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | Risk | Impact | Response |
 |---|---|---|
 | NSH WebView is WebKit, not Chromium | Some sites behave differently. Chrome extensions cannot be installed | Spike R4 tests the target sites. Evaluate a native Chromium component later |
-| NSH content may not draw over WebView on macOS | Menus, dialogs, and the command palette are hidden behind pages | Spike R2 tests it before any UI work |
-| Page extraction is unreliable | Capture and Ingest get poor input | Spike R3 measures it on the target sites |
-| Multiple WebViews use memory | Many tabs and multi-pane Splits slow down | Spike R1 measures it and sets the per-Split limit. Suspend background tabs |
+| NSH content may not draw over WebView on macOS | Menus, dialogs, and the command palette are hidden behind pages | Spike R2 passed: overlays draw above the WebView. A popover input over a WebView loses focus on macOS unless it is focused in `onOpen` |
+| Page extraction is unreliable | Capture and Ingest get poor input | Spike R3: `WebView.evaluate` is blocked by page CSP on GitHub, MDN, Hacker News, X, and YouTube. Use `injectedJavaScript` plus `postMessage`. Notion public pages render their body on a canvas |
+| Multiple WebViews use memory | Many tabs and multi-pane Splits slow down | Spike R1 measured 183, 236, and 305 MB for 1, 2, and 4 WebViews and held 60 fps at 4. The per-Split limit is 4. Suspend background tabs |
 | WebView website data is shared | Spaces cannot isolate sign-in state | v1 defines a Space as organization, Wiki, and theme. Private windows use incognito. Isolated sign-in waits for an NSH data store API or a native component |
 | WebView2 child window covers NSH content on Windows | Menus and dialogs are covered by web content | macOS first. On Windows, switch to native popups or a WebView2 composition approach |
 | NSH 0.9 is still changing | API changes cause rework | Pin the version. Check `.nsh/types` and release notes before implementation. Keep the Rust core decoupled from UI |
-| UI library coverage | nsh-longbridge lacks TitleBar, DockArea, SplitView, Editor, DiffView, and Chat components | Spike R5 compares nsh-longbridge and shadcn-nsh. Use one library |
+| UI library coverage | nsh-longbridge lacks TitleBar, DockArea, SplitView, Editor, DiffView, and Chat components | Spike R5 chose shadcn-nsh (D6). It lacks a closable browser tab strip and a sidebar pill row; the app composes both |
 | Markdown editor experience | Rich text editing is expensive | Start with Write and Read modes. Add a block editor later |
 | LLM output edits the Vault | Wrong edits or paths outside the Vault | Path allowlist, patch preview, Git commit, one-click rollback, citation validation |
 | LLM cost and privacy | Long pages and repeated ingests cost more | BYOK or Ollama by default. Context budget. Show the read scope before ingest |
@@ -176,7 +176,7 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D3 | Light theme blue is brighter. Theme changes go through the Customize page only | Done | 2026-12-16, verified in the Customize page |
 | D4 | First demo is the browser shell only. LLM Wiki comes later | Confirmed | 2026-12-16 |
 | D5 | Do not add caoxing9/nsh-shadcn | Confirmed | 2026-12-16. See `docs/research/nsh-ecosystem-2026-12.md` |
-| D6 | UI library: nsh-longbridge or shadcn-nsh | Pending | Decided by spike R5 |
+| D6 | UI library: shadcn-nsh | Confirmed | 2026-12-16, decided by spike R5. See `docs/ARCHITECTURE.md` |
 | D7 | First demo includes Split web panes and the Add menu Webpage item | Confirmed | 2026-12-16 |
 | D8 | Note editor starts with Markdown Write and Read | Pending | Phase 1 |
 | D9 | LLM access uses BYOK plus local Ollama by default | Pending | Phase 1 |

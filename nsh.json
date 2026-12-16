@@ -1,0 +1,39 @@
+{
+  "name": "ArcNote",
+  "id": "com.arcnote.app",
+  "version": "0.1.0",
+  "build": 1,
+  "appearance": "system",
+  "theme": "./theme.json",
+  "window": {
+    "title": "ArcNote",
+    "titleBar": {
+      "style": "hidden",
+      "height": 40
+    },
+    "defaultSize": {
+      "width": 1280,
+      "height": 820
+    },
+    "minSize": {
+      "width": 720,
+      "height": 480
+    }
+  },
+  "dependencies": {
+    "arcnote-native": {
+      "path": "ext/arcnote-native"
+    },
+    "shadcn-nsh": {
+      "github": "aningdev/shadcn-nsh",
+      "version": "^0.20.0"
+    },
+    "nsh-icon": "^0.2.5",
+    "nsh-icon-lucide": "^0.2.5",
+    "nsh-browsers": "^0.2.0",
+    "nsh-directories": {
+      "github": "AkaraChen/nsh-directories",
+      "version": "^0.5.0"
+    }
+  }
+}
