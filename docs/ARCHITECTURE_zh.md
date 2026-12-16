@@ -13,7 +13,7 @@
 | 图标 | nsh-icon 与 nsh-icon-lucide | 图标以矢量绘制，跟随文字颜色与尺寸，只把用到的图标打进包。需要时加 Phosphor 或 Tabler。 |
 | 桌面窗口 | nsh/desktop | 提供 Window、自定义标题栏、应用菜单、全局快捷键与窗口状态。 |
 | 网页内容 | NSH WebView | macOS 使用 WKWebView，Windows 使用 WebView2，Linux 使用 WebKitGTK。支持导航事件、前进后退、刷新、注入脚本、postMessage、下载事件和 incognito。 |
-| 核心逻辑 | Rust crate，放在 `ext/` | Vault、Markdown 解析、链接图、搜索索引、Git、LLM 调用与工具循环放在 Rust。 |
+| 核心逻辑 | Rust crate，放在 `ext/` | `ext/arcnote-core` 负责 Vault、Markdown 解析、链接图、搜索、Git 与 Lint；`ext/arcnote-llm` 负责 LLM provider 与提示词；`ext/arcnote-native` 保留浏览器状态持久化与 raw 捕获。 |
 | 存储 | 本地文件夹加应用数据 | Wiki 与笔记是普通 Markdown 文件夹；标签、Space、历史、窗口状态放本地数据库或 JSON。 |
 | 目标平台 | macOS 优先 | Windows 放到后续阶段。Linux 不在 v1。 |
 
@@ -25,7 +25,7 @@
 - Windows 的 WebView2 是子窗口，NSH 内容绘制在它上面时会被 WebView 遮住。弹窗、菜单和 Split 叠加层在 Windows 上需要额外处理。
 - NSH 0.9.0 仍是 1.0 之前的版本。实现时先查 `.nsh/types` 和官方文档，不按其他框架的 API 类推。
 
-模式选择：UI 与页面组合用 TSX，Vault 文件操作、Markdown 解析、链接图、搜索、Git 和 LLM 工具循环用 Rust。纯 TSX 会让文件与索引逻辑受 QuickJS 能力和性能限制。纯 Rust 会拖慢界面迭代，也失去 TSX 热更新和组件库的 TSX 体验。
+模式选择：UI 与页面组合用 TSX，Vault 文件操作、Markdown 解析、链接图、搜索、Git 和 LLM 调用用 Rust。纯 TSX 会让文件与索引逻辑受 QuickJS 能力和性能限制。纯 Rust 会拖慢界面迭代，也失去 TSX 热更新和组件库的 TSX 体验。
 
 UI 库决策：验证原型 R5 用两套库实现同一个浏览器外壳切片，选定 shadcn-nsh（D6）。它提供 TitleBar、DockArea、SplitView、Command、Dialog 与 token 主题契约，nsh-longbridge 没有 TitleBar、DockArea、SplitView，主题是靠 Customize 页面生成的 JSON 文件。不引入 nsh-shadcn。应用中只使用一套组件库。它的组件只在样式和文本表达式里读主题值，不要提前存到 const：组件函数体只执行一次。
 
@@ -190,7 +190,7 @@ Tab
 
 ## 目录
 
-Phase 0 实现 `src/app`、`src/browser`、`src/splits`、`src/ui` 与主题。`src/chat`、`src/wiki`、`src/notes`、`src/brief` 与 `ext/arcnote-core` 放到 Phase 1。
+Phase 0 实现了 `src/app`、`src/browser`、`src/splits`、`src/ui` 与主题。Phase 1 增加了 `src/chat`、`src/wiki`、`src/notes`、`src/llm` 与 `ext/arcnote-core`。`src/brief` 放到 Phase 3。
 
 ```text
 ArcNote/
@@ -206,13 +206,9 @@ ArcNote/
     brief/          Daily Brief
     ui/             应用组合组件
   ext/
-    arcnote-core/   Rust nshm crate
-      vault/        raw、wiki、notes、assets
-      markdown/     解析、frontmatter、wikilink
-      graph/        链接图、反向链接
-      search/       索引与全文搜索
-      git/          提交、历史、回滚
-      llm/          provider、工具循环、提示词
+    arcnote-native/ 浏览器状态与 raw 捕获
+    arcnote-core/   Vault nshm crate（paths、markdown、graph、search、git、vault）
+    arcnote-llm/    LLM provider（pi、OpenAI 兼容、Anthropic、Ollama）与提示词
   design/
     dia-theme.json
     THEME.md
@@ -233,8 +229,8 @@ ArcNote/
 
 - Vault 是普通文件夹，Markdown 文件是唯一事实来源。索引与链接图可以从文件重建。
 - Rust 负责文件监听、解析、链接图、搜索、Git 提交与回滚。
-- LLM provider 接口支持 OpenAI 兼容 API、Anthropic 与 Ollama。默认使用用户自己的 Key 或本地 Ollama。
-- 工具循环提供受限工具：读文件、搜索、写补丁、更新索引、追加日志、创建提交。工具只允许访问 Vault 内的允许路径。
+- LLM provider 接口支持 OpenAI 兼容 API、Anthropic 与 Ollama，默认后端是本地 pi CLI（D16）。API Key 通过 nsh-secure-storage 存放在系统密钥库。
+- LLM 调用不带工具：它读取 Schema、索引与上下文页面，返回 JSON 计划。计划里的文件写入经过 \`Vault.apply_writes\`，先按允许列表检查每个路径，再写入全部文件、追加日志并创建一次 Git 提交；任何错误都不写入。
 - 上下文组装顺序：Schema 摘要、`index.md`、检索到的页面、当前网页内容、用户问题。超出预算时先裁剪网页正文，再裁剪低相关页面。
 - 回答引用在写入界面前校验目标是否存在。
 

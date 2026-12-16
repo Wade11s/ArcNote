@@ -4,7 +4,7 @@
 
 状态日期: 2026-12-16。
 
-概念确认已经完成。Phase 0 已完成：风险验证原型通过，里程碑 M1 到 M6 已实现，打包后的 macOS 应用可运行浏览器外壳，收尾清单的缺口已补齐。
+概念确认已经完成。Phase 0 已完成：风险验证原型通过，里程碑 M1 到 M6 已实现，打包后的 macOS 应用可运行浏览器外壳，收尾清单的缺口已补齐。Phase 1 与 Phase 2 已完成：Vault 核心、Ingest、带引用 Chat、Lint、Notes、Wiki Graph 与 Dia 风格工作区已在 macOS 应用中验证。
 
 ## 1. 状态
 
@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | 概念确认 | 产品概念、技术栈、UI/UX、Dia 主题、NSH 生态扫描 | 已完成 | 无 | 文档评审完成，主题在 Customize 页面验证，范围确认 |
 | Phase 0 | 浏览器外壳，第一个演示版本 | 已完成 | 概念确认完成，验证原型的每个门槛都有记录结果 | 打包后的 macOS 应用可运行浏览器外壳。不包含 LLM、Wiki、Chat 与 Notes |
-| Phase 1 | LLM Wiki 核心 | 未开始 | Phase 0 退出 | Ingest、Wiki 页面、带引用 Chat、Lint、Git 与 Notes 验证通过 |
-| Phase 2 | Dia 式工作区 | 未开始 | Phase 1 退出 | Split 中的 Chat 与 Note 面板、Wiki Graph |
+| Phase 1 | LLM Wiki 核心 | 已完成 | Phase 0 退出 | Ingest、Wiki 页面、带引用 Chat、Lint、Git 与 Notes 已验证 |
+| Phase 2 | Dia 式工作区 | 已完成 | Phase 1 退出 | Split 中的 Chat 与 Note 面板、Wiki Graph |
 | Phase 3 | Agent、连接器与自动化 | 未开始 | Phase 2 退出 | Autopilot、连接器、Daily Brief、Routines、Deck、Windows |
 
 ## 2. Phase 0：浏览器外壳（第一个演示版本）
@@ -109,17 +109,17 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 
 目标：浏览与对话持续编译成一份由 LLM 维护的持久 Markdown Wiki。
 
-- [ ] 1.1 Vault 结构：`AGENTS.md`、`index.md`、`log.md`、`raw/`、`wiki/`、`notes/`、`assets/`。
-- [ ] 1.2 Rust 核心：Markdown 与 frontmatter 解析、wikilink、反向链接、链接图、全文搜索、Git 提交与回滚。
-- [ ] 1.3 采集：在 M6 捕获的基础上增加选区与 Source 元数据。`raw/` 只追加。
-- [ ] 1.4 Ingest：LLM 读取 Schema、索引与相关页面，写摘要页与实体页，更新索引与日志，创建 Git 提交。
-- [ ] 1.5 Wiki 视图：页面、属性、反向链接、来源列表、`index.md`、`log.md`、变更历史。
-- [ ] 1.6 Chat 面板：上下文 chip、带引用的回答、引用预览、File to Wiki。
-- [ ] 1.7 Lint 视图：矛盾、过期声明、孤立页面、缺失页面、缺失链接、资料缺口。一键修复。
-- [ ] 1.8 Note 编辑器：Write 与 Read 模式、wikilink 补全、frontmatter 属性。
-- [ ] 1.9 nsh-secure-storage 保存 LLM API Key。Provider 接口支持 OpenAI 兼容 API、Anthropic 与 Ollama。
-- [ ] 1.10 用 Obsidian 打开 Vault，验证 Markdown、wikilink、frontmatter 与资源。
-- [ ] 1.11 边界测试：路径白名单、raw 不可修改、引用校验、回滚。
+- [x] 1.1 Vault 结构：`AGENTS.md`、`index.md`、`log.md`、`raw/`、`wiki/`、`notes/`、`assets/`。
+- [x] 1.2 Rust 核心：Markdown 与 frontmatter 解析、wikilink、反向链接、链接图、全文搜索、Git 提交与回滚。
+- [x] 1.3 采集：在 M6 捕获的基础上增加选区与 Source 元数据。`raw/` 只追加。
+- [x] 1.4 Ingest：LLM 读取 Schema、索引与相关页面，写摘要页与实体页，更新索引与日志，创建 Git 提交。
+- [x] 1.5 Wiki 视图：页面、属性、反向链接、来源列表、`index.md`、`log.md`、变更历史。
+- [x] 1.6 Chat 面板：上下文 chip、带引用的回答、引用预览、File to Wiki。
+- [x] 1.7 Lint 视图：矛盾、过期声明、孤立页面、缺失页面、缺失链接、资料缺口。一键修复。
+- [x] 1.8 Note 编辑器：Write 与 Read 模式、wikilink 补全、frontmatter 属性。
+- [x] 1.9 nsh-secure-storage 保存 LLM API Key。Provider 接口支持 OpenAI 兼容 API、Anthropic 与 Ollama。
+- [x] 1.10 用 Obsidian 打开 Vault，验证 Markdown、wikilink、frontmatter 与资源。
+- [x] 1.11 边界测试：路径白名单、raw 不可修改、引用校验、回滚。
 
 退出：Ingest 一个页面，看到 Wiki 页面与 Git 提交；提出带引用的问题；把回答写成 Wiki 页面；运行 Lint；编辑 Note；用 Obsidian 打开 Vault。
 
@@ -127,12 +127,12 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 
 目标：Split 工作区承载浏览、Ingest、提问这条核心循环，Wiki 增加图谱视图。
 
-- [ ] 2.1 Split 中加入 Chat 与 Note 面板。
-- [ ] 2.2 命名 Split、Split 主题、布局记忆、上下文自动收集与上下文 chip。
-- [ ] 2.3 Note 与 Chat 互读互写，带补丁预览与撤销。
-- [ ] 2.4 嵌套标签组、自动归档、Peek 预览。
-- [ ] 2.5 用 nsh-graph 实现 Wiki Graph。
-- [ ] 2.6 可选 nsh-gpu-lexer、nsh-fonts 与 nsh-thinking-orbs。
+- [x] 2.1 Split 中加入 Chat 与 Note 面板。
+- [x] 2.2 命名 Split、Split 主题、布局记忆、上下文自动收集与上下文 chip。
+- [x] 2.3 Note 与 Chat 互读互写，带补丁预览与撤销。
+- [x] 2.4 嵌套标签组、自动归档、Peek 预览。
+- [x] 2.5 用 nsh-graph 实现 Wiki Graph。
+- [x] 2.6 可选 nsh-gpu-lexer、nsh-fonts 与 nsh-thinking-orbs。
 
 退出：在一个 Split 中完成浏览、Ingest、提问与编辑 Note，然后在 Wiki Graph 中找到结果。
 
@@ -186,6 +186,9 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 | D13 | Daily Brief 与 Routines 从 Phase 2 移到 Phase 3 | 已确认 | 2026-12-16，它们不在核心循环上 |
 | D14 | Phase 0 先做 WebView 风险验证原型，再按 M1 到 M6 推进 | 已确认 | 2026-12-16 |
 | D15 | R4 目标站点：用 Bluesky、W3Schools HTML Video 与阮一峰的网络日志替换 X、YouTube 与知乎 | 已确认 | 2026-12-16。被替换的站点需要登录账号；新站点无需登录即可加载 |
+| D16 | 应用 LLM 后端使用本地 pi CLI；OpenAI 兼容、Anthropic 与 Ollama 保留为可选 provider | 已确认 | 2026-12-16。用户指定 pi 为后端。API Key 存放在 nsh-secure-storage |
+| D17 | Vault 是普通 Markdown 文件夹并带 Git 历史；LLM 只写 wiki/、notes/、index.md 与 log.md；raw/ 只能新增 | 已确认 | 2026-12-16。由 ext/arcnote-core 的 paths.rs 与 apply_writes 强制 |
+| D18 | 写入时把标题 wikilink 改写为 [[stem|Title]]，让 Obsidian 能解析 | 已确认 | 2026-12-16。用 Obsidian CLI 验证 |
 
 ## 8. 维护方式
 

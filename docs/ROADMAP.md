@@ -4,7 +4,7 @@ Chinese version: [ROADMAP_zh.md](ROADMAP_zh.md)
 
 Status date: 2026-12-16.
 
-Concept confirmation is complete. Phase 0 is done: the risk spike passed, milestones M1 through M6 are implemented, the packaged macOS app runs the browser shell, and the Finishing checklist gaps were fixed.
+Concept confirmation is complete. Phase 0 is done: the risk spike passed, milestones M1 through M6 are implemented, the packaged macOS app runs the browser shell, and the Finishing checklist gaps were fixed. Phase 1 and Phase 2 are done: the Vault core, ingest, cited Chat, Lint, Notes, Wiki Graph and the Dia-style workspace are verified in the macOS app.
 
 ## 1. Status
 
@@ -12,8 +12,8 @@ Concept confirmation is complete. Phase 0 is done: the risk spike passed, milest
 |---|---|---|---|---|
 | Concept | Product concept, stack, UI and UX, Dia theme, NSH ecosystem scan | Done | None | Docs reviewed, theme verified in the Customize page, scope confirmed |
 | Phase 0 | Browser shell, first demo | Done | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
-| Phase 1 | LLM Wiki core | Not started | Phase 0 exit | Ingest, Wiki pages, cited Chat, Lint, Git, and Notes verified |
-| Phase 2 | Dia-style workspace | Not started | Phase 1 exit | Chat and Note panes in Splits, Wiki Graph |
+| Phase 1 | LLM Wiki core | Done | Phase 0 exit | Ingest, Wiki pages, cited Chat, Lint, Git, and Notes verified |
+| Phase 2 | Dia-style workspace | Done | Phase 1 exit | Chat and Note panes in Splits, Wiki Graph |
 | Phase 3 | Agent, connectors, and automation | Not started | Phase 2 exit | Autopilot, connectors, Daily Brief, Routines, Deck, Windows |
 
 ## 2. Phase 0: browser shell (first demo)
@@ -109,17 +109,17 @@ Exit: capture three pages and open the files in Obsidian.
 
 Goal: browsing and chat compile into a persistent Markdown Wiki that the LLM maintains.
 
-- [ ] 1.1 Vault structure: `AGENTS.md`, `index.md`, `log.md`, `raw/`, `wiki/`, `notes/`, `assets/`.
-- [ ] 1.2 Rust core: Markdown and frontmatter parsing, wikilinks, backlinks, link graph, full-text search, Git commit and rollback.
-- [ ] 1.3 Capture: extend the M6 capture with selections and Source metadata. `raw/` is append-only.
-- [ ] 1.4 Ingest: LLM reads Schema, index, and related pages, writes summary and entity pages, updates index and log, creates a Git commit.
-- [ ] 1.5 Wiki views: page, properties, backlinks, source list, `index.md`, `log.md`, change history.
-- [ ] 1.6 Chat pane: context chips, answers with citations, citation preview, File to Wiki.
-- [ ] 1.7 Lint view: contradictions, stale claims, orphans, missing pages, missing links, gaps. One-click fixes.
-- [ ] 1.8 Note editor: Write and Read modes, wikilink completion, frontmatter properties.
-- [ ] 1.9 nsh-secure-storage for LLM API keys. Provider interface for OpenAI-compatible APIs, Anthropic, and Ollama.
-- [ ] 1.10 Open the Vault in Obsidian and verify Markdown, wikilinks, frontmatter, and assets.
-- [ ] 1.11 Boundary tests: path allowlist, raw immutability, citation validation, rollback.
+- [x] 1.1 Vault structure: `AGENTS.md`, `index.md`, `log.md`, `raw/`, `wiki/`, `notes/`, `assets/`.
+- [x] 1.2 Rust core: Markdown and frontmatter parsing, wikilinks, backlinks, link graph, full-text search, Git commit and rollback.
+- [x] 1.3 Capture: extend the M6 capture with selections and Source metadata. `raw/` is append-only.
+- [x] 1.4 Ingest: LLM reads Schema, index, and related pages, writes summary and entity pages, updates index and log, creates a Git commit.
+- [x] 1.5 Wiki views: page, properties, backlinks, source list, `index.md`, `log.md`, change history.
+- [x] 1.6 Chat pane: context chips, answers with citations, citation preview, File to Wiki.
+- [x] 1.7 Lint view: contradictions, stale claims, orphans, missing pages, missing links, gaps. One-click fixes.
+- [x] 1.8 Note editor: Write and Read modes, wikilink completion, frontmatter properties.
+- [x] 1.9 nsh-secure-storage for LLM API keys. Provider interface for OpenAI-compatible APIs, Anthropic, and Ollama.
+- [x] 1.10 Open the Vault in Obsidian and verify Markdown, wikilinks, frontmatter, and assets.
+- [x] 1.11 Boundary tests: path allowlist, raw immutability, citation validation, rollback.
 
 Exit: ingest a page, see Wiki pages and a Git commit, ask a cited question, file the answer, run Lint, edit a Note, and open the Vault in Obsidian.
 
@@ -127,12 +127,12 @@ Exit: ingest a page, see Wiki pages and a Git commit, ask a cited question, file
 
 Goal: the Split workspace carries the core loop of browse, ingest, and ask, and the Wiki gets a graph view.
 
-- [ ] 2.1 Chat and Note panes inside Splits.
-- [ ] 2.2 Named Splits, Split themes, remembered layouts, context gathering and context chips.
-- [ ] 2.3 Note and Chat read and write each other with patch preview and undo.
-- [ ] 2.4 Nested tab groups, auto-archive, Peek previews.
-- [ ] 2.5 Wiki Graph with nsh-graph.
-- [ ] 2.6 Optional nsh-gpu-lexer, nsh-fonts, and nsh-thinking-orbs.
+- [x] 2.1 Chat and Note panes inside Splits.
+- [x] 2.2 Named Splits, Split themes, remembered layouts, context gathering and context chips.
+- [x] 2.3 Note and Chat read and write each other with patch preview and undo.
+- [x] 2.4 Nested tab groups, auto-archive, Peek previews.
+- [x] 2.5 Wiki Graph with nsh-graph.
+- [x] 2.6 Optional nsh-gpu-lexer, nsh-fonts, and nsh-thinking-orbs.
 
 Exit: browse, ingest, ask, and edit a Note inside one Split, then find the result in the Wiki Graph.
 
@@ -186,6 +186,9 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D13 | Daily Brief and Routines move from Phase 2 to Phase 3 | Confirmed | 2026-12-16. They are not on the core loop |
 | D14 | Phase 0 starts with a WebView risk spike, then milestones M1 to M6 | Confirmed | 2026-12-16 |
 | D15 | R4 target sites: replace X, YouTube, and Zhihu with Bluesky, W3Schools HTML Video, and Ruan Yifeng's blog | Confirmed | 2026-12-16. The replaced sites need a login account; the new sites load without one |
+| D16 | The app LLM backend is the local pi CLI; OpenAI-compatible, Anthropic and Ollama stay as selectable providers | Confirmed | 2026-12-16. Operator named pi as the backend. API keys live in nsh-secure-storage |
+| D17 | The Vault is a plain Markdown folder with Git history; the LLM writes only wiki/, notes/, index.md and log.md; raw/ is append-only | Confirmed | 2026-12-16. Enforced in ext/arcnote-core paths.rs and apply_writes |
+| D18 | Title wikilinks are rewritten to [[stem|Title]] on write so Obsidian resolves them | Confirmed | 2026-12-16. Verified with the Obsidian CLI |
 
 ## 8. Maintaining this file
 
