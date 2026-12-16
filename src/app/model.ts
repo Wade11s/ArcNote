@@ -32,6 +32,15 @@ export interface Tab {
   groupId: string | null;
   pinned: boolean;
   splitId: string;
+  archivedAt?: string;
+}
+
+export interface TabGroup {
+  id: string;
+  name: string;
+  color: string;
+  parentId: string | null;
+  collapsed: boolean;
 }
 
 export interface ChatCitation {
@@ -76,6 +85,8 @@ export interface Space {
   chat: ChatMessage[];
   chatThreads: ChatThread[];
   activeChatId: string | null;
+  savedSplits: Split[];
+  tabGroups: TabGroup[];
 }
 
 export interface HistoryEntry {
@@ -122,6 +133,8 @@ export function newSpace(id: string, name: string, accent: string, url: string):
     chat: [],
     chatThreads: [],
     activeChatId: null,
+    savedSplits: [],
+    tabGroups: [],
   };
 }
 
@@ -192,9 +205,21 @@ function parseTab(raw: Partial<Tab>, splitId: string): Tab | null {
     url: raw.url,
     title: typeof raw.title === "string" ? raw.title : "",
     favicon: typeof raw.favicon === "string" ? raw.favicon : "",
-    groupId: null,
+    groupId: typeof raw.groupId === "string" ? raw.groupId : null,
     pinned: !!raw.pinned,
     splitId: typeof raw.splitId === "string" ? raw.splitId : splitId,
+    archivedAt: typeof raw.archivedAt === "string" ? raw.archivedAt : undefined,
+  };
+}
+
+function parseSplit(split: Partial<Split>): Split {
+  const panes = Array.isArray(split.panes) ? split.panes.map(parsePane).filter((p): p is Pane => p !== null) : [];
+  return {
+    id: split.id!,
+    name: typeof split.name === "string" ? split.name : "Split",
+    theme: typeof split.theme === "string" ? split.theme : null,
+    layout: Array.isArray(split.layout) && split.layout.length === panes.length ? split.layout.map(Number) : panes.map(() => 1),
+    panes,
   };
 }
 
@@ -240,6 +265,8 @@ function parseSpace(raw: Partial<Space>): Space | null {
     chat,
     chatThreads,
     activeChatId: typeof raw.activeChatId === "string" ? raw.activeChatId : null,
+    savedSplits: Array.isArray(raw.savedSplits) ? raw.savedSplits.filter((sp) => sp && typeof sp.id === "string" && Array.isArray(sp.panes)).map(parseSplit) : [],
+    tabGroups: Array.isArray(raw.tabGroups) ? raw.tabGroups.filter((g) => g && typeof g.id === "string" && typeof g.name === "string").map((g) => ({ id: g.id, name: g.name, color: typeof g.color === "string" ? g.color : "primary", parentId: typeof g.parentId === "string" ? g.parentId : null, collapsed: !!g.collapsed })) : [],
     split: {
       id: split.id,
       name: typeof split.name === "string" ? split.name : "Split 1",

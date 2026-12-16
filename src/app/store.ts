@@ -12,6 +12,7 @@ import {
   type ChatMessage,
   type ContextChip,
   type PaneKind,
+  type Split,
   isUrl,
   MAX_SPACES,
   MAX_WEBVIEWS_PER_SPLIT,
@@ -333,6 +334,22 @@ export function addKindPane(kind: PaneKind, target = "", url = "https://example.
   return true;
 }
 
+/** Gathers context from the current page and Wiki hits for its title into the Split's chips. */
+export function gatherContextChips(titles: string[], pageUrl: string, pageTitle: string) {
+  mutateSpace((sp) => {
+    const chips = [...sp.contextChips];
+    if (pageUrl && !chips.some((c) => c.kind === "page" && c.target === pageUrl)) {
+      chips.push({ kind: "page", target: pageUrl, label: pageTitle || pageUrl });
+    }
+    for (const title of titles) {
+      if (title && !chips.some((c) => c.target.toLowerCase() === title.toLowerCase())) {
+        chips.push({ kind: "wiki", target: title, label: title });
+      }
+    }
+    return { ...sp, contextChips: chips };
+  });
+}
+
 export function setPaneKind(paneId: string, kind: PaneKind, target: string) {
   mutateSpace((cur) => ({
     ...cur,
@@ -400,6 +417,87 @@ export function openChatThread(id: string) {
 
 export function renameSplit(name: string) {
   mutateSpace((sp) => ({ ...sp, split: { ...sp.split, name: name.trim() || sp.split.name } }));
+}
+
+/** Saves the current Split under a name and starts a fresh Split with the same panes cleared. */
+export function saveSplit(name: string) {
+  mutateSpace((sp) => {
+    const saved: Split = { ...sp.split, name: name.trim() || sp.split.name };
+    const existing = sp.savedSplits.some((s) => s.name === saved.name);
+    const savedSplits = existing ? sp.savedSplits.map((s) => (s.name === saved.name ? saved : s)) : [...sp.savedSplits, saved];
+    return { ...sp, savedSplits };
+  });
+}
+
+export function openSplit(id: string) {
+  mutateSpace((sp) => {
+    const target = sp.savedSplits.find((s) => s.id === id);
+    if (!target) return sp;
+    const current: Split = { ...sp.split };
+    const savedSplits = sp.savedSplits.map((s) => (s.id === id ? current : s));
+    return { ...sp, split: target, savedSplits };
+  });
+}
+
+export function deleteSplit(id: string) {
+  mutateSpace((sp) => ({ ...sp, savedSplits: sp.savedSplits.filter((s) => s.id !== id) }));
+}
+
+export function addTabGroup(name: string, parentId: string | null = null) {
+  mutateSpace((sp) => ({
+    ...sp,
+    tabGroups: [...sp.tabGroups, { id: newId("group"), name: name.trim() || "Group", color: ["primary", "info", "success", "warning"][sp.tabGroups.length % 4], parentId, collapsed: false }],
+  }));
+}
+
+export function assignTabToGroup(tabId: string, groupId: string | null) {
+  mutateSpace((sp) => ({
+    ...sp,
+    tabs: sp.tabs.map((t) => (t.id === tabId ? { ...t, groupId } : t)),
+  }));
+}
+
+export function toggleTabGroup(groupId: string) {
+  mutateSpace((sp) => ({
+    ...sp,
+    tabGroups: sp.tabGroups.map((g) => (g.id === groupId ? { ...g, collapsed: !g.collapsed } : g)),
+  }));
+}
+
+export function archiveTab(tabId: string) {
+  mutateSpace((sp) => ({
+    ...sp,
+    tabs: sp.tabs.map((t) => (t.id === tabId ? { ...t, archivedAt: new Date().toISOString() } : t)),
+  }));
+}
+
+export function restoreTab(tabId: string) {
+  mutateSpace((sp) => ({
+    ...sp,
+    tabs: sp.tabs.map((t) => (t.id === tabId ? { ...t, archivedAt: undefined } : t)),
+  }));
+}
+
+/** Archives tabs that have not been visited for more than the given days. */
+export function autoArchiveTabs(days = 14): number {
+  const cutoff = Date.now() - days * 24 * 3600 * 1000;
+  const history = browserState().history;
+  let archived = 0;
+  mutateSpace((sp) => {
+    if (sp.tabs.length <= 1) return sp;
+    const tabs = sp.tabs.map((t) => {
+      if (t.id === sp.activeTabId || t.pinned || t.archivedAt) return t;
+      const last = history.find((h) => h.url === t.url)?.visitedAt ?? "";
+      const at = last ? Date.parse(last) : 0;
+      if (!last || at < cutoff) {
+        archived += 1;
+        return { ...t, archivedAt: new Date().toISOString() };
+      }
+      return t;
+    });
+    return { ...sp, tabs };
+  });
+  return archived;
 }
 
 export function setSplitTheme(theme: string | null) {
