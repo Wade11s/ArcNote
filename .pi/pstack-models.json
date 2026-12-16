@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "roles": {
+    "feature, refactoring": { "provider": "magpie", "model": "openrouter/meta/muse-ember-1.1:free", "thinking": "xhigh" },
+    "bug-fix": { "provider": "magpie", "model": "mistral/zai-glm-5-4", "thinking": "xhigh" },
+    "perf-issue": { "provider": "magpie", "model": "grok/grok-4.7-build-fast@500k", "thinking": "xhigh" },
+    "hillclimb": { "provider": "magpie", "model": "mistral-vibe/deepseek-v4-1-flash-1017", "thinking": "xhigh" },
+    "judgment and prose": { "provider": "magpie", "model": "zhipu/glm-5.4", "thinking": "high" },
+    "arena runners": [
+      { "provider": "magpie", "model": "mistral/zai-glm-5-4", "thinking": "xhigh" },
+      { "provider": "magpie", "model": "grok/grok-4.7-build-fast@500k", "thinking": "xhigh" },
+      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "xhigh" },
+      { "provider": "magpie", "model": "trae-cn/minimax-m4-max", "thinking": "xhigh" }
+    ],
+    "arena cross-judge pool": [
+      { "provider": "magpie", "model": "mistral/zai-glm-5-4", "thinking": "high" },
+      { "provider": "magpie", "model": "grok/grok-4.7-build-fast@500k", "thinking": "high" },
+      { "provider": "magpie", "model": "mistral-vibe/deepseek-v4-1-flash-1017", "thinking": "high" },
+      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "high" }
+    ],
+    "swarm workers": [
+      { "provider": "magpie", "model": "mistral-vibe/deepseek-v4-1-flash-1017", "thinking": "high" },
+      { "provider": "magpie", "model": "workbuddy/hy4flash-free", "thinking": "high" },
+      { "provider": "magpie", "model": "zhipu/glm-5.3-flash", "thinking": "high" }
+    ],
+    "interrogate reviewers": [
+      { "provider": "magpie", "model": "mistral/zai-glm-5-4", "thinking": "high" },
+      { "provider": "magpie", "model": "grok/grok-4.7-build-fast@500k", "thinking": "high" },
+      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "high" }
+    ]
+  },
+  "fallback": {
+    "code": { "provider": "magpie", "model": "mistral-vibe/deepseek-v4-1-flash-1017", "thinking": "high" },
+    "judgment": { "provider": "magpie", "model": "zhipu/glm-5.4", "thinking": "high" },
+    "panel": [
+      { "provider": "magpie", "model": "mistral/zai-glm-5-4", "thinking": "high" },
+      { "provider": "magpie", "model": "grok/grok-4.7-build-fast@500k", "thinking": "high" },
+      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "high" }
+    ],
+    "workers": { "provider": "magpie", "model": "mistral-vibe/deepseek-v4-1-flash-1017", "thinking": "medium" }
+  },
+  "on_unassigned": "fallback"
+}
