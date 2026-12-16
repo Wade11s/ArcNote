@@ -523,7 +523,6 @@ function ThemeSwitch() {
 }
 
 function SplitRenameDialog() {
-  const sp = computed(() => space());
   return (
     <Dialog open={splitRenameOpen()} onOpenChange={(open: boolean) => splitRenameOpen.set(open)}>
       <DialogContent width={360}>

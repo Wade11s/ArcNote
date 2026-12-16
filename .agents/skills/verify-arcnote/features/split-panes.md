@@ -11,6 +11,9 @@ A Split is the work area of a Space. It holds one or more web panes side by side
 - `pane-reload` the pane header reload button reloads that pane.
 - `pane-resize` dragging the divider between panes changes their widths and saves the layout fractions.
 - `pane-target` the active pane's URL is the active tab's URL.
+- `rename-split` the sidebar `Rename Split` button opens a dialog with `Split name` and `Save split name`; saving renames the Split.
+- `split-theme` the four `Split theme <token>` dots set the Split accent on pane headers.
+- `save-split` `Save Split` stores the current Split in the sidebar; clicking a saved Split reopens it.
 
 ## How to get to it (user POV)
 
@@ -19,6 +22,8 @@ A Split is the work area of a Space. It holds one or more web panes side by side
 - Press a pane header's `Reload pane` button (label `Reload pane`).
 - Press a pane header's `Minimize pane` button (label `Minimize pane`).
 - Drag the divider between two panes.
+- Press `label:Rename Split`, type in `label:Split name`, press `label:Save split name`.
+- Press `label:Save Split` and then `label:Saved Split <name>` to reopen a saved Split.
 
 ## Driving it with verify-arcnote
 
