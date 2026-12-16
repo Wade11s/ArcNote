@@ -154,6 +154,7 @@ These tokens do not belong to nsh-longbridge. They belong to ArcNote browser chr
 | `wiki-tag` | `#E6F7FE` | `#242728` | Tags and property pills |
 | `chat-user` | `#E0F4FD` | `#242728` | User message bubble |
 | `chat-assistant` | `#FFFFFF` | `#181A1B` | Assistant answer surface |
+| `chat-assistant-border` | `#CDE6F7` | `#646A6D` | Assistant answer boundary |
 | `graph-node` | `#0977C0` | `#7FA9FF` | Graph nodes |
 | `graph-edge` | `#A9CCE6` | `#3A4A55` | Graph edges |
 

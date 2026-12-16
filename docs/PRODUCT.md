@@ -144,7 +144,7 @@ Pane headers contain a type icon, title, pane menu, and close button. A Split ha
 From top to bottom:
 
 - Context bar. Shows pages, Wiki pages, and pinned sources gathered by the current Split. Each chip can be removed.
-- Message area. User messages use `chat-user`. Assistant answers use `chat-assistant`. Citation chips appear under answers.
+- Message area. User messages use `chat-user`. Assistant answers use `chat-assistant` with a `chat-assistant-border` boundary. Citation chips appear under answers.
 - Citation preview. Hovering a citation shows a Wiki page summary or source information. Clicking opens the matching pane in the Split.
 - Action bar. Answers can be filed to Wiki, turned into a Note, copied, or opened in a Split.
 - Input. Pill-shaped. Supports attachments, `@` references to Wiki pages, and `/` commands. `⌘Enter` sends.

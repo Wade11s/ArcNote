@@ -1,18 +1,44 @@
-// The Chat pane: context chips for the current Split, message list with chat-user / chat-assistant
-// surfaces, answers with citation chips (unverified ones marked), citation preview and actions:
-// File to Wiki, Insert into Note, Copy. Input pill with Cmd+Enter send.
-import { computed, Scroll, signal, Text, View } from "nsh";
-import { Badge, HoverCard, HoverCardContent, HoverCardTrigger, Pressable, TextView } from "shadcn-nsh";
+// The Chat pane: context chips, messages with readable citations, fixed answer actions, and a
+// single-field composer. The user's message appears before capture and model work begins.
+import { Clipboard, computed, createMotion, reduceMotion, Scroll, signal, Text, View } from "nsh";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Icon,
+  Input,
+  Pressable,
+  TextView,
+} from "shadcn-nsh";
 
-import { addChatTab, removeContextChip, space, startNewChat, clearChat, addKindPane } from "../app/store";
-import { domainOf, type ChatCitation } from "../app/model";
+import { addChatTab, addKindPane, clearChat, removeContextChip, space, startNewChat } from "../app/store";
+import { domainOf, type ChatCitation, type ChatMessage } from "../app/model";
 import { tokens } from "../ui/tokens";
+import { X } from "../ui/icons";
 import { PaneShell, TextButton } from "../ui/PaneShell";
-import { Clipboard } from "nsh";
-import { activeNotePath, activeWikiPage, sources, vaultTree } from "../wiki/vaultStore";
-import { askWiki, fileAnswer, operationBusy, operationError, pendingNoteEdit, proposeNoteEdit, llmCitations, addChip, insertIntoNote, filedAnswer } from "../wiki/operations";
-import { readSourceBody } from "../wiki/operations";
-import { capturePageText } from "../browser/capture";
+import { activeNotePage, activeNotePath, activeWikiPage, loadWikiPage, sources } from "../wiki/vaultStore";
+import {
+  addChip,
+  addUserChatMessage,
+  askWiki,
+  fileAnswer,
+  filedAnswer,
+  insertIntoNote,
+  operationBusy,
+  operationError,
+  pendingNoteEdit,
+  proposeNoteEdit,
+} from "../wiki/operations";
+import { sourceFileLabel } from "../wiki/pane-format";
+import { captureChatPageText } from "../browser/capture";
+import { citationLabel, latestAssistantIndex, questionBefore, threadCountLabel, withoutCitationMarkers } from "./chat-pane-utils";
 
 export const chatInput = signal("");
 
@@ -27,57 +53,87 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
   const messages = computed(() => thread()?.messages ?? sp().chat);
   const busy = computed(() => operationBusy());
   const notePath = computed<string>(() => activeNotePath() ?? "");
+  const assistantIndex = computed(() => latestAssistantIndex(messages()));
+  const latestAnswer = computed(() => assistantIndex() >= 0 ? messages()[assistantIndex()] : null);
+  const latestQuestion = computed(() => questionBefore(messages(), assistantIndex()));
+  const waiting = computed(() => busy() && messages()[messages().length - 1]?.role === "user");
+  const filing = signal(false);
+  const copied = signal(false);
+
+  async function fileLatest() {
+    const answer = latestAnswer();
+    if (!answer) return;
+    filing.set(true);
+    try {
+      await fileAnswer(latestQuestion(), answer.content);
+    } finally {
+      filing.set(false);
+    }
+  }
+
   return (
     <PaneShell
       paneId={props.paneId}
-      title={`Chat · ${thread()?.title ?? "New chat"}`}
+      title={`Chat · ${thread()?.title ?? threadCountLabel(sp().chatThreads.length)}`}
       canClose={props.canClose}
       actions={() => (
-        <View class="flex-row gap-1">
-          <TextButton label="New chat" text="New chat" onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
-          <TextButton label="Clear chat" text="Clear" onPress={() => clearChat()} />
-        </View>
+        <>
+          <TextButton label="Start new chat" text="New chat" onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
+          <AlertDialog onAction={({ action }) => { if (action === "clear") clearChat(); }}>
+            <AlertDialogTrigger variant="destructive" accessibilityLabel="Clear chat" disabled={messages().length === 0 || busy()}>
+              Clear
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogTitle>Clear this chat?</AlertDialogTitle>
+              <AlertDialogDescription>All messages in this thread will be removed. This cannot be undone.</AlertDialogDescription>
+              <AlertDialogCancel>Keep chat</AlertDialogCancel>
+              <AlertDialogAction id="clear" role="destructive">Clear chat</AlertDialogAction>
+            </AlertDialogContent>
+          </AlertDialog>
+        </>
       )}
     >
-      <View class="flex-1 flex-col" style={{ minHeight: 0 }}>
-        <View class="flex-row flex-wrap items-center gap-1 px-3 py-2" style={{ borderBottomWidth: 1, borderBottomColor: tokens().border, flexShrink: 0 }}>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 10, fontWeight: 600 }}>CONTEXT</Text>
+      <View class="flex-1 flex-col" style={{ minWidth: 0, minHeight: 0 }}>
+        <Scroll horizontal scrollbar={false} contentClass="flex-row items-center gap-1 px-3" style={{ height: 44, flexGrow: 0, flexShrink: 0, borderBottomWidth: 1, borderBottomColor: tokens().border }}>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, fontWeight: 600 }}>Context</Text>
           <If when={sp().contextChips.length === 0}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>No context chips. Add a Wiki page, Note or Source.</Text>
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No pages added</Text>
           </If>
           <Each of={sp().contextChips}>
             {(chip) => (
               <Pressable
                 accessibilityLabel={`Remove context ${chip().label}`}
                 onPress={() => removeContextChip(chip())}
-                class="flex-row items-center gap-1 px-2"
-                style={{ height: 22, borderRadius: 999, backgroundColor: tokens()["wiki-tag"] }}
+                class="flex-row items-center gap-1 rounded-full px-2"
+                style={{ minHeight: 28, flexShrink: 0, backgroundColor: tokens()["wiki-tag"] }}
+                hoverStyle={{ backgroundColor: tokens().accent }}
+                activeStyle={{ backgroundColor: tokens().accent, opacity: 0.8 }}
+                focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 1 }}
               >
-                <Text style={{ color: tokens().foreground, fontSize: 11 }}>{`${chip().kind}: ${chip().label}`}</Text>
-                <Text style={{ color: tokens()["muted-foreground"], fontSize: 10 }}>×</Text>
+                <Text style={{ color: tokens().foreground, fontSize: 12 }}>{`${chip().kind}: ${chip().label}`}</Text>
+                <Icon icon={X} size={12} tint={tokens()["muted-foreground"]} />
               </Pressable>
             )}
           </Each>
-          <View class="flex-1" />
-          <TextButton label="Add current Wiki page to context" text="+ Wiki page" onPress={() => {
+          <TextButton label="Add current Wiki page to context" text="Add Wiki" onPress={() => {
             const p = activeWikiPage();
             if (p && p.path.startsWith("wiki/")) addChip({ kind: "wiki", target: p.path, label: p.title });
           }} />
-          <TextButton label="Add current page to context" text="+ Page" onPress={() => {
-            const spc = sp();
-            const tab = spc.tabs.find((t) => t.id === spc.activeTabId);
+          <TextButton label="Add current page to context" text="Add page" onPress={() => {
+            const current = sp();
+            const tab = current.tabs.find((t) => t.id === current.activeTabId);
             const target = tab?.content.kind === "web" ? tab.content.url : "";
             if (target) addChip({ kind: "page", target, label: domainOf(target) });
           }} />
-          <TextButton label="Add inbox source to context" text="+ Source" onPress={() => {
-            const s = sources().find((x) => x.status === "inbox");
-            if (s) addChip({ kind: "source", target: s.id, label: s.title });
+          <TextButton label="Add inbox source to context" text="Add Source" onPress={() => {
+            const source = sources().find((item) => item.status === "inbox");
+            if (source) addChip({ kind: "source", target: source.id, label: source.title });
           }} />
-          <TextButton label="Add current Note to context" text="+ Note" onPress={() => {
-            const p = activeWikiPage();
-            if (p && p.path.startsWith("notes/")) addChip({ kind: "note", target: p.path, label: p.title });
+          <TextButton label="Add current Note to context" text="Add Note" disabled={!notePath()} onPress={() => {
+            const p = activeNotePage();
+            if (p) addChip({ kind: "note", target: p.path, label: p.title });
           }} />
-        </View>
+        </Scroll>
         <Scroll class="flex-1" contentClass="p-3 gap-2">
           <If when={messages().length === 0}>
             <View class="items-center justify-center gap-1 p-6">
@@ -86,37 +142,64 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
             </View>
           </If>
           <Each of={messages()}>
-            {(m, index) => <MessageBubble message={m()} notePath={notePath()} question={previousQuestion(index())} />}
+            {(message) => <MessageBubble message={message()} latest={message().id === latestAnswer()?.id} />}
           </Each>
-          <If when={filedAnswer() !== ""}>
-            <Text style={{ color: tokens().success, fontSize: 11 }}>{"Filed " + filedAnswer()}</Text>
+          <If when={waiting()}>
+            <View accessibilityLabel="Waiting for answer" class="rounded-lg border border-border bg-card p-3">
+              <Text style={{ color: tokens().foreground, fontSize: 12 }}>Waiting for the Wiki answer…</Text>
+            </View>
           </If>
           <If when={operationError() !== ""}>
-            <Text style={{ color: tokens().destructive, fontSize: 11 }}>{operationError()}</Text>
+            <Text style={{ color: tokens().destructive, fontSize: 12 }}>{operationError()}</Text>
           </If>
         </Scroll>
-        <View class="flex-row items-center gap-2 p-3" style={{ flexShrink: 0 }}>
-          <Pressable
-            accessibilityLabel="Chat input"
-            onPress={() => {}}
-            class="flex-1 flex-row items-center px-3"
-            style={{ height: 36, borderRadius: 999, backgroundColor: tokens()["chat-user"], borderWidth: 1, borderColor: tokens().border }}
-          >
+        <If when={latestAnswer() != null}>
+          <View class="gap-2 border-t border-border bg-card px-3 py-2" style={{ flexShrink: 0 }}>
+            <Scroll horizontal scrollbar={false} contentClass="flex-row gap-1" style={{ height: 36, flexGrow: 0, flexShrink: 0 }}>
+              <TextButton label="File answer to Wiki" text={filing() ? "Filing…" : "File to Wiki"} loading={filing()} disabled={busy()} onPress={() => void fileLatest()} />
+              <TextButton label="Insert answer into Note" text="Insert into Note" disabled={busy() || !notePath()} onPress={() => { if (latestAnswer()) insertIntoNote(latestAnswer()!.content); }} />
+              <TextButton label="Copy answer" text={copied() ? "Copied" : "Copy"} onPress={() => {
+                const answer = latestAnswer();
+                if (answer) void Clipboard.writeText(answer.content).then(() => copied.set(true));
+              }} />
+            </Scroll>
+            <If when={filedAnswer() !== ""}>
+              <View class="flex-row flex-wrap items-center gap-2">
+                <Text class="flex-1" style={{ color: tokens().success, fontSize: 12, minWidth: 0, numberOfLines: 1, textOverflow: "ellipsis" }}>{`Filed ${sourceFileLabel(filedAnswer())}`}</Text>
+                <TextButton label="Open filed page" text="Open page" onPress={() => {
+                  const path = filedAnswer();
+                  if (path) {
+                    loadWikiPage(path);
+                    addKindPane("wiki", path);
+                  }
+                }} />
+              </View>
+            </If>
+            <If when={pendingNoteEdit() != null}>
+              <Text style={{ color: tokens().success, fontSize: 12 }}>Patch ready in the Note pane.</Text>
+            </If>
+          </View>
+        </If>
+        <View class="flex-col gap-2 border-t border-border p-3" style={{ flexShrink: 0 }}>
+          <View class="rounded-xl border border-border px-3" style={{ minHeight: 40, backgroundColor: tokens()["chat-user"] }}>
             <ChatInput />
-          </Pressable>
-          <TextButton
-            label="Send chat message"
-            text={busy() ? "…" : "Send"}
-            primary
-            disabled={busy()}
-            onPress={() => void sendChat()}
-          />
-          <TextButton
-            label="Ask about Note"
-            text="Edit Note"
-            disabled={busy() || !notePath()}
-            onPress={() => void proposeNoteEdit(chatInput() || "Improve this note")}
-          />
+          </View>
+          <View class="flex-row flex-wrap justify-end gap-2">
+            <TextButton
+              label="Edit Note"
+              text="Edit Note"
+              disabled={busy() || !notePath()}
+              onPress={() => void proposeNoteEdit(chatInput() || "Improve this note")}
+            />
+            <TextButton
+              label="Send chat message"
+              text={waiting() ? "Sending…" : "Send"}
+              primary
+              loading={waiting()}
+              disabled={busy() || !chatInput().trim()}
+              onPress={() => void sendChat()}
+            />
+          </View>
         </View>
       </View>
     </PaneShell>
@@ -127,38 +210,42 @@ function ChatInput() {
   return (
     <Input
       value={chatInput()}
-      onValueChange={(v: string) => chatInput.set(v)}
+      onValueChange={(value: string) => chatInput.set(value)}
       placeholder="Ask the Wiki…"
       accessibilityLabel="Chat message"
+      role="textbox"
+      variant="ghost"
       class="flex-1"
-      style={{ backgroundColor: "transparent", borderWidth: 0 }}
+      style={{ minWidth: 0 }}
       onSubmit={() => void sendChat()}
     />
   );
 }
 
-import { Input } from "shadcn-nsh";
-
-function MessageBubble(props: { message: { role: string; content: string; citations: ChatCitation[] }; notePath: string; question?: string }) {
-  const m = props.message;
-  const isUser = m.role === "user";
+function MessageBubble(props: { message: ChatMessage; latest: boolean }) {
+  const message = props.message;
+  const isUser = message.role === "user";
+  const motion = createMotion({ enter: "fadeInUp", duration: 160 });
   return (
-    <View class="flex-col gap-1" style={{ alignItems: isUser ? "flex-end" : "flex-start" }}>
-      <View style={{ maxWidth: "86%", padding: 10, borderRadius: 12, backgroundColor: isUser ? tokens()["chat-user"] : tokens()["chat-assistant"], borderWidth: 1, borderColor: tokens().border }}>
-        <If when={isUser} else={<TextView markdown={m.content} selectable links="report" />}>
-          <Text style={{ color: tokens().foreground, fontSize: 13 }}>{m.content}</Text>
+    <View class="flex-col gap-1" style={[{ alignItems: isUser ? "flex-end" : "flex-start" }, reduceMotion() ? null : motion.style]}>
+      <View
+        testID={!isUser && props.latest ? "chat-assistant-answer" : `chat-${message.role}-${message.id}`}
+        class="rounded-xl border border-border p-3"
+        style={{
+          maxWidth: "100%",
+          backgroundColor: isUser ? tokens()["chat-user"] : tokens()["chat-assistant"],
+          borderColor: isUser ? tokens().border : tokens()["chat-assistant-border"],
+        }}
+      >
+        <If when={isUser} else={<TextView markdown={withoutCitationMarkers(message.content)} selectable links="report" />}>
+          <Text style={{ color: tokens().foreground, fontSize: 13 }}>{message.content}</Text>
         </If>
       </View>
-      <If when={!isUser}>
+      <If when={!isUser && message.citations.length > 0}>
         <View class="flex-row flex-wrap items-center gap-1">
-          <Each of={m.citations}>
-            {(c) => <CitationChip citation={c()} />}
+          <Each of={message.citations}>
+            {(citation) => <CitationChip citation={citation()} />}
           </Each>
-        </View>
-        <View class="flex-row gap-1">
-          <TextButton label="File answer to Wiki" text="File to Wiki" onPress={() => void fileAnswer(props.question || "Question", m.content)} />
-          <TextButton label="Insert answer into Note" text="Insert into Note" disabled={!props.notePath} onPress={() => insertIntoNote(m.content)} />
-          <TextButton label="Copy answer" text="Copy" onPress={() => void Clipboard.writeText(m.content)} />
         </View>
       </If>
     </View>
@@ -166,52 +253,56 @@ function MessageBubble(props: { message: { role: string; content: string; citati
 }
 
 function CitationChip(props: { citation: ChatCitation }) {
-  const c = props.citation;
-  const label = c.kind === "wiki" ? c.target.split("/").pop()?.replace(".md", "") ?? c.target : c.kind === "source" ? `src:${c.target.slice(0, 6)}` : domainOf(c.target);
+  const citation = props.citation;
+  const label = () => citationLabel(citation, sources());
   return (
     <HoverCard openDelay={120} closeDelay={60}>
       <HoverCardTrigger>
         <Pressable
-          accessibilityLabel={`Citation ${c.target}`}
+          accessibilityLabel={`${citation.verified === false ? "Unverified " : "Open "}citation ${label()}`}
           onPress={() => {
-            if (c.kind === "wiki") addChip({ kind: "wiki", target: c.target, label });
+            if (citation.kind === "wiki") {
+              loadWikiPage(citation.target);
+              addKindPane("wiki", citation.target);
+            } else if (citation.kind === "source") {
+              addKindPane("sources", citation.target);
+            } else {
+              addChip({ kind: "page", target: citation.target, label: label() });
+            }
           }}
-          class="px-2"
-          style={{ height: 22, borderRadius: 999, backgroundColor: tokens()["wiki-tag"], justifyContent: "center" }}
+          class="rounded-full px-2"
+          style={{ minHeight: 28, justifyContent: "center", flexShrink: 0, backgroundColor: tokens()["wiki-tag"] }}
+          hoverStyle={{ backgroundColor: tokens().accent }}
+          activeStyle={{ backgroundColor: tokens().accent, opacity: 0.8 }}
+          focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 1 }}
         >
-          <Text style={{ color: c.verified === false ? tokens().destructive : tokens()["wiki-link"], fontSize: 10 }}>
-            {`${c.verified === false ? "unverified " : ""}[${c.kind}:${label}]`}
+          <Text style={{ color: citation.verified === false ? tokens().destructive : tokens()["wiki-link"], fontSize: 12 }}>
+            {`${citation.verified === false ? "Unverified: " : ""}${label()}`}
           </Text>
         </Pressable>
       </HoverCardTrigger>
       <HoverCardContent>
-        <View style={{ padding: 8, maxWidth: 280 }}>
-          <Text style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600 }}>{`${c.kind}: ${c.target}`}</Text>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{c.kind === "web" ? "Web link, not checked against the Vault" : c.verified === false ? "Target not found in the Vault" : "Verified in the Vault"}</Text>
+        <View class="max-w-72 gap-1 p-2">
+          <Text style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600 }}>{label()}</Text>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>{citation.kind === "web" ? "Web citation" : citation.verified === false ? "Target not found in the Vault" : "Verified in the Vault"}</Text>
         </View>
       </HoverCardContent>
     </HoverCard>
   );
 }
 
-function previousQuestion(index: number): string {
-  const list = space().chat;
-  for (let i = index - 1; i >= 0; i--) {
-    if (list[i].role === "user") return list[i].content;
-  }
-  return "Question";
-}
-
 export async function sendChat() {
   const question = chatInput().trim();
-  if (!question) return;
+  if (!question || operationBusy()) return;
   chatInput.set("");
+  addUserChatMessage(question);
+  operationBusy.set(true);
   let web = "";
   try {
-    const page = await capturePageText();
+    const page = await captureChatPageText();
     if (page) web = page.text;
   } catch {
-    // no web context
+    // A chat can use Vault context without a Web page.
   }
-  await askWiki(question, web);
+  await askWiki(question, web, true);
 }

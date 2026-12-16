@@ -2,7 +2,7 @@ import { expect, open, test } from "nsh/test";
 
 const EVIDENCE = ".pstack/verify-arcnote/last-run";
 
-test("sending from an Add Chat pane keeps the Web page out of the error state", async () => {
+test("sending from an Add Chat pane uses the Web page without a capture error", async () => {
   const app = await open("../../../../App.tsx", { width: 1280, height: 820 });
   await app.waitFor("text:Example Domain");
   await app.press("label:Add");
@@ -16,11 +16,11 @@ test("sending from an Add Chat pane keeps the Web page out of the error state", 
 
   await app.type("label:Chat message", "Summarize this page");
   await app.press("label:Send chat message");
-  await app.wait(1500);
+  await app.waitFor("text:File to Wiki", { timeout: 180000 });
   const after = app.texts().join(" | ");
   console.log("AFTER SEND:", after);
   expect(after).not.toContain("Capture failed");
-  expect(after).toContain("https://example.com/");
+  expect(after).toContain("example.com");
   await app.screenshot(`${EVIDENCE}/chat-02-after-send.png`);
   await app.wait(1500);
-});
+}, 240000);

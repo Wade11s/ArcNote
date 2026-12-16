@@ -143,7 +143,7 @@ Add 菜单项目：Webpage、Chat、Note、Wiki page、Sources、Brief。选择�
 Chat 面板从上到下：
 
 - 上下文条。显示当前 Split 自动收集的页面、Wiki 页面与固定来源。每个 chip 可移除。
-- 消息区。用户消息使用 `chat-user`，助手回答使用 `chat-assistant`。回答下方显示引用 chip。
+- 消息区。用户消息使用 `chat-user`，助手回答使用 `chat-assistant` 和 `chat-assistant-border` 边界。回答下方显示引用 chip。
 - 引用预览。悬停引用显示 Wiki 页面摘要或来源信息，点击在 Split 中打开对应面板。
 - 操作条。回答可以 File to Wiki、Create Note、Copy、Open in Split。
 - 输入框。胶囊形，支持附件、@ 引用 Wiki 页面、/ 命令。`⌘Enter` 发送。

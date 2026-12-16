@@ -1,12 +1,13 @@
 // The Wiki pane: one page with breadcrumb, properties, Markdown body, backlinks, sources and
 // history tabs, plus the index and log views.
-import { computed, Scroll, signal, Text, View } from "nsh";
-import { Badge, Editor, Input, Pressable, TextView } from "shadcn-nsh";
+import { computed, createMotion, effect, reduceMotion, Scroll, signal, Text, View } from "nsh";
+import { Badge, Editor, Input, TextView } from "shadcn-nsh";
 
 import { addContextChip, addKindPane } from "../app/store";
 import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
-import { activeWikiPage, loadWikiPage, readIndex, rollbackCommit, saveIndex, savePage, vaultError, vaultHistory, wikiBacklinks, wikiHistory, wikiPages } from "./vaultStore";
+import { activeWikiPage, loadWikiPage, readIndex, rollbackCommit, saveIndex, savePage, sources, vaultError, vaultHistory, wikiBacklinks, wikiHistory, wikiPages } from "./vaultStore";
+import { humanTime, markdownWithoutCitations } from "./pane-format";
 
 export const wikiTab = signal<"page" | "index" | "log" | "history">("page");
 export const wikiEditing = signal(false);
@@ -15,7 +16,6 @@ export const wikiDraftBody = signal("");
 
 export function WikiPane(props: { paneId: string; canClose: boolean }) {
   const page = computed(() => activeWikiPage());
-  const root = computed(() => "");
   const tab = computed(() => wikiTab());
   return (
     <PaneShell
@@ -23,11 +23,12 @@ export function WikiPane(props: { paneId: string; canClose: boolean }) {
       title={`Wiki · ${page()?.title ?? "Index"}`}
       canClose={props.canClose}
       actions={() => (
-        <View class="flex-row gap-1">
-          <TextButton label="Wiki index tab" text="Index" onPress={() => wikiTab.set("index")} />
-          <TextButton label="Wiki log tab" text="Log" onPress={() => wikiTab.set("log")} />
-          <TextButton label="Wiki history tab" text="History" onPress={() => wikiTab.set("history")} />
-        </View>
+        <>
+          <TextButton label="Wiki page tab" text="Page" selected={tab() === "page"} onPress={() => wikiTab.set("page")} />
+          <TextButton label="Wiki index tab" text="Index" selected={tab() === "index"} onPress={() => wikiTab.set("index")} />
+          <TextButton label="Wiki log tab" text="Log" selected={tab() === "log"} onPress={() => wikiTab.set("log")} />
+          <TextButton label="Wiki history tab" text="History" selected={tab() === "history"} onPress={() => wikiTab.set("history")} />
+        </>
       )}
     >
       <If when={vaultError() !== ""}>
@@ -70,66 +71,76 @@ function PageView(props: { paneId: string }) {
   const links = computed(() => wikiBacklinks());
   const history = computed(() => wikiHistory());
   const subTab = signal<"backlinks" | "history" | "sources">("backlinks");
+  const motion = createMotion();
+  effect(() => {
+    const path = page()?.path;
+    if (path && !reduceMotion()) void motion.play("fadeIn", { duration: 150 });
+  });
   return (
-    <View class="flex-1 flex-col" style={{ minHeight: 0 }}>
-      <View class="flex-row items-center gap-2 px-4 pt-3 pb-1" style={{ flexShrink: 0 }}>
-        <Text class="flex-1" style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>
+    <View class="flex-1 flex-col" style={[{ minWidth: 0, minHeight: 0 }, reduceMotion() ? null : motion.style]}>
+      <View class="flex-col gap-2 px-4 pb-1 pt-3" style={{ flexShrink: 0 }}>
+        <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 1, textOverflow: "ellipsis" }}>
           {`Wiki / ${page()?.pageType ?? "concept"} / ${page()?.title ?? ""}`}
         </Text>
-        <TextButton label="Add to context" text="Add to context" onPress={() => {
-          const p = page();
-          if (p) addContextChip({ kind: "wiki", target: p.path, label: p.title });
-        }} />
-        <TextButton label="Ask about this page" text="Ask" onPress={() => {
-          const p = page();
-          if (p) {
-            addContextChip({ kind: "wiki", target: p.path, label: p.title });
-            addKindPane("chat", "");
-          }
-        }} />
-        <TextButton label="Lint this page" text="Lint" onPress={() => addKindPane("lint", "")} />
-        <TextButton label="Open source" text="Open source" onPress={() => addKindPane("sources", "")} />
-        <TextButton
-          label={wikiEditing() ? "Save page" : "Edit page"}
-          text={wikiEditing() ? "Save" : "Edit"}
-          primary
-          onPress={() => {
+        <View class="flex-row flex-wrap gap-1">
+          <TextButton label="Add to context" text="Add to context" onPress={() => {
             const p = page();
-            if (!p) return;
-            if (wikiEditing()) {
-              const ok = savePage(p.path, wikiDraftTitle(), wikiDraftBody(), "user");
-              if (ok) wikiEditing.set(false);
-            } else {
-              wikiDraftTitle.set(p.title);
-              wikiDraftBody.set(p.body);
-              wikiEditing.set(true);
+            if (p) addContextChip({ kind: "wiki", target: p.path, label: p.title });
+          }} />
+          <TextButton label="Ask about this page" text="Ask" onPress={() => {
+            const p = page();
+            if (p) {
+              addContextChip({ kind: "wiki", target: p.path, label: p.title });
+              addKindPane("chat", "");
             }
-          }}
-        />
+          }} />
+          <TextButton label="Lint this page" text="Lint" onPress={() => addKindPane("lint", "")} />
+          <TextButton label="Open source" text="Open source" onPress={() => addKindPane("sources", "")} />
+          <TextButton
+            label={wikiEditing() ? "Save page" : "Edit page"}
+            text={wikiEditing() ? "Save" : "Edit"}
+            primary
+            onPress={() => {
+              const p = page();
+              if (!p) return;
+              if (wikiEditing()) {
+                const ok = savePage(p.path, wikiDraftTitle(), wikiDraftBody(), "wiki", "user");
+                if (ok) wikiEditing.set(false);
+              } else {
+                wikiDraftTitle.set(p.title);
+                wikiDraftBody.set(p.body);
+                wikiEditing.set(true);
+              }
+            }}
+          />
+        </View>
       </View>
-      <View class="flex-row items-center gap-2 px-4 pb-2" style={{ flexShrink: 0 }}>
-        <Text style={{ color: tokens().foreground, fontSize: 22, fontWeight: 700 }}>{page()?.title ?? ""}</Text>
-        <Badge tone="info">{page()?.pageType ?? "concept"}</Badge>
-        <Badge>{page()?.status ?? "current"}</Badge>
-        <Each of={page()?.tags ?? []}>{(tag) => <Badge size="sm">{tag()}</Badge>}</Each>
+      <View class="flex-col gap-2 px-4 pb-2" style={{ flexShrink: 0 }}>
+        <Text style={{ color: tokens().foreground, fontFamily: "Georgia", fontSize: 24, lineHeight: 32, fontWeight: 400, numberOfLines: 2 }}>{page()?.title ?? ""}</Text>
+        <View class="flex-row flex-wrap gap-1">
+          <Badge tone="info">{page()?.pageType ?? "concept"}</Badge>
+          <Badge>{page()?.status ?? "current"}</Badge>
+          <Each of={page()?.tags ?? []}>{(tag) => <Badge size="sm">{tag()}</Badge>}</Each>
+        </View>
       </View>
-      <View class="flex-row gap-2 px-4 pb-2" style={{ flexShrink: 0 }}>
-        <TextButton label="Backlinks tab" text={`Backlinks ${links().length}`} onPress={() => subTab.set("backlinks")} />
-        <TextButton label="Sources tab" text={`Sources ${page()?.sources.length ?? 0}`} onPress={() => subTab.set("sources")} />
-        <TextButton label="History tab" text={`History ${history().length}`} onPress={() => subTab.set("history")} />
+      <View class="flex-row flex-wrap gap-2 px-4 pb-2" style={{ flexShrink: 0 }}>
+        <TextButton label="Backlinks tab" text={`Backlinks ${links().length}`} selected={subTab() === "backlinks"} onPress={() => subTab.set("backlinks")} />
+        <TextButton label="Sources tab" text={`Sources ${page()?.sources.length ?? 0}`} selected={subTab() === "sources"} onPress={() => subTab.set("sources")} />
+        <TextButton label="History tab" text={`History ${history().length}`} selected={subTab() === "history"} onPress={() => subTab.set("history")} />
       </View>
       <View class="flex-1" style={{ minHeight: 0 }}>
         <If when={wikiEditing()}>
           <View class="flex-1 flex-col gap-2 p-4">
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>Title</Text>
-            <Input value={wikiDraftTitle()} onValueChange={(v: string) => wikiDraftTitle.set(v)} accessibilityLabel="Page title" />
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>Markdown body</Text>
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Title</Text>
+            <Input value={wikiDraftTitle()} onValueChange={(v: string) => wikiDraftTitle.set(v)} accessibilityLabel="Page title" role="textbox" />
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Markdown body</Text>
             <View class="flex-1" style={{ minHeight: 0, borderWidth: 1, borderColor: tokens().border, borderRadius: 8 }}>
               <Editor
                 value={wikiDraftBody()}
                 language="markdown"
                 softWrap
                 accessibilityLabel="Page body"
+                role="textbox"
                 onValueChange={(v: string) => wikiDraftBody.set(v)}
                 style={{ flex: 1 }}
               />
@@ -139,7 +150,7 @@ function PageView(props: { paneId: string }) {
         <If when={!wikiEditing()}>
           <Scroll class="flex-1" contentClass="p-4" style={{ backgroundColor: tokens()["wiki-paper"] }}>
             <View style={{ maxWidth: 760, width: "100%" }}>
-              <TextView markdown={page()?.body ?? ""} links="report" selectable onLinkPress={(e: { url: string }) => {
+              <TextView markdown={markdownWithoutCitations(page()?.body ?? "")} links="report" selectable onLinkPress={(e: { url: string }) => {
                 const target = e.url.replace(/^\[\[|\]\]$/g, "");
                 const hit = wikiPages().find((p) => p.title.toLowerCase() === target.toLowerCase() || p.path.includes(target.toLowerCase()));
                 if (hit) loadWikiPage(hit.path);
@@ -156,9 +167,7 @@ function PageView(props: { paneId: string }) {
             </If>
             <Each of={links()}>
               {(b) => (
-                <Pressable accessibilityLabel={`Open ${b().title}`} onPress={() => loadWikiPage(b().path)} class="px-2" style={{ height: 24, borderRadius: 6, backgroundColor: tokens()["wiki-tag"], justifyContent: "center" }}>
-                  <Text style={{ color: tokens().foreground, fontSize: 11 }}>{b().title}</Text>
-                </Pressable>
+                <TextButton label={`Open ${b().title}`} text={b().title} onPress={() => loadWikiPage(b().path)} />
               )}
             </Each>
           </View>
@@ -169,7 +178,13 @@ function PageView(props: { paneId: string }) {
               <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>No sources cited</Text>
             </If>
             <Each of={page()?.sources ?? []}>
-              {(s) => <Badge size="sm" tone="info">{`[src:${s()}]`}</Badge>}
+              {(sourceId) => (
+                <View class="rounded-full px-2 py-1" style={{ backgroundColor: tokens()["wiki-tag"] }}>
+                  <Text style={{ color: tokens().foreground, fontSize: 12 }}>
+                    {`Source: ${sources().find((source) => source.id === sourceId())?.title ?? "Unavailable source"}`}
+                  </Text>
+                </View>
+              )}
             </Each>
           </View>
         </If>
@@ -219,7 +234,7 @@ function LogView() {
         <Each of={entries()}>
           {(c) => (
             <View class="flex-row items-center gap-2">
-              <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{c().time.slice(0, 10)}</Text>
+              <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{humanTime(c().time)}</Text>
               <Text class="flex-1" style={{ color: tokens().foreground, fontSize: 12 }}>{c().message}</Text>
               <Text style={{ color: tokens()["muted-foreground"], fontSize: 10 }}>{c().sha.slice(0, 7)}</Text>
             </View>
@@ -239,7 +254,7 @@ function HistoryView() {
         <Each of={entries()}>
           {(c) => (
             <View class="flex-row items-center gap-2 py-1">
-              <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{c().time.slice(0, 16).replace("T", " ")}</Text>
+              <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>{humanTime(c().time)}</Text>
               <Text class="flex-1" style={{ color: tokens().foreground, fontSize: 12 }}>{c().message}</Text>
               <Text style={{ color: tokens()["muted-foreground"], fontSize: 10 }}>{c().sha.slice(0, 7)}</Text>
               <TextButton label={`Rollback ${c().sha.slice(0, 7)}`} text="Rollback" onPress={() => rollbackCommit(c().sha)} />
