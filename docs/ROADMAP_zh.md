@@ -24,7 +24,7 @@
 
 - [ ] 用 nsh-longbridge 与 shadcn-nsh 分别实现同一段外壳：标题栏、侧栏、浏览器标签、Split 面板、命令面板、Dia Light 与 Dark 主题。
 - [ ] 比较 Dia 视觉还原、主题迁移成本、macOS 性能、API 稳定性与未关闭 issue。
-- [ ] 把选定的库记录到第 6 节决策日志，并更新 `docs/CONCEPT.md`、`docs/CONCEPT_zh.md`、`design/THEME.md` 与 `design/THEME_zh.md`。
+- [ ] 把选定的库记录到第 6 节决策日志，并更新 `docs/ARCHITECTURE.md`、`docs/ARCHITECTURE_zh.md`、`design/THEME.md` 与 `design/THEME_zh.md`。
 
 退出：选定一套 UI 库。应用只使用一套库，不混用。
 
@@ -167,6 +167,20 @@
 
 退出：Autopilot 完成一个需要确认的任务，连接器把变更带入收件箱，从 Wiki 页面生成 Deck。
 
+## 风险
+
+| 风险 | 影响 | 应对 |
+|---|---|---|
+| NSH WebView 是 WebKit，不是 Chromium | 部分站点行为不同，不能装 Chrome 扩展 | 明确 v1 是 WebKit 浏览器；先验证目标站点；后续评估原生 Chromium 组件 |
+| WebView 网站数据共享 | Space 之间无法隔离登录状态 | v1 把 Space 定义为组织、Wiki 与主题；无痕用 incognito；隔离登录等 NSH 提供数据存储 API 或自建原生组件 |
+| Windows WebView2 子窗口遮挡 | 菜单与弹窗在 Windows 上被网页盖住 | macOS 优先；Windows 阶段改用原生弹层或 WebView2 合成方案 |
+| NSH 0.9 仍在演进 | API 变化导致返工 | 锁定版本；实现前查 `.nsh/types` 与 release notes；保持 Rust 核心与 UI 解耦 |
+| 多 WebView 内存占用 | 多标签与多面板 Split 卡顿 | 后台标签挂起；限制 Split 的 WebView 数量；记录内存数据 |
+| Markdown 编辑器体验 | 富文本编辑成本高 | 先做 Write 与 Read 两种模式；块编辑器后置 |
+| UI 库覆盖不足 | nsh-longbridge 缺少 TitleBar、DockArea、SplitView、Editor、DiffView 与 Chat 组件 | Phase 0 前做 macOS 验证原型，对比 nsh-longbridge 与 shadcn-nsh，只选一套库 |
+| LLM 输出改动 Vault | 错误修改或路径越界 | 路径白名单；补丁预览；Git 提交；一键回滚；引用校验 |
+| LLM 成本与隐私 | 长文与多次 ingest 消耗大 | 默认 BYOK 或 Ollama；上下文预算；Ingest 前显示将要读取的范围 |
+
 ## 6. 决策日志
 
 | ID | 决策 | 状态 | 备注 |
@@ -175,7 +189,7 @@
 | D2 | macOS 优先。v1 使用 NSH WebView，在 macOS 上是 WebKit | 已确认 | 2026-12-16 |
 | D3 | Light 主题蓝色调亮。主题调整只通过 Customize 页面 | 已完成 | 2026-12-16，在 Customize 页面验证 |
 | D4 | 第一个演示版本只做浏览器外壳，LLM Wiki 放到后续 | 已确认 | 2026-12-16 |
-| D5 | 不引入 caoxing9/nsh-shadcn | 提议 | 见 `docs/NSH_ECOSYSTEM.md` |
+| D5 | 不引入 caoxing9/nsh-shadcn | 提议 | 见 `docs/research/nsh-ecosystem-2026-12.md` |
 | D6 | UI 库：nsh-longbridge 或 shadcn-nsh | 待验证原型 | 阻塞 Phase 0.0 |
 | D7 | 第一个演示版本包含 Split 网页面板与 Add 菜单的 Webpage 项 | 待确认 | Phase 0.7 前确认 |
 | D8 | Note 编辑器先做 Markdown Write 与 Read | 待定 | Phase 1 |
@@ -187,13 +201,13 @@
 - 阶段开始或结束时更新状态表。
 - 只有退出条件在运行的应用或指定命令中验证通过，才勾选任务。
 - 保持 `docs/ROADMAP.md` 与本文件同步。
-- 阶段决策改变技术栈或范围时，记录到第 6 节与 `docs/CONCEPT.md`。
+- 阶段决策改变技术栈或范围时，记录到第 6 节与 `docs/ARCHITECTURE_zh.md`。
 - 主题调整通过 Customize 页面完成，把生成的 JSON 复制到 `design/dia-theme.json`，不要手改。
 
 ## 8. 参考
 
-- 概念: `docs/CONCEPT.md` 与 `docs/CONCEPT_zh.md`
+- 概念: `docs/PRODUCT_zh.md` 与 `docs/ARCHITECTURE_zh.md`
 - 主题: `design/THEME.md` 与 `design/THEME_zh.md`
-- NSH 生态: `docs/NSH_ECOSYSTEM.md` 与 `docs/NSH_ECOSYSTEM_zh.md`
+- NSH 生态: `docs/research/nsh-ecosystem-2026-12.md` 与 `docs/research/nsh-ecosystem-2026-12_zh.md`
 - 主题文件: `design/dia-theme.json`
 - NSH 目录: https://nsh.dev/directory

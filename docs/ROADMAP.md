@@ -24,7 +24,7 @@ Goal: a macOS app that looks and behaves like Dia's browser shell and opens real
 
 - [ ] Build the same shell slice with nsh-longbridge and shadcn-nsh: title bar, sidebar, browser tabs, split pane, command palette, Dia Light and Dark theme.
 - [ ] Compare Dia visual match, theme port effort, macOS performance, API stability, and open issues.
-- [ ] Record the chosen library in the decision log in section 6 and update `docs/CONCEPT.md`, `docs/CONCEPT_zh.md`, `design/THEME.md`, and `design/THEME_zh.md`.
+- [ ] Record the chosen library in the decision log in section 6 and update `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE_zh.md`, `design/THEME.md`, and `design/THEME_zh.md`.
 
 Exit: one UI library is chosen. The app uses one library, not two.
 
@@ -167,6 +167,20 @@ Goal: ArcNote acts on the web and connects to external sources.
 
 Exit: Autopilot completes a confirmed task, a connector brings changes into the inbox, and a Deck is generated from Wiki pages.
 
+## Risks
+
+| Risk | Impact | Response |
+|---|---|---|
+| NSH WebView is WebKit, not Chromium | Some sites behave differently. Chrome extensions cannot be installed | State that v1 is a WebKit browser. Verify target sites first. Evaluate a native Chromium component later |
+| WebView website data is shared | Spaces cannot isolate sign-in state | v1 defines a Space as organization, Wiki, and theme. Private windows use incognito. Isolated sign-in waits for an NSH data store API or a native component |
+| WebView2 child window covers NSH content on Windows | Menus and dialogs are covered by web content | macOS first. On Windows, switch to native popups or a WebView2 composition approach |
+| NSH 0.9 is still changing | API changes cause rework | Pin the version. Check `.nsh/types` and release notes before implementation. Keep the Rust core decoupled from UI |
+| Multiple WebViews use memory | Many tabs and multi-pane Splits slow down | Suspend background tabs. Limit WebViews per Split. Record memory data |
+| Markdown editor experience | Rich text editing is expensive | Start with Write and Read modes. Add a block editor later |
+| UI library coverage | nsh-longbridge lacks TitleBar, DockArea, SplitView, Editor, DiffView, and Chat components | Run the macOS spike comparing nsh-longbridge and shadcn-nsh before Phase 0. Use one library |
+| LLM output edits the Vault | Wrong edits or paths outside the Vault | Path allowlist, patch preview, Git commit, one-click rollback, citation validation |
+| LLM cost and privacy | Long pages and repeated ingests cost more | BYOK or Ollama by default. Context budget. Show the read scope before ingest |
+
 ## 6. Decision log
 
 | ID | Decision | Status | Notes |
@@ -175,7 +189,7 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D2 | macOS first. v1 uses NSH WebView, which is WebKit on macOS | Confirmed | 2026-12-16 |
 | D3 | Light theme blue is brighter. Theme changes go through the Customize page only | Done | 2026-12-16, verified in the Customize page |
 | D4 | First demo is the browser shell only. LLM Wiki comes later | Confirmed | 2026-12-16 |
-| D5 | Do not add caoxing9/nsh-shadcn | Proposed | Recommended in `docs/NSH_ECOSYSTEM.md` |
+| D5 | Do not add caoxing9/nsh-shadcn | Proposed | Recommended in `docs/research/nsh-ecosystem-2026-12.md` |
 | D6 | UI library: nsh-longbridge or shadcn-nsh | Pending spike | Blocks Phase 0.0 |
 | D7 | First demo includes Split web panes and the Add menu Webpage item | Pending | Confirm before Phase 0.7 |
 | D8 | Note editor starts with Markdown Write and Read | Pending | Phase 1 |
@@ -187,13 +201,13 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 - Update the status table when a phase starts or ends.
 - Mark a task complete only when its exit criterion is verified on the running app or by the named command.
 - Keep `docs/ROADMAP_zh.md` in sync with this file.
-- Record phase decisions in section 6 and in `docs/CONCEPT.md` when they change the stack or scope.
+- Record phase decisions in section 6 and in `docs/ARCHITECTURE.md` when they change the stack or scope.
 - Theme changes go through the Customize page. Copy the generated JSON to `design/dia-theme.json`. Do not edit it by hand.
 
 ## 8. References
 
-- Concept: `docs/CONCEPT.md` and `docs/CONCEPT_zh.md`
+- Concept: `docs/PRODUCT.md` and `docs/ARCHITECTURE.md`
 - Theme: `design/THEME.md` and `design/THEME_zh.md`
-- NSH ecosystem: `docs/NSH_ECOSYSTEM.md` and `docs/NSH_ECOSYSTEM_zh.md`
+- NSH ecosystem: `docs/research/nsh-ecosystem-2026-12.md` and `docs/research/nsh-ecosystem-2026-12_zh.md`
 - Theme file: `design/dia-theme.json`
 - NSH directory: https://nsh.dev/directory

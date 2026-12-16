@@ -1,53 +1,25 @@
-# NSH ecosystem scan
+# NSH ecosystem scan, December 2026
 
-Chinese version: [NSH_ECOSYSTEM_zh.md](NSH_ECOSYSTEM_zh.md)
+Chinese version: [nsh-ecosystem-2026-12_zh.md](nsh-ecosystem-2026-12_zh.md)
 
 Scan date: 2026-12-16. Sources: the official NSH directory at https://nsh.dev/directory, GitHub repository metadata, READMEs, docs sites, and live demos opened in ego-lite. Stars and versions change. Treat them as signals, not guarantees.
 
-## 1. Decisions
+This scan is frozen. Write a new dated scan instead of editing it. Phase adoption and the UI library decision live in `docs/ROADMAP.md`.
+
+## Decisions
 
 1. Do not add https://github.com/caoxing9/nsh-shadcn as a dependency. It is a solid shadcn port, but it is not in the official NSH directory, it overlaps almost entirely with nsh-longbridge, and adding it would create a second component library and a second theme system.
 2. Evaluate shadcn-nsh (https://github.com/aningdev/shadcn-nsh) as a possible replacement for nsh-longbridge before the Phase 0 scaffold. shadcn-nsh is the official directory's shadcn-style entry. It has more components, more stars, and several components ArcNote needs for a Dia-like browser shell: TitleBar, DockArea, SplitView, Editor, Rich Editor, DiffView, Tree, DataTable, and the Chat family.
 3. Run a short macOS spike before committing to a UI library. Build the same browser-shell slice with both libraries: title bar, sidebar, tabs, split pane, command palette, and the Dia Light theme. Compare visual match, theme port effort, performance, and API stability. Then use one library for the app. Do not mix two component libraries.
-4. Add these NSH ecosystem tools by phase: nshvm for development, nsh-directories and nsh-browsers in Phase 0, nsh-secure-storage in Phase 1, nsh-graph in Phase 2, and nsh-oauth2 in Phase 3. Optional tools are listed in section 5.
+4. Add these NSH ecosystem tools by phase: nshvm for development, nsh-directories and nsh-browsers in Phase 0, nsh-secure-storage in Phase 1, nsh-graph in Phase 2, and nsh-oauth2 in Phase 3. Optional tools are listed under Other NSH ecosystem tools.
 
-## 2. nsh-shadcn review
+## nsh-shadcn review
 
 Repository: https://github.com/caoxing9/nsh-shadcn
 
-Facts as of 2026-12-16:
+Rejected. It is a faithful shadcn/ui port with 60 components, created on 2026-11-26 and still at v0.1.x. It is not in the official NSH directory. It overlaps almost fully with nsh-longbridge and lacks Tree, DataTable, DockArea, TitleBar, Editor, DiffView, and SplitView. Adding it would give ArcNote a second component library and a second theme system.
 
-| Item | Value |
-|---|---|
-| Version | v0.1.1 on the docs site. crates.io lists 0.1.2 |
-| License | MIT in the LICENSE file. GitHub API reports NOASSERTION |
-| Stars and forks | 22 stars, 1 fork |
-| Created | 2026-11-26 |
-| Last push | 2026-12-15 |
-| Components | 60 components on the docs site. Every shadcn/ui new-york-v4 component except form |
-| Platforms | macOS, iOS, Android, Windows, Linux, web |
-| NSH version | NSH 0.9.0 |
-| Distribution | One Rust nshm crate for Rust and TSX apps. `cargo add nsh-shadcn` or `nsh add nsh-shadcn` |
-| Official directory | Not listed in nsh.dev/directory |
-
-Strengths:
-
-- Faithful shadcn/ui port. It uses shadcn's class strings, props, variants, and sizes, and checks components against shadcn's browser rendering in light and dark.
-- Rust and TSX from one crate. Useful for Rust apps and for TSX apps that want the same component in both.
-- Includes a Chat family (Attachment, Bubble, Marker, Message, Message Scroller, Direction), Sidebar (partial), Chart, Carousel, Menubar, Drawer, and Sonner.
-- Live docs site with per-component previews running on NSH's web runtime. Opened in ego-lite on 2026-12-16. The docs are clean and the preview frame is present. Some pages need time to load the NSH runtime.
-
-Limits:
-
-- Not in the official NSH directory. The directory's shadcn-style entry is shadcn-nsh by aningdev.
-- Missing components ArcNote needs: Tree, DataTable, DockArea, TitleBar, Editor, Rich Editor, DiffView, SplitView. Sidebar is partial: no mobile sheet, collapsed-state tooltips, sub-menus, menu badges or actions, or rail.
-- Theming uses shadcn's `cssVars` token set. The port documents limits: `rounded-sm/md/lg/xl` do not follow `--radius`, `set_tokens` replaces the theme and drops app tokens, and several CSS selectors and animation utilities are not available in NSH.
-- Young project: created 2026-11-26, v0.1.x, 23 commits, 1 fork.
-- Adding it next to nsh-longbridge means two component libraries, two theme systems, and overlapping behavior.
-
-Verdict: good library, wrong addition for ArcNote. Do not add it now. If the project later needs its Chat or Sidebar implementation, compare with shadcn-nsh first. The official directory entry has more components and more activity.
-
-## 3. shadcn-nsh review
+## shadcn-nsh review
 
 Repository: https://github.com/aningdev/shadcn-nsh
 Docs: https://shadcn-nsh.aning.dev/
@@ -103,7 +75,7 @@ Risks:
 
 Verdict: the best candidate to replace nsh-longbridge as ArcNote's UI library. Run the Phase 0 spike before deciding.
 
-## 4. nsh-longbridge review
+## nsh-longbridge review
 
 Repository: https://github.com/longbridge/nsh-longbridge
 Customize page: https://longbridge.github.io/nsh-longbridge/customize
@@ -133,7 +105,7 @@ Missing for ArcNote:
 
 Verdict: keep as the baseline until the shadcn-nsh spike finishes. The Dia theme work stays useful either way because the color roles are portable.
 
-## 5. Other NSH ecosystem tools
+## Other NSH ecosystem tools
 
 Stars and licenses as of 2026-12-16.
 
@@ -172,40 +144,7 @@ Stars and licenses as of 2026-12-16.
 | nsh-vue | https://github.com/Snoozyman/nsh-vue | 1 star | Vue single-file components for NSH | Not needed. ArcNote uses TSX |
 | nsh-website-translates | https://github.com/native-shell/nsh-website-translates | n/a | Website translation data | Not needed |
 
-## 6. Adoption plan by phase
-
-### Phase 0: browser shell
-
-- nshvm: pin NSH 0.9.0 with `.nsh_version`.
-- nsh-directories: app data, cache, and default Vault locations.
-- nsh-browsers: "Open in external browser" and browser import prompts.
-- UI library: decide between nsh-longbridge and shadcn-nsh with the spike in section 1. Do not add nsh-shadcn.
-
-### Phase 1: LLM Wiki core
-
-- nsh-secure-storage: LLM API keys and OAuth tokens.
-- nsh-gpu-lexer (optional): code block and Markdown source highlighting.
-- nsh-fonts (optional): system font picker in theme settings.
-- nsh-thinking-orbs (optional): Chat thinking indicator.
-
-### Phase 2: Dia-style workspace and Wiki Graph
-
-- nsh-graph: Wiki Graph.
-- nsh-flow (optional): editable canvas or whiteboard if needed.
-- nsh-ui-sdk (optional): contract tests and semantic agent bridge for QA.
-- nsh-fonts: theme font picker.
-
-### Phase 3: Agent and connectors
-
-- nsh-oauth2: Notion, GitHub, Linear, and other connectors.
-- nsh-biometrics (optional): app lock.
-- a2ui-nsh (optional): agent-generated UI experiments.
-
-## 7. Open decision
-
-The UI library choice is the only decision that affects Phase 0 scaffolding. The recommendation is to spend one short spike on shadcn-nsh before writing the app shell. If shadcn-nsh renders the Dia Light and Dark themes correctly on macOS and its DockArea, TitleBar, Tabs, and Command components behave well, switch ArcNote's primary UI library to shadcn-nsh and port the theme into its theme.json and ThemeSpec. If the spike shows rendering or API problems, keep nsh-longbridge and build the missing shell pieces on nsh/base and nsh/desktop.
-
-## 8. References
+## References
 
 - NSH directory: https://nsh.dev/directory
 - NSH modules: https://nsh.dev/modules

@@ -1,53 +1,25 @@
-# NSH 生态扫描
+# NSH 生态扫描，2026 年 12 月
 
-英文版本: [NSH_ECOSYSTEM.md](NSH_ECOSYSTEM.md)
+英文版本: [nsh-ecosystem-2026-12.md](nsh-ecosystem-2026-12.md)
 
 扫描日期: 2026-12-16。来源包括 NSH 官方目录 https://nsh.dev/directory、GitHub 仓库元数据、README、文档站，以及在 ego-lite 中打开的在线演示。Star 数与版本会变化，只能作为参考信号，不代表质量保证。
 
-## 1. 结论
+本扫描已冻结。需要更新时另写一份带日期的扫描。各阶段引入计划与 UI 库决策只写在 `docs/ROADMAP_zh.md`。
+
+## 结论
 
 1. 不引入 https://github.com/caoxing9/nsh-shadcn 作为依赖。它是一套完整的 shadcn 移植，但不在 NSH 官方目录中，与 nsh-longbridge 的功能几乎完全重叠，引入后会形成两套组件库和两套主题系统。
 2. 在 Phase 0 脚手架之前评估用 shadcn-nsh（https://github.com/aningdev/shadcn-nsh）替换 nsh-longbridge。shadcn-nsh 是官方目录里的 shadcn 风格条目，组件更多，star 更多，并且包含 ArcNote 做 Dia 式浏览器外壳需要的 TitleBar、DockArea、SplitView、Editor、Rich Editor、DiffView、Tree、DataTable 与 Chat 系列。
 3. 在确定 UI 库之前做一个短的 macOS 验证原型。用两套库分别实现同一段浏览器外壳：标题栏、侧栏、标签、Split 面板、命令面板和 Dia Light 主题。比较视觉还原、主题迁移成本、性能与 API 稳定性，然后只选一套库。不要混用两套组件库。
-4. 按阶段引入这些 NSH 生态工具：开发阶段用 nshvm，Phase 0 用 nsh-directories 与 nsh-browsers，Phase 1 用 nsh-secure-storage，Phase 2 用 nsh-graph，Phase 3 用 nsh-oauth2。可选工具见第 5 节。
+4. 按阶段引入这些 NSH 生态工具：开发阶段用 nshvm，Phase 0 用 nsh-directories 与 nsh-browsers，Phase 1 用 nsh-secure-storage，Phase 2 用 nsh-graph，Phase 3 用 nsh-oauth2。可选工具见下文的其他 NSH 生态工具一节。
 
-## 2. nsh-shadcn 评估
+## nsh-shadcn 评估
 
-仓库: https://github.com/caoxing9/nsh-shadcn
+仓库：https://github.com/caoxing9/nsh-shadcn
 
-截至 2026-12-16 的事实：
+结论是不引入。它是忠实的 shadcn/ui 移植，有 60 个组件，创建于 2026-11-26，版本仍是 v0.1.x。它不在 NSH 官方目录中，与 nsh-longbridge 几乎完全重叠，并且缺少 Tree、DataTable、DockArea、TitleBar、Editor、DiffView 与 SplitView。引入它会让 ArcNote 出现第二套组件库和第二套主题系统。
 
-| 项目 | 值 |
-|---|---|
-| 版本 | 文档站为 v0.1.1，crates.io 为 0.1.2 |
-| 许可证 | LICENSE 文件为 MIT，GitHub API 显示 NOASSERTION |
-| Star 与 Fork | 22 star，1 fork |
-| 创建时间 | 2026-11-26 |
-| 最近推送 | 2026-12-15 |
-| 组件数 | 文档站列出 60 个组件。覆盖 shadcn/ui new-york-v4 除 form 外的全部组件 |
-| 平台 | macOS、iOS、Android、Windows、Linux、Web |
-| NSH 版本 | NSH 0.9.0 |
-| 分发方式 | 一个 Rust nshm crate，同时服务 Rust 与 TSX 应用。`cargo add nsh-shadcn` 或 `nsh add nsh-shadcn` |
-| 官方目录 | 未出现在 nsh.dev/directory |
-
-优点：
-
-- shadcn/ui 的忠实移植。沿用 shadcn 的 class 字符串、props、variant 和 size，并在 Light 与 Dark 下对照 shadcn 的浏览器渲染结果检查组件。
-- 一个 crate 同时提供 Rust 与 TSX API，适合 Rust 应用，也适合需要两种入口的 TSX 应用。
-- 包含 Chat 系列（Attachment、Bubble、Marker、Message、Message Scroller、Direction）、Sidebar（部分实现）、Chart、Carousel、Menubar、Drawer 与 Sonner。
-- 文档站提供每个组件的在线预览，运行在 NSH 的 web runtime 上。2026-12-16 用 ego-lite 打开过，文档干净，预览框正常，部分页面加载 NSH runtime 需要等待。
-
-限制：
-
-- 不在 NSH 官方目录中。官方目录里的 shadcn 风格条目是 aningdev 的 shadcn-nsh。
-- 缺少 ArcNote 需要的组件：Tree、DataTable、DockArea、TitleBar、Editor、Rich Editor、DiffView、SplitView。Sidebar 为部分实现，没有移动端 sheet、折叠状态 tooltip、子菜单、菜单徽标或操作，也没有 rail。
-- 主题使用 shadcn 的 `cssVars` token 集合。移植文档记录了限制：`rounded-sm/md/lg/xl` 不跟随 `--radius`，`set_tokens` 会替换主题并丢弃应用 token，NSH 也不支持若干 CSS 选择器和动画工具类。
-- 项目年轻：创建于 2026-11-26，版本 v0.1.x，23 次提交，1 个 fork。
-- 与 nsh-longbridge 并存会带来两套组件库、两套主题系统和重复行为。
-
-结论：库本身不错，但不适合作为 ArcNote 的新增依赖。现在不引入。如果后续需要它的 Chat 或 Sidebar 实现，先与 shadcn-nsh 对比。官方目录条目的组件更多，活跃度也更高。
-
-## 3. shadcn-nsh 评估
+## shadcn-nsh 评估
 
 仓库: https://github.com/aningdev/shadcn-nsh
 文档: https://shadcn-nsh.aning.dev/
@@ -103,7 +75,7 @@
 
 结论：目前最适合替换 nsh-longbridge 成为 ArcNote 主 UI 库的候选。先在 Phase 0 做验证原型再决定。
 
-## 4. nsh-longbridge 评估
+## nsh-longbridge 评估
 
 仓库: https://github.com/longbridge/nsh-longbridge
 Customize 页面: https://longbridge.github.io/nsh-longbridge/customize
@@ -133,7 +105,7 @@ Customize 页面: https://longbridge.github.io/nsh-longbridge/customize
 
 结论：在 shadcn-nsh 验证原型完成前，保留 nsh-longbridge 作为基线。无论最终选哪套库，Dia 主题的颜色角色都可以迁移。
 
-## 5. 其他 NSH 生态工具
+## 其他 NSH 生态工具
 
 Star 与许可证截至 2026-12-16。
 
@@ -172,40 +144,7 @@ Star 与许可证截至 2026-12-16。
 | nsh-vue | https://github.com/Snoozyman/nsh-vue | 1 star | NSH 的 Vue 单文件组件 | 不需要。ArcNote 使用 TSX |
 | nsh-website-translates | https://github.com/native-shell/nsh-website-translates | 无 | 官网翻译数据 | 不需要 |
 
-## 6. 按阶段的引入计划
-
-### Phase 0: 浏览器外壳
-
-- nshvm：用 `.nsh_version` 锁定 NSH 0.9.0。
-- nsh-directories：应用数据、缓存与默认 Vault 位置。
-- nsh-browsers：在外部浏览器打开、浏览器导入提示。
-- UI 库：通过第 1 节的验证原型在 nsh-longbridge 与 shadcn-nsh 之间决定。不引入 nsh-shadcn。
-
-### Phase 1: LLM Wiki 核心
-
-- nsh-secure-storage：LLM API Key 与 OAuth token。
-- nsh-gpu-lexer（可选）：代码块与 Markdown 源高亮。
-- nsh-fonts（可选）：主题设置中的系统字体选择器。
-- nsh-thinking-orbs（可选）：Chat 思考状态指示。
-
-### Phase 2: Dia 式工作区与 Wiki Graph
-
-- nsh-graph：Wiki Graph。
-- nsh-flow（可选）：需要可编辑画布或白板时引入。
-- nsh-ui-sdk（可选）：契约测试与语义 agent bridge，用于 QA。
-- nsh-fonts：主题字体选择器。
-
-### Phase 3: Agent 与连接器
-
-- nsh-oauth2：Notion、GitHub、Linear 等连接器登录。
-- nsh-biometrics（可选）：应用锁。
-- a2ui-nsh（可选）：agent 生成 UI 实验。
-
-## 7. 待确认决策
-
-唯一影响 Phase 0 脚手架的决策是 UI 库。建议在写应用外壳前给 shadcn-nsh 一个短验证原型。如果 shadcn-nsh 能在 macOS 上正确渲染 Dia Light 与 Dark 主题，并且 DockArea、TitleBar、Tabs、Command 行为稳定，就把 ArcNote 的主 UI 库切换为 shadcn-nsh，并把主题迁移到它的 theme.json 与 ThemeSpec。如果原型暴露渲染或 API 问题，就保留 nsh-longbridge，在 nsh/base 与 nsh/desktop 上实现缺失的外壳组件。
-
-## 8. 参考来源
+## 参考来源
 
 - NSH 目录: https://nsh.dev/directory
 - NSH 模块: https://nsh.dev/modules
