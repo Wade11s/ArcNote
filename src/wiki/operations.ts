@@ -493,7 +493,32 @@ export function cancelNoteEdit() {
   pendingNoteEdit.set(null);
 }
 
-/** Undoes the last Note edit commit by rolling it back. */
+/** Appends a Chat answer to the active Note as a pending patch with undo. */
+export function insertIntoNote(text: string): boolean {
+  const path = activeNotePath();
+  const root = vaultRoot();
+  if (!path || !root) {
+    operationError.set("Open a Note first");
+    return false;
+  }
+  try {
+    const before = Vault.read(root, path);
+    const addition = "\n\n## From Chat\n\n" + text.trim() + "\n";
+    const proposal: NoteEditProposal = {
+      path,
+      before,
+      after: before.trimEnd() + addition,
+      patch: "(append) >>> " + addition.trim(),
+      summary: "Insert chat answer",
+    };
+    pendingNoteEdit.set(proposal);
+    return true;
+  } catch (e) {
+    operationError.set(String(e).replace(/^Error:\s*/, ""));
+    return false;
+  }
+}
+
 export function undoLastOperation(sha: string | null): boolean {
   if (!sha) return false;
   const root = vaultRoot();

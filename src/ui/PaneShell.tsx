@@ -3,9 +3,15 @@
 import { Text, View, type JSX } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 
-import { closePane } from "../app/store";
+import { closePane, space } from "../app/store";
 import { tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
+
+function splitAccent(): string {
+  const t = tokens() as Record<string, string>;
+  const theme = space().split.theme;
+  return (theme && t[theme]) || t["muted-foreground"];
+}
 
 export function PaneShell(props: {
   paneId: string;
@@ -18,9 +24,9 @@ export function PaneShell(props: {
     <View testID={`pane-${props.paneId}`} class="flex-1 flex-col" style={{ minWidth: 0, backgroundColor: tokens().background }}>
       <View
         class="flex-row items-center gap-2 px-3"
-        style={{ height: 30, backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: tokens().border, flexShrink: 0 }}
+        style={{ height: 30, backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: splitAccent(), flexShrink: 0 }}
       >
-        <Text class="flex-1" style={{ color: tokens()["muted-foreground"], fontSize: 11, numberOfLines: 1, textOverflow: "ellipsis" }}>
+        <Text class="flex-1" style={{ color: splitAccent(), fontSize: 11, fontWeight: 600, numberOfLines: 1, textOverflow: "ellipsis" }}>
           {props.title}
         </Text>
         {props.actions ? props.actions() : null}

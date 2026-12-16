@@ -10,7 +10,7 @@ import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
 import { Clipboard } from "nsh";
 import { activeNotePath, activeWikiPage, sources, vaultTree } from "../wiki/vaultStore";
-import { askWiki, fileAnswer, operationBusy, operationError, pendingNoteEdit, proposeNoteEdit, llmCitations, addChip } from "../wiki/operations";
+import { askWiki, fileAnswer, operationBusy, operationError, pendingNoteEdit, proposeNoteEdit, llmCitations, addChip, insertIntoNote } from "../wiki/operations";
 import { readSourceBody } from "../wiki/operations";
 import { capturePageText } from "../browser/capture";
 
@@ -141,6 +141,7 @@ function MessageBubble(props: { message: { role: string; content: string; citati
         </View>
         <View class="flex-row gap-1">
           <TextButton label="File answer to Wiki" text="File to Wiki" onPress={() => void fileAnswer("Question", m.content)} />
+          <TextButton label="Insert answer into Note" text="Insert into Note" disabled={!props.notePath} onPress={() => insertIntoNote(m.content)} />
           <TextButton label="Copy answer" text="Copy" onPress={() => void Clipboard.writeText(m.content)} />
         </View>
       </If>
