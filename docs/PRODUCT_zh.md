@@ -106,7 +106,7 @@ ArcNote 的对应关系：
 9. Chat history。历史对话与已归档回答。
 10. 底部是 Settings 与 Theme。
 
-侧栏背景在 Light 下是 `browser-sidebar-top` 到 `browser-sidebar-bottom` 的竖向渐变，色值见 `design/THEME_zh.md`，在 Dark 下是 `#17191A`。选中行使用 `browser-sidebar-selected` 胶囊。分组标题使用 `browser-sidebar-muted`。
+侧栏背景是 `browser-sidebar-top` 到 `browser-sidebar-bottom` 的竖向渐变。Dark 下两个 token 是同一种炭黑，侧栏呈纯色。色值见 `design/THEME_zh.md`。选中行使用 `browser-sidebar-selected` 胶囊。分组标题使用 `browser-sidebar-muted`。
 
 ### 工具栏
 
@@ -118,7 +118,7 @@ ArcNote 的对应关系：
 - 右侧图标。Chat 开关、翻译、扩展位、Space 头像。
 - `+ Add` 胶囊按钮。打开 Add 菜单，创建或扩展 Split。
 
-工具栏背景在 Light 下是 `#181A1B`，在 Dark 下是 `#1D1F20`。`+ Add` 使用 `browser-add`，Light 为 `#046291`，Dark 为 `#872D4B`。
+工具栏使用 `browser-chrome`，在 Light 与 Dark 下都是深色。`+ Add` 使用 `browser-add`，即 Space 强调色，Light 为蓝色，Dark 为莓红。色值见 `design/THEME_zh.md`。
 
 ### Split 工作区
 

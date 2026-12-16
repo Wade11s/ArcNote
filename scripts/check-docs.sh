@@ -9,7 +9,10 @@ docs=$(find README.md docs design -name '*.md' -not -name '*_zh.md' | sort)
 all=$(find README*.md docs design -name '*.md' | sort)
 
 for f in $all; do
-	grep -n '/var/folders\|/private/tmp\|rex-clipboard' "$f" | sed "s|^|FAIL temp path $f:|" && fail=1
+	if hits=$(grep -n '/var/folders\|/private/tmp\|rex-clipboard' "$f"); then
+		sed "s|^|FAIL temp path $f:|" <<<"$hits"
+		fail=1
+	fi
 done
 
 theme=$(cat design/THEME.md design/THEME_zh.md)

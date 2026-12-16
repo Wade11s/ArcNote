@@ -107,7 +107,7 @@ From top to bottom:
 9. Chat history. Past conversations and filed answers.
 10. Settings and Theme at the bottom.
 
-The Light sidebar background is a vertical gradient from `browser-sidebar-top` to `browser-sidebar-bottom`, defined in `design/THEME.md`. The Dark background is `#17191A`. The selected row uses a `browser-sidebar-selected` pill. Group labels use `browser-sidebar-muted`.
+The sidebar background is a vertical gradient from `browser-sidebar-top` to `browser-sidebar-bottom`. In Dark both tokens are the same charcoal, so the sidebar is flat. Values are in `design/THEME.md`. The selected row uses a `browser-sidebar-selected` pill. Group labels use `browser-sidebar-muted`.
 
 ### Toolbar
 
@@ -119,7 +119,7 @@ From left to right:
 - Right icons. Chat toggle, translate, an extension slot, and the Space avatar.
 - `+ Add` pill. Opens the Add menu to create or extend a Split.
 
-The Light toolbar is `#181A1B`. The Dark toolbar is `#1D1F20`. `+ Add` uses `browser-add`, which is `#046291` in Light and `#872D4B` in Dark.
+The toolbar uses `browser-chrome`, which is dark in Light and Dark. `+ Add` uses `browser-add`, the Space accent: blue in Light and berry in Dark. Values are in `design/THEME.md`.
 
 ### Split workspace
 
