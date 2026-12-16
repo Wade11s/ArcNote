@@ -23,7 +23,6 @@ Confirmed on 2026-12-16:
 2. macOS comes first. v1 uses NSH WebView, which is WebKit on macOS.
 3. The Light theme blue is brighter. Theme changes go through the nsh-longbridge Customize page only. `design/dia-theme.json` is copied from the page output.
 4. The first demo implements the browser shell only. The LLM Wiki comes in a later phase.
-5. The NSH ecosystem scan recommends evaluating shadcn-nsh before the Phase 0 scaffold and not adding nsh-shadcn.
 
 ## 2. Technology stack confirmation
 
@@ -291,7 +290,7 @@ From top to bottom:
 9. Chat history. Past conversations and filed answers.
 10. Settings and Theme at the bottom.
 
-The Light sidebar background is a vertical gradient from `#6496CF` to `#8FD3E2`. The Dark background is `#17191A`. The selected row uses a `browser-sidebar-selected` pill. Group labels use `browser-sidebar-muted`.
+The Light sidebar background is a vertical gradient from `browser-sidebar-top` to `browser-sidebar-bottom`, defined in `design/THEME.md`. The Dark background is `#17191A`. The selected row uses a `browser-sidebar-selected` pill. Group labels use `browser-sidebar-muted`.
 
 ### 6.3 Toolbar
 
@@ -596,4 +595,4 @@ Task checklists, acceptance criteria, and status live in `docs/ROADMAP.md` and `
 - nsh-longbridge Customize: https://longbridge.github.io/nsh-longbridge/customize
 - nsh-longbridge theming: https://github.com/longbridge/nsh-longbridge
 - nsh-icon: https://github.com/native-shell/nsh-icon
-- Dia Light screenshot provided by the user: `/var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/rex-clipboard-69CE2394-66BE-413E-98E3-5774C937C155.png`
+- Dia Light screenshot provided by the user: `design/reference/dia-light.png`

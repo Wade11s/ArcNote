@@ -22,7 +22,7 @@ The Dark appearance comes from the local Dia application window screenshot:
 - Body text `#F2F1EE`, secondary text `#9C9A95`.
 - The `+ Add` button in the screenshot is berry `#872D4B`. It is written as the default Dark Space accent in the application tokens.
 
-The theme file is `design/dia-theme.json`. The nsh-longbridge Customize page generated it, and the page preview verified it. Theme changes go through the Customize page only. Do not edit the JSON by hand; the file is copied from the page output, and its `name` field is `my-theme`. Screenshots are `design/screenshots/theme-light.png` and `design/screenshots/theme-dark.png`. The Customize page covers nsh-longbridge components only. Browser chrome tokens are listed in section 4 and will be added to the theme file after the scaffold exists.
+The theme file is `design/dia-theme.json`. The nsh-longbridge Customize page generated it, and the page preview verified it. Theme changes go through the Customize page only. Do not edit the JSON by hand; the file is copied from the page output, and its `name` field is `my-theme`. Screenshots are `design/screenshots/theme-light.png` and `design/screenshots/theme-dark.png`. The Customize page covers nsh-longbridge components only. Browser chrome tokens are listed in section 4. They live in an app token module, not in the theme file.
 
 ## 2. Seeds
 

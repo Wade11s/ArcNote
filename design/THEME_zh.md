@@ -22,7 +22,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 - 正文 `#F2F1EE`，次要文字 `#9C9A95`。
 - 截图中的 `+ Add` 按钮是莓红色 `#872D4B`。它作为 Dark 默认 Space 强调色写入应用 token。
 
-主题文件在 `design/dia-theme.json`。它由 nsh-longbridge Customize 页面生成，并在页面预览中验证。主题调整只通过 Customize 页面进行，不要手改 JSON。文件从页面输出原样复制，`name` 字段是 `my-theme`。截图在 `design/screenshots/theme-light.png` 与 `design/screenshots/theme-dark.png`。Customize 页面只覆盖 nsh-longbridge 的库组件，浏览器外框的 token 见第 4 节，等脚手架建立后再写入主题文件。
+主题文件在 `design/dia-theme.json`。它由 nsh-longbridge Customize 页面生成，并在页面预览中验证。主题调整只通过 Customize 页面进行，不要手改 JSON。文件从页面输出原样复制，`name` 字段是 `my-theme`。截图在 `design/screenshots/theme-light.png` 与 `design/screenshots/theme-dark.png`。Customize 页面只覆盖 nsh-longbridge 的库组件，浏览器外框的 token 见第 4 节，放在应用自己的 token 模块里，不写入主题文件。
 
 ## 2. 种子
 

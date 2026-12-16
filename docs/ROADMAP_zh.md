@@ -177,7 +177,7 @@
 | D4 | 第一个演示版本只做浏览器外壳，LLM Wiki 放到后续 | 已确认 | 2026-12-16 |
 | D5 | 不引入 caoxing9/nsh-shadcn | 提议 | 见 `docs/NSH_ECOSYSTEM.md` |
 | D6 | UI 库：nsh-longbridge 或 shadcn-nsh | 待验证原型 | 阻塞 Phase 0.0 |
-| D7 | 第一个演示版本包含 Split 网页面板与 Add 菜单的 Webpage 项 | 计划默认 | Phase 0.7 前确认 |
+| D7 | 第一个演示版本包含 Split 网页面板与 Add 菜单的 Webpage 项 | 待确认 | Phase 0.7 前确认 |
 | D8 | Note 编辑器先做 Markdown Write 与 Read | 待定 | Phase 1 |
 | D9 | LLM 访问默认 BYOK 加本地 Ollama | 待定 | Phase 1 |
 | D10 | 每个 Space 独立一个 Vault 文件夹 | 待定 | Phase 1 |

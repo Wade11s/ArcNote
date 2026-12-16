@@ -23,7 +23,6 @@
 2. macOS 优先。v1 使用 NSH WebView，在 macOS 上是 WebKit。
 3. Light 主题的蓝色已调亮。主题调整只通过 nsh-longbridge Customize 页面进行，`design/dia-theme.json` 从页面输出原样复制。
 4. 第一个可演示版本只做浏览器外壳，LLM Wiki 放到后续阶段。
-5. NSH 生态扫描建议在 Phase 0 脚手架前评估 shadcn-nsh，不引入 nsh-shadcn。
 
 ## 2. 技术栈确认
 
@@ -290,7 +289,7 @@ Tab
 9. Chat history。历史对话与已归档回答。
 10. 底部是 Settings 与 Theme。
 
-侧栏背景在 Light 下是 `#6496CF` 到 `#8FD3E2` 的竖向渐变，在 Dark 下是 `#17191A`。选中行使用 `browser-sidebar-selected` 胶囊。分组标题使用 `browser-sidebar-muted`。
+侧栏背景在 Light 下是 `browser-sidebar-top` 到 `browser-sidebar-bottom` 的竖向渐变，色值见 `design/THEME_zh.md`，在 Dark 下是 `#17191A`。选中行使用 `browser-sidebar-selected` 胶囊。分组标题使用 `browser-sidebar-muted`。
 
 ### 6.3 工具栏
 
@@ -595,4 +594,4 @@ ArcNote/
 - nsh-longbridge Customize：https://longbridge.github.io/nsh-longbridge/customize
 - nsh-longbridge theming：https://github.com/longbridge/nsh-longbridge
 - nsh-icon：https://github.com/native-shell/nsh-icon
-- 用户提供的 Dia Light 截图：`/var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/rex-clipboard-69CE2394-66BE-413E-98E3-5774C937C155.png`
+- 用户提供的 Dia Light 截图：`design/reference/dia-light.png`

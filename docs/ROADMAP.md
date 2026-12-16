@@ -177,7 +177,7 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D4 | First demo is the browser shell only. LLM Wiki comes later | Confirmed | 2026-12-16 |
 | D5 | Do not add caoxing9/nsh-shadcn | Proposed | Recommended in `docs/NSH_ECOSYSTEM.md` |
 | D6 | UI library: nsh-longbridge or shadcn-nsh | Pending spike | Blocks Phase 0.0 |
-| D7 | First demo includes Split web panes and the Add menu Webpage item | Default in this plan | Confirm before Phase 0.7 |
+| D7 | First demo includes Split web panes and the Add menu Webpage item | Pending | Confirm before Phase 0.7 |
 | D8 | Note editor starts with Markdown Write and Read | Pending | Phase 1 |
 | D9 | LLM access uses BYOK plus local Ollama by default | Pending | Phase 1 |
 | D10 | Each Space has its own Vault folder | Pending | Phase 1 |
