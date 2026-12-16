@@ -110,7 +110,8 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   console.log("NOTE:", noteText);
   expect(noteText).toContain("Note · New note");
   await app.screenshot(`${EVIDENCE}/p1-09-note.png`);
-  await app.type("label:Note body", " Edited in the drive.");
+  await app.clear("label:Note body");
+  await app.type("label:Note body", "# New note, edited in the drive.");
   await app.wait(400);
   await app.press("label:Save note");
   await app.wait(1000);
