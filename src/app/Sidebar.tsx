@@ -53,7 +53,7 @@ import { paletteOpen } from "./CommandPalette";
 import { sidebarFill, tokens } from "../ui/tokens";
 import { BookOpen, ChevronDown, Download, FileText, Globe, History, ListChecks, MessageSquare, Pencil, Plus, Search, Settings, Share2, SquareSplitHorizontal, Trash2, X } from "../ui/icons";
 import { addChatTab, addKindPane, addNoteTab, closeTab, startNewChat, setSplitTheme, renameSplit, saveSplit, openSplit, deleteSplit, archiveTab, restoreTab, autoArchiveTabs, gatherContextChips } from "./store";
-import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources } from "../wiki/vaultStore";
+import { createPage, loadNote, loadWikiPage, wikiPages, notes, lintItems, runLint, sources, showSource } from "../wiki/vaultStore";
 import { wikiTab } from "../wiki/WikiPane";
 import { openSettings } from "./SettingsDialog";
 import { nextSpaceIndex, swipeStep, type SwipeAccumulator } from "./sidebarGesture";
@@ -95,6 +95,10 @@ function sidebarMotion(duration = 120) {
     transitionDuration: reduceMotion() ? 0 : duration,
     transitionTimingFunction: "ease-out" as const,
   };
+}
+
+function wrappableFileName(name: string): string {
+  return name.match(/.{1,22}/g)?.join("\n") ?? name;
 }
 
 function collapseSidebar() {
@@ -352,10 +356,13 @@ export function Sidebar() {
               <If when={lastCapture() != null}>
                 <SidebarSectionLabel label="Captured" />
                 <SidebarNavRow
+                  testID="captured-source"
                   label={lastCapture()?.title ?? ""}
+                  accessibilityLabel={`Show captured source ${lastCapture()?.title ?? ""}, ${lastCapture()?.path?.split("/").pop() ?? ""}`}
                   detail={lastCapture()?.path?.split("/").pop()}
+                  detailMultiline
                   icon={FileText}
-                  onPress={() => {}}
+                  onPress={() => showSource(lastCapture()?.path ?? "")}
                 />
               </If>
 
@@ -599,7 +606,9 @@ function SidebarPressable(props: PressableProps) {
 
 function SidebarNavRow(props: {
   label: string;
+  accessibilityLabel?: string;
   detail?: string;
+  detailMultiline?: boolean;
   icon: IconNode;
   selected?: boolean;
   fill?: boolean;
@@ -610,7 +619,7 @@ function SidebarNavRow(props: {
     <SidebarPressable
       testID={props.testID}
       onPress={props.onPress}
-      accessibilityLabel={props.label}
+      accessibilityLabel={props.accessibilityLabel ?? props.label}
       accessibilityState={{ selected: !!props.selected }}
       class="flex-row items-center gap-2 px-2"
       style={{
@@ -631,19 +640,23 @@ function SidebarNavRow(props: {
           tint={props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens()["browser-sidebar-foreground"]}
         />
       </View>
-      <Text
-        class="flex-1"
-        style={{
-          color: props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens()["browser-sidebar-foreground"],
-          fontSize: 14,
-          minWidth: 0,
-          numberOfLines: 1,
-          textOverflow: "ellipsis",
-        }}
-      >
-        {props.label}
-      </Text>
-      {props.detail ? (
+      <View class="flex-1 gap-1" style={{ minWidth: 0 }}>
+        <Text
+          style={{
+            color: props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens()["browser-sidebar-foreground"],
+            fontSize: 14,
+            minWidth: 0,
+            numberOfLines: 1,
+            textOverflow: "ellipsis",
+          }}
+        >
+          {props.label}
+        </Text>
+        {props.detailMultiline && props.detail ? (
+          <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12, numberOfLines: 0, width: "100%", flexShrink: 1 }}>{wrappableFileName(props.detail)}</Text>
+        ) : null}
+      </View>
+      {!props.detailMultiline && props.detail ? (
         <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12, fontVariant: ["tabular-nums"], flexShrink: 0 }}>{props.detail}</Text>
       ) : null}
     </SidebarPressable>

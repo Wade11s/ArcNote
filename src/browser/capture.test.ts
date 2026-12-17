@@ -1,7 +1,7 @@
 import type { WebViewRef } from "nsh";
 import { expect, test } from "nsh/test";
 
-import { addChatTab, addKindPane, browserState, captureError, pane, space } from "../app/store";
+import { addChatTab, addKindPane, browserState, captureError, pane, setActivePane, space } from "../app/store";
 import { initialState } from "../app/model";
 import { captureChatPageText, capturePageText, handleCaptureMessage } from "./capture";
 import { pendingCaptures, webRefs } from "./refs";
@@ -60,6 +60,30 @@ test("page capture reads pane 0 when another Web pane is beside it", async () =>
 
   expect(page?.text).toBe("Active page");
   expect(page?.url).toBe(active.target);
+});
+
+test("page capture reads the selected Web pane", async () => {
+  reset();
+  const first = pane();
+  expect(addKindPane("web", "https://other.example/")).toBe(true);
+  const other = space().split.panes[1];
+  const mockPage = (p: typeof first, text: string) => webRefs.set(p.id, {
+    injectJavaScript: () => handleCaptureMessage(p.id, JSON.stringify({
+      kind: "capture",
+      title: text,
+      url: p.target,
+      text,
+      selection: "",
+    })),
+  } as unknown as WebViewRef);
+  mockPage(first, "First page");
+  mockPage(other, "Selected page");
+  setActivePane(other.id);
+
+  const page = await capturePageText();
+
+  expect(page?.text).toBe("Selected page");
+  expect(page?.url).toBe(other.target);
 });
 
 test("page capture refuses a Web pane beside the active non-Web pane", async () => {

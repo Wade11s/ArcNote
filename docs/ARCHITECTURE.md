@@ -237,6 +237,7 @@ ArcNote/
 
 - Each active pane mounts one NSH WebView. Background tabs keep URL, title, favicon, back and forward stack, and scroll position. Switching back restores them.
 - `onNavigationStateChange` updates loading state and back and forward availability for its Web pane. It updates the active tab title and URL only when the event comes from pane 0.
+- A session-only pane ID selects the target for page commands. `commandPane` falls back to pane 0 when that ID is absent or stale. Tab selection resets it to pane 0. This signal is outside `BrowserState` and is not persisted. `activePane(space)` still means pane 0, so `ActiveTabMatchesPane` remains intact.
 - `onDownload` manages downloads. `onError` shows the error page. `incognito` is used for private windows.
 - Extraction uses `injectedJavaScript` plus `postMessage` on every platform. Spike R3 found that `WebView.evaluate` is blocked by the page Content Security Policy on GitHub, MDN, Hacker News, X, and YouTube, while injected scripts run everywhere. `evaluate` stays a secondary path where it works.
 - Page extraction uses a readability algorithm first. It falls back to a main content selector or selected text. A page that renders its body on a canvas, such as a public Notion page, yields little text.

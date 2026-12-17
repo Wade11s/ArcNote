@@ -215,7 +215,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | 侧栏 | `ResizablePanel`、`ScrollArea`、`Button`、`Tree` | 行是 ghost 按钮组合；Wiki 文件树用 `Tree` |
 | 工具栏 | `Button`、`Input`、`Badge`、`Avatar` | 图标按钮用 `iconOnly` 与 `accessibilityLabel` |
 | 地址栏 | `Input` 或自定义组合 | 显示域名与页面标题的面包屑，聚焦时变成输入框 |
-| 浏览器标签 | 自定义标签条，`Tabs` 用于面板内切换 | 关闭按钮与分组菜单用 `DropdownMenu` |
+| 侧栏标签 | 自定义行，带类型图标与选中状态 | 侧栏是唯一的标签条。关闭与归档操作位于每行右侧 |
 | Split | `ResizablePanelGroup`、`ResizablePanel` | 面板头部是自定义组合，包含面板类型图标与菜单 |
 | Chat | `ScrollArea`、`Item`、`Textarea`、`Button`、`Badge`、`HoverCard` | 上下文 chip 用 `Badge`，引用预览用 `HoverCard` |
 | Wiki | `Tree`、`Breadcrumb`、`Tabs`、`ScrollArea`、`Badge`、`Table`、`Empty` | 页面、反向链接、来源、Lint 用 `Tabs` 切换 |
@@ -235,4 +235,4 @@ Customize 页面的验证步骤：
 3. 读取页面生成的 `my-theme.json`，确认 `light` 与 `dark` 段。
 4. 用顶部外观按钮切换预览，检查 Light 与 Dark 截图。
 
-验证原型 R5 与里程碑 M1 在运行的应用中渲染了主题。Light、Dark 与 Split 截图在 `design/screenshots/phase0-light.png`、`phase0-dark.png` 与 `phase0-split.png`。已按收尾清单检查，缺口列在 `docs/ROADMAP.md` 的 M5。Chat 气泡与 Wiki 纸面 token 还没有在真实应用中渲染。
+验证原型 R5 与里程碑 M1 在运行的应用中渲染了主题。Light、Dark 与 Split 截图在 `design/screenshots/phase0-light.png`、`phase0-dark.png` 与 `phase0-split.png`。已按收尾清单检查，缺口列在 `docs/ROADMAP.md` 的 M5。Phase 3 已在真实应用中验证 Chat 与 Wiki token，收尾时的 Light 与 Dark 截图位于 `design/screenshots/phase3/exit/`。

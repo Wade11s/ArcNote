@@ -1,6 +1,6 @@
 # Split panes
 
-A Split is the work area of a Space. It holds one to four Web, Chat, Note, Wiki, Sources, Lint, or Graph panes side by side. Each Web pane has a header with a label, a reload or stop control, and a minimize control when more than one pane exists. Panes resize by dragging the dividers. Pane 0 shows the active sidebar tab's content.
+A Split is the work area of a Space. It holds one to four Web, Chat, Note, Wiki, Sources, Lint, or Graph panes side by side. Each Web pane has a header with a label, a reload or stop control, and a minimize control when more than one pane exists. Panes resize by dragging the dividers. Pane 0 shows the active sidebar tab's content. The last clicked or keyboard-focused pane receives toolbar page commands and has a selected outline. The toolbar names that pane.
 
 ## Sub-features
 
@@ -11,6 +11,7 @@ A Split is the work area of a Space. It holds one to four Web, Chat, Note, Wiki,
 - `pane-reload` the pane header reload button reloads that pane.
 - `pane-resize` dragging the divider between panes changes their widths and saves the layout fractions.
 - `pane-target` pane 0's kind and target match the active tab's content.
+- `pane-active` clicking or focusing a pane selects it for Back, Forward, Reload, Capture, the omnibox, and their shortcuts. Selecting a sidebar tab resets the target to pane 0.
 - `pane-nav-sync` navigation in a non-first Web pane does not rewrite the active tab.
 - `rename-split` the sidebar `Rename Split` button opens a dialog with `Split name` and `Save split name`; saving renames the Split.
 - `split-theme` the four `Split theme <token>` dots set the Split accent on pane headers.
@@ -21,6 +22,7 @@ A Split is the work area of a Space. It holds one to four Web, Chat, Note, Wiki,
 - Press the `Add` pill in the toolbar (label `Add`), then choose `Webpage` (label `Webpage`).
 - Press `⌘⇧S`, or `⌘K` and choose `New Split`.
 - Press a pane header's `Reload pane` button (label `Reload pane`).
+- Press `id:pane-frame-<index>` or Tab into a pane to select it for page commands.
 - Press a pane header's `Minimize pane` button (label `Minimize pane`).
 - Drag the divider between two panes.
 - Press `label:Rename Split`, type in `label:Split name`, press `label:Save split name`.
@@ -37,6 +39,7 @@ Preconditions:
 - **Add a second pane.** Press `label:Add`, wait for `label:Webpage`, press `label:Webpage`. The sidebar shows `Split 1` and `2 of 4 panes`, and the workspace shows two pane headers with `example.com`.
 - **Add to the cap.** Repeat `Add` then `Webpage` until the sidebar reads `4 of 4 panes`. A fifth press leaves it at `4 of 4 panes` and the pane count unchanged.
 - **Close a pane.** Press `label:Minimize pane` on one pane. The sidebar reads `3 of 4 panes` and the pane count drops by one. With one pane the minimize button is not shown.
+- **Select the command pane.** Press `id:pane-frame-1` near its header. Its accessibility state is selected, and the toolbar shows `Pane 2`. Navigate with `⌘L`. The second pane changes while pane 0 keeps the active tab. `phase3-exit.test.tsx` also captures that second pane and opens its selected source.
 - **Reload a pane.** Press `label:Reload pane` on the first pane. The page reloads and its header keeps the pane's domain.
 - **Resize panes.** Drag the divider between two panes (`app.drag` from the divider, or use the test host's touch sequence). After the drag the pane widths change and `browser-state.json` holds a `split.layout` with one fraction per pane summing to about 1.
 - **Proof.** Screenshot the window with two panes visible. Confirm `browser-state.json` has one `panes` entry per pane and `split.layout` with the same length.

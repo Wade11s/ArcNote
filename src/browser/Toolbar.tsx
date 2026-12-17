@@ -11,7 +11,7 @@ import {
   addSpace,
   addTab,
   nav,
-  pane,
+  commandPane,
   space,
   startNewChat,
 } from "../app/store";
@@ -54,14 +54,15 @@ export function addChat() {
 }
 
 function reloadOrRetry() {
-  const current = pane();
+  const current = commandPane();
   // The error view replaces the WebView, so a retry brings it back rather than reloading it.
   if (paneStatus(current.id).error !== "") setPaneStatus(current.id, { error: "" });
   else webRefs.get(current.id)?.reload();
 }
 
 export function Toolbar() {
-  const currentPane = computed(() => pane());
+  const currentPane = computed(() => commandPane());
+  const paneNumber = () => space().split.panes.findIndex((p) => p.id === currentPane().id) + 1;
   const canBack = () => !!nav()?.canGoBack;
   const canForward = () => !!nav()?.canGoForward;
 
@@ -98,6 +99,9 @@ export function Toolbar() {
           onPress={reloadOrRetry}
         />
       </If>
+      <Text accessibilityLabel={`Active pane ${paneNumber()}`} style={{ color: tokens()["browser-chrome-muted"], fontSize: 12, flexShrink: 0 }}>
+        {`Pane ${paneNumber()}`}
+      </Text>
       <Omnibox />
       <View style={{ width: 1, height: 20, backgroundColor: tokens()["browser-divider"] }} />
       <CaptureButton />

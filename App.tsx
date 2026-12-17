@@ -8,13 +8,13 @@ import { Toolbar } from "./src/browser/Toolbar";
 import { focusOmnibox } from "./src/browser/Omnibox";
 import { Workspace } from "./src/splits/Workspace";
 import { motion, motionDuration, tokens } from "./src/ui/tokens";
-import { hydrate, hydrateTheme, loaded, pane, sidebarVisible } from "./src/app/store";
+import { hydrate, hydrateTheme, loaded, commandPane, sidebarVisible } from "./src/app/store";
 import { hydrateLlmSettings } from "./src/llm/settings";
 import { openVault } from "./src/wiki/vaultStore";
 import { SettingsDialog, settingsOpen } from "./src/app/SettingsDialog";
 
 function activePaneId(): string {
-  return pane().id;
+  return commandPane().id;
 }
 import { keymap } from "nsh";
 

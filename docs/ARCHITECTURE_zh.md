@@ -237,6 +237,7 @@ ArcNote/
 
 - 每个活动面板挂载一个 NSH WebView。后台标签保留 URL、标题、favicon、前进后退栈与滚动位置，切回时恢复。
 - `onNavigationStateChange` 更新对应 Web 面板的加载状态与前进后退可用性。只有来自面板 0 的事件才更新活动标签的标题与 URL。
+- 一个仅在当前会话存在的面板 ID 决定页面命令的目标。该 ID 缺失或失效时，`commandPane` 回退到面板 0。选择标签时也会重置到面板 0。这个 signal 不属于 `BrowserState`，不会持久化。`activePane(space)` 仍表示面板 0，因此 `ActiveTabMatchesPane` 保持不变。
 - `onDownload` 管理下载。`onError` 显示错误页。`incognito` 用于无痕窗口。
 - 所有平台都用 `injectedJavaScript` 加 `postMessage` 提取。验证原型 R3 发现 `WebView.evaluate` 在 GitHub、MDN、Hacker News、X 与 YouTube 上被页面 CSP 拦截，而注入脚本到处都能运行。`evaluate` 保留为可用时的次要路径。
 - 页面正文提取优先使用可读性算法，失败时回退到正文选择器或选区文本。正文由 canvas 渲染的页面（例如公开 Notion 页面）提取不到多少文本。

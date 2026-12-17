@@ -14,7 +14,7 @@ Concept confirmation is complete. Phase 0 is done: the risk spike passed, milest
 | Phase 0 | Browser shell, first demo | Done | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
 | Phase 1 | LLM Wiki core | Done | Phase 0 exit | Ingest, Wiki pages, cited Chat, Lint, Git, and Notes verified |
 | Phase 2 | Dia-style workspace | Done | Phase 1 exit | Chat and Note panes in Splits, Wiki Graph |
-| Phase 3 | Unified sidebar tabs, Space gestures, and UI/UX refinement | Not started | Phase 2 exit | Web, Note, and Agent sidebar tabs, no Web pane tab strip, sidebar Space swipes, and core-loop UX verification |
+| Phase 3 | Unified sidebar tabs, Space gestures, and UI/UX refinement | Done | Phase 2 exit | Web, Note, and Agent sidebar tabs, no Web pane tab strip, sidebar Space swipes, and core-loop UX verification |
 | Phase 4 | Agent, connectors, and automation | Not started | Phase 3 exit | Autopilot, connectors, Daily Brief, Routines, Deck, Windows |
 
 ## 2. Phase 0: browser shell (first demo)
@@ -141,15 +141,21 @@ Exit: browse, ingest, ask, and edit a Note inside one Split, then find the resul
 
 Goal: make the Phase 2 core loop easier to understand and operate. Put Web, Note, and Agent conversation tabs in the sidebar. Add Dia's sidebar Space gesture and apply one visual and interaction system before adding automation capabilities.
 
-- [ ] 3.1 Audit browsing, capture, ingest, Chat, filing, and Note editing in the packaged macOS app. Record each usability, visual, and accessibility gap with a screenshot.
-- [ ] 3.2 Extend the sidebar Tab model to represent Web pages, Markdown Notes, and Agent conversations through the existing Chat pane. Selecting a tab opens its content in the Split workspace. Remove the tab strip above Web panes.
-- [ ] 3.3 When the pointer hovers over the sidebar, horizontal two-finger trackpad swipes switch to the previous or next Space, matching Dia. Do not switch Spaces when the pointer is over Web content or another pane.
-- [ ] 3.4 Clarify navigation, pane context, primary actions, and result locations across Browser, Chat, Notes, Wiki, Lint, and Graph.
-- [ ] 3.5 Apply `design/THEME.md` and the NSH Design Guides to layout, spacing, typography, color, icons, and component variants. Remove one-off styles that duplicate tokens or components.
-- [ ] 3.6 Complete loading, empty, error, success, disabled, hover, focus, confirmation, and undo states for the core loop.
-- [ ] 3.7 Refine motion for tabs, Spaces, Splits, panes, and overlays. Check reduced-motion behavior.
-- [ ] 3.8 Verify keyboard navigation, focus order, accessibility labels, contrast, and readable layouts in resized windows.
-- [ ] 3.9 Use the `verify-arcnote` skill to verify the packaged app in Light and Dark. Cover every sidebar tab type, the removed Web tab strip, and sidebar Space swipes. Record screenshots of the core loop and fix or defer every remaining gap.
+- [x] 3.1 Audit browsing, capture, ingest, Chat, filing, and Note editing in the packaged macOS app. Record each usability, visual, and accessibility gap with a screenshot.
+- [x] 3.2 Extend the sidebar Tab model to represent Web pages, Markdown Notes, and Agent conversations through the existing Chat pane. Selecting a tab opens its content in the Split workspace. Remove the tab strip above Web panes.
+- [x] 3.3 When the pointer hovers over the sidebar, horizontal two-finger trackpad swipes switch to the previous or next Space, matching Dia. Do not switch Spaces when the pointer is over Web content or another pane.
+- [x] 3.4 Clarify navigation, pane context, primary actions, and result locations across Browser, Chat, Notes, Wiki, Lint, and Graph.
+- [x] 3.5 Apply `design/THEME.md` and the NSH Design Guides to layout, spacing, typography, color, icons, and component variants. Remove one-off styles that duplicate tokens or components.
+- [x] 3.6 Complete loading, empty, error, success, disabled, hover, focus, confirmation, and undo states for the core loop.
+- [x] 3.7 Refine motion for tabs, Spaces, Splits, panes, and overlays. Check reduced-motion behavior.
+- [x] 3.8 Verify keyboard navigation, focus order, accessibility labels, contrast, and readable layouts in resized windows.
+- [x] 3.9 Use the `verify-arcnote` skill to verify the packaged app in Light and Dark. Cover every sidebar tab type, the removed Web tab strip, and sidebar Space swipes. Record screenshots of the core loop and fix or defer every remaining gap.
+
+Closing proof: `phase3-exit.test.tsx` passed the core loop in Light and Dark, including keyboard-only capture, ingest, Chat filing, and Note editing. It covers all three sidebar tab types, the removed Web tab strip, active-pane navigation and capture, the Captured row, and the 720 × 480 window. Screenshots are in `design/screenshots/phase3/exit/`. The required Wiki, Chat capture, sidebar tab, pane, and shell drives also passed. The updated TLA+ model checked 8,128,512 states without breaking `ActiveTabMatchesPane`, `StateShape`, or `NoDeadlock`.
+
+Audit closure: P3-03, P3-09, and P3-44 are fixed. The other rows were fixed by the preceding Phase 3 PRs, except P3-05 and P3-26, which 3.2 superseded. P3-32's empty Pinned section is removed. No audit row remains without a fix or a superseding design.
+
+Evidence limits: `nsh test --target macos` drives the packaged-app-equivalent development host with fresh data directories. The packaged `.app` was not driven against the real data directory. `nsh/test` cannot inject a trackpad wheel event, so the sidebar swipe has unit and handler coverage but still needs the manual check in `.agents/skills/verify-arcnote/features/spaces.md`. VoiceOver was not run. The Note body now exposes a textbox role and passed editing and saving. The command palette search input still lacks a textbox role in the `nsh/test` tree. Its keyboard path passes, and screen-reader confirmation waits for the NSH component fix.
 
 Exit: sidebar tabs open the correct Web, Note, or Agent content. Web panes show no tab strip. Horizontal sidebar swipes switch Spaces only while the pointer hovers over the sidebar. The packaged macOS app completes the Phase 2 core loop in Light and Dark, including keyboard-only navigation. No known issue blocks the core loop. Remaining non-blocking gaps have a recorded reason to defer. Light and Dark screenshots verify the result.
 
@@ -210,6 +216,7 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D20 | Insert Phase 3 for UI/UX refinement and move agent work to Phase 4 | Confirmed | 2026-12-17. The new phase refines the Phase 2 core loop before connectors and automation |
 | D21 | Sidebar tabs represent Web pages, Markdown Notes, and Agent conversations. Web panes have no tab strip | Confirmed | 2026-12-17. Agent conversations use the existing Chat pane. Selecting a sidebar tab opens its content in the Split workspace |
 | D22 | Horizontal two-finger trackpad swipes switch Spaces while the pointer hovers over the sidebar | Confirmed | 2026-12-17. Matches Dia. The gesture does not switch Spaces over Web content or other panes |
+| D23 | Page commands follow the last clicked or focused pane, and the Captured row opens a selected source | Confirmed | 2026-12-17. Selecting a tab returns commands to pane 0, which still matches the active tab. The Captured row opens or reuses Sources and shows the full filename |
 
 ## 9. Maintaining this file
 

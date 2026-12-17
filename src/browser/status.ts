@@ -2,7 +2,7 @@
 // and needs its loading and error state, which the pane keeps nowhere else.
 import { signal } from "nsh";
 
-import { pane } from "../app/store";
+import { commandPane } from "../app/store";
 
 export interface PaneStatus {
   loading: boolean;
@@ -47,9 +47,9 @@ export function pageControls(kind: string, status: PaneStatus): PageControls {
   return { web, loading: web && status.loading, failed: web && status.error !== "" };
 }
 
-/** Page controls for pane 0, the active pane that every page command acts on. */
+/** Page controls for the pane that receives toolbar and keyboard page commands. */
 export function activePageControls(): PageControls {
-  const current = pane();
+  const current = commandPane();
   return pageControls(current.kind, paneStatus(current.id));
 }
 

@@ -106,6 +106,8 @@ ArcNote 的对应关系：
 
 侧栏标签表示内容，不只表示 Web 页面。标签可以表示 Web 页面、Markdown Note 或现有 Chat 面板中的 Agent 对话。每个标签显示内容类型与标题。选择标签时，在 Split 工作区激活对应内容。Web 面板不在页面上方显示自己的标签条。
 
+点击面板或将键盘焦点移入面板时，该面板成为页面命令的目标。Back、Forward、Reload、Capture、地址栏与对应快捷键都作用于这个面板。选择侧栏标签会把目标切回始终显示活动标签内容的 pane 0。Captured 行会打开或复用 Sources 面板并选中对应来源，完整文件名可换行显示。
+
 侧栏背景是 `browser-sidebar-top` 到 `browser-sidebar-bottom` 的竖向渐变。Dark 下两个 token 是同一种炭黑，侧栏呈纯色。色值见 `design/THEME_zh.md`。选中行使用 `browser-sidebar-selected` 胶囊。分组标题使用 `browser-sidebar-muted`。
 
 ### 工具栏
@@ -113,7 +115,7 @@ ArcNote 的对应关系：
 工具栏从左到右：
 
 - 后退、前进、刷新。
-- 地址栏。未聚焦时显示“域名 / 页面标题”的面包屑，聚焦时变成可输入的 Omnibox。输入网址直接导航，输入普通文本走搜索，输入 `?` 或 `wiki:` 走 Wiki 搜索与提问。
+- 地址栏。未聚焦时显示域名，宽度足够时也显示页面标题面包屑。聚焦后变成可编辑 Omnibox。输入网址直接导航，输入普通文本走搜索，输入 `?` 或 `wiki:` 走 Wiki 搜索与提问。
 - 上下文按钮。显示当前 Split 收集的上下文数量，点击打开上下文列表。
 - 右侧图标。Chat 开关、翻译、扩展位、Space 头像。
 - `+ Add` 胶囊按钮。打开 Add 菜单，创建或扩展 Split。

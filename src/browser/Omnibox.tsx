@@ -105,12 +105,14 @@ export function Omnibox() {
             >
               {domainOf(p()?.url ?? "")}
             </Text>
-            <Text
-              class="flex-1"
-              style={{ color: tokens()["browser-chrome-muted"], fontSize: 12, numberOfLines: 1, textOverflow: "ellipsis" }}
-            >
-              {p()?.title ?? ""}
-            </Text>
+            <If when={barWidth() >= 180}>
+              <Text
+                class="flex-1"
+                style={{ color: tokens()["browser-chrome-muted"], fontSize: 12, numberOfLines: 1, textOverflow: "ellipsis" }}
+              >
+                {p()?.title ?? ""}
+              </Text>
+            </If>
           </Pressable>
         }
       >
