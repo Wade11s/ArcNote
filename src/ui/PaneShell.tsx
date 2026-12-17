@@ -3,7 +3,7 @@ import { computed, reduceMotion, Text, View, type JSX } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 
 import { closePane, space } from "../app/store";
-import { tokens } from "../ui/tokens";
+import { splitAccentColor, tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
 
 export function PaneShell(props: {
@@ -14,10 +14,7 @@ export function PaneShell(props: {
   children?: JSX.Element;
 }) {
   const splitTheme = computed(() => space().split.theme);
-  const accent = computed(() => {
-    const theme = splitTheme();
-    return theme ? tokens()[theme] : null;
-  });
+  const accent = computed(() => splitAccentColor(splitTheme()));
   return (
     <View testID={`pane-${props.paneId}`} class="flex-1 flex-col" style={{ minWidth: 0, backgroundColor: tokens().background }}>
       <View
@@ -28,7 +25,7 @@ export function PaneShell(props: {
         <View class="flex-row items-center gap-2 px-3" style={{ height: 32, flexShrink: 0 }}>
           <Text
             class="flex-1"
-            style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600, numberOfLines: 1, textOverflow: "ellipsis", minWidth: 0 }}
+            style={{ color: accent() ?? tokens().foreground, fontSize: 12, fontWeight: 600, numberOfLines: 1, textOverflow: "ellipsis", minWidth: 0 }}
           >
             {props.title}
           </Text>

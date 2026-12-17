@@ -224,7 +224,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | 工具栏 | `Button`、`Input`、`Badge`、`Avatar` | 图标按钮用 `iconOnly` 与 `accessibilityLabel` |
 | 地址栏 | `Input` 或自定义组合 | 显示域名与页面标题的面包屑，聚焦时变成输入框 |
 | 侧栏标签 | 自定义行，带类型图标与选中状态 | 侧栏是唯一的标签条。固定的 Library Tab 没有关闭或归档操作。Home、Web、Note、Chat 与页面 Tab 共用一个列表。关闭与归档操作位于每行右侧 |
-| Split | `ResizablePanelGroup`、`ResizablePanel` | 面板头部是自定义组合，包含面板类型图标与菜单。Split 主题 token 为面板头部分隔线着色 |
+| Split | `ResizablePanelGroup`、`ResizablePanel` | 面板头部是自定义组合，包含面板类型图标与菜单。Split 主题 token 为面板头部标题与分隔线着色 |
 | Chat | `ScrollArea`、`Item`、`Textarea`、`Button`、`Badge`、`HoverCard` | 上下文 chip 用 `Badge`，引用预览用 `HoverCard` |
 | Wiki | `Tree`、`Breadcrumb`、`Tabs`、`ScrollArea`、`Badge`、`Table`、`Empty` | 页面、反向链接、来源、Lint 用 `Tabs` 切换 |
 | Note | 自定义 Markdown 编辑器 | Write 模式用等宽文本编辑器，Read 模式渲染 Markdown |

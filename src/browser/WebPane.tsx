@@ -3,13 +3,13 @@
 import { cleanup, computed, Text, View, WebView, type WebViewRef } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 
-import { recordDownload, setPaneTarget, updateNav, closePane } from "../app/store";
+import { recordDownload, setPaneTarget, updateNav, closePane, space } from "../app/store";
 import type { Pane } from "../app/model";
 import { domainOf } from "../app/model";
 import { handleCaptureMessage } from "./capture";
 import { registerWeb } from "./refs";
 import { clearPaneStatus, paneStatus, setPaneStatus } from "./status";
-import { tokens } from "../ui/tokens";
+import { splitAccentColor, tokens } from "../ui/tokens";
 import { CircleAlert, FileText, Minus, Reload, X } from "../ui/icons";
 
 export interface PaneChrome {
@@ -21,6 +21,7 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
   // The pane reports to the shared status the toolbar reads, so Reload, Stop and Capture describe
   // this pane rather than a guess.
   const error = computed(() => paneStatus(props.pane.id).error);
+  const accent = computed(() => splitAccentColor(space().split.theme));
   const loading = computed(() => paneStatus(props.pane.id).loading);
   const setError = (message: string) => setPaneStatus(props.pane.id, { error: message });
   const setLoading = (value: boolean) => setPaneStatus(props.pane.id, { loading: value });
@@ -34,10 +35,11 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
       style={{ minWidth: 0 }}
     >
       <View
+        testID="web-pane-header"
         class="flex-row items-center gap-2 px-3"
-        style={{ height: 30, backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: tokens().border }}
+        style={{ height: 30, backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: accent() ?? tokens().border }}
       >
-        <Text class="flex-1" style={{ color: tokens()["muted-foreground"], fontSize: 11, numberOfLines: 1, textOverflow: "ellipsis" }}>
+        <Text class="flex-1" style={{ color: accent() ?? tokens()["muted-foreground"], fontSize: 11, numberOfLines: 1, textOverflow: "ellipsis" }}>
           {props.chrome.label || domainOf(props.pane.target)}
         </Text>
         <If when={loading()}>

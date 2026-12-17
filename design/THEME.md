@@ -224,7 +224,7 @@ Before writing screen code, move this list into `DESIGN.md` as the NSH Design Gu
 | Toolbar | `Button`, `Input`, `Badge`, `Avatar` | Icon buttons use `iconOnly` and `accessibilityLabel` |
 | Address bar | `Input` or a custom composition | Shows a domain and page title breadcrumb. Becomes an input on focus |
 | Sidebar tabs | Custom rows with type icons and selected states | The sidebar is the only tab strip. The pinned Library tab has no close or archive action. Home, Web, Note, Chat, and page tabs sit in one list. Close and archive actions sit beside each row |
-| Split | `ResizablePanelGroup`, `ResizablePanel` | Pane headers are custom compositions with a type icon and menu. The Split theme token colors the pane-header divider |
+| Split | `ResizablePanelGroup`, `ResizablePanel` | Pane headers are custom compositions with a type icon and menu. The Split theme token colors the pane-header title and divider |
 | Chat | `ScrollArea`, `Item`, `Textarea`, `Button`, `Badge`, `HoverCard` | Context chips use `Badge`. Citation previews use `HoverCard` |
 | Wiki | `Tree`, `Breadcrumb`, `Tabs`, `ScrollArea`, `Badge`, `Table`, `Empty` | Page, backlinks, sources, and Lint switch with `Tabs` |
 | Note | Custom Markdown editor | Write mode uses a monospace text editor. Read mode renders Markdown |

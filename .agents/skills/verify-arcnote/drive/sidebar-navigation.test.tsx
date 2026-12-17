@@ -257,6 +257,7 @@ test("sidebar navigation core loop in Light", async () => {
   expect(text(app)).toContain("Pane 1 of 2");
   const tabsAfter = app.texts().filter((line) => /^(Library|Home|Field notes|Chat|Wiki|Sources|Splits|Recents|Downloads|Settings)$/.test(line)).length;
   expect(tabsAfter).toBe(tabsBefore);
+  expect(app.shows("id:web-pane-header")).toBe(true);
   await shot("18-split");
 
   // The second pane receives navigation and Capture without rewriting the active Home tab.

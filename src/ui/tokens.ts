@@ -53,6 +53,11 @@ export function spaceGradient(accent: string | null): string {
   return `linear-gradient(to bottom, ${t[`space-${entry.key}-top`]}, ${t[`space-${entry.key}-bottom`]})`;
 }
 
+/** The visible Split accent used by both Web and non-Web pane headers. */
+export function splitAccentColor(theme: string | null): string | null {
+  return theme ? tokens()[theme] : null;
+}
+
 /** The sidebar fill for a Space: a vertical gradient chosen by its accent. */
 export function spaceSidebarFill(accent: string | null) {
   const key = canonicalSpaceAccent(accent);
