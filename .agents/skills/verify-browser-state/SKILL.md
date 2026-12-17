@@ -19,20 +19,20 @@ The model is bounded. `TabId` has 2 values, `PaneId` has 5 (one initial plus the
 
 | File | Functions | Sync commit |
 | --- | --- | --- |
-| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `openActiveChatTab`, `openPageTab`, `openWebTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `setActivePane`, `commandPane`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `edca152` |
-| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `newPageTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `edca152` |
-| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `edca152` |
-| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx`, `src/app/Pages.tsx` | `navigate` callers that pass no `paneId`; Note, Chat, and page Tab actions | `edca152` |
-| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `openActiveChatTab` | `edca152` |
-| `src/splits/Workspace.tsx` | one host per pane, `setActivePane` on click and focus, `setLayout` on resize | `edca152` |
+| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `openActiveChatTab`, `openPageTab`, `openWebTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `setActivePane`, `commandPane`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `bdd4148` |
+| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `newPageTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `bdd4148` |
+| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `bdd4148` |
+| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx`, `src/app/Pages.tsx` | `navigate` callers that pass no `paneId`; Note, Chat, and page Tab actions | `bdd4148` |
+| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `openActiveChatTab` | `bdd4148` |
+| `src/splits/Workspace.tsx` | one host per pane, `setActivePane` on click and focus, `setLayout` on resize | `bdd4148` |
 
-Sync commit `edca152` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
+Sync commit `bdd4148` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
 
 ## Run
 
 Read the model with the `/skill:pstack-statechart` skill in TLA+ mode: spec `model/SpaceState.tla`, config `model/SpaceState.cfg`, output folder new and empty, outside the repo. Copy the spec and config into that scratch folder. Read `report.md` there through that skill. Do not copy TLC flags or paths from an old note; the statechart skill owns them.
 
-## Result on `edca152`
+## Result on `bdd4148`
 
 TLC explored 28,570,112 distinct states and generated 657,719,041 transitions. `ActiveTabMatchesPane`, `StateShape`, and `NoDeadlock` hold. The state count exceeds the chart budget, so the run writes `report.md` without `chart.mmd`. `SelectCommandPane` covers the session-only pane target, and `NavigateActive` writes the active tab only when the command pane is pane 0. The report and TLC output are in `design/screenshots/sidebar-navigation/formal/`.
 
