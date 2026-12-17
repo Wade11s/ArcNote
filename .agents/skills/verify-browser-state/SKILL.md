@@ -13,28 +13,28 @@ The harm when it breaks: the sidebar names one Web page, Note, or Agent conversa
 
 A second invariant, `StateShape`, guards the structure the UI relies on: 1 to 4 panes per Split (`MAX_WEBVIEWS_PER_SPLIT`), one `split.layout` entry per pane, at least one tab, an `activeTabId` that names a live tab, and known content kinds.
 
-The model is bounded. `TabId` has 2 values, `PaneId` has 5 (one initial plus the 4 the cap allows), `Url` has 2 values, and `MaxPanes` is 4. `Url` also stands for note paths and conversation ids. The covered content kinds are `web`, `note`, and `chat`. TLC explores 2,654,208 states on the current code, about 3 minutes with TLC 1.7.4.
+The model is bounded. `TabId` has 2 values, `PaneId` has 5 (one initial plus the 4 the cap allows), `Url` has 2 values, and `MaxPanes` is 4. `Url` also stands for note paths and conversation ids. The covered content kinds are `web`, `note`, and `chat`. The `command` variable tracks the pane selected for page commands. TLC explores 8,128,512 states on the current code, about 9 minutes with TLC 1.7.4.
 
 ## Covered code
 
 | File | Functions | Sync commit |
 | --- | --- | --- |
-| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `1acad52` |
-| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `1acad52` |
-| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `1acad52` |
-| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx` | `navigate` callers that pass no `paneId`; Note and Chat tab actions | `1acad52` |
-| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `addKindPane` and `addChatTab` | `1acad52` |
-| `src/splits/Workspace.tsx` | one host per pane, `setLayout` on resize | `1acad52` |
+| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `setActivePane`, `commandPane`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `167e7cf` |
+| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `167e7cf` |
+| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `167e7cf` |
+| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx` | `navigate` callers that pass no `paneId`; Note and Chat tab actions | `167e7cf` |
+| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `addKindPane` and `addChatTab` | `167e7cf` |
+| `src/splits/Workspace.tsx` | one host per pane, `setActivePane` on click and focus, `setLayout` on resize | `167e7cf` |
 
-Sync commit `1acad52` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
+Sync commit `167e7cf` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
 
 ## Run
 
 Read the model with the `/skill:pstack-statechart` skill in TLA+ mode: spec `model/SpaceState.tla`, config `model/SpaceState.cfg`, output folder new and empty, outside the repo. Copy the spec and config into that scratch folder. Read `report.md` there through that skill. Do not copy TLC flags or paths from an old note; the statechart skill owns them.
 
-## Result on `1acad52`
+## Result on `167e7cf`
 
-TLC explored 2,654,208 states. `ActiveTabMatchesPane`, `StateShape`, and `NoDeadlock` hold. The state count exceeds the chart budget, so the run writes `report.md` without `chart.mmd`.
+TLC explored 8,128,512 states. `ActiveTabMatchesPane`, `StateShape`, and `NoDeadlock` hold. The state count exceeds the chart budget, so the run writes `report.md` without `chart.mmd`. `SelectCommandPane` covers the session-only pane target, and `NavigateActive` writes the active tab only when the command pane is pane 0.
 
 A scratch canary changed `NavigatePane` to rewrite the active tab for a non-first pane. TLC found the expected two-step break:
 
