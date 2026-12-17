@@ -8,7 +8,7 @@
 
 Light 外观取自用户提供的 Dia 截图（`Work` space）。第一次评审后，蓝色整体调亮：
 
-- 侧栏是蓝色竖向渐变，顶部 `#78B4F2`，底部 `#A6E4F7`。
+- 默认 Blue Space 侧栏是蓝色竖向渐变，顶部 `#78B4F2`，底部 `#A6E4F7`。每个 Space 可使用第 4 节中的一组渐变：Blue、Rose、Violet 或 Green。
 - 工具栏是深色 `#181A1B`，地址栏与工具栏同色，次要文字 `#9EA0A1`。
 - `+ Add` 按钮是蓝色 `#0977C0`，文字白色。
 - 侧栏文字是 `#181A1B`，分组标题与次要文字 `#283B46`。
@@ -18,7 +18,7 @@ Light 外观取自用户提供的 Dia 截图（`Work` space）。第一次评审
 Dark 外观取自本机 Dia 应用窗口截图：
 
 - 工具栏 `#1D1F20`，地址栏 `#090A0A`，页面背景 `#121415`。
-- 卡片 `#181A1B`，弹出层 `#1D1F20`，侧栏 `#17191A`。
+- 卡片 `#181A1B`，弹出层 `#1D1F20`。侧栏使用第 4 节中的四组带色调炭黑 Space 渐变；默认 Blue 从 `#1B2632` 到 `#111820`。
 - 正文 `#F2F1EE`，次要文字 `#9C9A95`。
 - 截图中的 `+ Add` 按钮是莓红色 `#872D4B`。它作为 Dark 默认 Space 强调色写入应用 token。
 
@@ -140,8 +140,16 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | `browser-address-foreground` | `#E8E9EA` | `#EDEBE6` | 地址栏文字 |
 | `browser-add` | `#0977C0` | `#872D4B` | `+ Add` 胶囊按钮，Space 强调色 |
 | `browser-add-foreground` | `#FFFFFF` | `#FFFFFF` | `+ Add` 文字 |
-| `browser-sidebar-top` | `#78B4F2` | `#17191A` | 侧栏渐变顶部 |
-| `browser-sidebar-bottom` | `#A6E4F7` | `#17191A` | 侧栏渐变底部 |
+| `browser-sidebar-top` | `#78B4F2` | `#17191A` | 基础侧栏顶部回退 |
+| `browser-sidebar-bottom` | `#A6E4F7` | `#17191A` | 基础侧栏底部回退 |
+| `space-blue-top` | `#78B4F2` | `#1B2632` | Blue Space 侧栏渐变顶部 |
+| `space-blue-bottom` | `#A6E4F7` | `#111820` | Blue Space 侧栏渐变底部 |
+| `space-rose-top` | `#F4A7B9` | `#2C1B22` | Rose Space 侧栏渐变顶部 |
+| `space-rose-bottom` | `#F8D3DE` | `#1A1014` | Rose Space 侧栏渐变底部 |
+| `space-violet-top` | `#C7A6F2` | `#231B2E` | Violet Space 侧栏渐变顶部 |
+| `space-violet-bottom` | `#E4D3F8` | `#15101A` | Violet Space 侧栏渐变底部 |
+| `space-green-top` | `#8FD3B0` | `#18261F` | Green Space 侧栏渐变顶部 |
+| `space-green-bottom` | `#C7EBD7` | `#101814` | Green Space 侧栏渐变底部 |
 | `browser-sidebar-foreground` | `#181A1B` | `#EDEBE6` | 侧栏文字 |
 | `browser-sidebar-muted` | `#283B46` | `#9C9A95` | 侧栏分组标题与次要文字 |
 | `browser-sidebar-hover` | `#D3ECFD` | `#1F2223` | 侧栏行悬停底色 |
@@ -177,7 +185,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 |---|---|
 | 侧栏宽度 | 默认 220px，可拖到 200 至 360px |
 | 工具栏高度 | 52px |
-| 侧栏行高 | 32px，紧凑模式 28px |
+| 侧栏行高 | 32px（标准默认） |
 | 侧栏左右内边距 | 12px |
 | 内容区左右内边距 | 32px，窄窗口 20px |
 | Wiki 阅读栏宽 | 最大 760px，居中 |
@@ -212,11 +220,11 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | 界面元素 | 使用组件 | 说明 |
 |---|---|---|
 | 窗口与标题栏 | `nsh/desktop` 的 `Window` 与自定义标题栏 | 红绿灯放在侧栏顶部，侧栏与工具栏可拖拽窗口 |
-| 侧栏 | `ResizablePanel`、`ScrollArea`、`Button`、`Tree` | 行是 ghost 按钮组合；Wiki 文件树用 `Tree` |
+| 侧栏 | `ResizablePanel`、`ScrollArea`、`Button`、`Tree` | 顶部行包含侧栏开关与 Space 名称。内容区只有简洁的 Tabs 列表；Space 选项框包含切换与 Space 操作 |
 | 工具栏 | `Button`、`Input`、`Badge`、`Avatar` | 图标按钮用 `iconOnly` 与 `accessibilityLabel` |
 | 地址栏 | `Input` 或自定义组合 | 显示域名与页面标题的面包屑，聚焦时变成输入框 |
-| 侧栏标签 | 自定义行，带类型图标与选中状态 | 侧栏是唯一的标签条。关闭与归档操作位于每行右侧 |
-| Split | `ResizablePanelGroup`、`ResizablePanel` | 面板头部是自定义组合，包含面板类型图标与菜单 |
+| 侧栏标签 | 自定义行，带类型图标与选中状态 | 侧栏是唯一的标签条。固定的 Library Tab 没有关闭或归档操作。Home、Web、Note、Chat 与页面 Tab 共用一个列表。关闭与归档操作位于每行右侧 |
+| Split | `ResizablePanelGroup`、`ResizablePanel` | 面板头部是自定义组合，包含面板类型图标与菜单。Split 主题 token 为面板头部分隔线着色 |
 | Chat | `ScrollArea`、`Item`、`Textarea`、`Button`、`Badge`、`HoverCard` | 上下文 chip 用 `Badge`，引用预览用 `HoverCard` |
 | Wiki | `Tree`、`Breadcrumb`、`Tabs`、`ScrollArea`、`Badge`、`Table`、`Empty` | 页面、反向链接、来源、Lint 用 `Tabs` 切换 |
 | Note | 自定义 Markdown 编辑器 | Write 模式用等宽文本编辑器，Read 模式渲染 Markdown |
@@ -226,7 +234,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 
 ## 9. 应用方式
 
-`nsh.json` 设置 `"theme": "./theme.json"`，`src/theme/dia.ts` 在导入时调用 `selectTheme(dia)`。Space 强调色通过 `setSpaceAccent` 选择 token，应用到 `+ Add` 与侧栏圆点。展示代码只读 token（`src/ui/tokens.ts` 的 `tokens()` 或库的 `colors` / `surface`），不写十六进制颜色。调整主题时修改 `scripts/gen-theme.ts` 的色值，再运行 `bun run scripts/gen-theme.ts` 重写 `theme.json` 与 `src/theme/palette.ts`，不要手改 `theme.json`。
+`nsh.json` 设置 `"theme": "./theme.json"`，`src/theme/dia.ts` 在导入时调用 `selectTheme(dia)`。Space 强调色通过 `setSpaceAccent` 选择 token，应用到 `+ Add`，并通过 `spaceSidebarFill` 应用到侧栏渐变。展示代码只读 token（`src/ui/tokens.ts` 的 `tokens()` 或库的 `colors` / `surface`），不写十六进制颜色。调整主题时修改 `scripts/gen-theme.ts` 的色值，再运行 `bun run scripts/gen-theme.ts` 重写 `theme.json` 与 `src/theme/palette.ts`，不要手改 `theme.json`。
 
 Customize 页面的验证步骤：
 

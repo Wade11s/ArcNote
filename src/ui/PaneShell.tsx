@@ -1,8 +1,8 @@
 // Shared chrome for non-web panes. The title owns its row so actions never consume its width.
-import { reduceMotion, Text, View, type JSX } from "nsh";
+import { computed, reduceMotion, Text, View, type JSX } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 
-import { closePane } from "../app/store";
+import { closePane, space } from "../app/store";
 import { tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
 
@@ -13,11 +13,17 @@ export function PaneShell(props: {
   actions?: () => JSX.Element;
   children?: JSX.Element;
 }) {
+  const splitTheme = computed(() => space().split.theme);
+  const accent = computed(() => {
+    const theme = splitTheme();
+    return theme ? tokens()[theme] : null;
+  });
   return (
     <View testID={`pane-${props.paneId}`} class="flex-1 flex-col" style={{ minWidth: 0, backgroundColor: tokens().background }}>
       <View
+        testID={`pane-header-${props.paneId}`}
         class="flex-col"
-        style={{ backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: tokens().border, flexShrink: 0 }}
+        style={{ backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: accent() ?? tokens().border, flexShrink: 0 }}
       >
         <View class="flex-row items-center gap-2 px-3" style={{ height: 32, flexShrink: 0 }}>
           <Text

@@ -3,7 +3,7 @@ import { expect, test } from "nsh/test";
 import { Vault } from "arcnote-core";
 import { Llm, type LlmRequest } from "arcnote-llm";
 
-import { addChatTab, addKindPane, browserState, captureError, space } from "../app/store";
+import { addChatTab, addKindPane, addTab, browserState, captureError, space } from "../app/store";
 import { initialState } from "../app/model";
 import { handleCaptureMessage } from "../browser/capture";
 import { pendingCaptures, webRefs } from "../browser/refs";
@@ -29,6 +29,7 @@ test("Chat send includes text from the Web pane beside the active Chat tab", asy
   pendingCaptures.clear();
   vaultRoot.set("test-vault");
   mockedVault.readIndex = () => "# Index";
+  addTab("https://example.com");
   expect(addKindPane("chat", "chat-1")).toBe(true);
   addChatTab("chat-1", "Research");
   const webPane = space().split.panes[1];

@@ -11,7 +11,7 @@ import { motion, motionDuration, tokens } from "./src/ui/tokens";
 import { hydrate, hydrateTheme, loaded, commandPane, sidebarVisible } from "./src/app/store";
 import { hydrateLlmSettings } from "./src/llm/settings";
 import { openVault } from "./src/wiki/vaultStore";
-import { SettingsDialog, settingsOpen } from "./src/app/SettingsDialog";
+import { SettingsDialog } from "./src/app/SettingsDialog";
 
 function activePaneId(): string {
   return commandPane().id;
@@ -35,7 +35,7 @@ function App() {
     keymap.bind("mod+w", () => import("./src/app/store").then((m) => m.closeActiveTab()));
     keymap.bind("mod+[", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goBack()));
     keymap.bind("mod+shift+a", () => import("./src/wiki/vaultStore").then((m) => m.captureToVault()));
-    keymap.bind("mod+,", () => settingsOpen.set(true));
+    keymap.bind("mod+,", () => import("./src/app/store").then((m) => m.openSettingsTab()));
     keymap.bind("mod+]", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goForward()));
     for (let i = 1; i <= 9; i++) {
       keymap.bind(`mod+${i}`, () => import("./src/app/store").then((m) => m.switchSpaceByIndex(i - 1)));

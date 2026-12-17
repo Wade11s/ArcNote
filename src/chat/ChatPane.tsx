@@ -18,7 +18,7 @@ import {
   TextView,
 } from "shadcn-nsh";
 
-import { addChatTab, addKindPane, clearChat, removeContextChip, space, startNewChat } from "../app/store";
+import { addChatTab, clearChat, openSourcesTab, openWikiPageTab, removeContextChip, space, startNewChat } from "../app/store";
 import { domainOf, type ChatCitation, type ChatMessage } from "../app/model";
 import { tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
@@ -170,7 +170,7 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
                   const path = filedAnswer();
                   if (path) {
                     loadWikiPage(path);
-                    addKindPane("wiki", path);
+                    openWikiPageTab(path, activeWikiPage()?.title ?? "Wiki page");
                   }
                 }} />
               </View>
@@ -263,9 +263,9 @@ function CitationChip(props: { citation: ChatCitation }) {
           onPress={() => {
             if (citation.kind === "wiki") {
               loadWikiPage(citation.target);
-              addKindPane("wiki", citation.target);
+              openWikiPageTab(citation.target, activeWikiPage()?.title ?? "Wiki page");
             } else if (citation.kind === "source") {
-              addKindPane("sources", citation.target);
+              openSourcesTab(citation.target);
             } else {
               addChip({ kind: "page", target: citation.target, label: label() });
             }

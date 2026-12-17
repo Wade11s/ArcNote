@@ -1,0 +1,13 @@
+✓ built 7 Rust crates (939ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (965ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+LIGHT START: Work | Library | Home | Pane 1 of 1 | Capture | Add | Home | + Add tabs or files | Ask | Chat | Note | Wiki | Sources
+SPACE COLORS: #78b4f2ff #f4a7b9ff
+LIBRARY: Work | Library | Home | Pane 1 of 1 | Capture | Add | Library | Library | Work Space | WIKI | Index | Sources 0 | Lint 0 | Graph | NOTES | New note | CHAT | New chat | SPLITS | Open Splits | Save Split | RECENTS | Recents 0 | DOWNLOADS | Downloads 0 | SETTINGS | Settings and appearance
+LIGHT CORE LOOP DONE
+✓ .agents/skills/verify-arcnote/drive/sidebar-navigation.test.tsx › sidebar navigation core loop in Light (1m 57s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+DARK REDUCED MOTION DONE
+✓ .agents/skills/verify-arcnote/drive/sidebar-navigation.test.tsx › sidebar navigation Dark, reduced motion, and 720 x 480 (9.1s)
+✓ 2 tests: 2 passed, 0 failed (2m 7s)

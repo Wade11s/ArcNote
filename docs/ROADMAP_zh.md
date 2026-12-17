@@ -14,7 +14,7 @@
 | Phase 0 | 浏览器外壳，第一个演示版本 | 已完成 | 概念确认完成，验证原型的每个门槛都有记录结果 | 打包后的 macOS 应用可运行浏览器外壳。不包含 LLM、Wiki、Chat 与 Notes |
 | Phase 1 | LLM Wiki 核心 | 已完成 | Phase 0 退出 | Ingest、Wiki 页面、带引用 Chat、Lint、Git 与 Notes 已验证 |
 | Phase 2 | Dia 式工作区 | 已完成 | Phase 1 退出 | Split 中的 Chat 与 Note 面板、Wiki Graph |
-| Phase 3 | 统一侧栏标签、Space 手势与 UI/UX 优化 | 已完成 | Phase 2 退出 | Web、Note 与 Agent 侧栏标签，Web 面板无标签条，侧栏 Space 滑动手势，核心循环体验验证 |
+| Phase 3 | 统一侧栏标签、深化仅 Tabs 侧栏、Space 手势与 UI/UX 优化 | 已完成 | Phase 2 退出 | 顶部 Space 切换器的仅 Tabs 侧栏、页面 Tab、默认 Home、侧栏 Space 滑动手势与核心循环体验验证 |
 | Phase 4 | Agent、连接器与自动化 | 未开始 | Phase 3 退出 | Autopilot、连接器、Daily Brief、Routines、Deck、Windows |
 
 ## 2. Phase 0：浏览器外壳（第一个演示版本）
@@ -150,8 +150,12 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 - [x] 3.7 优化标签、Space、Split、面板与浮层的动效，并检查减少动态效果的行为。
 - [x] 3.8 验证键盘导航、焦点顺序、无障碍标签、对比度，以及窗口调整大小后的可读布局。
 - [x] 3.9 使用 `verify-arcnote` 技能验证打包应用的 Light 与 Dark。覆盖每种侧栏标签、已移除的 Web 标签条与侧栏 Space 滑动手势。记录核心循环的截图，并修复或延后处理每个剩余缺口。
+- [x] 3.10 深化侧栏。顶部行只保留侧栏开关与 Space 名称，持久内容只有 Tabs，被移走的区块作为页面 Tab 打开，加入默认 Home 页面，保持 Delete Split 直接操作，并让每个 Space 使用独立渐变。
+- [x] 3.11 在 macOS 上以 Light、Dark、减少动态效果、720 × 480 与侧栏最小宽度验证深化后的侧栏。覆盖 Home、Library、不产生 Split 的页面 Tab、捕获、ingest、Chat 归档、Note 编辑、Wiki、Lint、Graph、Splits、Recents、Downloads、Settings、Tab 归档与恢复、Space 切换与重启恢复。
 
 收尾验证：`phase3-exit.test.tsx` 在 Light 与 Dark 下通过核心循环，包括纯键盘捕获、Ingest、Chat 归档与 Note 编辑。覆盖三种侧栏标签、已移除的 Web 标签条、活动面板导航与捕获、Captured 行，以及 720 × 480 窗口。截图位于 `design/screenshots/phase3/exit/`。所需的 Wiki、Chat 捕获、侧栏标签、面板与外壳驱动也通过。更新后的 TLA+ 模型检查了 8,128,512 个状态，`ActiveTabMatchesPane`、`StateShape` 与 `NoDeadlock` 均保持成立。
+
+侧栏深化验证：`sidebar-navigation.test.tsx` 通过 Light 核心循环与 Dark 减少动态效果的 720 × 480 运行。覆盖顶部 Space 名称与开关相邻、每 Space 独立渐变、仅 Tabs 侧栏、Home 输入框与快捷操作、Library 页面、保持单面板的页面 Tab、直接 Delete Split、捕获、ingest、带引用 Chat 归档、Note 编辑与标题同步、Wiki、Lint、Graph、Recents、Downloads、Settings、Tab 归档与恢复，以及显式 New Split。截图与日志位于 `design/screenshots/sidebar-navigation/`。独立的 Space Vault 回归驱动覆盖陈旧页面状态与删除第一个 Space。更新后的 TLA+ 模型检查了 28,570,112 个状态，`ActiveTabMatchesPane`、`StateShape` 与 `NoDeadlock` 均保持成立。
 
 审计收尾：P3-03、P3-09 与 P3-44 已修复。其余行由此前的 Phase 3 PR 修复，P3-05 与 P3-26 则由 3.2 取代。P3-32 的空 Pinned 区域已移除。没有审计行仍未修复或缺少替代设计。
 
@@ -217,6 +221,11 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 | D21 | 侧栏标签可表示 Web 页面、Markdown Note 与 Agent 对话。Web 面板不显示自己的标签条 | 已确认 | 2026-12-17。Agent 对话使用现有 Chat 面板。选择侧栏标签时在 Split 工作区打开对应内容 |
 | D22 | 指针悬浮在侧栏上时，触控板双指横向滑动切换 Space | 已确认 | 2026-12-17。与 Dia 一致。指针位于网页内容或其他面板上时，不触发 Space 切换 |
 | D23 | 页面命令作用于最后点击或聚焦的面板，Captured 行打开选中的来源 | 已确认 | 2026-12-17。选择标签会把命令切回仍与活动标签匹配的面板 0。Captured 行打开或复用 Sources，并显示完整文件名 |
+| D24 | Space 切换器位于侧栏顶部行、侧栏开关旁边，只显示 Space 名称。点击后打开 Space 选项框。每个 Space 有独立侧栏渐变 | 已确认 | 2026-12-17。操作者选择。Blue、Rose、Violet、Green 渐变 token 对位于 `design/THEME_zh.md` |
+| D25 | 默认侧栏密度为标准：220px 宽度与 32px 行高 | 已确认 | 2026-12-17。操作者选择 |
+| D26 | 默认 Home 页面显示居中的 Ask anything 输入框、Add tabs or files，以及 Chat、Note、Wiki、Sources 快捷操作 | 已确认 | 2026-12-17。操作者选择。Schedule 与 Autopilot 属于 Phase 4，不进入 Phase 3 |
+| D27 | 每个 Tab 默认在 pane 0 中作为页面打开。打开页面不会创建 Split。Split 仍通过 Add > New Split、`⌘⇧S` 或 Splits 页面显式创建 | 已确认 | 2026-12-17。操作者选择。页面 Tab 使用 `page` 内容类型，不增加面板 |
+| D28 | 持久侧栏内容只有简洁的 Tabs 列表。被移走的区块通过固定 Library Tab、Home 操作或命令面板作为页面 Tab 打开。Delete Split 保持为保存 Split 行上的直接操作 | 已确认 | 2026-12-17。操作者确认页面映射。快捷入口、Recents、Splits、Wiki、Notes、Chat、Captured、Downloads、外观与 Settings 不再是侧栏区块 |
 
 ## 9. 维护方式
 

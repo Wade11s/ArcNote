@@ -7,10 +7,13 @@ import {
   activePane,
   activeSpace,
   activeTab as pickTab,
+  encodePageTarget,
   initialState,
+  pageTitle,
   type ChatCitation,
   type ChatMessage,
   type ContextChip,
+  type PageKind,
   type PaneKind,
   type Split,
   isUrl,
@@ -61,6 +64,16 @@ export const captureError = signal("");
 export const vaultRevision = signal(0);
 export const activeSplitId = signal("");
 export const splitPickerOpen = signal(false);
+
+let spaceChangeHandler: (() => void) | null = null;
+
+export function setSpaceChangeHandler(handler: () => void) {
+  spaceChangeHandler = handler;
+}
+
+function notifySpaceChange() {
+  spaceChangeHandler?.();
+}
 
 // Page commands follow this session-only selection. Pane 0 still owns the active tab's content.
 const selectedPaneId = signal<string | null>(null);
@@ -174,8 +187,9 @@ function activateTab(sp: Space, tab: Tab): Space {
   return thread ? { ...next, activeChatId: thread.id, chat: thread.messages } : { ...next, activeChatId: null, chat: [] };
 }
 
-function addWebTab(sp: Space, url: string): Space {
-  const tab = newTab(newId("tab"), url, sp.split.id, activePane(sp).id);
+function addWebTab(sp: Space, url: string, title = ""): Space {
+  const base = newTab(newId("tab"), url, sp.split.id, activePane(sp).id);
+  const tab = title ? { ...base, content: { ...base.content, title } } : base;
   return activateTab({ ...sp, tabs: [...sp.tabs, tab] }, tab);
 }
 
@@ -240,16 +254,120 @@ export function updateNav(paneId: string, info: NavInfo) {
   if (!info.loading) recordHistory(info.url, info.title);
 }
 
-export function addTab(url = "https://example.com") {
-  mutateSpace((sp) => addWebTab(sp, url));
+export function addTab(url?: string) {
+  if (url) {
+    mutateSpace((sp) => addWebTab(sp, url));
+  } else {
+    mutateSpace((sp) => {
+      const tab: Tab = {
+        id: newId("tab"),
+        content: { kind: "page", page: "home", target: "", title: "Home" },
+        groupId: null,
+        pinned: false,
+        splitId: sp.split.id,
+        paneId: activePane(sp).id,
+      };
+      return activateTab({ ...sp, tabs: [...sp.tabs, tab] }, tab);
+    });
+  }
+  selectPane0();
+}
+
+export function openPageTab(page: PageKind, target = "", title = "") {
+  const resolvedTitle = title || pageTitle(page, target);
+  mutateSpace((sp) => {
+    const existing = sp.tabs.find(
+      (t) => t.content.kind === "page" && t.content.page === page && (page === "wiki-page" ? t.content.target === target : true),
+    );
+    if (existing && existing.content.kind === "page") {
+      const updated: Tab = { ...existing, content: { ...existing.content, target, title: resolvedTitle } };
+      return activateTab({ ...sp, tabs: sp.tabs.map((t) => (t.id === existing.id ? updated : t)) }, updated);
+    }
+    const tab: Tab = {
+      id: newId("tab"),
+      content: { kind: "page", page, target, title: resolvedTitle },
+      groupId: null,
+      pinned: false,
+      splitId: sp.split.id,
+      paneId: activePane(sp).id,
+    };
+    return activateTab({ ...sp, tabs: [...sp.tabs, tab] }, tab);
+  });
+  selectPane0();
+}
+
+export function openHomeTab() {
+  openPageTab("home", "", "Home");
+}
+
+export function openLibraryTab() {
+  openPageTab("library", "", "Library");
+}
+
+export function openWikiIndexTab() {
+  openPageTab("wiki-index", "", "Wiki");
+}
+
+export function openWikiPageTab(path: string, title: string) {
+  openPageTab("wiki-page", path, title);
+}
+
+export function openSourcesTab(selectedPath = "") {
+  openPageTab("sources", selectedPath, "Sources");
+}
+
+export function openLintTab() {
+  openPageTab("lint", "", "Lint");
+}
+
+export function openGraphTab() {
+  openPageTab("graph", "", "Graph");
+}
+
+export function openNotesTab() {
+  openPageTab("notes", "", "Notes");
+}
+
+export function openChatListTab() {
+  openPageTab("chat-list", "", "Chat");
+}
+
+export function openSplitsTab() {
+  openPageTab("splits", "", "Splits");
+}
+
+export function openRecentsTab() {
+  openPageTab("recents", "", "Recents");
+}
+
+export function openDownloadsTab() {
+  openPageTab("downloads", "", "Downloads");
+}
+
+export function openSettingsTab() {
+  openPageTab("settings", "", "Settings");
+}
+
+export function openWebTab(url: string, title = "") {
+  mutateSpace((sp) => {
+    const existing = sp.tabs.find((t) => t.content.kind === "web" && t.content.url === url);
+    if (existing) {
+      const updated = title && existing.content.kind === "web" && !existing.content.title ? { ...existing, content: { ...existing.content, title } } : existing;
+      return activateTab({ ...sp, tabs: sp.tabs.map((t) => (t.id === existing.id ? updated : t)) }, updated);
+    }
+    return addWebTab(sp, url, title);
+  });
   selectPane0();
 }
 
 function addContentTab(content: TabContent) {
-  const target = content.kind === "web" ? content.url : content.kind === "note" ? content.notePath : content.conversationId;
+  const target = content.kind === "web" ? content.url : content.kind === "note" ? content.notePath : content.kind === "chat" ? content.conversationId : encodePageTarget(content.page, content.target);
   mutateSpace((sp) => {
     const existing = sp.tabs.find((t) => tabKind(t) === content.kind && tabTarget(t) === target);
-    if (existing) return activateTab(sp, existing);
+    if (existing) {
+      const updated: Tab = { ...existing, content };
+      return activateTab({ ...sp, tabs: sp.tabs.map((t) => (t.id === existing.id ? updated : t)) }, updated);
+    }
     const tab: Tab = {
       id: newId("tab"),
       content,
@@ -273,6 +391,21 @@ export function addChatTab(conversationId: string, title: string) {
   addContentTab({ kind: "chat", conversationId, title });
 }
 
+export function openActiveChatTab() {
+  const current = space();
+  const thread = current.chatThreads.find((t) => t.id === current.activeChatId);
+  const id = thread?.id ?? startNewChat("New chat");
+  const title = thread?.title ?? "New chat";
+  addChatTab(id, title);
+}
+
+export function setNoteTabTitle(notePath: string, title: string) {
+  mutateSpace((sp) => ({
+    ...sp,
+    tabs: sp.tabs.map((t) => (t.content.kind === "note" && t.content.notePath === notePath ? { ...t, content: { ...t.content, title } } : t)),
+  }));
+}
+
 export function closeActiveTab() {
   closeTab(activeTab().id);
 }
@@ -283,6 +416,8 @@ export function closeTab(tabId: string) {
     if (sp.tabs.length <= 1) return sp;
     const idx = sp.tabs.findIndex((t) => t.id === tabId);
     if (idx < 0) return sp;
+    const tab = sp.tabs[idx];
+    if (tab.pinned && tab.content.kind === "page" && tab.content.page === "library") return sp;
     const remaining = sp.tabs.filter((t) => t.id !== tabId);
     if (tabId !== sp.activeTabId) return { ...sp, tabs: remaining };
     const nextTab = remaining[Math.min(idx, remaining.length - 1)];
@@ -305,15 +440,20 @@ export function moveTab(tabId: string, toIndex: number) {
 export function addSpace(name: string) {
   mutate((s) => {
     if (s.spaces.length >= MAX_SPACES) return s;
-    const accents = ["browser-add", "primary", "info", "success"];
-    const accent = accents[s.spaces.length % accents.length];
-    const sp = newSpace(newId("space"), name.trim() || `Space ${s.spaces.length + 1}`, accent, "https://example.com");
+    const accents = ["chart-1", "chart-2", "chart-4", "success"] as const;
+    const used = new Set<string>(s.spaces.map((item) => (item.accent === "chart-2" || item.accent === "chart-4" || item.accent === "success" ? item.accent : "chart-1")));
+    const accent = accents.find((token) => !used.has(token)) ?? accents[s.spaces.length % accents.length];
+    const sp = newSpace(newId("space"), name.trim() || `Space ${s.spaces.length + 1}`, accent);
     return { ...s, spaces: [...s.spaces, sp], activeSpaceId: sp.id };
   });
+  selectPane0();
+  notifySpaceChange();
 }
 
 export function switchSpace(id: string) {
   mutate((s) => (s.spaces.some((sp) => sp.id === id) ? { ...s, activeSpaceId: id } : s));
+  selectPane0();
+  notifySpaceChange();
 }
 
 export function switchSpaceByIndex(index: number) {
@@ -331,9 +471,13 @@ export function renameSpace(id: string, name: string) {
 export function deleteSpace(id: string) {
   mutate((s) => {
     if (s.spaces.length <= 1) return s;
-    const spaces = s.spaces.filter((sp) => sp.id !== id);
+    const rooted = s.spaces.map((sp, index) =>
+      sp.vaultPath ? sp : { ...sp, vaultPath: index === 0 ? "vault" : `vault/${sp.id}` },
+    );
+    const spaces = rooted.filter((sp) => sp.id !== id);
     return { ...s, spaces, activeSpaceId: s.activeSpaceId === id ? spaces[0].id : s.activeSpaceId };
   });
+  notifySpaceChange();
 }
 
 export function setSpaceAccent(accent: string, intensity: number) {
@@ -462,8 +606,12 @@ export function addChatMessage(message: ChatMessage) {
     const messages = [...sp.chat, message];
     const active = sp.chatThreads.find((t) => t.id === sp.activeChatId);
     if (active) {
-      const threads = sp.chatThreads.map((t) => (t.id === active.id ? { ...t, messages, updatedAt: message.createdAt } : t));
-      return { ...sp, chat: messages, chatThreads: threads };
+      const firstUser = messages.find((m) => m.role === "user");
+      const auto = active.title === "New chat" || active.title === "Chat" || active.title === "";
+      const title = auto && firstUser ? firstUser.content.slice(0, 40) : active.title;
+      const threads = sp.chatThreads.map((t) => (t.id === active.id ? { ...t, title, messages, updatedAt: message.createdAt } : t));
+      const tabs = sp.tabs.map((t) => (t.content.kind === "chat" && t.content.conversationId === active.id ? { ...t, content: { ...t.content, title } } : t));
+      return { ...sp, chat: messages, chatThreads: threads, tabs };
     }
     const id = newId("chat");
     const title = messages.find((m) => m.role === "user")?.content.slice(0, 40) || "Chat";
@@ -561,7 +709,11 @@ export function toggleTabGroup(groupId: string) {
 export function archiveTab(tabId: string) {
   mutateSpace((sp) => ({
     ...sp,
-    tabs: sp.tabs.map((t) => (t.id === tabId ? { ...t, archivedAt: new Date().toISOString() } : t)),
+    tabs: sp.tabs.map((t) => {
+      if (t.id !== tabId) return t;
+      if (t.pinned && t.content.kind === "page" && t.content.page === "library") return t;
+      return { ...t, archivedAt: new Date().toISOString() };
+    }),
   }));
 }
 

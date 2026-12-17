@@ -3,7 +3,7 @@
 import { expect, test } from "nsh/test";
 
 import { canCapturePage, canReload, activePageControls, pageControls, paneStatus, reloadControl, clearPaneStatus, setPaneStatus } from "./status";
-import { addKindPane, addNoteTab, browserState, setActivePane, space } from "../app/store";
+import { addKindPane, addNoteTab, addTab, browserState, setActivePane, space } from "../app/store";
 import { initialState } from "../app/model";
 
 test("a web pane that is loading reloads nothing and captures its page", () => {
@@ -40,6 +40,7 @@ test("a Note or Chat pane has no page controls", () => {
 
 test("active page controls ignore a Web pane beside the active Note", () => {
   browserState.set(initialState());
+  addTab("https://example.com");
   expect(addKindPane("note", "notes/new-note.md")).toBe(true);
   addNoteTab("notes/new-note.md", "New note");
   expect(space().split.panes.map((p) => p.kind)).toEqual(["note", "web"]);

@@ -8,7 +8,7 @@ Chinese version: [THEME_zh.md](THEME_zh.md)
 
 The Light appearance comes from the Dia screenshot provided by the user (`Work` space). The blues were brightened after the first review:
 
-- The sidebar is a vertical blue gradient, `#78B4F2` at the top and `#A6E4F7` at the bottom.
+- The default Blue Space sidebar is a vertical blue gradient, `#78B4F2` at the top and `#A6E4F7` at the bottom. Each Space can use its own gradient pair from section 4: Blue, Rose, Violet, or Green.
 - The toolbar is dark `#181A1B`. The address bar shares the toolbar color. Secondary text is `#9EA0A1`.
 - The `+ Add` button is blue `#0977C0` with white text.
 - Sidebar text is `#181A1B`. Group labels and secondary text are `#283B46`.
@@ -18,7 +18,7 @@ The Light appearance comes from the Dia screenshot provided by the user (`Work` 
 The Dark appearance comes from the local Dia application window screenshot:
 
 - Toolbar `#1D1F20`, address bar `#090A0A`, page background `#121415`.
-- Card `#181A1B`, popover `#1D1F20`, sidebar `#17191A`.
+- Card `#181A1B`, popover `#1D1F20`. The sidebar uses one of the four tinted charcoal Space gradients from section 4; the Blue default starts at `#1B2632` and ends at `#111820`.
 - Body text `#F2F1EE`, secondary text `#9C9A95`.
 - The `+ Add` button in the screenshot is berry `#872D4B`. It is written as the default Dark Space accent in the application tokens.
 
@@ -140,8 +140,16 @@ These tokens do not belong to nsh-longbridge. They belong to ArcNote browser chr
 | `browser-address-foreground` | `#E8E9EA` | `#EDEBE6` | Address bar text |
 | `browser-add` | `#0977C0` | `#872D4B` | `+ Add` pill, Space accent |
 | `browser-add-foreground` | `#FFFFFF` | `#FFFFFF` | `+ Add` text |
-| `browser-sidebar-top` | `#78B4F2` | `#17191A` | Sidebar gradient top |
-| `browser-sidebar-bottom` | `#A6E4F7` | `#17191A` | Sidebar gradient bottom |
+| `browser-sidebar-top` | `#78B4F2` | `#17191A` | Base sidebar top fallback |
+| `browser-sidebar-bottom` | `#A6E4F7` | `#17191A` | Base sidebar bottom fallback |
+| `space-blue-top` | `#78B4F2` | `#1B2632` | Blue Space sidebar gradient top |
+| `space-blue-bottom` | `#A6E4F7` | `#111820` | Blue Space sidebar gradient bottom |
+| `space-rose-top` | `#F4A7B9` | `#2C1B22` | Rose Space sidebar gradient top |
+| `space-rose-bottom` | `#F8D3DE` | `#1A1014` | Rose Space sidebar gradient bottom |
+| `space-violet-top` | `#C7A6F2` | `#231B2E` | Violet Space sidebar gradient top |
+| `space-violet-bottom` | `#E4D3F8` | `#15101A` | Violet Space sidebar gradient bottom |
+| `space-green-top` | `#8FD3B0` | `#18261F` | Green Space sidebar gradient top |
+| `space-green-bottom` | `#C7EBD7` | `#101814` | Green Space sidebar gradient bottom |
 | `browser-sidebar-foreground` | `#181A1B` | `#EDEBE6` | Sidebar text |
 | `browser-sidebar-muted` | `#283B46` | `#9C9A95` | Sidebar group labels and secondary text |
 | `browser-sidebar-hover` | `#D3ECFD` | `#1F2223` | Sidebar row hover wash |
@@ -177,7 +185,7 @@ Serif fonts are used for display and page titles only. Toolbar, sidebar, and con
 |---|---|
 | Sidebar width | 220px by default, resizable from 200px to 360px |
 | Toolbar height | 52px |
-| Sidebar row height | 32px, 28px in compact mode |
+| Sidebar row height | 32px (standard default) |
 | Sidebar horizontal padding | 12px |
 | Content horizontal padding | 32px, 20px in narrow windows |
 | Wiki reading column | Maximum 760px, centered |
@@ -212,11 +220,11 @@ Before writing screen code, move this list into `DESIGN.md` as the NSH Design Gu
 | UI element | Components | Notes |
 |---|---|---|
 | Window and title bar | `Window` from `nsh/desktop` and a custom title bar | Traffic lights sit at the top of the sidebar. Sidebar and toolbar are window drag regions |
-| Sidebar | `ResizablePanel`, `ScrollArea`, `Button`, `Tree` | Rows are ghost button compositions. The Wiki file tree uses `Tree` |
+| Sidebar | `ResizablePanel`, `ScrollArea`, `Button`, `Tree` | The top row holds the sidebar toggle and the Space name. The content area is the concise Tabs list only; the Space options box holds switching and Space actions |
 | Toolbar | `Button`, `Input`, `Badge`, `Avatar` | Icon buttons use `iconOnly` and `accessibilityLabel` |
 | Address bar | `Input` or a custom composition | Shows a domain and page title breadcrumb. Becomes an input on focus |
-| Sidebar tabs | Custom rows with type icons and selected states | The sidebar is the only tab strip. Close and archive actions sit beside each row |
-| Split | `ResizablePanelGroup`, `ResizablePanel` | Pane headers are custom compositions with a type icon and menu |
+| Sidebar tabs | Custom rows with type icons and selected states | The sidebar is the only tab strip. The pinned Library tab has no close or archive action. Home, Web, Note, Chat, and page tabs sit in one list. Close and archive actions sit beside each row |
+| Split | `ResizablePanelGroup`, `ResizablePanel` | Pane headers are custom compositions with a type icon and menu. The Split theme token colors the pane-header divider |
 | Chat | `ScrollArea`, `Item`, `Textarea`, `Button`, `Badge`, `HoverCard` | Context chips use `Badge`. Citation previews use `HoverCard` |
 | Wiki | `Tree`, `Breadcrumb`, `Tabs`, `ScrollArea`, `Badge`, `Table`, `Empty` | Page, backlinks, sources, and Lint switch with `Tabs` |
 | Note | Custom Markdown editor | Write mode uses a monospace text editor. Read mode renders Markdown |
@@ -226,7 +234,7 @@ Before writing screen code, move this list into `DESIGN.md` as the NSH Design Gu
 
 ## 9. Applying the theme
 
-`nsh.json` sets `"theme": "./theme.json"` and `src/theme/dia.ts` calls `selectTheme(dia)` at import. Space accents pick a token through `setSpaceAccent` and apply it to `+ Add` and the sidebar dot. Presentation code reads tokens only (`tokens()` from `src/ui/tokens.ts`, or the library's `colors` / `surface`) and does not write hex colors. A theme change edits the hex values in `scripts/gen-theme.ts`, then `bun run scripts/gen-theme.ts` rewrites `theme.json` and `src/theme/palette.ts`. Do not edit `theme.json` by hand.
+`nsh.json` sets `"theme": "./theme.json"` and `src/theme/dia.ts` calls `selectTheme(dia)` at import. Space accents pick a token through `setSpaceAccent` and apply it to `+ Add` and the sidebar gradient through `spaceSidebarFill`. Presentation code reads tokens only (`tokens()` from `src/ui/tokens.ts`, or the library's `colors` / `surface`) and does not write hex colors. A theme change edits the hex values in `scripts/gen-theme.ts`, then `bun run scripts/gen-theme.ts` rewrites `theme.json` and `src/theme/palette.ts`. Do not edit `theme.json` by hand.
 
 Customize page verification steps:
 

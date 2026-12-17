@@ -18,6 +18,7 @@ import { PaneShell, TextButton } from "../ui/PaneShell";
 import { tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
 import { showSource } from "../wiki/vaultStore";
+import { PageHost } from "../app/Pages";
 
 export function Workspace() {
   const sp = computed(() => space());
@@ -122,6 +123,9 @@ function PaneHost(props: { pane: Pane; canClose: boolean; first: boolean }) {
   });
   const pageTitle = computed(() => navTitle() || paneTabTitle());
   const kind = () => props.pane.kind;
+  if (kind() === "page") {
+    return <PageHost paneId={props.pane.id} canClose={props.canClose} />;
+  }
   if (kind() === "web") {
     return (
       <WebPane

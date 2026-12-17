@@ -26,7 +26,7 @@ With no argument it runs the shipped proof `drive/capture-page.test.tsx`. The sc
 3. copies `browser-state.json` and `vault/raw/*.md` out of the run's fresh `$TMPDIR/nsh-test-<pid>-<n>/` data directory while the run is alive, because `nsh test` removes that directory when the app closes;
 4. writes the test's stdout to `run.log` and returns the test's exit code.
 
-Ready means the window is up and usable: the sidebar shows `ArcNote`, the Space name (`Work` by default), and `1 of 4 panes`. The shipped test asserts this before acting.
+Ready means the window is up and usable: the top sidebar row shows the sidebar toggle and the Space name (`Work` by default), the Tabs list shows the pinned Library Tab and Home, and the Home page shows `Ask anything...`. The shipped test asserts this before acting.
 
 For a manual look, `nsh run App.tsx --target macos` opens the same window with hot reload against the real data directory. That is for eyeballing, not for proof. `nsh package --target macos` writes `.nsh/out/ArcNote.app`.
 
@@ -56,17 +56,19 @@ Selectors are the app's real accessibility labels and test IDs:
 | Address input (focused) | `label:Address` |
 | Add menu trigger and item | `label:Add`, then `label:Webpage` |
 | Capture | `label:Capture page` |
-| New tab | `label:Open new tab` |
-| Tab row, close button | `id:tab-0`, `id:close-tab-0` |
+| New Home tab | `⌘T`, or Add then `label:Add a tab` |
+| New Web tab | Add then `label:Webpage` |
+| Tab row, close button | `id:tab-0`, `id:tab-1`, `id:close-tab-1` (Library has no close button) |
+| Library pages | `id:tab-0`, then `label:Library Sources`, `label:Library Splits page`, `label:Library Settings`, and the matching row labels |
 | Space switcher and items | `label:Switch Space`, `label:Switch to Work`, `label:New Space`, `label:Rename Work`, `label:Save name`, `label:Space name` |
-| Theme | `label:Theme System`, `label:Theme Light`, `label:Theme Dark` |
+| Theme | Open `label:Library Settings`, then `label:Theme System`, `label:Theme Light`, `label:Theme Dark` |
 | Sidebar toggle and resize | `label:Toggle sidebar`, `id:sidebar`, `id:sidebar-resizer` |
 | Workspace and panes | `id:workspace`, `id:pane-<pane id>` |
 | Command palette | `app.keyboard.press("mod+k")`, then `app.texts()` for `New Split`, `escape` to close |
 
 Steps resolve once the app is quiet. Use `await app.wait(ms)` after a page load, `await app.waitFor("text:...")` for what appears later, and `await app.screenshot(path)` for pictures. Screenshots are written by the host: the parent directory must already exist.
 
-The shipped proof is `drive/capture-page.test.tsx`. It opens the app, checks the shell is up, presses `label:Capture page`, waits for `CAPTURED`, and asserts the sidebar shows `example-domain-` in the captured file name.
+The shipped proof is `drive/capture-page.test.tsx`. It opens the app, checks the Home shell, opens a Web Tab through Add > Webpage, presses `label:Capture page`, waits for the Capture result card, and asserts the card shows `example-domain-` in the captured file name. The current full navigation proof is `drive/sidebar-navigation.test.tsx`.
 
 ## Evidence
 
@@ -82,7 +84,7 @@ Proof standards:
 
 - Exercise the real user path (press, type, menu item). Do not set store signals or call internal functions from the test.
 - Capture the action and the resulting state, not only the final screen. Print the visible text before and after, and screenshot both.
-- Verify side effects alongside what is visible: the sidebar shows the captured file, and `vault/raw/<name>.md` exists with frontmatter and the page body, and `browser-state.json` holds the tab and history the app showed.
+- Verify side effects alongside what is visible: the Capture result card shows the captured file, `vault/raw/<name>.md` exists with frontmatter and the page body, and `browser-state.json` holds the Tab and history the app showed. Show Sources selects the source in the Sources page.
 - Use the real network only through the app's WebView, as a user does. Do not stub a page the feature is about; `example.com` is the default page and needs no login.
 - Do not report a path as verified through a different entry point than the one in the feature file.
 

@@ -76,16 +76,13 @@ The first demo implements the window structure, sidebar, toolbar, and Split work
 ```text
 ┌────────────────────┬──────────────────────────────────────────────┐
 │ Sidebar 220px      │ Toolbar 52px                                 │
-│ Traffic lights     │ Back Forward Reload  Address  Context  + Add │
-│ Space title        ├──────────────────────────────────────────────┤
-│ Quick links        │                                              │
-│ Tabs               │ Split workspace                              │
-│ Recents            │ Panes: Web / Chat / Note / Wiki / Graph      │
-│ Splits             │ Web panes have no tab strip                  │
-│ Wiki               │                                              │
-│ Notes              │                                              │
-│ Chat               │                                              │
-│ Settings           │                                              │
+│ Traffic lights     │ Back Forward Reload  Address  Capture  + Add │
+│ Toggle  Space name ├──────────────────────────────────────────────┤
+│ Tabs               │ Default Home page or the active Tab page     │
+│  Library (pinned)  │ Ask anything...                              │
+│  Home              │ + Add tabs or files                          │
+│  Web / Note / Chat │ Chat  Note  Wiki  Sources                    │
+│  Page tabs         │                                              │
 └────────────────────┴──────────────────────────────────────────────┘
 ```
 
@@ -93,23 +90,28 @@ The sidebar fills the left side of the window from top to bottom. Traffic lights
 
 ### Sidebar
 
-From top to bottom:
+The sidebar shows the Space switcher and Tabs only. Its width is 220px by default and resizable from 200px to 360px. Rows are 32px high.
 
-1. Space switcher. Shows the current Space name, theme color dot, and switch menu.
-2. Quick links. Up to four square shortcut buttons for common Spaces or pinned pages.
-3. Tabs. One list of Web, Note, and Chat tabs with kind icons. Pinned and archived states stay on their tabs.
-4. Recents. Web navigation history.
-5. Splits. Saved Splits with name and pane count.
-6. Wiki. Entries for Index, Sources, Graph, and Lint.
-7. Notes. Human notes. Rows create or select Note tabs.
-8. Chat. Past conversations. Rows create or select Chat tabs.
-9. Settings and Theme at the bottom.
+1. Top row. The macOS traffic lights, the sidebar toggle, and the current Space name sit on the top row. The Space name is the only label. Clicking it opens the Space options box for switching, renaming, deleting, or adding a Space. Each Space has its own sidebar gradient chosen by its accent color: Blue, Rose, Violet, or Green in Light, and tinted charcoal gradients in Dark.
+2. Tabs. One concise list of every Tab: the pinned Library tab, Home tabs, Web pages, Markdown Notes, Agent conversations, and page tabs for Wiki, Sources, Lint, Graph, Notes, Chat, Splits, Recents, Downloads, and Settings. Each row shows its type icon, title, selected state, and direct archive or restore and close actions. The pinned Library tab cannot be closed or archived.
 
-Sidebar tabs represent content, not only Web pages. A tab can represent a Web page, a Markdown Note, or an Agent conversation in the existing Chat pane. Each tab shows its content type and title. Selecting a tab activates the matching content in the Split workspace. Web panes do not show a tab strip above the page.
+Quick links, Recents, Splits, Wiki, Notes, Chat, Captured, Downloads, appearance controls, and Settings do not appear as separate sidebar blocks. Their content opens as page Tabs. Actions live inside their page. Delete Split stays a direct action on the saved Split row.
 
-Clicking or focusing a pane marks it as the page-command target. Back, Forward, Reload, Capture, the omnibox, and their shortcuts act on that pane. Selecting a sidebar tab returns the target to pane 0, which always shows the active tab. The Captured row opens or reuses a Sources pane with that source selected. Its full filename wraps onto multiple lines.
+Every Tab opens as a page in pane 0 by default. Opening a page never adds a split pane. Selecting a Tab shows its content in pane 0. Splits remain explicit through Add > New Split, `⌘⇧S`, or the Splits page. Web panes do not show a tab strip above the page.
 
-The sidebar background is a vertical gradient from `browser-sidebar-top` to `browser-sidebar-bottom`. In Dark both tokens are the same charcoal, so the sidebar is flat. Values are in `design/THEME.md`. The selected row uses a `browser-sidebar-selected` pill. Group labels use `browser-sidebar-muted`.
+Clicking or focusing a pane marks it as the page-command target. Back, Forward, Reload, Capture, the omnibox, and their shortcuts act on that pane. Selecting a sidebar tab returns the target to pane 0, which always shows the active tab. Capture shows a result card with Show Sources; the captured source is selected in the Sources page. The Captured row is no longer a sidebar block.
+
+The sidebar background uses the active Space gradient tokens from `design/THEME.md`. The selected row uses `browser-sidebar-selected` and secondary text uses `browser-sidebar-muted`.
+
+### Home page
+
+Home is the default page on first launch and in every new tab. It shows a centered prompt box with the placeholder `Ask anything...`, an `+ Add tabs or files` control, and four quick actions: Chat, Note, Wiki, and Sources. Schedule and Autopilot are Phase 4 features and are not part of this page.
+
+Submitting the prompt starts a new Agent conversation tab with that question. `+ Add tabs or files` lists open tabs, Wiki pages, Notes, and Sources, and adds the chosen item to the Space context chips. The quick actions start a new Chat or Note tab or open the Wiki index or Sources page.
+
+### Library page
+
+The Library page is the pinned Library tab. It lists sections for Wiki, Notes, Chat, Splits, Recents, Downloads, and Settings. Rows open page Tabs. The Splits section and the Splits page keep Delete Split directly on each saved Split row.
 
 ### Toolbar
 
@@ -119,7 +121,7 @@ From left to right:
 - Address bar. When not focused it shows a domain and, when width allows, a page title breadcrumb. On focus it becomes an editable Omnibox. A URL navigates directly. Plain text runs a search. `?` or `wiki:` runs a Wiki search or question.
 - Context button. Shows how many context items the current Split has gathered. Clicking opens the context list.
 - Right icons. Chat toggle, translate, an extension slot, and the Space avatar.
-- `+ Add` pill. Opens the Add menu to create or extend a Split.
+- `+ Add` pill. Opens the Add menu: Webpage, Chat, Note, Wiki page, Sources, Lint, Graph, New tab (Home), New Split (explicit pane), and New Space. The page items open page Tabs; only New Split adds a pane.
 
 The toolbar uses `browser-chrome`, which is dark in Light and Dark. `+ Add` uses `browser-add`, the Space accent: blue in Light and berry in Dark. Values are in `design/THEME.md`.
 
@@ -127,17 +129,25 @@ The toolbar uses `browser-chrome`, which is dark in Light and Dark. `+ Add` uses
 
 The Split is the main work area in ArcNote. A Split holds one or more panes. Pane edges resize by drag.
 
-Pane types:
+Page Tabs in pane 0:
 
+- Home: the default new-tab page.
+- Library: the pinned entry page for Wiki, Notes, Chat, Splits, Recents, Downloads, and Settings.
 - Web: NSH WebView showing a web page.
-- Chat: conversation pane that reads the current Split context and the Wiki.
 - Note: Markdown note with Write and Read modes.
-- Wiki: Wiki page with body, properties, backlinks, and sources.
-- Graph: Wiki link graph, later stage.
+- Chat: Agent conversation with context chips and citations.
+- Wiki: Wiki index or Wiki page with body, properties, backlinks, and sources.
+- Graph: Wiki link graph.
 - Sources: source inbox and ingested sources for the current Space.
-- Brief: Daily Brief with Wiki changes, pending sources, and Lint results.
+- Lint: Wiki Lint results.
+- Notes, Chat list, Splits, Recents, Downloads, Settings: list or settings pages.
 
-Add menu items: Webpage, Chat, Note, Wiki page, Sources, Brief. Selecting one creates a pane in the current Split or creates a new Split.
+Explicit Split panes:
+
+- Web, Chat, Note, Wiki, Sources, Lint, Graph.
+- Brief: Daily Brief with Wiki changes, pending sources, and Lint results, in Phase 4.
+
+Splits are created explicitly from Add > New Split, `⌘⇧S`, or the Splits page. The Splits page lists the current panes, lets the user add panes, saves, renames, opens, and deletes saved Splits, and sets the Split theme.
 
 Pane headers contain a type icon, title, pane menu, and close button. A Split has a name and a theme. The theme changes only the Split accent and icon color, not the global Light or Dark appearance.
 
@@ -180,7 +190,8 @@ A Notion-style block editor comes later. A block editor needs complete cursor, s
 
 `⌘K` opens the command palette. It can:
 
-- Open a tab, Wiki page, or Note.
+- Open Home, Library, Wiki, Notes, Chat, Splits, Recents, Downloads, Sources, Lint, Graph, or Settings pages.
+- Open an existing tab, Wiki page, Note, or Chat.
 - Switch Space, switch Split, or switch theme.
 - Run Ingest current page, Ask Wiki, Lint Wiki, New Note, or New Split.
 - Search full text.
@@ -196,6 +207,7 @@ Shortcuts:
 | `⌘⇧A` | Capture the current page into `raw/` |
 | `⌘⇧S` | New Split |
 | `⌘\` | Toggle sidebar |
+| `⌘,` | Open Settings page |
 | `⌘1` to `⌘9` | Switch Space |
 | `⌘Enter` | Send Chat message |
 | `⌘[` and `⌘]` | Back and forward |
@@ -221,14 +233,14 @@ The ingest, ask, and lint flows belong to Phase 1 and later. The first demo cove
 3. The Chat pane shows an Ingest card listing the Schema, index, and related pages it will read.
 4. The LLM reads the source and first returns a key takeaway summary. After the user confirms, it writes a summary page, updates entity and concept pages, updates `index.md`, and appends to `log.md`.
 5. The app creates a Git commit. The card shows "Touched N pages" and lists changed pages and new links.
-6. The user opens a page in a Split or undoes the whole ingest.
+6. The user opens a page Tab or undoes the whole ingest.
 
 ### Ask the Wiki
 
 1. The user types a question in Chat, or selects page text and clicks Ask.
 2. Chat gathers context: the current page, Split context, `index.md`, and retrieved Wiki pages.
 3. The LLM reads the index first, then the pages, and returns an answer with citations.
-4. Citation chips point to Wiki pages, Sources, or web pages. Clicking a citation opens the matching pane in the Split.
+4. Citation chips point to Wiki pages, Sources, or web pages. Clicking a citation opens the matching page Tab.
 5. The user clicks File to Wiki. The answer becomes a new page, updates the index and log, and creates a Git commit.
 
 ### Lint the Wiki
@@ -240,17 +252,16 @@ The ingest, ask, and lint flows belong to Phase 1 and later. The first demo cove
 
 ### Split workflow
 
-1. The user clicks `+ Add` and chooses Webpage, Chat, Note, or Wiki page.
-2. The new pane appears in the current Split, or creates a new Split.
-3. When a Split is created, the app gathers context from the current page and Wiki search results and shows it as context chips.
-4. The user drags pane edges to resize, drags a sidebar tab to another pane to create a Split, and minimizes panes.
-5. The user names the Split and picks a theme. The layout is saved locally and opens with one click next time.
-6. Note panes and Chat panes read and write each other. When Chat edits a Note, the UI shows a patch and an undo action.
+1. The user clicks `+ Add` and chooses New Split, or opens the Splits page.
+2. A new pane appears in the current Split. Opening a Tab or a page from Library never creates a Split.
+3. The user adds panes from the Splits page, drags pane edges to resize, and closes panes from the pane header.
+4. The user names the Split, picks a theme, saves it, and opens or deletes saved Splits from the Splits page or Library. Delete Split is one direct action on the saved row.
+5. Note panes and Chat panes read and write each other. When Chat edits a Note, the UI shows a patch and an undo action.
 
 ### Space switch
 
 When the pointer hovers over the sidebar, a horizontal two-finger trackpad swipe switches to the previous or next Space, matching Dia. The gesture does not switch Spaces when the pointer is over Web content or another pane. Vertical sidebar scrolling is unchanged.
 
-1. The user clicks the Space name or presses `⌘1` to `⌘9`.
-2. The sidebar gradient and content area crossfade. Tabs, Splits, Chat history, and the Wiki root switch to the new Space.
+1. The user clicks the Space name or presses `⌘1` to `⌘9`. The Space options box switches, renames, deletes, or adds a Space.
+2. The sidebar gradient changes to the new Space color. Tabs, Splits, Chat history, and the Vault for the new Space switch together.
 3. In v1, Spaces switch organization, theme, and Wiki. Separate sign-in state is limited by NSH WebView data storage. See the key constraints in `docs/ARCHITECTURE.md`.

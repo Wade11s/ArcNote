@@ -31,22 +31,35 @@ export function focusRing(offset = 2) {
   return { outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid" as const, outlineOffset: offset };
 }
 
-/** The sidebar's fill: the gradient in Light, one flat charcoal in Dark. */
-export function sidebarFill() {
-  const t = tokens();
-  return {
-    backgroundColor: t["browser-sidebar-top"],
-    backgroundImage: `linear-gradient(to bottom, ${t["browser-sidebar-top"]}, ${t["browser-sidebar-bottom"]})`,
-  };
+/** The four Space colors. Each maps to one sidebar gradient in Light and Dark. */
+export const SPACE_ACCENTS = [
+  { token: "chart-1", name: "Blue", key: "blue" },
+  { token: "chart-2", name: "Rose", key: "rose" },
+  { token: "chart-4", name: "Violet", key: "violet" },
+  { token: "success", name: "Green", key: "green" },
+] as const;
+
+export type SpaceAccent = (typeof SPACE_ACCENTS)[number]["token"];
+
+export function canonicalSpaceAccent(accent: string | null): SpaceAccent {
+  if (accent === "chart-2" || accent === "chart-4" || accent === "success") return accent;
+  return "chart-1";
 }
 
-/** Space accent: `browser-add` by default, or the Space's chosen token with its intensity. */
-export function accentFill(accent: string, intensity: number) {
-  const t = tokens() as Record<string, string>;
-  const base = t[accent] ?? t["browser-add"];
+export function spaceGradient(accent: string | null): string {
+  const key = canonicalSpaceAccent(accent);
+  const entry = SPACE_ACCENTS.find((item) => item.token === key)!;
+  const t = tokens();
+  return `linear-gradient(to bottom, ${t[`space-${entry.key}-top`]}, ${t[`space-${entry.key}-bottom`]})`;
+}
+
+/** The sidebar fill for a Space: a vertical gradient chosen by its accent. */
+export function spaceSidebarFill(accent: string | null) {
+  const key = canonicalSpaceAccent(accent);
+  const entry = SPACE_ACCENTS.find((item) => item.token === key)!;
+  const t = tokens();
   return {
-    backgroundColor: base,
-    opacity: 1,
-    intensity,
+    backgroundColor: t[`space-${entry.key}-top`],
+    backgroundImage: spaceGradient(accent),
   };
 }

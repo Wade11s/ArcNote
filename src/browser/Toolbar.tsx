@@ -5,15 +5,18 @@ import { computed, Text, View } from "nsh";
 import { Icon, Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Pressable } from "shadcn-nsh";
 
 import {
-  addChatTab,
-  addKindPane,
+  addNoteTab,
   addPane,
   addSpace,
   addTab,
   nav,
   commandPane,
+  openActiveChatTab,
+  openGraphTab,
+  openLintTab,
+  openSourcesTab,
+  openWikiIndexTab,
   space,
-  startNewChat,
 } from "../app/store";
 import { captureToVault } from "../wiki/vaultStore";
 import { focusOmnibox, Omnibox } from "./Omnibox";
@@ -36,21 +39,15 @@ import {
   Pencil,
   Plus,
   Reload,
+  SquareSplitHorizontal,
 } from "../ui/icons";
-import { activeNotePath } from "../wiki/vaultStore";
+import { createPage, loadNote, runLint } from "../wiki/vaultStore";
 
-function currentNotePath(): string {
-  return activeNotePath() ?? "";
-}
-
-/** Opens the current Chat thread, or starts one, and gives it a tab. */
-export function addChat() {
-  const current = space();
-  const thread = current.chatThreads.find((t) => t.id === current.activeChatId);
-  const id = thread?.id ?? startNewChat("New chat");
-  const title = thread?.title ?? "New chat";
-  addKindPane("chat", id);
-  addChatTab(id, title);
+function newNote() {
+  const path = createPage("note", "New note", "# New note");
+  if (!path) return;
+  loadNote(path);
+  addNoteTab(path, "New note");
 }
 
 function reloadOrRetry() {
@@ -100,7 +97,7 @@ export function Toolbar() {
         />
       </If>
       <Text accessibilityLabel={`Active pane ${paneNumber()}`} style={{ color: tokens()["browser-chrome-muted"], fontSize: 12, flexShrink: 0 }}>
-        {`Pane ${paneNumber()}`}
+        {`Pane ${paneNumber()} of ${space().split.panes.length}`}
       </Text>
       <Omnibox />
       <View style={{ width: 1, height: 20, backgroundColor: tokens()["browser-divider"] }} />
@@ -189,16 +186,17 @@ function AddMenu() {
         </View>
       </MenuTrigger>
       <MenuContent minWidth={220}>
-        <AddRow icon={Globe} label="Webpage" name="Webpage" onSelect={() => addPane()} />
-        <AddRow icon={MessageSquare} label="Chat" name="Add Chat" onSelect={addChat} />
-        <AddRow icon={Pencil} label="Note" name="Add Note" onSelect={() => addKindPane("note", currentNotePath())} />
+        <AddRow icon={Globe} label="Webpage" name="Webpage" onSelect={() => addTab("https://example.com")} />
+        <AddRow icon={MessageSquare} label="Chat" name="Add Chat" onSelect={openActiveChatTab} />
+        <AddRow icon={Pencil} label="Note" name="Add Note" onSelect={() => newNote()} />
         <MenuSeparator />
-        <AddRow icon={BookOpen} label="Wiki page" name="Add Wiki page" onSelect={() => addKindPane("wiki")} />
-        <AddRow icon={Inbox} label="Sources" name="Add Sources" onSelect={() => addKindPane("sources")} />
-        <AddRow icon={ListChecks} label="Lint" name="Add Lint" onSelect={() => addKindPane("lint")} />
-        <AddRow icon={Network} label="Graph" name="Add Graph" onSelect={() => addKindPane("graph")} />
+        <AddRow icon={BookOpen} label="Wiki page" name="Add Wiki page" onSelect={() => openWikiIndexTab()} />
+        <AddRow icon={Inbox} label="Sources" name="Add Sources" onSelect={() => openSourcesTab()} />
+        <AddRow icon={ListChecks} label="Lint" name="Add Lint" onSelect={() => { runLint(); openLintTab(); }} />
+        <AddRow icon={Network} label="Graph" name="Add Graph" onSelect={() => openGraphTab()} />
         <MenuSeparator />
         <AddRow icon={Plus} label="New tab" name="Add a tab" onSelect={() => addTab()} />
+        <AddRow icon={SquareSplitHorizontal} label="New Split" name="New Split" onSelect={() => addPane()} />
         <MenuSeparator />
         <AddRow icon={Layers} label="New Space" name="Add a Space" onSelect={() => addSpace("")} />
       </MenuContent>

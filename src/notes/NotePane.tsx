@@ -7,7 +7,7 @@ import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
 import { activeNotePage, activeNotePath, lastOperation, loadNote, savePage, vaultError, wikiPages } from "../wiki/vaultStore";
 import { sourceFileLabel } from "../wiki/pane-format";
-import { space } from "../app/store";
+import { setNoteTabTitle, space } from "../app/store";
 import { activePane } from "../app/model";
 import { applyNoteEdit, cancelNoteEdit, pendingNoteEdit, undoLastOperation } from "../wiki/operations";
 import { isNoteChange, noteChanged, parseNoteTags } from "./note-pane-utils";
@@ -51,6 +51,7 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
             onPress={() => {
               if (!path() || !dirty()) return;
               savePage(path(), noteDraftTitle(), noteDraftBody(), "note", "user", parseNoteTags(noteDraftTags()));
+              setNoteTabTitle(path(), noteDraftTitle());
             }}
           />
         </>
@@ -63,7 +64,7 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
         <If when={!path()}>
           <View class="flex-1 items-center justify-center gap-2 p-8">
             <Text style={{ color: tokens().foreground, fontSize: 16, fontWeight: 600 }}>No Note open</Text>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Pick a Note in the sidebar or create one with New note.</Text>
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Open Library or create one with New note.</Text>
           </View>
         </If>
         <If when={!!path()}>

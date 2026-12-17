@@ -1,7 +1,22 @@
 // ArcNote Phase 0 browser state: the shapes documented in docs/ARCHITECTURE.md.
 // BrowserState is the single source of truth; every mutation goes through src/app/store.ts.
 
-export type PaneKind = "web" | "chat" | "note" | "wiki" | "graph" | "sources" | "lint" | "brief";
+export type PaneKind = "web" | "chat" | "note" | "page" | "wiki" | "graph" | "sources" | "lint" | "brief";
+
+export type PageKind =
+  | "home"
+  | "library"
+  | "wiki-index"
+  | "wiki-page"
+  | "sources"
+  | "lint"
+  | "graph"
+  | "notes"
+  | "chat-list"
+  | "splits"
+  | "recents"
+  | "downloads"
+  | "settings";
 
 export interface PaneState {
   scroll: number;
@@ -27,7 +42,8 @@ export interface Split {
 export type TabContent =
   | { kind: "web"; url: string; title: string; favicon: string }
   | { kind: "note"; notePath: string; title: string }
-  | { kind: "chat"; conversationId: string; title: string };
+  | { kind: "chat"; conversationId: string; title: string }
+  | { kind: "page"; page: PageKind; target: string; title: string };
 
 export interface Tab {
   id: string;
@@ -109,6 +125,52 @@ export interface BrowserState {
 export const MAX_WEBVIEWS_PER_SPLIT = 4;
 export const MAX_SPACES = 9;
 
+export const PAGE_KINDS: PageKind[] = [
+  "home",
+  "library",
+  "wiki-index",
+  "wiki-page",
+  "sources",
+  "lint",
+  "graph",
+  "notes",
+  "chat-list",
+  "splits",
+  "recents",
+  "downloads",
+  "settings",
+];
+
+export function encodePageTarget(page: PageKind, target = ""): string {
+  return target ? `${page}:${target}` : page;
+}
+
+export function decodePageTarget(target: string): { page: PageKind; target: string } {
+  const at = target.indexOf(":");
+  const raw = at >= 0 ? target.slice(0, at) : target;
+  const rest = at >= 0 ? target.slice(at + 1) : "";
+  const page = PAGE_KINDS.includes(raw as PageKind) ? (raw as PageKind) : "home";
+  return { page, target: rest };
+}
+
+export function pageTitle(page: PageKind, target = ""): string {
+  switch (page) {
+    case "home": return "Home";
+    case "library": return "Library";
+    case "wiki-index": return "Wiki";
+    case "wiki-page": return target.split("/").pop()?.replace(/\.md$/, "") || "Wiki page";
+    case "sources": return "Sources";
+    case "lint": return "Lint";
+    case "graph": return "Graph";
+    case "notes": return "Notes";
+    case "chat-list": return "Chat";
+    case "splits": return "Splits";
+    case "recents": return "Recents";
+    case "downloads": return "Downloads";
+    case "settings": return "Settings";
+  }
+}
+
 export function newId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
 }
@@ -128,17 +190,29 @@ export function newTab(id: string, url: string, splitId: string, paneId: string)
   };
 }
 
-export function newSpace(id: string, name: string, accent: string, url: string): Space {
+export function newPageTab(id: string, page: PageKind, target: string, title: string, splitId: string, paneId: string, pinned = false): Tab {
+  return {
+    id,
+    content: { kind: "page", page, target, title },
+    groupId: null,
+    pinned,
+    splitId,
+    paneId,
+  };
+}
+
+export function newSpace(id: string, name: string, accent: string): Space {
   const splitId = newId("split");
-  const pane = newPane(newId("pane"), url);
-  const tab = newTab(newId("tab"), url, splitId, pane.id);
+  const pane = newPane(newId("pane"), "", "page", encodePageTarget("home"));
+  const library = newPageTab(newId("tab"), "library", "", "Library", splitId, pane.id, true);
+  const home = newPageTab(newId("tab"), "home", "", "Home", splitId, pane.id);
   return {
     id,
     name,
     accent,
     intensity: 0.5,
-    tabs: [tab],
-    activeTabId: tab.id,
+    tabs: [library, home],
+    activeTabId: home.id,
     split: { id: splitId, name: "Split 1", theme: null, layout: [1], panes: [pane] },
     contextChips: [],
     chat: [],
@@ -150,7 +224,7 @@ export function newSpace(id: string, name: string, accent: string, url: string):
 }
 
 export function initialState(): BrowserState {
-  const space = newSpace(newId("space"), "Work", "browser-add", "https://example.com");
+  const space = newSpace(newId("space"), "Work", "chart-1");
   return { version: 1, activeSpaceId: space.id, spaces: [space], history: [] };
 }
 
@@ -175,6 +249,7 @@ export function tabTarget(tab: Tab): string {
     case "web": return tab.content.url;
     case "note": return tab.content.notePath;
     case "chat": return tab.content.conversationId;
+    case "page": return encodePageTarget(tab.content.page, tab.content.target);
   }
 }
 
@@ -183,6 +258,7 @@ export function tabTitle(tab: Tab): string {
     case "web": return tab.content.title || domainOf(tab.content.url);
     case "note": return tab.content.title || tab.content.notePath.split("/").pop()?.replace(/\.md$/, "") || "Note";
     case "chat": return tab.content.title || "Chat";
+    case "page": return tab.content.title || pageTitle(tab.content.page, tab.content.target);
   }
 }
 
@@ -212,7 +288,7 @@ export function domainOf(url: string): string {
   }
 }
 
-const PANE_KINDS: PaneKind[] = ["web", "chat", "note", "wiki", "graph", "sources", "lint", "brief"];
+const PANE_KINDS: PaneKind[] = ["web", "chat", "note", "page", "wiki", "graph", "sources", "lint", "brief"];
 
 function parsePane(raw: Partial<Pane>): Pane | null {
   if (!raw || typeof raw.id !== "string" || typeof raw.target !== "string") return null;
@@ -237,6 +313,8 @@ type RawTab = Omit<Partial<Tab>, "content"> & {
     favicon?: unknown;
     notePath?: unknown;
     conversationId?: unknown;
+    page?: unknown;
+    target?: unknown;
   };
   url?: unknown;
   title?: unknown;
@@ -265,6 +343,14 @@ function parseTab(raw: RawTab, splitId: string, paneId: string): Tab | null {
         kind: "chat",
         conversationId: raw.content.conversationId,
         title: typeof raw.content.title === "string" ? raw.content.title : "",
+      };
+    } else if (raw.content.kind === "page" && PAGE_KINDS.includes(raw.content.page as PageKind)) {
+      const page = raw.content.page as PageKind;
+      content = {
+        kind: "page",
+        page,
+        target: typeof raw.content.target === "string" ? raw.content.target : "",
+        title: typeof raw.content.title === "string" ? raw.content.title : pageTitle(page, typeof raw.content.target === "string" ? raw.content.target : ""),
       };
     } else {
       return null;
@@ -311,11 +397,15 @@ function parseSpace(raw: Partial<Space>): Space | null {
     ? raw.tabs.map((t) => parseTab(t, split.id, panes[0].id)).filter((t): t is Tab => t !== null)
     : [];
   if (tabs.length === 0) {
-    const url = panes[0].kind === "web" ? panes[0].target : "https://example.com";
-    tabs.push(newTab(newId("tab"), url, split.id, panes[0].id));
-    panes[0] = { ...panes[0], kind: "web", target: url };
+    const library = newPageTab(newId("tab"), "library", "", "Library", split.id, panes[0].id, true);
+    const home = newPageTab(newId("tab"), "home", "", "Home", split.id, panes[0].id);
+    tabs.push(library, home);
+    raw.activeTabId = home.id;
   }
-  const activeTabId = tabs.some((t) => t.id === raw.activeTabId) ? (raw.activeTabId as string) : tabs[0].id;
+  if (!tabs.some((t) => t.content.kind === "page" && t.content.page === "library")) {
+    tabs.unshift(newPageTab(newId("tab"), "library", "", "Library", split.id, panes[0].id, true));
+  }
+  const activeTabId = tabs.some((t) => t.id === raw.activeTabId) ? (raw.activeTabId as string) : tabs.find((t) => !(t.content.kind === "page" && t.content.page === "library"))?.id ?? tabs[0].id;
   const selected = tabs.find((t) => t.id === activeTabId)!;
   panes[0] = { ...panes[0], kind: tabKind(selected), target: tabTarget(selected) };
   const chips: ContextChip[] = Array.isArray(raw.contextChips)

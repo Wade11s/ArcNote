@@ -6,7 +6,7 @@ import { Window } from "nsh/desktop";
 import { Icon, Input, Pressable, type IconNode } from "shadcn-nsh";
 
 import "../../../src/theme/dia";
-import { sidebarFill, tokens } from "../../../src/ui/tokens";
+import { spaceSidebarFill, tokens } from "../../../src/ui/tokens";
 import {
   BookOpen,
   ChevronDown,
@@ -1157,7 +1157,7 @@ function Sidebar() {
     <View
       testID="sidebar"
       class="flex-col"
-      style={{ ...sidebarFill(), width: sidebarWidth(), flexShrink: 0, paddingTop: 8 }}
+      style={{ ...spaceSidebarFill("chart-1"), width: sidebarWidth(), flexShrink: 0, paddingTop: 8 }}
     >
       <SidebarHeader />
       <If when={variant() === "pages" && pagesMenuOpen()}>

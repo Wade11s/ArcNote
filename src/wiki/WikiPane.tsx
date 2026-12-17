@@ -3,10 +3,10 @@
 import { computed, createMotion, effect, reduceMotion, Scroll, signal, Text, View } from "nsh";
 import { Badge, Editor, Input, TextView } from "shadcn-nsh";
 
-import { addContextChip, addKindPane } from "../app/store";
+import { addContextChip, openActiveChatTab, openLintTab, openSourcesTab } from "../app/store";
 import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
-import { activeWikiPage, loadWikiPage, readIndex, rollbackCommit, saveIndex, savePage, sources, vaultError, vaultHistory, wikiBacklinks, wikiHistory, wikiPages } from "./vaultStore";
+import { activeWikiPage, loadWikiPage, readIndex, rollbackCommit, runLint, saveIndex, savePage, sources, vaultError, vaultHistory, wikiBacklinks, wikiHistory, wikiPages } from "./vaultStore";
 import { humanTime, markdownWithoutCitations } from "./pane-format";
 
 export const wikiTab = signal<"page" | "index" | "log" | "history">("page");
@@ -61,7 +61,7 @@ function EmptyWiki() {
   return (
     <View class="flex-1 items-center justify-center gap-2 p-8">
       <Text style={{ color: tokens().foreground, fontSize: 16, fontWeight: 600 }}>No Wiki page open</Text>
-      <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Ingest a captured Source or pick a page in the sidebar.</Text>
+      <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Ingest a captured Source or pick a page in Library.</Text>
     </View>
   );
 }
@@ -91,11 +91,11 @@ function PageView(props: { paneId: string }) {
             const p = page();
             if (p) {
               addContextChip({ kind: "wiki", target: p.path, label: p.title });
-              addKindPane("chat", "");
+              openActiveChatTab();
             }
           }} />
-          <TextButton label="Lint this page" text="Lint" onPress={() => addKindPane("lint", "")} />
-          <TextButton label="Open source" text="Open source" onPress={() => addKindPane("sources", "")} />
+          <TextButton label="Lint this page" text="Lint" onPress={() => { runLint(); openLintTab(); }} />
+          <TextButton label="Open source" text="Open source" onPress={() => openSourcesTab()} />
           <TextButton
             label={wikiEditing() ? "Save page" : "Edit page"}
             text={wikiEditing() ? "Save" : "Edit"}

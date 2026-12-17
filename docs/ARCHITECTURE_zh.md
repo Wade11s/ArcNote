@@ -155,8 +155,8 @@ Split
   layout: sizes
 
 Pane
-  kind: web | chat | note | wiki | graph | sources | brief
-  target: url | note path | wiki path | conversation id
+  kind: web | chat | note | page | wiki | graph | sources | lint | brief
+  target: url | note path | wiki path | conversation id | encoded page target
   state: scroll, selection, history
 
 Space
@@ -169,7 +169,7 @@ Space
 
 Tab
   id
-  content: WebTab | NoteTab | ChatTab
+  content: WebTab | NoteTab | ChatTab | PageTab
   groupId
   pinned
   splitId
@@ -190,9 +190,19 @@ ChatTab
   kind: chat
   conversationId
   title
+
+PageTab
+  kind: page
+  page: home | library | wiki-index | wiki-page | sources | lint | graph | notes | chat-list | splits | recents | downloads | settings
+  target: wiki path or selected source path, empty otherwise
+  title
 ```
 
-Phase 3 使用这些 Tab 变体表示侧栏内容。Agent 对话使用 ChatTab 与现有 `chat` 面板。侧栏读取 `Tab.content`，确定图标、标题与目标。每个 Tab 指向一个 Pane。
+侧栏顶部行显示 Space 切换器，下方只有一个 Tabs 列表。快捷入口、Recents、Splits、Wiki、Notes、Chat、Captured、Downloads、外观设置和 Settings 都是通过 Tab 打开的页面，不再是侧栏区块。Library 页面是每个 Space 中的固定 Tab。Home 是首次启动和每个新标签的默认 Tab。
+
+每个 Tab 默认在 pane 0 中作为页面打开。PageTab 映射到 `page` 面板，其 target 编码为 `page` 或 `page:target`。打开页面不会增加 Split 面板。Split 仍通过 Add > New Split、`⌘⇧S` 或 Splits 页面显式创建。Agent 对话使用 ChatTab 与 `chat` 面板。侧栏读取 `Tab.content`，确定图标、标题与目标。每个 Tab 指向一个 Pane。
+
+Space 切换会调用 `src/wiki/vaultStore.ts` 注册的 Vault 刷新处理函数，使新 Space 打开自己的 Vault 根目录。Note 保存和 Chat 首条消息会更新对应 Tab 标题。固定的 Library Tab 不能关闭或归档。
 
 ## 边界规则
 
@@ -214,7 +224,7 @@ ArcNote/
   nsh.json
   App.tsx
   src/
-    app/            窗口、路由、Space 状态
+    app/            窗口、路由、Space 状态、页面 Tab、Pages.tsx
     browser/        标签、地址栏、WebView 面板
     splits/         Split 布局与面板
     chat/           Chat、上下文、引用
@@ -238,6 +248,8 @@ ArcNote/
 - 每个活动面板挂载一个 NSH WebView。后台标签保留 URL、标题、favicon、前进后退栈与滚动位置，切回时恢复。
 - `onNavigationStateChange` 更新对应 Web 面板的加载状态与前进后退可用性。只有来自面板 0 的事件才更新活动标签的标题与 URL。
 - 一个仅在当前会话存在的面板 ID 决定页面命令的目标。该 ID 缺失或失效时，`commandPane` 回退到面板 0。选择标签时也会重置到面板 0。这个 signal 不属于 `BrowserState`，不会持久化。`activePane(space)` 仍表示面板 0，因此 `ActiveTabMatchesPane` 保持不变。
+- 页面 Tab 通过 `src/app/Pages.tsx` 中的 `PageHost` 在 pane 0 渲染。`HomePage` 从输入框启动 Chat，或打开 Chat、Note、Wiki 索引、Sources 页面。`LibraryPage` 列出被移走的区块并打开页面 Tab。Delete Split 是保存 Split 行上的直接操作。`SettingsPage` 包含外观、Space 颜色、Auto-archive、Vault 路径以及 LLM 与 Vault 对话框入口。
+- Space 切换更新 `activeSpaceId`，把命令面板重置到 pane 0，并调用 Vault 刷新处理函数。Vault 层在加载新根目录前清除上一个 Space 的活动页面与错误状态。删除 Space 时先记录显式 `vaultPath`，使幸存 Space 不会继承被删除 Space 的根目录。侧栏背景使用 `spaceSidebarFill(space.accent)` 和四组 Space 渐变 token。
 - `onDownload` 管理下载。`onError` 显示错误页。`incognito` 用于无痕窗口。
 - 所有平台都用 `injectedJavaScript` 加 `postMessage` 提取。验证原型 R3 发现 `WebView.evaluate` 在 GitHub、MDN、Hacker News、X 与 YouTube 上被页面 CSP 拦截，而注入脚本到处都能运行。`evaluate` 保留为可用时的次要路径。
 - 页面正文提取优先使用可读性算法，失败时回退到正文选择器或选区文本。正文由 canvas 渲染的页面（例如公开 Notion 页面）提取不到多少文本。

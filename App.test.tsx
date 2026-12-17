@@ -1,21 +1,25 @@
 import { expect, open, test } from "nsh/test";
 import { nextSpaceIndex, swipeStep, type SwipeAccumulator } from "./src/app/sidebarGesture";
 
-test("opens the browser shell with one WebView", async () => {
+test("opens the browser shell on the Home page with a pinned Library tab", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);
   const texts = app.texts();
-  expect(texts).toContain("ArcNote");
   expect(texts).toContain("Work");
+  expect(texts).toContain("Library");
+  expect(texts).toContain("Home");
   expect(app.shows("id:sidebar")).toBe(true);
   expect(app.shows("id:workspace")).toBe(true);
-  expect(texts.join(" ")).toContain("1 of 4 panes");
+  expect(app.shows("label:Ask anything")).toBe(true);
+  expect(app.shows("label:Toggle sidebar")).toBe(true);
+  expect(app.shows("label:Switch Space")).toBe(true);
+  expect(app.shows("id:sidebar-footer")).toBe(false);
 });
 
-test("Dark appearance uses the Dia charcoal sidebar", async () => {
+test("Dark appearance uses the dark Space blue sidebar", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820, colorScheme: "dark" });
   await app.wait(400);
-  expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#17191aff");
+  expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#1b2632ff");
 });
 
 test("navigates from the address bar", async () => {
@@ -29,30 +33,30 @@ test("navigates from the address bar", async () => {
   expect(app.texts().join(" ")).toContain("en.wikipedia.org");
 });
 
-test("new tab, switch tab, close tab", async () => {
+test("new tab opens a Home page and closes like a tab", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);
-  await app.press("label:Open new tab");
+  await app.keyboard.press("mod+t");
   await app.wait(300);
-  expect(app.texts()).toContain("2 tabs");
+  expect(app.shows("id:tab-2")).toBe(true);
   await app.press("id:tab-0");
   await app.wait(200);
-  await app.press("id:close-tab-0");
+  expect(app.texts()).toContain("Settings and appearance");
+  await app.press("id:close-tab-2");
   await app.wait(300);
-  expect(app.texts()).toContain("1 tab");
+  expect(app.shows("id:tab-2")).toBe(false);
 });
 
-test("sidebar opens an Agent conversation as a tab", async () => {
+test("Home opens an Agent conversation as a tab", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);
   await app.press("label:New chat");
   await app.wait(300);
-  expect(app.texts()).toContain("2 tabs");
   expect(app.texts()).toContain("Chat · New chat");
-  await app.press("id:tab-0");
-  await app.wait(200);
-  expect(app.texts().join(" ")).toContain("example.com");
   await app.press("id:tab-1");
+  await app.wait(200);
+  expect(app.shows("label:Ask anything")).toBe(true);
+  await app.press("id:tab-2");
   await app.wait(200);
   expect(app.texts()).toContain("Chat · New chat");
   expect(app.shows("id:web-tab-strip")).toBe(false);
@@ -73,16 +77,26 @@ test("Spaces keep separate tabs and switch with the menu", async () => {
   expect(app.texts()).toContain("Work");
 });
 
-test("Add menu adds a second web pane and enforces the limit", async () => {
+test("Add menu opens page tabs and New Split adds a pane", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);
-  for (let i = 0; i < 4; i++) {
+  await app.press("label:Add");
+  await app.waitFor("label:Webpage");
+  await app.press("label:Webpage");
+  await app.wait(300);
+  expect(app.texts()).toContain("Pane 1 of 1");
+  for (let i = 0; i < 3; i++) {
     await app.press("label:Add");
-    await app.waitFor("label:Webpage");
-    await app.press("label:Webpage");
-    await app.wait(300);
+    await app.waitFor("label:New Split");
+    await app.press("label:New Split");
+    await app.wait(200);
   }
-  expect(app.texts().join(" ")).toContain("4 of 4 panes");
+  expect(app.texts().join(" ")).toContain("Pane 1 of 4");
+  await app.press("label:Add");
+  await app.waitFor("label:New Split");
+  await app.press("label:New Split");
+  await app.wait(200);
+  expect(app.texts().join(" ")).toContain("Pane 1 of 4");
 });
 
 test("command palette opens with mod+k and closes with escape", async () => {
@@ -90,16 +104,21 @@ test("command palette opens with mod+k and closes with escape", async () => {
   await app.wait(400);
   await app.keyboard.press("mod+k");
   await app.wait(300);
-  expect(app.texts()).toContain("New Split");
+  expect(app.texts()).toContain("Open Library");
   await app.keyboard.press("escape");
   await app.wait(200);
-  expect(app.texts()).not.toContain("New Split");
+  expect(app.texts()).not.toContain("Open Library");
 });
 
 test("mod+1 switches to the first Space", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);
-  await app.keyboard.press("mod+2");
+  await app.press("label:Switch Space");
+  await app.wait(200);
+  await app.press("label:New Space");
+  await app.wait(300);
+  expect(app.texts()).toContain("Space 2");
+  await app.keyboard.press("mod+1");
   await app.wait(300);
   expect(app.texts()).toContain("Work");
 });
@@ -127,13 +146,17 @@ test("sidebar toggles with mod+backslash", async () => {
   expect(app.shows("id:sidebar")).toBe(false);
 });
 
-test("theme switch changes the appearance", async () => {
+test("theme switch in Settings changes the appearance", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);
   expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#78b4f2ff");
+  await app.press("id:tab-0");
+  await app.wait(200);
+  await app.press("label:Library Settings");
+  await app.waitFor("label:Theme Dark");
   await app.press("label:Theme Dark");
   await app.wait(400);
-  expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#17191aff");
+  expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#1b2632ff");
   await app.press("label:Theme Light");
   await app.wait(400);
   expect(app.viewStyle("id:sidebar")?.backgroundColor).toBe("#78b4f2ff");

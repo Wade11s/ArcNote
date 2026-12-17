@@ -1,0 +1,2 @@
+cd /Users/hwj/Desktop/SI/ArcNote
+.agents/skills/pstack-statechart/scripts/statechart /tmp/arcnote-tla-sidebar/model/SpaceState.tla --config /tmp/arcnote-tla-sidebar/model/SpaceState.cfg --out /tmp/arcnote-tla-sidebar/out

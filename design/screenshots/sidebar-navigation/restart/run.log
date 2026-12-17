@@ -1,0 +1,9 @@
+✓ built 7 Rust crates (529ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+→ attached to macOS (wadeMacBook-Air) (the development session on port 8891)
+RESTART BEFORE: Work | Library | Home | Example Domain | Field notes | New chat | Splits | Pane 1 of 2 | Capture | Add | Home | + Add tabs or files | Ask | Chat | Note | Wiki | Sources | example.com · Example Domain
+✗ .agents/skills/verify-arcnote/drive/sidebar-navigation-restart-check.test.tsx › sidebar navigation state restores after a real restart (9.7s)
+    expected "Space 2 | Library | Home | Pane 1 of 1 | Capture | Add | Library | Library | Space 2 Space | WIKI | Index | Sources 0 | Lint 0 | Graph | NOTES | New note | Field notes | CHAT | New chat | SPLITS | Open Splits | Save Split | RECENTS | Recents 1 | Example Domain | DOWNLOADS | Downloads 0 | SETTINGS | Settings and appearance" not to contain "Field notes"
+    at <anonymous> (.agents/skills/verify-arcnote/drive/sidebar-navigation-restart-check.test.tsx:39:25)
+    on screen: "Space 2", "Library", "Home", "Pane 1 of 1", "Capture", "Add", "Library", "Library", "Space 2 Space", "WIKI", "Index", "Sources 0", "Lint 0", "Graph", "NOTES", "New note", "Field notes", "CHAT", "New chat", "SPLITS", "Open Splits", "Save Split", "RECENTS", "Recents 1", "Example Domain", "DOWNLOADS", "Downloads 0", "SETTINGS", "Settings and appearance"
+error 1 test: 0 passed, 1 failed (9.7s)
