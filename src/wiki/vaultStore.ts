@@ -199,6 +199,7 @@ export function rollbackCommit(sha: string) {
 export function showSource(path: string): boolean {
   if (!path) return false;
   openSourcesTab(path);
+  lastCapture.set(null);
   captureError.set("");
   return true;
 }

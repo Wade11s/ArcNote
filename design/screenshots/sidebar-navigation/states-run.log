@@ -1,12 +1,12 @@
-✓ built 7 Rust crates (625ms, 1 warning: -v shows it)
+✓ built 7 Rust crates (614ms, 1 warning: -v shows it)
 warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
-✓ built the development host for macOS (871ms, 1 warning: -v shows it)
+✓ built the development host for macOS (808ms, 1 warning: -v shows it)
 warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
 RESIZER LAYOUT: {"x":211,"y":0,"width":12,"height":820,"hidden":false,"clipped":false} {"x":0,"y":0,"width":220,"height":820,"hidden":false,"clipped":false} {"opacity":1,"effectiveOpacity":1}
 SIDEBAR WIDTHS: 220 200
 STATES DONE
-✓ .agents/skills/verify-arcnote/drive/sidebar-navigation-states.test.tsx › sidebar navigation states and bounds (37.8s)
-✓ 1 test: 1 passed, 0 failed (38.8s)
+✓ .agents/skills/verify-arcnote/drive/sidebar-navigation-states.test.tsx › sidebar navigation states and bounds (39.6s)
+✓ 1 test: 1 passed, 0 failed (40.5s)
 evidence: /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/browser-state.json
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/meta.txt
@@ -31,24 +31,25 @@ evidence: /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/hooks/sendemail-validate.sample
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/hooks/update.sample
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/index
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/index.lock
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/info/exclude
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/logs/HEAD
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/logs/refs/heads/main
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/0f/db98218d3c069bbccbd8ac727e47968460bff1
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/21/6701c2ade2dd0f597db9525a1c22194d928124
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/2a/84e141cbdaecc252e9b0523aec4cc3a107283e
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/0d/e26318cd0de93c67c03dfe5a2c83b995185581
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/10/b49965beb2e3762f0f77999180f4bf0cad8df3
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/34/be9e5d4ce78a564c33e885c76688d9d2471626
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/3b/6204588aa92966a9242da44de6fd2b8a7e063b
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/3d/b379577459beb3e2477c24f9d1b369c0abd957
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/58/1e1e1afe9a3e4575002e4672a4b5b74c2a811d
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/35/6a96cf466d8243af0424456e0dbadd37317ba6
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/51/2266042c8968e35d49ee2922217d1089bd4762
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/53/709a6b39f155e11524327f641acc6084b0a463
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/58/482b406f66433a1be6cc6ca2a1d095799223ae
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/67/a026dec6fd46adce4d15bae25384b6e83f4e40
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/67/c0e354bb01e03f7c384d0b42f864940f9ef81f
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/83/05e3a1471489801707c855b1a784b11308d505
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/97/ca994410f2453ef99e070ee8e908e3c01ac401
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/a4/d0b32dc3d0e6b6e2aa1dd1e664f2bedce18c7c
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/cb/eddfebffdad2965e8e2b61af8beaf88a13ce67
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/d8/b699a8ec60997d0ba4084eec9dd4095c25acd0
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/e3/ec61f2c4ed145e52ced5322c6ae74ea391e469
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/e4/3b0f988953ae3a84b00331d0ccf5f7d51cb3cf
-/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/fb/858f6a37411fb5120a0e0e10812adc71794f1e
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/ed/99e1fe0b317e4c9f62623f5a2b7b9aee5abc0b
+/Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/objects/ff/7e90a60367d9bd7abae514da9be67005c6c2f7
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.git/refs/heads/main
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/.gitignore
 /Users/hwj/Desktop/SI/ArcNote/.pstack/verify-arcnote/last-run/vault/AGENTS.md

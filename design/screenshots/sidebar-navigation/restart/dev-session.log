@@ -1,7 +1,7 @@
-✓ built 7 Rust crates (594ms, 1 warning: -v shows it)
+✓ built 7 Rust crates (583ms, 1 warning: -v shows it)
 warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
-✓ built App.tsx (2.0 MB js, 1.3 MB bytecode, 257ms)
-✓ built the development host for macOS (5.4s, 1 warning: -v shows it)
+✓ built App.tsx (2.0 MB js, 1.3 MB bytecode, 232ms)
+✓ built the development host for macOS (722ms, 1 warning: -v shows it)
 • macOS (wadeMacBook-Air) connected, build 1
 warn macOS: i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
 • macOS (wadeMacBook-Air) disconnected

@@ -40,17 +40,24 @@ async function waitText(app: App, needle: string, timeout = 8000) {
   await app.waitUntil(() => text(app).includes(needle), { timeout });
 }
 
-async function switchSpace(app: App, name: string) {
-  await app.press("label:Switch Space");
-  try {
-    await app.waitFor("label:New Space", { timeout: 2000 });
-  } catch {
-    console.log("SPACE MENU: first press did not open the options box; pressing again");
-    await app.press("label:Switch Space");
-    await app.waitFor("label:New Space");
+async function menuItem(app: App, trigger: string, item: string) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await app.press(trigger);
+    try {
+      await app.waitFor(item, { timeout: 5000 });
+      await app.press(item);
+      return;
+    } catch (e) {
+      console.log(`MENU ${trigger} -> ${item}: attempt ${attempt + 1} failed: ${String(e).slice(0, 180)}`);
+      if (attempt === 1) throw e;
+      await app.keyboard.press("escape");
+      await app.wait(200);
+    }
   }
-  await app.waitFor(`label:Switch to ${name}`);
-  await app.press(`label:Switch to ${name}`);
+}
+
+async function switchSpace(app: App, name: string) {
+  await menuItem(app, "label:Switch Space", `label:Switch to ${name}`);
   await waitText(app, name);
   await app.wait(300);
 }
@@ -139,9 +146,7 @@ test("sidebar navigation core loop in Light", async () => {
   // Home -> Webpage -> Capture -> Sources -> Ingest.
   await app.press("id:tab-1");
   await app.waitFor("label:Ask anything");
-  await app.press("label:Add");
-  await app.waitFor("label:Webpage");
-  await app.press("label:Webpage");
+  await menuItem(app, "label:Add", "label:Webpage");
   await app.waitFor("text:Example Domain", { timeout: 20000 });
   expect(text(app)).toContain("Pane 1 of 1");
   await app.press("label:Capture page");
@@ -247,9 +252,7 @@ test("sidebar navigation core loop in Light", async () => {
   await app.press("id:tab-1");
   await app.waitFor("label:Ask anything");
   const tabsBefore = app.texts().filter((line) => /^(Library|Home|Field notes|Chat|Wiki|Sources|Splits|Recents|Downloads|Settings)$/.test(line)).length;
-  await app.press("label:Add");
-  await app.waitFor("label:New Split");
-  await app.press("label:New Split");
+  await menuItem(app, "label:Add", "label:New Split");
   await app.wait(300);
   expect(text(app)).toContain("Pane 1 of 2");
   const tabsAfter = app.texts().filter((line) => /^(Library|Home|Field notes|Chat|Wiki|Sources|Splits|Recents|Downloads|Settings)$/.test(line)).length;
@@ -260,6 +263,7 @@ test("sidebar navigation core loop in Light", async () => {
   await app.press("id:pane-frame-1", { position: { x: 20, y: 12 } });
   expect(namedNode(app, "Active pane 2")).not.toBeNull();
   await app.keyboard.press("mod+l");
+  await app.waitFor("label:Address");
   await app.clear("label:Address");
   await app.type("label:Address", "https://example.org/");
   await app.keyboard.press("enter");

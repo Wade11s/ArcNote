@@ -2,6 +2,24 @@ import { expect, open, test } from "nsh/test";
 
 const EVIDENCE = ".pstack/verify-arcnote/last-run";
 
+type App = Awaited<ReturnType<typeof open>>;
+
+async function addWebpage(app: App) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await app.press("label:Add");
+    try {
+      await app.waitFor("label:Webpage", { timeout: 5000 });
+      await app.press("label:Webpage");
+      return;
+    } catch (e) {
+      console.log(`ADD MENU attempt ${attempt + 1} failed: ${String(e).slice(0, 160)}`);
+      if (attempt === 1) throw e;
+      await app.keyboard.press("escape");
+      await app.wait(200);
+    }
+  }
+}
+
 test("capture the current page to vault/raw", async () => {
   const app = await open("../../../../App.tsx", { width: 1280, height: 820 });
   await app.wait(600);
@@ -10,9 +28,7 @@ test("capture the current page to vault/raw", async () => {
   expect(app.texts()).toContain("Work");
   await app.screenshot(`${EVIDENCE}/01-before.png`);
 
-  await app.press("label:Add");
-  await app.waitFor("label:Webpage");
-  await app.press("label:Webpage");
+  await addWebpage(app);
   await app.waitFor("text:Example Domain", { timeout: 15000 });
   console.log("BEFORE:", app.texts().join(" | "));
 

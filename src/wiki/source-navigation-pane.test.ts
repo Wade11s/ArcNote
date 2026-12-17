@@ -1,6 +1,6 @@
 import { expect, test } from "nsh/test";
 
-import { activeTab, addKindPane, browserState, captureError, space } from "../app/store";
+import { activeTab, addKindPane, browserState, captureError, lastCapture, space } from "../app/store";
 import { activePane, initialState, tabKind, tabTarget } from "../app/model";
 import { showSource } from "./vaultStore";
 
@@ -18,6 +18,9 @@ test("showSource opens a selected Sources page tab and reuses that tab", () => {
   expect(space().tabs.length).toBe(tabsAfterFirst);
   expect(tabTarget(activeTab())).toBe("sources:raw/second.md");
   expect(activePane(space()).target).toBe("sources:raw/second.md");
+  lastCapture.set({ path: "raw/second.md", title: "Second" });
+  expect(showSource("raw/second.md")).toBe(true);
+  expect(lastCapture()).toBe(null);
 });
 
 test("showSource opens a page tab even when the Split already has four panes", () => {
