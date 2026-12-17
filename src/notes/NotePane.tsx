@@ -107,14 +107,19 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
               <If when={noteMode() === "write"}>
                 <View class="m-4 flex-1 gap-1" style={{ minWidth: 0, minHeight: 0 }}>
                   <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Markdown body</Text>
-                  <View class="flex-1 rounded-lg border border-border" style={{ minWidth: 0, minHeight: 0 }}>
+                  <View
+                    accessible
+                    accessibilityLabel="Note body"
+                    role="textbox"
+                    class="flex-1 rounded-lg border border-border"
+                    style={{ minWidth: 0, minHeight: 0 }}
+                  >
                     <Editor
                       value={noteDraftBody()}
                       language="markdown"
                       softWrap
                       completion
-                      accessibilityLabel="Note body"
-                      role="textbox"
+                      accessibilityLabel={null}
                       onValueChange={(value: string) => noteDraftBody.set(value)}
                       onCompletionRequest={(event: { id: number; query: string }) => {
                         const query = (event.query ?? "").toLowerCase();

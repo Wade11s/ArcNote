@@ -62,6 +62,9 @@ export const vaultRevision = signal(0);
 export const activeSplitId = signal("");
 export const splitPickerOpen = signal(false);
 
+// Page commands follow this session-only selection. Pane 0 still owns the active tab's content.
+const selectedPaneId = signal<string | null>(null);
+
 export type ThemeMode = "system" | "light" | "dark";
 export const themeMode = signal<ThemeMode>("system");
 
@@ -84,8 +87,9 @@ export function hydrateTheme() {
 
 export const space = computed(() => activeSpace(browserState()));
 export const pane = computed(() => activePane(space()));
+export const commandPane = computed(() => space().split.panes.find((p) => p.id === selectedPaneId()) ?? activePane(space()));
 export const nav = computed(() => {
-  const current = pane();
+  const current = commandPane();
   return current.kind === "web" ? (navByPane()[current.id] ?? null) : null;
 });
 export const tabs = computed(() => space().tabs);
@@ -175,19 +179,28 @@ function addWebTab(sp: Space, url: string): Space {
   return activateTab({ ...sp, tabs: [...sp.tabs, tab] }, tab);
 }
 
+export function setActivePane(paneId: string) {
+  if (space().split.panes.some((p) => p.id === paneId)) selectedPaneId.set(paneId);
+}
+
+function selectPane0() {
+  selectedPaneId.set(activePane(space()).id);
+}
+
 export function setActiveTab(tabId: string) {
   mutateSpace((sp) => {
     const tab = sp.tabs.find((t) => t.id === tabId);
     return tab ? activateTab(sp, tab) : sp;
   });
+  if (space().activeTabId === tabId) selectPane0();
 }
 
 export function navigate(input: string, paneId?: string) {
   const text = input.trim();
   if (!text) return;
   const url = isUrl(text) ? normalizeUrl(text) : searchUrl(text);
-  const sp = space();
-  const targetId = paneId ?? activePane(sp).id;
+  const targetId = paneId ?? commandPane().id;
+  const createsTab = !paneId && commandPane().kind !== "web";
   mutateSpace((cur) => {
     const target = cur.split.panes.find((p) => p.id === targetId);
     if (!target || target.kind !== "web") return paneId ? cur : addWebTab(cur, url);
@@ -197,6 +210,7 @@ export function navigate(input: string, paneId?: string) {
       split: { ...next.split, panes: next.split.panes.map((p) => (p.id === targetId ? { ...p, target: url } : p)) },
     };
   });
+  if (createsTab) selectPane0();
 }
 
 export function updateNav(paneId: string, info: NavInfo) {
@@ -228,6 +242,7 @@ export function updateNav(paneId: string, info: NavInfo) {
 
 export function addTab(url = "https://example.com") {
   mutateSpace((sp) => addWebTab(sp, url));
+  selectPane0();
 }
 
 function addContentTab(content: TabContent) {
@@ -245,6 +260,7 @@ function addContentTab(content: TabContent) {
     };
     return activateTab({ ...sp, tabs: [...sp.tabs, tab] }, tab);
   });
+  selectPane0();
 }
 
 export function addNoteTab(notePath: string, title: string) {
@@ -262,6 +278,7 @@ export function closeActiveTab() {
 }
 
 export function closeTab(tabId: string) {
+  const wasActive = activeTab().id === tabId;
   mutateSpace((sp) => {
     if (sp.tabs.length <= 1) return sp;
     const idx = sp.tabs.findIndex((t) => t.id === tabId);
@@ -271,6 +288,7 @@ export function closeTab(tabId: string) {
     const nextTab = remaining[Math.min(idx, remaining.length - 1)];
     return activateTab({ ...sp, tabs: remaining }, nextTab);
   });
+  if (wasActive) selectPane0();
 }
 
 export function moveTab(tabId: string, toIndex: number) {

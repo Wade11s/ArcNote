@@ -173,7 +173,7 @@ async function drive(scheme: Scheme) {
   for (const label of ["Note title", "Note tags", "Chat message"]) {
     expect(namedNode(app, label)?.role).toBe("textbox");
   }
-  expect(namedNode(app, "Note body")?.label).toBe("Note body");
+  expect(namedNode(app, "Note body")?.role).toBe("textbox");
   expect(text(app)).not.toContain("Last Note change:");
 
   await app.press("label:Edit page");
@@ -192,7 +192,6 @@ async function drive(scheme: Scheme) {
   expect(text(app)).not.toContain("Wiki edit must not offer Note undo.");
   expect(text(app)).not.toContain("Last Note change:");
 
-  console.log(`${scheme.toUpperCase()} DEFERRED Note body role: nsh/base Editor keyboard sink does not expose its host role`);
   dump(app, scheme, "FOUR MIXED PANES");
   await shot("11-four-mixed-panes");
 

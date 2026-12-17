@@ -20,9 +20,9 @@ ASSUME Cardinality(TabId) >= 2 /\ Cardinality(PaneId) >= 1 /\ Cardinality(Url) >
 RemoveAt(seq, i) == SubSeq(seq, 1, i - 1) \o SubSeq(seq, i + 1, Len(seq))
 MoveToFront(seq, i) == <<seq[i]>> \o RemoveAt(seq, i)
 
-VARIABLES tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout
+VARIABLES tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout, command
 
-vars == <<tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout>>
+vars == <<tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout, command>>
 
 Init ==
   LET t == CHOOSE x \in TabId : TRUE
@@ -37,6 +37,7 @@ Init ==
     /\ paneKind = [x \in PaneId |-> "web"]
     /\ target = [x \in PaneId |-> u]
     /\ layout = 1
+    /\ command = p
 
 (* Render t in pane 0. Web replaces pane 0. Note and Chat reuse a matching *)
 (* pane by moving it and its layout position to the front, or replace pane *)
@@ -56,11 +57,13 @@ ShowTab(t, nextTabs, nextKinds, nextTargets, basePanes) ==
     /\ IF nextKinds[t] = "web" \/ matches = {}
        THEN
          /\ panes' = basePanes
+         /\ command' = basePanes[1]
          /\ paneKind' = [paneKind EXCEPT ![basePanes[1]] = nextKinds[t]]
          /\ target' = [target EXCEPT ![basePanes[1]] = nextTargets[t]]
        ELSE
          LET i == CHOOSE x \in matches : TRUE IN
            /\ panes' = MoveToFront(basePanes, i)
+           /\ command' = basePanes[i]
            /\ paneKind' = paneKind
            /\ target' = target
 
@@ -100,25 +103,29 @@ CloseTab ==
         /\ activeTabId' = activeTabId
         /\ tabKind' = tabKind
         /\ tabTarget' = tabTarget
+        /\ command' = command
         /\ UNCHANGED <<panes, paneKind, target, layout>>
 
 SetActiveTab ==
   \E i \in 1..Len(tabs) :
     ShowTab(tabs[i], tabs, tabKind, tabTarget, panes)
 
-(* Navigating without a pane id updates an active Web pane. From Note or   *)
-(* Chat content it adds a Web tab, matching navigate's addWebTab branch.   *)
+(* The selected command pane receives navigation without an explicit id. *)
+(* A non-Web command pane adds a Web tab and returns commands to pane 0.   *)
 NavigateActive ==
   \E u \in Url :
-    IF paneKind[panes[1]] = "web"
+    IF paneKind[command] = "web"
     THEN
       /\ tabs' = tabs
       /\ activeTabId' = activeTabId
+      /\ command' = command
       /\ tabKind' = tabKind
-      /\ tabTarget' = [tabTarget EXCEPT ![activeTabId] = u]
+      /\ tabTarget' = IF command = panes[1]
+                       THEN [tabTarget EXCEPT ![activeTabId] = u]
+                       ELSE tabTarget
       /\ panes' = panes
       /\ paneKind' = paneKind
-      /\ target' = [target EXCEPT ![panes[1]] = u]
+      /\ target' = [target EXCEPT ![command] = u]
       /\ layout' = layout
     ELSE
       LET fresh == TabId \ {tabs[i] : i \in 1..Len(tabs)}
@@ -127,12 +134,18 @@ NavigateActive ==
         Cardinality(fresh) > 0 /\
         ShowTab(t, Append(tabs, t), [tabKind EXCEPT ![t] = "web"], [tabTarget EXCEPT ![t] = u], panes)
 
+SelectCommandPane ==
+  \E i \in 1..Len(panes) :
+    /\ command' = panes[i]
+    /\ UNCHANGED <<tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout>>
+
 NavigatePane ==
   \E i \in 1..Len(panes), u \in Url :
     paneKind[panes[i]] = "web" /\
     LET p == panes[i] IN
       /\ tabs' = tabs
       /\ activeTabId' = activeTabId
+      /\ command' = command
       /\ tabKind' = tabKind
       /\ tabTarget' = IF i = 1 THEN [tabTarget EXCEPT ![activeTabId] = u] ELSE tabTarget
       /\ panes' = panes
@@ -146,6 +159,7 @@ UpdateNav ==
     LET p == panes[i] IN
       /\ tabs' = tabs
       /\ activeTabId' = activeTabId
+      /\ command' = command
       /\ tabKind' = tabKind
       /\ tabTarget' = IF i = 1 THEN [tabTarget EXCEPT ![activeTabId] = u] ELSE tabTarget
       /\ panes' = panes
@@ -166,6 +180,7 @@ AddPane ==
       /\ paneKind' = [paneKind EXCEPT ![p] = "web"]
       /\ target' = [target EXCEPT ![p] = u]
       /\ layout' = layout + 1
+      /\ command' = command
 
 AddKindPane(k) ==
   LET fresh == PaneId \ {panes[i] : i \in 1..Len(panes)} IN
@@ -181,6 +196,7 @@ AddKindPane(k) ==
       /\ paneKind' = [paneKind EXCEPT ![p] = k]
       /\ target' = [target EXCEPT ![p] = u]
       /\ layout' = layout + 1
+      /\ command' = command
 
 ClosePane ==
   \E i \in 1..Len(panes) :
@@ -197,6 +213,7 @@ ClosePane ==
         /\ paneKind' = paneKind
         /\ target' = target
         /\ layout' = Len(remaining)
+        /\ command' = IF command = panes[i] THEN remaining[1] ELSE command
 
 SetPaneTarget ==
   \E i \in 1..Len(panes), u \in Url :
@@ -204,6 +221,7 @@ SetPaneTarget ==
     LET p == panes[i] IN
       /\ tabs' = tabs
       /\ activeTabId' = activeTabId
+      /\ command' = command
       /\ tabKind' = tabKind
       /\ tabTarget' = IF i = 1 THEN [tabTarget EXCEPT ![activeTabId] = u] ELSE tabTarget
       /\ panes' = panes
@@ -216,7 +234,7 @@ Next ==
   \/ CloseTab \/ SetActiveTab
   \/ NavigateActive \/ NavigatePane \/ UpdateNav
   \/ AddPane \/ AddKindPane("note") \/ AddKindPane("chat")
-  \/ ClosePane \/ SetPaneTarget
+  \/ ClosePane \/ SetPaneTarget \/ SelectCommandPane
 
 Spec == Init /\ [][Next]_vars
 
@@ -228,6 +246,7 @@ StateShape ==
   /\ 1 <= Len(tabs)
   /\ activeTabId \in {tabs[i] : i \in 1..Len(tabs)}
   /\ 1 <= Len(panes) /\ Len(panes) <= MaxPanes
+  /\ command \in {panes[i] : i \in 1..Len(panes)}
   /\ layout = Len(panes)
   /\ \A i \in 1..Len(tabs) : tabKind[tabs[i]] \in {"web", "note", "chat"}
   /\ \A i \in 1..Len(panes) : paneKind[panes[i]] \in {"web", "note", "chat"}

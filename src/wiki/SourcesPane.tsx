@@ -1,12 +1,13 @@
 // The Sources pane: captured pages in raw/ with their Source metadata, the Ingest flow
 // (preview plan, confirm, cancel) and the source status.
-import { computed, createMotion, reduceMotion, Scroll, signal, Text, View } from "nsh";
+import { computed, createMotion, effect, reduceMotion, Scroll, signal, Text, View } from "nsh";
 import { Badge } from "shadcn-nsh";
 import type { Source } from "arcnote-core";
 
 import { tokens } from "../ui/tokens";
 import { PaneShell, TextButton } from "../ui/PaneShell";
 import { captureToVault, sources, vaultError } from "./vaultStore";
+import { space } from "../app/store";
 import { cancelIngest, confirmIngest, operationBusy, operationError, pendingIngest, planIngest } from "./operations";
 import { humanTime, markdownWithoutCitations, pageLabel, sourceFileLabel } from "./pane-format";
 
@@ -18,8 +19,13 @@ export function SourcesPane(props: { paneId: string; canClose: boolean }) {
     return sources().filter((s) => f === "all" || s.status === f);
   });
   const plan = computed(() => pendingIngest());
+  const selectedPath = computed(() => space().split.panes.find((p) => p.id === props.paneId)?.target ?? "");
   const planning = signal<string | null>(null);
   const capturing = signal(false);
+
+  effect(() => {
+    if (selectedPath()) sourcesFilter.set("all");
+  });
 
   async function capture() {
     capturing.set(true);
@@ -65,7 +71,13 @@ export function SourcesPane(props: { paneId: string; canClose: boolean }) {
         </If>
         <Each of={list()}>
           {(s) => (
-            <View class="gap-1 rounded-lg border border-border bg-card p-2">
+            <View
+              accessibilityLabel={`Source ${s().title}`}
+              accessibilityState={{ selected: selectedPath() === s().markdownPath }}
+              role="group"
+              class="gap-1 rounded-lg border border-border bg-card p-2"
+              style={{ borderColor: selectedPath() === s().markdownPath ? tokens().primary : tokens().border }}
+            >
               <View class="flex-col items-start gap-1">
                 <Text style={{ color: tokens().foreground, fontSize: 13, fontWeight: 600, numberOfLines: 2, minWidth: 0 }}>{s().title}</Text>
                 <Badge tone={s().status === "ingested" ? "success" : "info"} size="sm">{s().status}</Badge>

@@ -4,7 +4,7 @@
 import { computed, createMotion, reduceMotion, Text, View, type JSX } from "nsh";
 import { Icon, Pressable, ResizablePanel, ResizablePanelGroup } from "shadcn-nsh";
 
-import { addKindPane, lastCapture, navByPane, setLayout, space } from "../app/store";
+import { addKindPane, commandPane, lastCapture, navByPane, setActivePane, setLayout, space } from "../app/store";
 import { activeTab } from "../app/store";
 import { WebPane } from "../browser/WebPane";
 import { ChatPane } from "../chat/ChatPane";
@@ -17,6 +17,7 @@ import { domainOf, tabTitle, type Pane } from "../app/model";
 import { PaneShell, TextButton } from "../ui/PaneShell";
 import { tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
+import { showSource } from "../wiki/vaultStore";
 
 export function Workspace() {
   const sp = computed(() => space());
@@ -33,7 +34,22 @@ export function Workspace() {
           {(pane, index) => (
             <ResizablePanel minSize={96}>
               <PaneEntrance kind={pane().kind}>
-                <View class="flex-1" style={{ paddingLeft: index() === 0 ? 0 : 1, paddingRight: index() === sp().split.panes.length - 1 ? 0 : 1, minWidth: 0 }}>
+                <View
+                  testID={`pane-frame-${index()}`}
+                  accessibilityLabel={`Pane ${index() + 1}`}
+                  accessibilityState={{ selected: commandPane().id === pane().id }}
+                  role="group"
+                  class="flex-1"
+                  onPress={() => setActivePane(pane().id)}
+                  onFocusIn={() => setActivePane(pane().id)}
+                  style={{
+                    paddingLeft: index() === 0 ? 0 : 1,
+                    paddingRight: index() === sp().split.panes.length - 1 ? 0 : 1,
+                    minWidth: 0,
+                    borderWidth: 2,
+                    borderColor: commandPane().id === pane().id ? tokens().primary : "transparent",
+                  }}
+                >
                   <PaneHost pane={pane()} canClose={sp().split.panes.length > 1} first={index() === 0} />
                 </View>
               </PaneEntrance>
@@ -91,7 +107,7 @@ function CaptureResult() {
             <Icon icon={X} size={14} tint={tokens()["muted-foreground"]} />
           </Pressable>
         </View>
-        <TextButton label="Show captured Sources" text="Show Sources" onPress={() => addKindPane("sources", capture()?.path ?? "")} />
+        <TextButton label="Show captured Sources" text="Show Sources" onPress={() => showSource(capture()?.path ?? "")} />
       </View>
     </If>
   );

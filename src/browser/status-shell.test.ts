@@ -3,7 +3,7 @@
 import { expect, test } from "nsh/test";
 
 import { canCapturePage, canReload, activePageControls, pageControls, paneStatus, reloadControl, clearPaneStatus, setPaneStatus } from "./status";
-import { addKindPane, addNoteTab, browserState, space } from "../app/store";
+import { addKindPane, addNoteTab, browserState, setActivePane, space } from "../app/store";
 import { initialState } from "../app/model";
 
 test("a web pane that is loading reloads nothing and captures its page", () => {
@@ -46,6 +46,11 @@ test("active page controls ignore a Web pane beside the active Note", () => {
   const controls = activePageControls();
   expect(controls.web).toBe(false);
   expect(canCapturePage(controls)).toBe(false);
+
+  setActivePane(space().split.panes[1].id);
+  const selected = activePageControls();
+  expect(selected.web).toBe(true);
+  expect(canCapturePage(selected)).toBe(true);
 });
 
 test("a pane that stopped reporting reads as an idle web page", () => {

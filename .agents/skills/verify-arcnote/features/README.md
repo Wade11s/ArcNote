@@ -31,10 +31,10 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 | Feature | File | Real coverage today |
 | --- | --- | --- |
-| `capture-page` | `features/capture-page.md` | `drive/capture-page.test.tsx` through `drive.sh`; `App.test.tsx` does not cover it |
+| `capture-page` | `features/capture-page.md` | `drive/capture-page.test.tsx` and `phase3-exit.test.tsx` through `drive.sh`; `App.test.tsx` does not cover it |
 | `tabs-omnibox` | `features/tabs-omnibox.md` | `App.test.tsx`, `src/app/model.test.ts`, and `src/app/store.test.ts` headless; `drive/sidebar-tabs.test.tsx` on macOS |
-| `spaces` | `features/spaces.md` | `App.test.tsx` headless and macOS; no drive file yet |
-| `split-panes` | `features/split-panes.md` | `App.test.tsx` headless and macOS; no drive file yet |
+| `spaces` | `features/spaces.md` | `App.test.tsx`; `phase3-sidebar-main.test.tsx` and `phase3-exit.test.tsx` on macOS. Trackpad wheel delivery remains manual |
+| `split-panes` | `features/split-panes.md` | `App.test.tsx`; `phase3-panes-core.test.tsx`, `phase3-shell.test.tsx`, and `phase3-exit.test.tsx` on macOS |
 | `appearance-theme` | `features/appearance-theme.md` | `App.test.tsx` headless and macOS; no drive file yet |
 
 ## Feature entry contract

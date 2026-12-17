@@ -12,7 +12,9 @@ import {
   browserState,
   closePane,
   closeTab,
+  commandPane,
   navigate,
+  setActivePane,
   setActiveTab,
   setLayout,
   space,
@@ -92,6 +94,24 @@ test("only pane 0 navigation rewrites the active Web tab", () => {
   expect(activePane(space()).id).toBe(secondPaneId);
   expect(activePane(space()).target).toBe("https://first.test");
   expect(tabTarget(activeTab())).toBe("https://first.test");
+});
+
+test("page commands follow the selected pane without rewriting the active tab", () => {
+  reset();
+  expect(addPane("https://second.test")).toBe(true);
+  const first = space().split.panes[0];
+  const second = space().split.panes[1];
+
+  setActivePane(second.id);
+  navigate("https://selected.test");
+
+  expect(commandPane().id).toBe(second.id);
+  expect(space().split.panes[1].target).toBe("https://selected.test");
+  expect(space().split.panes[0].target).toBe(first.target);
+  expect(tabTarget(activeTab())).toBe(first.target);
+
+  setActiveTab(activeTab().id);
+  expect(commandPane().id).toBe(first.id);
 });
 
 test("auto-archive skips Note and Chat tabs without history URLs", () => {

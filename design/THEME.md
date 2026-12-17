@@ -215,7 +215,7 @@ Before writing screen code, move this list into `DESIGN.md` as the NSH Design Gu
 | Sidebar | `ResizablePanel`, `ScrollArea`, `Button`, `Tree` | Rows are ghost button compositions. The Wiki file tree uses `Tree` |
 | Toolbar | `Button`, `Input`, `Badge`, `Avatar` | Icon buttons use `iconOnly` and `accessibilityLabel` |
 | Address bar | `Input` or a custom composition | Shows a domain and page title breadcrumb. Becomes an input on focus |
-| Browser tabs | Custom tab strip. `Tabs` for pane switching | Close buttons and group menus use `DropdownMenu` |
+| Sidebar tabs | Custom rows with type icons and selected states | The sidebar is the only tab strip. Close and archive actions sit beside each row |
 | Split | `ResizablePanelGroup`, `ResizablePanel` | Pane headers are custom compositions with a type icon and menu |
 | Chat | `ScrollArea`, `Item`, `Textarea`, `Button`, `Badge`, `HoverCard` | Context chips use `Badge`. Citation previews use `HoverCard` |
 | Wiki | `Tree`, `Breadcrumb`, `Tabs`, `ScrollArea`, `Badge`, `Table`, `Empty` | Page, backlinks, sources, and Lint switch with `Tabs` |
@@ -235,4 +235,4 @@ Customize page verification steps:
 3. Read the generated `my-theme.json` and check the `light` and `dark` sections.
 4. Switch the preview with the appearance buttons at the top and check the Light and Dark screenshots.
 
-Spike R5 and milestone M1 rendered the theme in the running app. Light, Dark, and Split screenshots are in `design/screenshots/phase0-light.png`, `phase0-dark.png`, and `phase0-split.png`. The Finishing checklist was run on them; the gaps are listed in `docs/ROADMAP.md` under M5. Chat bubbles and Wiki paper tokens have not rendered in a real app yet.
+Spike R5 and milestone M1 rendered the theme in the running app. Light, Dark, and Split screenshots are in `design/screenshots/phase0-light.png`, `phase0-dark.png`, and `phase0-split.png`. The Finishing checklist was run on them; the gaps are listed in `docs/ROADMAP.md` under M5. Phase 3 verified the Chat and Wiki tokens in the running app. Its closing Light and Dark screenshots are in `design/screenshots/phase3/exit/`.

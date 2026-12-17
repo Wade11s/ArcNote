@@ -107,6 +107,8 @@ From top to bottom:
 
 Sidebar tabs represent content, not only Web pages. A tab can represent a Web page, a Markdown Note, or an Agent conversation in the existing Chat pane. Each tab shows its content type and title. Selecting a tab activates the matching content in the Split workspace. Web panes do not show a tab strip above the page.
 
+Clicking or focusing a pane marks it as the page-command target. Back, Forward, Reload, Capture, the omnibox, and their shortcuts act on that pane. Selecting a sidebar tab returns the target to pane 0, which always shows the active tab. The Captured row opens or reuses a Sources pane with that source selected. Its full filename wraps onto multiple lines.
+
 The sidebar background is a vertical gradient from `browser-sidebar-top` to `browser-sidebar-bottom`. In Dark both tokens are the same charcoal, so the sidebar is flat. Values are in `design/THEME.md`. The selected row uses a `browser-sidebar-selected` pill. Group labels use `browser-sidebar-muted`.
 
 ### Toolbar
@@ -114,7 +116,7 @@ The sidebar background is a vertical gradient from `browser-sidebar-top` to `bro
 From left to right:
 
 - Back, forward, reload.
-- Address bar. When not focused it shows a domain and page title breadcrumb. On focus it becomes an editable Omnibox. A URL navigates directly. Plain text runs a search. `?` or `wiki:` runs a Wiki search or question.
+- Address bar. When not focused it shows a domain and, when width allows, a page title breadcrumb. On focus it becomes an editable Omnibox. A URL navigates directly. Plain text runs a search. `?` or `wiki:` runs a Wiki search or question.
 - Context button. Shows how many context items the current Split has gathered. Clicking opens the context list.
 - Right icons. Chat toggle, translate, an extension slot, and the Space avatar.
 - `+ Add` pill. Opens the Add menu to create or extend a Split.

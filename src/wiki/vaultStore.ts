@@ -4,7 +4,7 @@
 import { computed, signal } from "nsh";
 import { Vault, type FileWrite, type GitCommit, type Graph, type LintItem, type PageRef, type Source, type VaultTree, type WikiPage } from "arcnote-core";
 
-import { browserState, lastCapture, space } from "../app/store";
+import { addKindPane, browserState, captureError, lastCapture, setActivePane, setPaneTargetKind, space } from "../app/store";
 import { capturePageText, pageMarkdown } from "../browser/capture";
 import { activePageControls, canCapturePage } from "../browser/status";
 
@@ -186,6 +186,21 @@ export function rollbackCommit(sha: string) {
   } catch (e) {
     vaultError.set(String(e).replace(/^Error:\s*/, ""));
   }
+}
+
+/** Shows a captured file in a Sources pane and makes that pane the page-command target. */
+export function showSource(path: string): boolean {
+  if (!path) return false;
+  const existing = space().split.panes.find((p) => p.kind === "sources");
+  if (existing) setPaneTargetKind(existing.id, path);
+  else if (!addKindPane("sources", path)) {
+    captureError.set("The Split is full. Close a pane to show the captured source.");
+    return false;
+  }
+  captureError.set("");
+  const target = existing ?? space().split.panes[space().split.panes.length - 1];
+  setActivePane(target.id);
+  return true;
 }
 
 /** Captures the active web pane into raw/ with Source metadata. Returns the Source or null. */
