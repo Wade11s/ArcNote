@@ -58,6 +58,7 @@ import { SourcesPane } from "../wiki/SourcesPane";
 import { LintPane } from "../wiki/LintPane";
 import { GraphPane } from "../wiki/GraphPane";
 import { PaneShell, TextButton } from "../ui/PaneShell";
+import { llmSettings } from "../llm/settings";
 import { SPACE_ACCENTS, canonicalSpaceAccent, spaceGradient, tokens } from "../ui/tokens";
 import {
   BookOpen,
@@ -785,7 +786,7 @@ function SettingsPage(props: { paneId: string; canClose: boolean }) {
         <SectionLabel label="Vault" />
         <Text style={{ color: tokens().foreground, fontSize: 13 }}>{`Vault folder: ${vaultRoot() || "vault/"}`}</Text>
         <SectionLabel label="LLM" />
-        <Text style={{ color: tokens().foreground, fontSize: 13 }}>Provider: pi</Text>
+        <Text style={{ color: tokens().foreground, fontSize: 13 }}>{`Provider: ${llmSettings().provider}`}</Text>
         <View class="flex-row gap-2">
           <TextButton label="LLM and Vault settings" text="LLM and Vault settings" onPress={() => openSettings()} />
         </View>

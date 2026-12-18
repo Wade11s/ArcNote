@@ -110,8 +110,12 @@ export function createPage(kind: "wiki" | "note", title: string, body: string): 
   const root = vaultRoot();
   if (!root) return null;
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "page";
-  const path = kind === "note" ? `notes/${slug}.md` : `wiki/${slug}.md`;
+  const base = kind === "note" ? `notes/${slug}` : `wiki/${slug}`;
   try {
+    const existing = kind === "note" ? Vault.tree(root).notes : Vault.tree(root).wiki;
+    const taken = new Set(existing.map((page) => page.path));
+    let path = `${base}.md`;
+    for (let n = 2; taken.has(path); n++) path = `${base}-${n}.md`;
     Vault.writePage(root, path, title, body, "user");
     Vault.commit(root, `${kind === "note" ? "note" : "page"}: ${title}`);
     refreshVault();
@@ -209,7 +213,7 @@ export async function captureToVault(selection?: string): Promise<Source | null>
   if (!canCapturePage(activePageControls())) return null;
   const root = vaultRoot();
   if (!root) {
-    vaultError.set("The Vault is not open");
+    captureError.set("The Vault is not open");
     return null;
   }
   const page = await capturePageText();
@@ -220,7 +224,7 @@ export async function captureToVault(selection?: string): Promise<Source | null>
     refreshVault();
     return source;
   } catch (e) {
-    vaultError.set(String(e).replace(/^Error:\s*/, ""));
+    captureError.set(String(e).replace(/^Error:\s*/, ""));
     return null;
   }
 }
