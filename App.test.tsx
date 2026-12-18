@@ -99,6 +99,20 @@ test("Add menu opens page tabs and New Split adds a pane", async () => {
   expect(app.texts().join(" ")).toContain("Pane 1 of 4");
 });
 
+test("a failed Capture shows its reason in the Capture result", async () => {
+  const app = await open("./App.tsx", { width: 1280, height: 820 });
+  await app.wait(400);
+  await app.press("label:Add");
+  await app.waitFor("label:Webpage");
+  await app.press("label:Webpage");
+  await app.wait(300);
+  await app.keyboard.press("mod+shift+a");
+  await app.waitFor("id:capture-error", { timeout: 8000 });
+  const reason = app.texts().find((line) => line.startsWith("Capture failed: "));
+  expect(reason !== undefined).toBe(true);
+  expect(reason!.length).toBeGreaterThan("Capture failed: ".length);
+});
+
 test("command palette opens with mod+k and closes with escape", async () => {
   const app = await open("./App.tsx", { width: 1280, height: 820 });
   await app.wait(400);
