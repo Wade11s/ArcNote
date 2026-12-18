@@ -31,7 +31,16 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
 
   effect(() => {
     const target = path();
-    if (primary() && target && activeNotePage()?.path !== target) loadNote(target);
+    const loaded = activeNotePage();
+    if (primary() && target && loaded?.path !== target) {
+      loadNote(target);
+      return;
+    }
+    if (!target || !loaded || loaded.path !== target || noteLoadedPath() === target) return;
+    noteDraftTitle.set(loaded.title);
+    noteDraftBody.set(loaded.body);
+    noteDraftTags.set(loaded.tags.join(", "));
+    noteLoadedPath.set(loaded.path);
   });
 
   return (
@@ -69,9 +78,6 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
         </If>
         <If when={!!path()}>
           <View class="flex-1 flex-col" style={{ minWidth: 0, minHeight: 0 }}>
-            <If when={noteLoadedPath() !== path()}>
-              <LoadDraft path={path()} />
-            </If>
             <View class="flex-col gap-2 px-4 pt-3" style={{ flexShrink: 0 }}>
               <View class="gap-1">
                 <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Title</Text>
@@ -158,14 +164,3 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
 }
 
 let editorRef: EditorRef | null = null;
-
-function LoadDraft(props: { path: string }) {
-  const page = activeNotePage();
-  if (page && page.path === props.path) {
-    noteDraftTitle.set(page.title);
-    noteDraftBody.set(page.body);
-    noteDraftTags.set(page.tags.join(", "));
-    noteLoadedPath.set(page.path);
-  }
-  return <View />;
-}
