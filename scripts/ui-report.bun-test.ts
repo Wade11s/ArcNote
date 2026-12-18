@@ -1,6 +1,8 @@
 // Tests for ui-report.ts. Each case builds a before and an after evidence directory in a
 // temporary folder, runs the report the way ui-run.sh does, and reads its stdout, exit code, and
-// report.md. Run: bun test scripts/ui-report.test.ts
+// report.md. Run: bun test ./scripts/ui-report.bun-test.ts
+// The name stops short of `.test.ts` because `nsh test` claims every `*.test.ts` file and cannot
+// build `node:fs`.
 import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

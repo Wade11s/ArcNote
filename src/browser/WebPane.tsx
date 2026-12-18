@@ -34,6 +34,10 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
   cleanup(() => clearPaneStatus(props.pane.id));
   let web: WebViewRef | undefined;
   const local = computed(() => fixturePage(props.pane.target));
+  const htmlPage = computed(() => {
+    const page = local();
+    return page?.kind === "html" ? page : null;
+  });
   diagWebView(1);
   cleanup(() => diagWebView(-1));
 
@@ -91,9 +95,9 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
                 web = r;
                 registerWeb(props.pane.id, r);
               }}
-              src={local()?.kind === "html" ? undefined : props.pane.target}
-              html={local()?.kind === "html" ? (local() as { html: string }).html : undefined}
-              baseUrl={local()?.kind === "html" ? props.pane.target : undefined}
+              src={htmlPage() ? undefined : props.pane.target}
+              html={htmlPage()?.html}
+              baseUrl={htmlPage() ? props.pane.target : undefined}
               class="flex-1"
               style={{ flex: 1 }}
               onNavigationStateChange={(n) => {

@@ -57,7 +57,7 @@ export function ChromeIcon(props: { icon: IconNode; size?: number; muted?: boole
   return <Icon icon={props.icon} size={props.size ?? 16} tint={props.muted ? tokens()["browser-chrome-muted"] : tokens()["browser-chrome-foreground"]} />;
 }
 
-/** A sidebar row: 32px high, 8px radius, a light pill when selected, a quieter wash on hover. */
+/** A sidebar row: 28px or 32px high by density, 8px radius, a light pill when selected, a quieter wash on hover. */
 export function SidebarRow(props: {
   label: string;
   detail?: string;

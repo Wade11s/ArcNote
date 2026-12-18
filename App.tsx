@@ -10,6 +10,7 @@ import { Workspace } from "./src/splits/Workspace";
 import { tokens } from "./src/ui/tokens";
 import { motion, motionDuration } from "./src/ui/scales";
 import { hydrate, hydrateTheme, loaded, commandPane, sidebarVisible } from "./src/app/store";
+import { decodePageTarget } from "./src/app/model";
 import { hydrateLlmSettings } from "./src/llm/settings";
 import { openVault } from "./src/wiki/vaultStore";
 import { SettingsDialog } from "./src/app/SettingsDialog";
@@ -41,8 +42,10 @@ function App() {
     keymap.bind("mod+[", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goBack()));
     keymap.bind("mod+shift+a", () => import("./src/wiki/vaultStore").then((m) => m.captureToVault()));
     keymap.bind("mod+s", () => {
-      if (commandPane().kind === "note") void import("./src/notes/NotePane").then((m) => m.saveActiveNote());
-      if (commandPane().kind === "wiki") void import("./src/wiki/WikiPane").then((m) => m.saveActiveWiki());
+      const pane = commandPane();
+      if (pane.kind === "note") void import("./src/notes/NotePane").then((m) => m.saveActiveNote());
+      const page = pane.kind === "page" ? decodePageTarget(pane.target) : null;
+      if (pane.kind === "wiki" || page?.page === "wiki-page") void import("./src/wiki/WikiPane").then((m) => m.saveActiveWiki());
     });
     keymap.bind("mod+,", () => import("./src/app/store").then((m) => m.openSettingsTab()));
     keymap.bind("mod+]", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goForward()));

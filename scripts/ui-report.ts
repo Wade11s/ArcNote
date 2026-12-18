@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 type Row = { ms: number; ok: boolean; presses: number; keys: number; retries: number };
+type Metric = { label: string; step: string; row: Row };
 
 const beforeDir = process.argv[2] ?? "design/metrics/ui-refactor/before";
 const afterDir = process.argv[3] ?? "design/metrics/ui-refactor/after";
@@ -13,27 +14,68 @@ function read(dir: string, name: string): string {
   return existsSync(path) ? readFileSync(path, "utf8") : "";
 }
 
-function metrics(dir: string): Map<string, Row> {
-  const out = new Map<string, Row>();
-  for (const line of read(dir, "metrics.txt").split("\n")) {
-    const match = line.match(/^METRIC (\S+) (\S+) ms=(\d+)(?: steps=\d+ ok=\d+)? presses=(\d+) keys=(\d+)(?: ok=(true|false) retries=(\d+))?/);
-    if (!match) continue;
-    const [, label, step, ms, presses, keys, ok, retries] = match;
-    out.set(`${label} ${step}`, {
+function parseMetric(line: string): Metric | null {
+  const match = line.match(/^METRIC (\S+) (\S+) ms=(\d+)(?: steps=\d+ ok=\d+)? presses=(\d+) keys=(\d+)(?: ok=(true|false) retries=(\d+))?/);
+  if (!match) return null;
+  const [, label, step, ms, presses, keys, ok, retries] = match;
+  return {
+    label,
+    step,
+    row: {
       ms: Number(ms),
       presses: Number(presses),
       keys: Number(keys),
       ok: ok === "" ? true : ok === "true",
       retries: Number(retries ?? 0),
-    });
+    },
+  };
+}
+
+function metrics(dir: string): Map<string, Row> {
+  const out = new Map<string, Row>();
+  for (const line of read(dir, "metrics.txt").split("\n")) {
+    const metric = parseMetric(line);
+    if (metric) out.set(`${metric.label} ${metric.step}`, metric.row);
   }
   return out;
 }
 
 function failures(dir: string): string[] {
-  return [...new Set(read(dir, "drives.log").split("\n").filter((line) =>
-    line.startsWith("STEP FAIL") || line.startsWith("LAYOUT FAIL") || line.startsWith("MATRIX FAIL") || /ok=false/.test(line),
-  ))];
+  const steps = new Map<string, string>();
+  const errors = new Map<string, string>();
+  const other = new Map<string, string>();
+  const lines = [...read(dir, "metrics.txt").split("\n"), ...read(dir, "drives.log").split("\n")];
+  for (const line of lines) {
+    const metric = parseMetric(line);
+    if (metric) {
+      if (!metric.row.ok && metric.step !== "TOTAL") {
+        const key = `${metric.label} ${metric.step}`;
+        if (!steps.has(key)) steps.set(key, key);
+      }
+      continue;
+    }
+    const step = line.match(/^STEP FAIL (\S+)(?:: (.*))?$/);
+    if (step) {
+      if (!errors.has(step[1])) errors.set(step[1], step[2] ?? "");
+      continue;
+    }
+    if (line.startsWith("LAYOUT FAIL") || line.startsWith("MATRIX FAIL") || /ok=false/.test(line)) {
+      other.set(line, line);
+    }
+  }
+  const out = new Map<string, string>();
+  for (const [key, text] of steps) {
+    const step = key.slice(key.indexOf(" ") + 1);
+    const error = errors.get(step);
+    out.set(key, error ? `${key}: ${error}` : text);
+  }
+  for (const [step, error] of errors) {
+    if (![...steps.keys()].some((key) => key.endsWith(` ${step}`))) {
+      out.set(`step ${step}`, error ? `${step}: ${error}` : step);
+    }
+  }
+  for (const [key, text] of other) out.set(`log ${key}`, text);
+  return [...out.values()];
 }
 
 function fps(dir: string): { samples: number; median: number; maxOver: number; maxMemory: number } {
@@ -95,7 +137,6 @@ const lines = [
   "",
 ];
 
-let failed = 0;
 for (const label of labels) {
   lines.push(`## ${label}`, "", "| Step | Before ms | After ms | Delta | Before state | After state | Presses before/after | Keys before/after |", "|---|---:|---:|---:|---|---|---:|---:|");
   const keys = [...after.keys()].filter((key) => key.startsWith(`${label} `) && !key.endsWith(" TOTAL") && !key.endsWith(" webviews"));
@@ -103,7 +144,6 @@ for (const label of labels) {
     const a = after.get(key)!;
     const b = before.get(key);
     const step = key.slice(label.length + 1);
-    if (!a.ok) failed++;
     const delta = b && b.ok && a.ok ? `${a.ms - b.ms >= 0 ? "+" : ""}${a.ms - b.ms}` : "n/a";
     lines.push(`| ${step} | ${b?.ms ?? "n/a"} | ${a.ms} | ${delta} | ${b ? (b.ok ? "ok" : "failed") : "missing"} | ${a.ok ? "ok" : "failed"} | ${b?.presses ?? "n/a"}/${a.presses} | ${b?.keys ?? "n/a"}/${a.keys} |`);
   }
@@ -113,7 +153,7 @@ for (const label of labels) {
 }
 
 const afterFailures = failures(afterDir);
-failed += afterFailures.length;
+const failed = afterFailures.length;
 lines.push("## Matrix and interaction failures", "", `Before: ${failures(beforeDir).length} recorded failures. After: ${afterFailures.length} recorded failures.`, "");
 for (const line of afterFailures) lines.push(`- \`${line.replaceAll("`", "'")}\``);
 lines.push("", "## Frame and memory samples", "", "| Phase | FPS samples | Median FPS | Maximum reported over-budget share | Maximum memory |", "|---|---:|---:|---:|---:|");

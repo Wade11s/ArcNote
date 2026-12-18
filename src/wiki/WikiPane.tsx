@@ -4,6 +4,7 @@ import { computed, createMotion, effect, reduceMotion, Scroll, signal, Text, Vie
 import { Badge, Editor, Input, TextView } from "shadcn-nsh";
 
 import { addContextChip, commandPane, openActiveChatTab, openLintTab, openSourcesTab } from "../app/store";
+import { decodePageTarget } from "../app/model";
 import { tokens } from "../ui/tokens";
 import { PaneShell } from "../ui/PaneShell";
 import { EmptyState, Notice, TextButton } from "../ui/controls";
@@ -18,7 +19,10 @@ export const wikiDraftBody = signal("");
 /** ⌘S saves the active Wiki page and closes its Tab-consuming editor. */
 export function saveActiveWiki() {
   const pane = commandPane();
-  if (pane.kind === "wiki" && pane.target && activeWikiPage()?.path !== pane.target) loadWikiPage(pane.target);
+  const decoded = decodePageTarget(pane.target);
+  const isWiki = pane.kind === "wiki" || (pane.kind === "page" && decoded.page === "wiki-page");
+  const target = decoded.page === "wiki-page" ? decoded.target : pane.target;
+  if (isWiki && target && activeWikiPage()?.path !== target) loadWikiPage(target);
   const page = activeWikiPage();
   if (!page || !wikiEditing()) return false;
   const ok = savePage(page.path, wikiDraftTitle(), wikiDraftBody(), "wiki", "user");

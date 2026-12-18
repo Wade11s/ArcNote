@@ -52,4 +52,14 @@ test("a Wiki page opened from the Wiki index saves with mod+s and leaves the edi
   console.log(`WIKI SAVE history: texts=${text(app)}`);
   expect(text(app)).toContain(`edit: ${PAGE}`);
   await app.screenshot(`${EVIDENCE}/wiki-save-04-history.png`);
+
+  await runCommand(app, "Open Wiki");
+  await app.waitFor("label:Open Wiki page " + PAGE, { timeout: 8000 });
+  await app.press("label:Open Wiki page " + PAGE);
+  await app.waitFor("text:Wiki · " + PAGE, { timeout: 8000 });
+  await app.waitFor("label:Edit page");
+  console.log(`WIKI SAVE revisited: body=${app.shows("label:Page body")} edit=${app.shows("label:Edit page")} texts=${text(app)}`);
+  expect(app.shows("label:Page body")).toBe(false);
+  expect(text(app)).toContain(MARKER);
+  await app.screenshot(`${EVIDENCE}/wiki-save-05-revisited.png`);
 }, 120000);
