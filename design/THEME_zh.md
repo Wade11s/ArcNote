@@ -210,7 +210,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | 元素 | 状态变化 | 工具 | 时长与曲线 | 减少动效 |
 |---|---|---|---|---|
 | 侧栏 | 展开与收起 | transition + LayoutAnimation | 180ms ease-out | 直接切换 |
-| 侧栏行 | 悬停、按下 | transition | 悬停 120ms，按下 scale 0.97，100ms | 只变颜色 |
+| 侧栏行 | 悬停、focus-within、按下 | transition | 悬停 120ms。操作在 hover 或 focus-within 时直接挂载。按下 scale 0.97，100ms | 只变颜色，操作直接显示 |
 | 浏览器标签 | 悬停、激活、新建、关闭 | transition + LayoutAnimation | 背景 120ms，新建淡入并上移 6px，160ms | 只淡入 |
 | 地址栏 | 聚焦、下拉建议 | transition | 焦点环 120ms，建议列表 160ms | 直接显示 |
 | Add 菜单 | 打开、关闭 | transition | 从触发点 scale 0.96 到 1，淡入 160ms | 直接显示 |
@@ -233,7 +233,7 @@ Dark 外观取自本机 Dia 应用窗口截图：
 | 侧栏 | `ResizablePanel`、`ScrollArea`、`Button`、`Tree` | 顶部行包含侧栏开关与 Space 名称。内容区只有简洁的 Tabs 列表；Space 选项框包含切换与 Space 操作 |
 | 工具栏 | `Button`、`Input`、`Badge`、`Avatar` | 图标按钮用 `iconOnly` 与 `accessibilityLabel` |
 | 地址栏 | `Input` 或自定义组合 | 显示域名与页面标题的面包屑，聚焦时变成输入框 |
-| 侧栏标签 | `SidebarRow`，带类型图标与选中状态 | 侧栏是唯一的标签条。固定的 Library Tab 没有关闭或归档操作。Home、Web、Note、Chat 与页面 Tab 共用一个列表。关闭与归档操作位于每行右侧，归档使用 Archive 图标 |
+| 侧栏标签 | `SidebarRow`，带类型图标与选中状态 | 侧栏是唯一的标签条。固定的 Library Tab 没有关闭或归档操作。Home、Web、Note、Chat 与页面 Tab 共用一个列表。关闭与归档操作仅在行 hover 或键盘 focus-within 时挂载，归档使用 Archive 图标 |
 | Split | `ResizablePanelGroup`、`ResizablePanel` | 面板头部是自定义组合，包含面板类型图标与菜单。Split 主题 token 为面板头部标题与分隔线着色 |
 | Chat | `ScrollArea`、`Item`、`Textarea`、`Button`、`Badge`、`HoverCard` | 上下文 chip 用 `Badge`，引用预览用 `HoverCard` |
 | Wiki | `Tree`、`Breadcrumb`、`Tabs`、`ScrollArea`、`Badge`、`Table`、`Empty` | 页面、反向链接、来源、Lint 用 `Tabs` 切换 |

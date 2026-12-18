@@ -92,6 +92,10 @@ export function Sidebar() {
   const active = computed(() => activeTab());
   const width = computed(() => sidebarWidth());
   const sidebarHovered = signal(false);
+  // Tab actions show only while the pointer is over their row or the keyboard focus is inside it
+  // (the row's `onFocusIn`/`onFocusOut` say when focus enters or leaves the whole row).
+  const hoveredTab = signal<string | null>(null);
+  const focusedTab = signal<string | null>(null);
   let swipe: SwipeAccumulator = { x: 0, cooldownUntil: 0 };
 
   const handleSidebarWheel = (e: WheelEvent) => {
@@ -156,7 +160,18 @@ export function Sidebar() {
             <View class="px-2 pt-1">
               <Each of={sp().tabs} key={(tab) => tab.id}>
                 {(tab, index) => (
-                  <View class="flex-row items-center gap-1" style={{ minWidth: 0 }}>
+                  <View
+                    class="flex-row items-center gap-1"
+                    style={{ minWidth: 0 }}
+                    onMouseEnter={() => hoveredTab.set(tab().id)}
+                    onMouseLeave={() => {
+                      if (hoveredTab() === tab().id) hoveredTab.set(null);
+                    }}
+                    onFocusIn={() => focusedTab.set(tab().id)}
+                    onFocusOut={() => {
+                      if (focusedTab() === tab().id) focusedTab.set(null);
+                    }}
+                  >
                     <View class="flex-1" style={{ minWidth: 0, overflow: "hidden" }}>
                       <SidebarRow
                         testID={`tab-${index()}`}
@@ -168,7 +183,7 @@ export function Sidebar() {
                         onPress={() => setActiveTab(tab().id)}
                       />
                     </View>
-                    <If when={!isLibraryTab(tab())}>
+                    <If when={!isLibraryTab(tab()) && (hoveredTab() === tab().id || focusedTab() === tab().id)}>
                       <SidebarPressable
                         testID={`archive-tab-${index()}`}
                         accessibilityLabel={tab().archivedAt ? `Restore ${tabTitle(tab())}` : `Archive ${tabTitle(tab())}`}

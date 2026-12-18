@@ -24,7 +24,7 @@ run_drive() {
   local args=(test --target macos)
   if [ "$verbose" = "fps" ]; then args+=(--fps -v); fi
   if [ -n "$filter" ]; then args+=(--filter "$filter"); fi
-  nsh "${args[@]}" "$file" 2>&1 | tee -a "$out/drives.log" | grep -E "^(METRIC|MATRIX|LAYOUT|FOCUS|A11Y|CONTRAST|STEP|EXPERIMENT|✓|✗|error)" | tee -a "$out/summary.log"
+  nsh "${args[@]}" "$file" 2>&1 | tee -a "$out/drives.log" | grep -E "^(METRIC|MATRIX|LAYOUT|FOCUS|A11Y|CONTRAST|STEP|EXPERIMENT|PREFERENCE|✓|✗|error)" | tee -a "$out/summary.log"
   return "${PIPESTATUS[0]}"
 }
 
@@ -34,6 +34,7 @@ run_drive .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx plain || sta
 run_drive .agents/skills/verify-arcnote/drive/ui-a11y.test.tsx plain || status=1
 run_drive .agents/skills/verify-arcnote/drive/ui-fps.test.tsx fps || status=1
 if [ "$phase" != "before" ]; then
+  run_drive .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx plain || status=1
   run_drive .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx plain || status=1
 fi
 
@@ -42,5 +43,6 @@ grep -E "^MATRIX |^LAYOUT " "$out/drives.log" > "$out/matrix.txt" || true
 grep -E "^FOCUS |^A11Y |^CONTRAST " "$out/drives.log" > "$out/a11y.txt" || true
 grep -E "nsh::fps " "$out/drives.log" > "$out/fps.txt" || true
 grep -E "^EXPERIMENT " "$out/drives.log" > "$out/experiments.txt" || true
-echo "wrote $out/{metrics,matrix,a11y,fps,experiments}.txt"
+grep -E "^PREFERENCE " "$out/drives.log" > "$out/preferences.txt" || true
+echo "wrote $out/{metrics,matrix,a11y,fps,experiments,preferences}.txt"
 exit "$status"

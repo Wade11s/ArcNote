@@ -280,7 +280,8 @@ test("sidebar navigation core loop in Light", async () => {
   expect(text(app)).toContain("Pane 1 of 2");
   await shot("18c-second-pane-source");
 
-  // Archive and restore a tab.
+  // Archive and restore a tab. Tab actions show on row hover, so hover the Home row first.
+  await app.hover("id:tab-1");
   const archiveLabel = findLabel(app.accessibility(), (label) => label.startsWith("Archive "));
   expect(archiveLabel).not.toBeNull();
   await app.press(`label:${archiveLabel}`);

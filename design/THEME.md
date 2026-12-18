@@ -210,7 +210,7 @@ This list is the motion reference required by the NSH Design Guides. Durations c
 | Element | State change | Tool | Duration and curve | Reduced motion |
 |---|---|---|---|---|
 | Sidebar | Expand and collapse | transition and LayoutAnimation | 180ms ease-out | Instant switch |
-| Sidebar row | Hover and press | transition | Hover 120ms. Press scale 0.97, 100ms | Color only |
+| Sidebar row | Hover, focus-within, and press | transition | Hover 120ms. Actions mount directly on hover or focus-within. Press scale 0.97, 100ms | Color and direct action reveal only |
 | Browser tab | Hover, activate, open, close | transition and LayoutAnimation | Background 120ms. Open fades in and moves up 6px, 160ms | Fade only |
 | Address bar | Focus and suggestions | transition | Focus ring 120ms. Suggestions 160ms | Show directly |
 | Add menu | Open and close | transition | Scale 0.96 to 1 from the trigger, fade in 160ms | Show directly |
@@ -233,7 +233,7 @@ This list is the motion reference required by the NSH Design Guides. Durations c
 | Sidebar | `ResizablePanel`, `ScrollArea`, `Button`, `Tree` | The top row holds the sidebar toggle and the Space name. The content area is the concise Tabs list only; the Space options box holds switching and Space actions |
 | Toolbar | `Button`, `Input`, `Badge`, `Avatar` | Icon buttons use `iconOnly` and `accessibilityLabel` |
 | Address bar | `Input` or a custom composition | Shows a domain and page title breadcrumb. Becomes an input on focus |
-| Sidebar tabs | `SidebarRow` with type icons and selected states | The sidebar is the only tab strip. The pinned Library tab has no close or archive action. Home, Web, Note, Chat, and page tabs sit in one list. Close and archive actions sit beside each row. The archive action uses the Archive glyph |
+| Sidebar tabs | `SidebarRow` with type icons and selected states | The sidebar is the only tab strip. The pinned Library tab has no close or archive action. Home, Web, Note, Chat, and page tabs sit in one list. Close and archive actions mount only on row hover or keyboard focus-within. The archive action uses the Archive glyph |
 | Split | `ResizablePanelGroup`, `ResizablePanel` | Pane headers are custom compositions with a type icon and menu. The Split theme token colors the pane-header title and divider |
 | Chat | `ScrollArea`, `Item`, `Textarea`, `Button`, `Badge`, `HoverCard` | Context chips use `Badge`. Citation previews use `HoverCard` |
 | Wiki | `Tree`, `Breadcrumb`, `Tabs`, `ScrollArea`, `Badge`, `Table`, `Empty` | Page, backlinks, sources, and Lint switch with `Tabs` |

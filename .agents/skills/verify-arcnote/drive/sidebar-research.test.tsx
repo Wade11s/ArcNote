@@ -207,7 +207,8 @@ test("sidebar research scene on macOS", async () => {
   dump(app, "13-graph");
   await shot("13-graph");
 
-  // Tab archive and restore.
+  // Tab archive and restore. Tab actions show on row hover, so hover the Home row first.
+  await app.hover("id:tab-1");
   const archiveLabel = findLabel(app.accessibility(), (label) => label.startsWith("Archive "));
   expect(archiveLabel).not.toBeNull();
   await app.press(`label:${archiveLabel} >> nth=0`);
