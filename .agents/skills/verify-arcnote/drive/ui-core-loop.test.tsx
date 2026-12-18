@@ -31,15 +31,18 @@ async function navigate(app: App, url: string, run?: MetricRun) {
   let lastError: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
+      // A new macOS window can lose the global shortcut or Enter before focus settles.
+      // Pointer drives target the input directly; keyboard drives retain the global keys.
       if (run) await run.key(app, "mod+l");
-      else await app.keyboard.press("mod+l");
+      else await app.press("label:Address bar");
       await app.waitFor("label:Address", { timeout: 5000 });
       if (run) await run.clear(app, "label:Address");
       else await app.clear("label:Address");
       if (run) await run.type(app, "label:Address", url);
       else await app.type("label:Address", url);
+      await app.waitUntil(() => app.value("label:Address") === url, { timeout: 5000 });
       if (run) await run.key(app, "enter");
-      else await app.keyboard.press("enter");
+      else await app.submit("label:Address");
       return;
     } catch (error) {
       // A new macOS window can deliver blur after the input's first autoFocus. Retry the

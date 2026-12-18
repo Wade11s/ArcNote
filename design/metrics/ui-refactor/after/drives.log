@@ -1,9 +1,11 @@
-RETRY core-loop: drives.initial.log, metrics.initial.txt, report.initial.md and report.initial_zh.md preserve the initial full-after run; it recorded five Light cascade failures and After=5.
+RETRY core-loop: drives.initial.log, metrics.initial.txt, report.initial.md and report.initial_zh.md preserve the initial complete after run; it recorded five Light cascade failures and After=5.
 RETRY core-loop: drives.partial-timeout.initial.log preserves the first full-after attempt, cut by a 600 s harness tool timeout near the final matrix cases.
-RETRY core-loop: core-loop-retry.log is the one permitted fresh run; it passed Light 12/12, Dark 12/12, keyboard Light 9/9 and keyboard Dark 9/9 with no failed step.
-RETRY core-loop: only the ui-core-loop metrics rows and drives.log section were replaced. Matrix, accessibility, FPS, preferences and experiments evidence are unchanged from the initial run.
-RETRY core-loop: the initial After=5 report was not clean; the final After=0 report reflects the permitted fresh core-loop rerun only.
-RETRY core-loop: see ../RETRY.md and ../RETRY_zh.md for the bilingual evidence index and simulation limits.
+RETRY core-loop: core-loop-retry.log is a permitted warm rerun that passed, but it did not prove the cold first-navigation path.
+RETRY core-loop: core-loop-cold.log preserves independent cold-head d441b17 failures; the Light page stayed on Rendering Pipeline and Capture captured that page.
+RETRY core-loop: cold-nav-probe.log shows the targeted Address-input submit path passing on a fresh cold host.
+RETRY core-loop: core-loop-focused.log is the first run after the pointer focus fix; all four tests and every step passed. Keyboard Light browse-keyboard used one internal retry (7 keys, 8105 ms).
+RETRY core-loop: only the ui-core-loop metrics rows and drives.log section were replaced. Matrix, accessibility, FPS, preferences and experiments evidence are unchanged from the initial complete run.
+RETRY core-loop: the initial After=5 report was not clean; the final After=0 report reflects the focused run only. See ../RETRY.md and ../RETRY_zh.md.
 === ui-matrix ===
 ✓ built 7 Rust crates (1.1s, 1 warning: -v shows it)
 warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
@@ -328,70 +330,70 @@ MATRIX split4 720x480 toolbar=true workspace=true
 ✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: four-pane Split in typical light 1440x900 and 720x480 (8.8s)
 ✓ 11 tests: 11 passed, 0 failed (13m 29s)
 === ui-core-loop ===
-✓ built 7 Rust crates (3.5s, 1 warning: -v shows it)
+✓ built 7 Rust crates (881ms, 1 warning: -v shows it)
 warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
-✓ built the development host for macOS (1.1s, 1 warning: -v shows it)
+✓ built the development host for macOS (10.2s, 1 warning: -v shows it)
 warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
 warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
 METRIC light webviews={"current":1,"max":2}
-METRIC light ready ms=488 presses=0 keys=0 ok=true retries=0
-METRIC light browse-navigate ms=8009 presses=0 keys=0 ok=true retries=0
-METRIC light capture ms=359 presses=1 keys=0 ok=true retries=0
-METRIC light open-sources ms=389 presses=1 keys=0 ok=true retries=0
-METRIC light ingest-plan ms=517 presses=1 keys=0 ok=true retries=0
-METRIC light ingest-confirm ms=313 presses=1 keys=0 ok=true retries=0
-METRIC light open-wiki-page ms=4556 presses=1 keys=0 ok=true retries=0
-METRIC light chat-ask ms=2167 presses=3 keys=1 ok=true retries=0
-METRIC light chat-file ms=2715 presses=2 keys=0 ok=true retries=0
-METRIC light lint-fix ms=2009 presses=2 keys=0 ok=true retries=0
-METRIC light note-edit ms=7866 presses=2 keys=4 ok=true retries=0
-METRIC light error-recover ms=3192 presses=0 keys=0 ok=true retries=0
-METRIC light TOTAL ms=32580 steps=12 ok=12 presses=14 keys=5
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (41.6s)
+METRIC light ready ms=479 presses=0 keys=0 ok=true retries=0
+METRIC light browse-navigate ms=1688 presses=0 keys=0 ok=true retries=0
+METRIC light capture ms=333 presses=1 keys=0 ok=true retries=0
+METRIC light open-sources ms=479 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-plan ms=381 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-confirm ms=162 presses=1 keys=0 ok=true retries=0
+METRIC light open-wiki-page ms=4067 presses=1 keys=0 ok=true retries=0
+METRIC light chat-ask ms=2177 presses=3 keys=1 ok=true retries=0
+METRIC light chat-file ms=1817 presses=2 keys=0 ok=true retries=0
+METRIC light lint-fix ms=1962 presses=2 keys=0 ok=true retries=0
+METRIC light note-edit ms=6633 presses=2 keys=4 ok=true retries=0
+METRIC light error-recover ms=2962 presses=0 keys=0 ok=true retries=0
+METRIC light TOTAL ms=23140 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (29.3s)
 warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
 warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
 METRIC dark webviews={"current":1,"max":2}
-METRIC dark ready ms=508 presses=0 keys=0 ok=true retries=0
-METRIC dark browse-navigate ms=2930 presses=0 keys=0 ok=true retries=0
-METRIC dark capture ms=918 presses=1 keys=0 ok=true retries=0
-METRIC dark open-sources ms=513 presses=1 keys=0 ok=true retries=0
-METRIC dark ingest-plan ms=522 presses=1 keys=0 ok=true retries=0
-METRIC dark ingest-confirm ms=177 presses=1 keys=0 ok=true retries=0
-METRIC dark open-wiki-page ms=4859 presses=1 keys=0 ok=true retries=0
-METRIC dark chat-ask ms=2070 presses=3 keys=1 ok=true retries=0
-METRIC dark chat-file ms=1984 presses=2 keys=0 ok=true retries=0
-METRIC dark lint-fix ms=2208 presses=2 keys=0 ok=true retries=0
-METRIC dark note-edit ms=7459 presses=2 keys=4 ok=true retries=0
-METRIC dark error-recover ms=3257 presses=0 keys=0 ok=true retries=0
-METRIC dark TOTAL ms=27405 steps=12 ok=12 presses=14 keys=5
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Dark on typical fixture (37.9s)
+METRIC dark ready ms=478 presses=0 keys=0 ok=true retries=0
+METRIC dark browse-navigate ms=1691 presses=0 keys=0 ok=true retries=0
+METRIC dark capture ms=333 presses=1 keys=0 ok=true retries=0
+METRIC dark open-sources ms=371 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-plan ms=397 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-confirm ms=161 presses=1 keys=0 ok=true retries=0
+METRIC dark open-wiki-page ms=4012 presses=1 keys=0 ok=true retries=0
+METRIC dark chat-ask ms=2103 presses=3 keys=1 ok=true retries=0
+METRIC dark chat-file ms=1835 presses=2 keys=0 ok=true retries=0
+METRIC dark lint-fix ms=1560 presses=2 keys=0 ok=true retries=0
+METRIC dark note-edit ms=6515 presses=2 keys=4 ok=true retries=0
+METRIC dark error-recover ms=2810 presses=0 keys=0 ok=true retries=0
+METRIC dark TOTAL ms=22266 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Dark on typical fixture (26.8s)
 warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
 warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
-METRIC keyboard-light ready ms=35 presses=0 keys=0 ok=true retries=0
-METRIC keyboard-light browse-keyboard ms=1785 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-light capture-keyboard ms=195 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light sources-keyboard ms=16845 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light confirm-keyboard ms=14060 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light chat-keyboard ms=5347 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-light file-keyboard ms=13636 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light note-keyboard ms=17839 presses=0 keys=3 ok=true retries=0
-METRIC keyboard-light palette-keyboard ms=948 presses=0 keys=2 ok=true retries=0
-METRIC keyboard-light TOTAL ms=70690 steps=9 ok=9 presses=0 keys=17
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Light on typical fixture (1m 16s)
+METRIC keyboard-light ready ms=32 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-light browse-keyboard ms=8105 presses=0 keys=7 ok=true retries=0
+METRIC keyboard-light capture-keyboard ms=288 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light sources-keyboard ms=15345 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light confirm-keyboard ms=14094 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light chat-keyboard ms=5303 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-light file-keyboard ms=13577 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light note-keyboard ms=17463 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-light palette-keyboard ms=971 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-light TOTAL ms=75178 steps=9 ok=9 presses=0 keys=20
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Light on typical fixture (1m 18s)
 warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
 warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
-METRIC keyboard-dark ready ms=34 presses=0 keys=0 ok=true retries=0
-METRIC keyboard-dark browse-keyboard ms=1864 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-dark capture-keyboard ms=194 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark sources-keyboard ms=15926 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark confirm-keyboard ms=14782 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark chat-keyboard ms=5457 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-dark file-keyboard ms=13727 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark note-keyboard ms=17545 presses=0 keys=3 ok=true retries=0
-METRIC keyboard-dark palette-keyboard ms=904 presses=0 keys=2 ok=true retries=0
-METRIC keyboard-dark TOTAL ms=70433 steps=9 ok=9 presses=0 keys=17
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Dark on typical fixture (1m 15s)
-✓ 4 tests: 4 passed, 0 failed (3m 52s)
+METRIC keyboard-dark ready ms=32 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-dark browse-keyboard ms=1449 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark capture-keyboard ms=272 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark sources-keyboard ms=15479 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark confirm-keyboard ms=13623 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark chat-keyboard ms=5200 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark file-keyboard ms=13441 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark note-keyboard ms=17634 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-dark palette-keyboard ms=956 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-dark TOTAL ms=68086 steps=9 ok=9 presses=0 keys=17
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Dark on typical fixture (1m 11s)
+✓ 4 tests: 4 passed, 0 failed (3m 36s)
 
 === ui-a11y ===
 ✓ built 7 Rust crates (1.0s, 1 warning: -v shows it)
