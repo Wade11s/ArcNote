@@ -1,0 +1,214 @@
+=== ui-matrix ===
+✓ built 7 Rust crates (613ms, 1 warning: -v shows it)
+✓ built the development host for macOS (5.2s, 1 warning: -v shows it)
+MATRIX typical-light-1440x900-s200 sidebarWidth=200 workspace=1240x848
+MATRIX typical-light-1440x900-s200 page-home probe=label:Ask anything ok=true
+MATRIX typical-light-1440x900-s200 page-home probe=label:Send prompt ok=true
+MATRIX typical-light-1440x900-s200 page-home texts=20
+MATRIX typical-light-1440x900-s200 page-library probe=label:Library Wiki ok=true
+MATRIX typical-light-1440x900-s200 page-library texts=61
+MATRIX typical-light-1440x900-s200 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-light-1440x900-s200 page-wiki-index texts=26
+MATRIX typical-light-1440x900-s200 page-wiki-page texts=36
+MATRIX typical-light-1440x900-s200 page-sources probe=label:All sources ok=true
+MATRIX typical-light-1440x900-s200 source-statuses contain ingested=true
+MATRIX typical-light-1440x900-s200 page-sources texts=31
+MATRIX typical-light-1440x900-s200 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-light-1440x900-s200 page-lint texts=52
+MATRIX typical-light-1440x900-s200 page-graph probe=label:Fit graph ok=true
+MATRIX typical-light-1440x900-s200 page-graph texts=24
+MATRIX typical-light-1440x900-s200 page-notes probe=label:New note ok=true
+MATRIX typical-light-1440x900-s200 page-notes texts=24
+MATRIX typical-light-1440x900-s200 page-chat-list probe=label:New chat ok=true
+MATRIX typical-light-1440x900-s200 page-chat-list texts=27
+MATRIX typical-light-1440x900-s200 page-splits probe=label:Save Split ok=true
+MATRIX typical-light-1440x900-s200 page-splits texts=42
+MATRIX typical-light-1440x900-s200 page-recents texts=59
+MATRIX typical-light-1440x900-s200 page-downloads texts=26
+MATRIX typical-light-1440x900-s200 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-light-1440x900-s200 page-settings texts=42
+MATRIX typical-light-1440x900-s200 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-1440x900-s200 overlay-space ok=true
+MATRIX typical-light-1440x900-s200 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1440x900 sidebar 200 (1m 34s)
+MATRIX typical-dark-1440x900-s360 sidebarWidth=360 workspace=1080x848
+MATRIX typical-dark-1440x900-s360 page-home probe=label:Ask anything ok=true
+MATRIX typical-dark-1440x900-s360 page-home probe=label:Send prompt ok=true
+MATRIX typical-dark-1440x900-s360 page-home texts=20
+MATRIX typical-dark-1440x900-s360 page-library probe=label:Library Wiki ok=true
+MATRIX typical-dark-1440x900-s360 page-library texts=61
+MATRIX typical-dark-1440x900-s360 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-dark-1440x900-s360 page-wiki-index texts=26
+MATRIX typical-dark-1440x900-s360 page-wiki-page texts=36
+MATRIX typical-dark-1440x900-s360 page-sources probe=label:All sources ok=true
+MATRIX typical-dark-1440x900-s360 source-statuses contain ingested=true
+MATRIX typical-dark-1440x900-s360 page-sources texts=31
+MATRIX typical-dark-1440x900-s360 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-dark-1440x900-s360 page-lint texts=52
+MATRIX typical-dark-1440x900-s360 page-graph probe=label:Fit graph ok=true
+MATRIX typical-dark-1440x900-s360 page-graph texts=24
+MATRIX typical-dark-1440x900-s360 page-notes probe=label:New note ok=true
+MATRIX typical-dark-1440x900-s360 page-notes texts=24
+MATRIX typical-dark-1440x900-s360 page-chat-list probe=label:New chat ok=true
+MATRIX typical-dark-1440x900-s360 page-chat-list texts=27
+MATRIX typical-dark-1440x900-s360 page-splits probe=label:Save Split ok=true
+MATRIX typical-dark-1440x900-s360 page-splits texts=42
+MATRIX typical-dark-1440x900-s360 page-recents texts=59
+MATRIX typical-dark-1440x900-s360 page-downloads texts=26
+MATRIX typical-dark-1440x900-s360 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-dark-1440x900-s360 page-settings texts=42
+MATRIX typical-dark-1440x900-s360 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-dark-1440x900-s360 overlay-space ok=true
+MATRIX typical-dark-1440x900-s360 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 1440x900 sidebar 360 (1m 26s)
+MATRIX typical-light-1024x768-s200 sidebarWidth=200 workspace=824x716
+MATRIX typical-light-1024x768-s200 page-home probe=label:Ask anything ok=true
+MATRIX typical-light-1024x768-s200 page-home probe=label:Send prompt ok=true
+MATRIX typical-light-1024x768-s200 page-home texts=20
+MATRIX typical-light-1024x768-s200 page-library probe=label:Library Wiki ok=true
+MATRIX typical-light-1024x768-s200 page-library texts=61
+MATRIX typical-light-1024x768-s200 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-light-1024x768-s200 page-wiki-index texts=26
+MATRIX typical-light-1024x768-s200 page-wiki-page texts=36
+MATRIX typical-light-1024x768-s200 page-sources probe=label:All sources ok=true
+MATRIX typical-light-1024x768-s200 source-statuses contain ingested=true
+MATRIX typical-light-1024x768-s200 page-sources texts=31
+MATRIX typical-light-1024x768-s200 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-light-1024x768-s200 page-lint texts=52
+MATRIX typical-light-1024x768-s200 page-graph probe=label:Fit graph ok=true
+MATRIX typical-light-1024x768-s200 page-graph texts=24
+MATRIX typical-light-1024x768-s200 page-notes probe=label:New note ok=true
+MATRIX typical-light-1024x768-s200 page-notes texts=24
+MATRIX typical-light-1024x768-s200 page-chat-list probe=label:New chat ok=true
+MATRIX typical-light-1024x768-s200 page-chat-list texts=27
+MATRIX typical-light-1024x768-s200 page-splits probe=label:Save Split ok=true
+MATRIX typical-light-1024x768-s200 page-splits texts=42
+MATRIX typical-light-1024x768-s200 page-recents texts=59
+MATRIX typical-light-1024x768-s200 page-downloads texts=26
+MATRIX typical-light-1024x768-s200 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-light-1024x768-s200 page-settings texts=42
+MATRIX typical-light-1024x768-s200 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-1024x768-s200 overlay-space ok=true
+MATRIX typical-light-1024x768-s200 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1024x768 sidebar 200 (1m 26s)
+MATRIX typical-dark-1024x768-s360 sidebarWidth=360 workspace=664x716
+MATRIX typical-dark-1024x768-s360 page-home probe=label:Ask anything ok=true
+MATRIX typical-dark-1024x768-s360 page-home probe=label:Send prompt ok=true
+MATRIX typical-dark-1024x768-s360 page-home texts=20
+MATRIX typical-dark-1024x768-s360 page-library probe=label:Library Wiki ok=true
+MATRIX typical-dark-1024x768-s360 page-library texts=61
+MATRIX typical-dark-1024x768-s360 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-dark-1024x768-s360 page-wiki-index texts=26
+MATRIX typical-dark-1024x768-s360 page-wiki-page texts=36
+MATRIX typical-dark-1024x768-s360 page-sources probe=label:All sources ok=true
+MATRIX typical-dark-1024x768-s360 source-statuses contain ingested=true
+MATRIX typical-dark-1024x768-s360 page-sources texts=31
+MATRIX typical-dark-1024x768-s360 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-dark-1024x768-s360 page-lint texts=52
+MATRIX typical-dark-1024x768-s360 page-graph probe=label:Fit graph ok=true
+MATRIX typical-dark-1024x768-s360 page-graph texts=24
+MATRIX typical-dark-1024x768-s360 page-notes probe=label:New note ok=true
+MATRIX typical-dark-1024x768-s360 page-notes texts=24
+MATRIX typical-dark-1024x768-s360 page-chat-list probe=label:New chat ok=true
+MATRIX typical-dark-1024x768-s360 page-chat-list texts=27
+MATRIX typical-dark-1024x768-s360 page-splits probe=label:Save Split ok=true
+MATRIX typical-dark-1024x768-s360 page-splits texts=42
+MATRIX typical-dark-1024x768-s360 page-recents texts=59
+MATRIX typical-dark-1024x768-s360 page-downloads texts=26
+MATRIX typical-dark-1024x768-s360 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-dark-1024x768-s360 page-settings texts=42
+MATRIX typical-dark-1024x768-s360 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-dark-1024x768-s360 overlay-space ok=true
+MATRIX typical-dark-1024x768-s360 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 1024x768 sidebar 360 (1m 23s)
+MATRIX typical-light-720x480-s200-rm sidebarWidth=200 workspace=520x428
+MATRIX typical-light-720x480-s200-rm page-home probe=label:Ask anything ok=true
+MATRIX typical-light-720x480-s200-rm page-home probe=label:Send prompt ok=true
+MATRIX typical-light-720x480-s200-rm page-home texts=20
+MATRIX typical-light-720x480-s200-rm page-library probe=label:Library Wiki ok=true
+MATRIX typical-light-720x480-s200-rm page-library texts=61
+MATRIX typical-light-720x480-s200-rm page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-light-720x480-s200-rm page-wiki-index texts=26
+MATRIX typical-light-720x480-s200-rm page-wiki-page texts=36
+MATRIX typical-light-720x480-s200-rm page-sources probe=label:All sources ok=true
+MATRIX typical-light-720x480-s200-rm source-statuses contain ingested=true
+MATRIX typical-light-720x480-s200-rm page-sources texts=31
+MATRIX typical-light-720x480-s200-rm page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-light-720x480-s200-rm page-lint texts=52
+MATRIX typical-light-720x480-s200-rm page-graph probe=label:Fit graph ok=true
+MATRIX typical-light-720x480-s200-rm page-graph texts=24
+MATRIX typical-light-720x480-s200-rm page-notes probe=label:New note ok=true
+MATRIX typical-light-720x480-s200-rm page-notes texts=24
+MATRIX typical-light-720x480-s200-rm page-chat-list probe=label:New chat ok=true
+MATRIX typical-light-720x480-s200-rm page-chat-list texts=27
+MATRIX typical-light-720x480-s200-rm page-splits probe=label:Save Split ok=true
+MATRIX typical-light-720x480-s200-rm page-splits texts=42
+MATRIX typical-light-720x480-s200-rm page-recents texts=59
+MATRIX typical-light-720x480-s200-rm page-downloads texts=26
+MATRIX typical-light-720x480-s200-rm page-settings probe=label:Theme Dark ok=true
+MATRIX typical-light-720x480-s200-rm page-settings texts=42
+MATRIX typical-light-720x480-s200-rm addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-720x480-s200-rm overlay-space ok=true
+MATRIX typical-light-720x480-s200-rm webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 720x480 sidebar 200 reduced motion (1m 13s)
+MATRIX typical-dark-720x480-s200-rm sidebarWidth=200 workspace=520x428
+MATRIX typical-dark-720x480-s200-rm page-home probe=label:Ask anything ok=true
+MATRIX typical-dark-720x480-s200-rm page-home probe=label:Send prompt ok=true
+MATRIX typical-dark-720x480-s200-rm page-home texts=20
+MATRIX typical-dark-720x480-s200-rm page-library probe=label:Library Wiki ok=true
+MATRIX typical-dark-720x480-s200-rm page-library texts=61
+MATRIX typical-dark-720x480-s200-rm page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-dark-720x480-s200-rm page-wiki-index texts=26
+MATRIX typical-dark-720x480-s200-rm page-wiki-page texts=36
+MATRIX typical-dark-720x480-s200-rm page-sources probe=label:All sources ok=true
+MATRIX typical-dark-720x480-s200-rm source-statuses contain ingested=true
+MATRIX typical-dark-720x480-s200-rm page-sources texts=31
+MATRIX typical-dark-720x480-s200-rm page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-dark-720x480-s200-rm page-lint texts=52
+MATRIX typical-dark-720x480-s200-rm page-graph probe=label:Fit graph ok=true
+MATRIX typical-dark-720x480-s200-rm page-graph texts=24
+MATRIX typical-dark-720x480-s200-rm page-notes probe=label:New note ok=true
+MATRIX typical-dark-720x480-s200-rm page-notes texts=24
+MATRIX typical-dark-720x480-s200-rm page-chat-list probe=label:New chat ok=true
+MATRIX typical-dark-720x480-s200-rm page-chat-list texts=27
+MATRIX typical-dark-720x480-s200-rm page-splits probe=label:Save Split ok=true
+MATRIX typical-dark-720x480-s200-rm page-splits texts=42
+MATRIX typical-dark-720x480-s200-rm page-recents texts=59
+MATRIX typical-dark-720x480-s200-rm page-downloads texts=26
+MATRIX typical-dark-720x480-s200-rm page-settings probe=label:Theme Dark ok=true
+MATRIX typical-dark-720x480-s200-rm page-settings texts=42
+MATRIX typical-dark-720x480-s200-rm addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-dark-720x480-s200-rm overlay-space ok=true
+MATRIX typical-dark-720x480-s200-rm webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 720x480 sidebar 200 reduced motion (1m 13s)
+MATRIX extreme-light-1440x900-s360 sidebarWidth=360 workspace=1080x848
+MATRIX extreme-light-1440x900-s360 page-home probe=label:Ask anything ok=true
+MATRIX extreme-light-1440x900-s360 page-home probe=label:Send prompt ok=true
+MATRIX extreme-light-1440x900-s360 page-home texts=122
+MATRIX extreme-light-1440x900-s360 page-library probe=label:Library Wiki ok=true
+MATRIX extreme-light-1440x900-s360 page-library texts=180
+MATRIX extreme-light-1440x900-s360 page-wiki-index probe=label:Open Wiki page Extreme 架构总览 Architecture Overview 研究与工程笔记 ok=true
+MATRIX extreme-light-1440x900-s360 page-wiki-index texts=157
+MATRIX extreme-light-1440x900-s360 page-wiki-page texts=177
+MATRIX extreme-light-1440x900-s360 page-sources probe=label:All sources ok=true
+MATRIX extreme-light-1440x900-s360 source-statuses contain ingested=true
+MATRIX extreme-light-1440x900-s360 page-sources texts=187
+MATRIX extreme-light-1440x900-s360 page-lint probe=label:Run LLM lint ok=true
+MATRIX extreme-light-1440x900-s360 page-lint texts=324
+MATRIX extreme-light-1440x900-s360 page-graph probe=label:Fit graph ok=true
+MATRIX extreme-light-1440x900-s360 page-graph texts=154
+MATRIX extreme-light-1440x900-s360 page-notes probe=label:New note ok=true
+MATRIX extreme-light-1440x900-s360 page-notes texts=156
+MATRIX extreme-light-1440x900-s360 page-chat-list probe=label:New chat ok=true
+MATRIX extreme-light-1440x900-s360 page-chat-list texts=157
+MATRIX extreme-light-1440x900-s360 page-splits probe=label:Save Split ok=true
+MATRIX extreme-light-1440x900-s360 page-splits texts=183
+MATRIX extreme-light-1440x900-s360 page-recents texts=277
+MATRIX extreme-light-1440x900-s360 page-downloads texts=152
+MATRIX extreme-light-1440x900-s360 page-settings probe=label:Theme Dark ok=true
+MATRIX extreme-light-1440x900-s360 page-settings texts=168
+MATRIX extreme-light-1440x900-s360 addmenu shown=true texts=Research and Engineering Notes 研究与工程笔记 | Library | Home | Long Article | Example Domain | 超长笔记标题：浏览器渲染管线、知识编译、引用校验与本地优先工作流的持续记录 Long Note Title | Long thread about rendering and citations | Extreme 架构
+MATRIX extreme-light-1440x900-s360 overlay-space ok=true
+MATRIX extreme-light-1440x900-s360 webviews={"current":0,"max":1} texts=6612
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: extreme light 1440x900 sidebar 360 (1m 25s)
+MATRIX extreme-dark-1024x768-s200 sideba

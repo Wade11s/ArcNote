@@ -5,6 +5,7 @@
 ## 先读
 
 - [before/after 对比报告](after/report_zh.md)
+- [核心循环重跑与模拟限制](RETRY_zh.md)
 - [原始重构研究](../../../docs/research/ui-refactor-2026-12_zh.md)
 - [侧栏偏好证据](../../../docs/research/ui-preferences-2026-12_zh.md)
 - [受控性能基准](benchmark/README_zh.md)
@@ -14,7 +15,7 @@
 - [before 截图](../../screenshots/ui-refactor/before/)
 - [after 截图](../../screenshots/ui-refactor/after/)
 
-最终运行没有矩阵或交互失败记录。11 个矩阵测试、4 个核心循环测试、2 个无障碍测试、3 个 FPS 测试、4 个偏好测试和 4 个对照实验全部通过。64 组对比度检查通过。20 个可独立运行的既有 proof 文件通过，两个附着式 restart 文件明确跳过。
+整理后的最终证据没有矩阵或交互失败记录。首次完整 after 运行记录了五个 Light 核心循环失败；唯一一次允许的全新核心循环运行通过全部步骤，两种结果都列在上方链接中。首次完整证据中的 11 个矩阵测试、2 个无障碍测试、3 个 FPS 测试、4 个偏好测试和 4 个对照实验全部通过。全新核心循环证据中的 4 个测试及全部步骤通过。64 组对比度检查通过。较早的 proof 包记录 20 个可独立运行的通过项和两个附着式 restart 跳过项。
 
 ## 复现
 
@@ -31,19 +32,19 @@ bash scripts/check-toolchain.sh
 
 修改应用后重新运行 `scripts/ui-run.sh`。它会覆盖所选阶段的 `drives.log` 和提取的文本文件。`ui-report.ts` 生成 `report.md` 与 `report_zh.md`，并在任何 after 步骤不完整或矩阵失败时以非零状态退出。
 
-双方各有三次 FPS 运行。`after/fps-repeat1.log` 与 `after/fps-repeat2.log` 是最终版本的补充运行，旧 UI 的补充日志位于 `before/`。旧/new 交替运行及错误计数见[受控基准](benchmark/README_zh.md)。
+双方各有三次 FPS 运行。`after/fps-repeat1.log` 与 `after/fps-repeat2.log` 是较早最终版本的补充运行，并非本精确 head；旧 UI 的补充日志位于 `before/`。旧/new 交替运行及错误计数见[受控基准](benchmark/README_zh.md)。
 
 ## 主要结果
 
-- 受控核心循环中位数：旧版本 22.544 秒，最终版本 22.587 秒，每侧五次完整运行。范围重叠，不宣称存在可测量的任务时间差异。每侧另有一次导航失败，保留在日志中。
-- 完整套件指针 Light：28.422 秒，其中导航离群值 7.406 秒。指针 Dark：22.649 秒。双方均完成 12/12 步。
-- 键盘 Light 和 Dark：67.662 秒与 67.811 秒，两种主题均完成 9/9 步。baseline 的 Note 步骤失败，因此不计算键盘提速百分比。
-- Library Open Settings：同一任务 sections 为 4.315 秒，grid 为 0.351 秒。
-- 受控 FPS 中位数：Light 旧版本 38、最终版本 39；Dark reduced motion 为 30 和 36；Extreme 为 40 和 41。p95、超预算、内存与负载详情见基准报告。
+- 较早的受控基准，并非本精确 head：核心循环中位数为旧版本 22.544 秒、最终版本 22.587 秒，每侧五次完整运行。范围重叠，不宣称存在可测量的任务时间差异。每侧另有一次导航失败，保留在日志中。
+- 全新核心循环指针 Light：32.580 秒。指针 Dark：27.405 秒。双方均完成 12/12 步；首次 Light 失败保留在重跑证据中。
+- 全新键盘 Light 和 Dark：70.690 秒与 70.433 秒，两种主题均完成 9/9 步。baseline 的键盘步骤存在失败，因此不计算键盘提速百分比。
+- Library Open Settings：本头同一任务 sections 为 4.209 秒，grid 为 0.350 秒。
+- 较早的受控 FPS 中位数，并非本精确 head：Light 旧版本 38、最终版本 39；Dark reduced motion 为 30 和 36；Extreme 为 40 和 41。p95、超预算、内存与负载详情见基准报告。
 - 偏好驱动：4/4 测试通过。操作在静止时隐藏，在 hover 或 focus-within 时显示，并可用 Tab 和 Enter 操作。渐变与 Source 域名、时间不变。
 - 四窗格 Split 最终有四个当前 WebView。双方挂载高水位均为五，因为替换与清理重叠。
 - 证据图片：before 228 张，after 239 张，其中七张是偏好图片。
 
 ## 限制
 
-完整套件耗时是单次任务测量，不是统计显著性估计。受控基准每侧使用五次完整运行，并单独记录失败。FPS 证据不证明零掉帧。最终 Light 最大内存样本比旧版本高 5.5MB。本轮没有目标用户 SEQ 或 SUS 研究，盲评由 AI 完成而非目标用户，且没有新的盲评覆盖偏好交互。未运行 VoiceOver。两个附着式 restart proof 未执行。测试使用全新数据目录中的开发宿主，不是使用用户真实数据目录的打包应用。
+最终 after 耗时结合首次完整运行的非核心证据与一次允许的全新核心循环运行。它们是单次任务测量，不是统计显著性估计，也不是一次连续不间断的全套通过。较早的受控基准每侧使用五次完整运行、单独记录失败，且早于最终 review-fix 栈。FPS 证据不证明零掉帧。该较早基准的最终 Light 最大内存样本比旧版本高 5.5MB。本轮没有目标用户 SEQ 或 SUS 研究，盲评由 AI 完成而非目标用户，且没有新的盲评覆盖偏好交互。未运行 VoiceOver。两个附着式 restart proof 未执行。最新的 raw-open 独立 proof 使用确定性 fake `pi`，不是真实 provider 验证。测试使用全新数据目录中的开发宿主，不是使用用户真实数据目录的打包应用。

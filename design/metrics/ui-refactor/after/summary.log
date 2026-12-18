@@ -1,5 +1,5 @@
-✓ built 7 Rust crates (920ms, 1 warning: -v shows it)
-✓ built the development host for macOS (934ms, 1 warning: -v shows it)
+✓ built 7 Rust crates (1.1s, 1 warning: -v shows it)
+✓ built the development host for macOS (853ms, 1 warning: -v shows it)
 MATRIX typical-light-1440x900-s200 sidebarWidth=200 workspace=1240x848
 MATRIX typical-light-1440x900-s200 page-home probe=label:Ask anything ok=true
 MATRIX typical-light-1440x900-s200 page-home probe=label:Send prompt ok=true
@@ -29,7 +29,7 @@ MATRIX typical-light-1440x900-s200 page-settings texts=42
 MATRIX typical-light-1440x900-s200 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
 MATRIX typical-light-1440x900-s200 overlay-space ok=true
 MATRIX typical-light-1440x900-s200 webviews={"current":0,"max":1} texts=486
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1440x900 sidebar 200 (1m 25s)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1440x900 sidebar 200 (1m 26s)
 MATRIX typical-dark-1440x900-s360 sidebarWidth=360 workspace=1080x848
 MATRIX typical-dark-1440x900-s360 page-home probe=label:Ask anything ok=true
 MATRIX typical-dark-1440x900-s360 page-home probe=label:Send prompt ok=true
@@ -86,10 +86,10 @@ MATRIX typical-light-1024x768-s200 page-recents texts=59
 MATRIX typical-light-1024x768-s200 page-downloads texts=26
 MATRIX typical-light-1024x768-s200 page-settings probe=label:Theme Dark ok=true
 MATRIX typical-light-1024x768-s200 page-settings texts=42
-MATRIX typical-light-1024x768-s200 addmenu shown=false texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-1024x768-s200 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
 MATRIX typical-light-1024x768-s200 overlay-space ok=true
 MATRIX typical-light-1024x768-s200 webviews={"current":0,"max":1} texts=486
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1024x768 sidebar 200 (1m 22s)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1024x768 sidebar 200 (1m 23s)
 MATRIX typical-dark-1024x768-s360 sidebarWidth=360 workspace=664x716
 MATRIX typical-dark-1024x768-s360 page-home probe=label:Ask anything ok=true
 MATRIX typical-dark-1024x768-s360 page-home probe=label:Send prompt ok=true
@@ -119,7 +119,7 @@ MATRIX typical-dark-1024x768-s360 page-settings texts=42
 MATRIX typical-dark-1024x768-s360 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
 MATRIX typical-dark-1024x768-s360 overlay-space ok=true
 MATRIX typical-dark-1024x768-s360 webviews={"current":0,"max":1} texts=486
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 1024x768 sidebar 360 (1m 21s)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 1024x768 sidebar 360 (1m 23s)
 MATRIX typical-light-720x480-s200-rm sidebarWidth=200 workspace=520x428
 MATRIX typical-light-720x480-s200-rm page-home probe=label:Ask anything ok=true
 MATRIX typical-light-720x480-s200-rm page-home probe=label:Send prompt ok=true
@@ -149,7 +149,7 @@ MATRIX typical-light-720x480-s200-rm page-settings texts=42
 MATRIX typical-light-720x480-s200-rm addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
 MATRIX typical-light-720x480-s200-rm overlay-space ok=true
 MATRIX typical-light-720x480-s200-rm webviews={"current":0,"max":1} texts=486
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 720x480 sidebar 200 reduced motion (1m 12s)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 720x480 sidebar 200 reduced motion (1m 15s)
 MATRIX typical-dark-720x480-s200-rm sidebarWidth=200 workspace=520x428
 MATRIX typical-dark-720x480-s200-rm page-home probe=label:Ask anything ok=true
 MATRIX typical-dark-720x480-s200-rm page-home probe=label:Send prompt ok=true
@@ -179,7 +179,7 @@ MATRIX typical-dark-720x480-s200-rm page-settings texts=42
 MATRIX typical-dark-720x480-s200-rm addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
 MATRIX typical-dark-720x480-s200-rm overlay-space ok=true
 MATRIX typical-dark-720x480-s200-rm webviews={"current":0,"max":1} texts=486
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 720x480 sidebar 200 reduced motion (1m 12s)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 720x480 sidebar 200 reduced motion (1m 14s)
 MATRIX extreme-light-1440x900-s360 sidebarWidth=360 workspace=1080x848
 MATRIX extreme-light-1440x900-s360 page-home probe=label:Ask anything ok=true
 MATRIX extreme-light-1440x900-s360 page-home probe=label:Send prompt ok=true
@@ -209,7 +209,7 @@ MATRIX extreme-light-1440x900-s360 page-settings texts=168
 MATRIX extreme-light-1440x900-s360 addmenu shown=true texts=Research and Engineering Notes 研究与工程笔记 | Library | Home | Long Article | Example Domain | 超长笔记标题：浏览器渲染管线、知识编译、引用校验与本地优先工作流的持续记录 Long Note Title | Long thread about rendering and citations | Extreme 架构
 MATRIX extreme-light-1440x900-s360 overlay-space ok=true
 MATRIX extreme-light-1440x900-s360 webviews={"current":0,"max":1} texts=6612
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: extreme light 1440x900 sidebar 360 (1m 25s)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: extreme light 1440x900 sidebar 360 (1m 27s)
 MATRIX extreme-dark-1024x768-s200 sidebarWidth=200 workspace=824x716
 MATRIX extreme-dark-1024x768-s200 page-home probe=label:Ask anything ok=true
 MATRIX extreme-dark-1024x768-s200 page-home probe=label:Send prompt ok=true
@@ -239,7 +239,7 @@ MATRIX extreme-dark-1024x768-s200 page-settings texts=168
 MATRIX extreme-dark-1024x768-s200 addmenu shown=true texts=Research and Engineering Notes 研究与工程笔记 | Library | Home | Long Article | Example Domain | 超长笔记标题：浏览器渲染管线、知识编译、引用校验与本地优先工作流的持续记录 Long Note Title | Long thread about rendering and citations | Extreme 架构
 MATRIX extreme-dark-1024x768-s200 overlay-space ok=true
 MATRIX extreme-dark-1024x768-s200 webviews={"current":0,"max":1} texts=6618
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: extreme dark 1024x768 sidebar 200 (1m 24s)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: extreme dark 1024x768 sidebar 200 (1m 23s)
 MATRIX empty-light-1440x900-s200 sidebarWidth=200 workspace=1240x848
 MATRIX empty-light-1440x900-s200 page-home probe=label:Ask anything ok=true
 MATRIX empty-light-1440x900-s200 page-home probe=label:Send prompt ok=true
@@ -296,65 +296,65 @@ MATRIX empty-dark-720x480-s200-rm webviews={} texts=258
 ✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: empty dark 720x480 sidebar 200 reduced motion (1m 5s)
 MATRIX split4 webviews={"current":4,"max":5}
 MATRIX split4 720x480 toolbar=true workspace=true
-✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: four-pane Split in typical light 1440x900 and 720x480 (7.8s)
-✓ 11 tests: 11 passed, 0 failed (13m 19s)
-✓ built 7 Rust crates (917ms, 1 warning: -v shows it)
-✓ built the development host for macOS (860ms, 1 warning: -v shows it)
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: four-pane Split in typical light 1440x900 and 720x480 (8.8s)
+✓ 11 tests: 11 passed, 0 failed (13m 29s)
+✓ built 7 Rust crates (3.5s, 1 warning: -v shows it)
+✓ built the development host for macOS (1.1s, 1 warning: -v shows it)
 METRIC light webviews={"current":1,"max":2}
-METRIC light ready ms=479 presses=0 keys=0 ok=true retries=0
-METRIC light browse-navigate ms=7406 presses=0 keys=0 ok=true retries=0
-METRIC light capture ms=319 presses=1 keys=0 ok=true retries=0
-METRIC light open-sources ms=492 presses=1 keys=0 ok=true retries=0
-METRIC light ingest-plan ms=383 presses=1 keys=0 ok=true retries=0
-METRIC light ingest-confirm ms=159 presses=1 keys=0 ok=true retries=0
-METRIC light open-wiki-page ms=4084 presses=1 keys=0 ok=true retries=0
-METRIC light chat-ask ms=2114 presses=3 keys=1 ok=true retries=0
-METRIC light chat-file ms=1814 presses=2 keys=0 ok=true retries=0
-METRIC light lint-fix ms=1932 presses=2 keys=0 ok=true retries=0
-METRIC light note-edit ms=6372 presses=2 keys=4 ok=true retries=0
-METRIC light error-recover ms=2868 presses=0 keys=0 ok=true retries=0
-METRIC light TOTAL ms=28422 steps=12 ok=12 presses=14 keys=5
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (32.5s)
+METRIC light ready ms=488 presses=0 keys=0 ok=true retries=0
+METRIC light browse-navigate ms=8009 presses=0 keys=0 ok=true retries=0
+METRIC light capture ms=359 presses=1 keys=0 ok=true retries=0
+METRIC light open-sources ms=389 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-plan ms=517 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-confirm ms=313 presses=1 keys=0 ok=true retries=0
+METRIC light open-wiki-page ms=4556 presses=1 keys=0 ok=true retries=0
+METRIC light chat-ask ms=2167 presses=3 keys=1 ok=true retries=0
+METRIC light chat-file ms=2715 presses=2 keys=0 ok=true retries=0
+METRIC light lint-fix ms=2009 presses=2 keys=0 ok=true retries=0
+METRIC light note-edit ms=7866 presses=2 keys=4 ok=true retries=0
+METRIC light error-recover ms=3192 presses=0 keys=0 ok=true retries=0
+METRIC light TOTAL ms=32580 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (41.6s)
 METRIC dark webviews={"current":1,"max":2}
-METRIC dark ready ms=477 presses=0 keys=0 ok=true retries=0
-METRIC dark browse-navigate ms=1428 presses=0 keys=0 ok=true retries=0
-METRIC dark capture ms=331 presses=1 keys=0 ok=true retries=0
-METRIC dark open-sources ms=365 presses=1 keys=0 ok=true retries=0
-METRIC dark ingest-plan ms=397 presses=1 keys=0 ok=true retries=0
-METRIC dark ingest-confirm ms=176 presses=1 keys=0 ok=true retries=0
-METRIC dark open-wiki-page ms=4031 presses=1 keys=0 ok=true retries=0
-METRIC dark chat-ask ms=2102 presses=3 keys=1 ok=true retries=0
-METRIC dark chat-file ms=1792 presses=2 keys=0 ok=true retries=0
-METRIC dark lint-fix ms=1976 presses=2 keys=0 ok=true retries=0
-METRIC dark note-edit ms=6576 presses=2 keys=4 ok=true retries=0
-METRIC dark error-recover ms=2998 presses=0 keys=0 ok=true retries=0
-METRIC dark TOTAL ms=22649 steps=12 ok=12 presses=14 keys=5
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Dark on typical fixture (27.2s)
-METRIC keyboard-light ready ms=31 presses=0 keys=0 ok=true retries=0
-METRIC keyboard-light browse-keyboard ms=1419 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-light capture-keyboard ms=272 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light sources-keyboard ms=15288 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light confirm-keyboard ms=13591 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light chat-keyboard ms=5207 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-light file-keyboard ms=13474 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-light note-keyboard ms=17471 presses=0 keys=3 ok=true retries=0
-METRIC keyboard-light palette-keyboard ms=909 presses=0 keys=2 ok=true retries=0
-METRIC keyboard-light TOTAL ms=67662 steps=9 ok=9 presses=0 keys=17
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Light on typical fixture (1m 10s)
-METRIC keyboard-dark ready ms=33 presses=0 keys=0 ok=true retries=0
-METRIC keyboard-dark browse-keyboard ms=1577 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-dark capture-keyboard ms=270 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark sources-keyboard ms=15383 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark confirm-keyboard ms=13700 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark chat-keyboard ms=5161 presses=0 keys=4 ok=true retries=0
-METRIC keyboard-dark file-keyboard ms=13326 presses=0 keys=1 ok=true retries=0
-METRIC keyboard-dark note-keyboard ms=17468 presses=0 keys=3 ok=true retries=0
-METRIC keyboard-dark palette-keyboard ms=893 presses=0 keys=2 ok=true retries=0
-METRIC keyboard-dark TOTAL ms=67811 steps=9 ok=9 presses=0 keys=17
-✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Dark on typical fixture (1m 10s)
-✓ 4 tests: 4 passed, 0 failed (3m 21s)
-✓ built 7 Rust crates (939ms, 1 warning: -v shows it)
-✓ built the development host for macOS (862ms, 1 warning: -v shows it)
+METRIC dark ready ms=508 presses=0 keys=0 ok=true retries=0
+METRIC dark browse-navigate ms=2930 presses=0 keys=0 ok=true retries=0
+METRIC dark capture ms=918 presses=1 keys=0 ok=true retries=0
+METRIC dark open-sources ms=513 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-plan ms=522 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-confirm ms=177 presses=1 keys=0 ok=true retries=0
+METRIC dark open-wiki-page ms=4859 presses=1 keys=0 ok=true retries=0
+METRIC dark chat-ask ms=2070 presses=3 keys=1 ok=true retries=0
+METRIC dark chat-file ms=1984 presses=2 keys=0 ok=true retries=0
+METRIC dark lint-fix ms=2208 presses=2 keys=0 ok=true retries=0
+METRIC dark note-edit ms=7459 presses=2 keys=4 ok=true retries=0
+METRIC dark error-recover ms=3257 presses=0 keys=0 ok=true retries=0
+METRIC dark TOTAL ms=27405 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Dark on typical fixture (37.9s)
+METRIC keyboard-light ready ms=35 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-light browse-keyboard ms=1785 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-light capture-keyboard ms=195 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light sources-keyboard ms=16845 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light confirm-keyboard ms=14060 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light chat-keyboard ms=5347 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-light file-keyboard ms=13636 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light note-keyboard ms=17839 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-light palette-keyboard ms=948 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-light TOTAL ms=70690 steps=9 ok=9 presses=0 keys=17
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Light on typical fixture (1m 16s)
+METRIC keyboard-dark ready ms=34 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-dark browse-keyboard ms=1864 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark capture-keyboard ms=194 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark sources-keyboard ms=15926 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark confirm-keyboard ms=14782 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark chat-keyboard ms=5457 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark file-keyboard ms=13727 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark note-keyboard ms=17545 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-dark palette-keyboard ms=904 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-dark TOTAL ms=70433 steps=9 ok=9 presses=0 keys=17
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Dark on typical fixture (1m 15s)
+✓ 4 tests: 4 passed, 0 failed (3m 52s)
+✓ built 7 Rust crates (1.0s, 1 warning: -v shows it)
+✓ built the development host for macOS (890ms, 1 warning: -v shows it)
 FOCUS home ["[focus:sidebar-header]"]
 A11Y tree-library ["Toggle sidebar","Switch Space","Library","Home","Rendering Pipeline","WebKit Engine Overview","Field notes","How does the rendering pipeline work?","Rendering Pipeline Notes","Sidebar navigation scrollbar","Resize sidebar","Back","Forward","Reload","Active pane 1","Address bar","Capture page","Add","Pane 1","Library Wiki","Library Sources","Library Lint","Library Graph","Library New note","Library New chat","Library Splits page","Library Save Split","Library Recents","Library Downloads","Library Settings","Library Wiki page Compiling Notes into a Wiki","Library Wiki page Incremental Reflow","Library Wiki page Knowledge Compilation","Library Wiki page Layout And Paint","Library Wiki page Orphan Field Note","Library Note Architecture ideas","Library Note Field notes","Library Note Weekly sync 周会记录","Library Note Reading queue","Library Chat How does the rendering pipeline work?"]
 FOCUS library ["[focus:sidebar-header]"]
@@ -373,40 +373,40 @@ A11Y unlabeled=0 totalLabels=38
 ✓ .agents/skills/verify-arcnote/drive/ui-a11y.test.tsx › a11y: focus order on Home, Library, Sources, Wiki, Note, Chat, palette (59.1s)
 CONTRAST light resolved={"background":"#f4faff","sidebarTop":"#78b4f2"} pairs=30
 CONTRAST dark resolved={"background":"#121415","sidebarTop":"#1b2632"} pairs=30
-✓ .agents/skills/verify-arcnote/drive/ui-a11y.test.tsx › a11y: contrast pairs from the theme palette in Light and Dark (4.5s)
-✓ 2 tests: 2 passed, 0 failed (1m 4s)
-✓ built 7 Rust crates (894ms)
-✓ built the development host for macOS (905ms)
-✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: transitions in Light typical 1440x900 (35.6s)
-✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: transitions in Dark reduced motion typical 1440x900 (34.1s)
-✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: extreme scenario four panes 1440x900 (14.3s)
-✓ 3 tests: 3 passed, 0 failed (1m 24s)
-✓ built 7 Rust crates (804ms, 1 warning: -v shows it)
-✓ built the development host for macOS (756ms, 1 warning: -v shows it)
+✓ .agents/skills/verify-arcnote/drive/ui-a11y.test.tsx › a11y: contrast pairs from the theme palette in Light and Dark (5.0s)
+✓ 2 tests: 2 passed, 0 failed (1m 5s)
+✓ built 7 Rust crates (958ms)
+✓ built the development host for macOS (976ms)
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: transitions in Light typical 1440x900 (36.7s)
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: transitions in Dark reduced motion typical 1440x900 (35.3s)
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: extreme scenario four panes 1440x900 (14.8s)
+✓ 3 tests: 3 passed, 0 failed (1m 27s)
+✓ built 7 Rust crates (973ms, 1 warning: -v shows it)
+✓ built the development host for macOS (943ms, 1 warning: -v shows it)
 PREFERENCE gradient work=#78b4f2ff
 PREFERENCE gradient research=#f4a7b9ff
 PREFERENCE source-detail Work | Library | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Sources | Pane 1 of 1 | Capture | Add | Sources · 3 | All | Inbox | Ingested | Capture | Rendering Pipeline Notes | ingested | fixture.local · Dec 9, 2026, 5:00 PM | Ingest again | WebKit Engine Overview | ingested | fixture.local · Dec 8, 2026, 5:00 PM | 
-✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: characterization of gradients, tab actions, Library row, Source detail (14.9s)
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: characterization of gradients, tab actions, Library row, Source detail (16.5s)
 PREFERENCE rest archive=false close=false
 PREFERENCE hover archive=true close=true
 PREFERENCE leave archive=false close=false
-✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: tab actions hidden at rest, shown on hover, hidden after leave (4.9s)
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: tab actions hidden at rest, shown on hover, hidden after leave (7.2s)
 PREFERENCE keyboard tabs-to-home-row=4
 PREFERENCE keyboard archived=true
 PREFERENCE keyboard restored=true
 PREFERENCE keyboard closed=true tabs-remaining=1
-✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: keyboard focus reveals the row actions and Enter uses them (6.7s)
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: keyboard focus reveals the row actions and Enter uses them (7.8s)
 PREFERENCE reduced-motion tabs-to-home-row=4
-✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: reduced motion reveals and hides the actions at once (4.6s)
-✓ 4 tests: 4 passed, 0 failed (31.9s)
-✓ built 7 Rust crates (825ms, 1 warning: -v shows it)
-✓ built the development host for macOS (767ms, 1 warning: -v shows it)
-EXPERIMENT density variant=standard task=open-sources ms=3808 buttonHeight=28 sidebarRowHeight=32
-✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: standard density (6.1s)
-EXPERIMENT density variant=compact task=open-sources ms=3706 buttonHeight=24 sidebarRowHeight=28
-✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: compact density (6.1s)
-EXPERIMENT library variant=sections task=open-settings ms=4315 scrolls=0
-✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: Library sections (11.4s)
-EXPERIMENT library variant=grid task=open-settings ms=351 scrolls=0
-✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: Library grid (6.9s)
-✓ 4 tests: 4 passed, 0 failed (31.3s)
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: reduced motion reveals and hides the actions at once (4.8s)
+✓ 4 tests: 4 passed, 0 failed (37.3s)
+✓ built 7 Rust crates (1.0s, 1 warning: -v shows it)
+✓ built the development host for macOS (811ms, 1 warning: -v shows it)
+EXPERIMENT density variant=standard task=open-sources ms=3687 buttonHeight=28 sidebarRowHeight=32
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: standard density (6.6s)
+EXPERIMENT density variant=compact task=open-sources ms=3998 buttonHeight=24 sidebarRowHeight=28
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: compact density (7.5s)
+EXPERIMENT library variant=sections task=open-settings ms=4209 scrolls=0
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: Library sections (11.7s)
+EXPERIMENT library variant=grid task=open-settings ms=350 scrolls=0
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: Library grid (7.6s)
+✓ 4 tests: 4 passed, 0 failed (34.3s)

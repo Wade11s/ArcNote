@@ -82,7 +82,7 @@ MATRIX typical-light-1024x768-s200 page-recents texts=59
 MATRIX typical-light-1024x768-s200 page-downloads texts=26
 MATRIX typical-light-1024x768-s200 page-settings probe=label:Theme Dark ok=true
 MATRIX typical-light-1024x768-s200 page-settings texts=42
-MATRIX typical-light-1024x768-s200 addmenu shown=false texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-1024x768-s200 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
 MATRIX typical-light-1024x768-s200 overlay-space ok=true
 MATRIX typical-light-1024x768-s200 webviews={"current":0,"max":1} texts=486
 MATRIX typical-dark-1024x768-s360 sidebarWidth=360 workspace=664x716

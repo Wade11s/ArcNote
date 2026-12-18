@@ -7,75 +7,75 @@ A total is comparable only when every step completed. Failed steps and retries s
 
 | Step | Before ms | After ms | Delta | Before state | After state | Presses before/after | Keys before/after |
 |---|---:|---:|---:|---|---|---:|---:|
-| ready | 475 | 477 | +2 | ok | ok | 0/0 | 0/0 |
-| browse-navigate | 4018 | 1428 | -2590 | ok | ok | 0/0 | 0/0 |
-| capture | 324 | 331 | +7 | ok | ok | 1/1 | 0/0 |
-| open-sources | 362 | 365 | +3 | ok | ok | 1/1 | 0/0 |
-| ingest-plan | 400 | 397 | -3 | ok | ok | 1/1 | 0/0 |
-| ingest-confirm | 221 | 176 | -45 | ok | ok | 1/1 | 0/0 |
-| open-wiki-page | 4135 | 4031 | -104 | ok | ok | 1/1 | 0/0 |
-| chat-ask | 2082 | 2102 | +20 | ok | ok | 3/3 | 1/1 |
-| chat-file | 1862 | 1792 | -70 | ok | ok | 2/2 | 0/0 |
-| lint-fix | 1819 | 1976 | +157 | ok | ok | 2/2 | 0/0 |
-| note-edit | 6633 | 6576 | -57 | ok | ok | 2/2 | 4/4 |
-| error-recover | 2941 | 2998 | +57 | ok | ok | 0/0 | 0/0 |
+| ready | 475 | 508 | +33 | ok | ok | 0/0 | 0/0 |
+| browse-navigate | 4018 | 2930 | -1088 | ok | ok | 0/0 | 0/0 |
+| capture | 324 | 918 | +594 | ok | ok | 1/1 | 0/0 |
+| open-sources | 362 | 513 | +151 | ok | ok | 1/1 | 0/0 |
+| ingest-plan | 400 | 522 | +122 | ok | ok | 1/1 | 0/0 |
+| ingest-confirm | 221 | 177 | -44 | ok | ok | 1/1 | 0/0 |
+| open-wiki-page | 4135 | 4859 | +724 | ok | ok | 1/1 | 0/0 |
+| chat-ask | 2082 | 2070 | -12 | ok | ok | 3/3 | 1/1 |
+| chat-file | 1862 | 1984 | +122 | ok | ok | 2/2 | 0/0 |
+| lint-fix | 1819 | 2208 | +389 | ok | ok | 2/2 | 0/0 |
+| note-edit | 6633 | 7459 | +826 | ok | ok | 2/2 | 4/4 |
+| error-recover | 2941 | 3257 | +316 | ok | ok | 0/0 | 0/0 |
 
-Total: 25272 ms before, 22649 ms after. All after steps completed.
+Total: 25272 ms before, 27405 ms after. All after steps completed.
 
 ## keyboard-dark
 
 | Step | Before ms | After ms | Delta | Before state | After state | Presses before/after | Keys before/after |
 |---|---:|---:|---:|---|---|---:|---:|
-| ready | 36 | 33 | -3 | ok | ok | 0/0 | 0/0 |
-| browse-keyboard | 1590 | 1577 | -13 | ok | ok | 0/0 | 4/4 |
-| capture-keyboard | 271 | 270 | -1 | ok | ok | 0/0 | 1/1 |
-| sources-keyboard | 15272 | 15383 | +111 | ok | ok | 0/0 | 1/1 |
-| confirm-keyboard | 13732 | 13700 | -32 | ok | ok | 0/0 | 1/1 |
-| chat-keyboard | 5116 | 5161 | +45 | ok | ok | 0/0 | 4/4 |
-| file-keyboard | 13511 | 13326 | -185 | ok | ok | 0/0 | 1/1 |
-| note-keyboard | 45469 | 17468 | n/a | failed | ok | 0/0 | 2/3 |
-| palette-keyboard | 917 | 893 | -24 | ok | ok | 0/0 | 2/2 |
+| ready | 36 | 34 | -2 | ok | ok | 0/0 | 0/0 |
+| browse-keyboard | 1590 | 1864 | +274 | ok | ok | 0/0 | 4/4 |
+| capture-keyboard | 271 | 194 | -77 | ok | ok | 0/0 | 1/1 |
+| sources-keyboard | 15272 | 15926 | +654 | ok | ok | 0/0 | 1/1 |
+| confirm-keyboard | 13732 | 14782 | +1050 | ok | ok | 0/0 | 1/1 |
+| chat-keyboard | 5116 | 5457 | +341 | ok | ok | 0/0 | 4/4 |
+| file-keyboard | 13511 | 13727 | +216 | ok | ok | 0/0 | 1/1 |
+| note-keyboard | 45469 | 17545 | n/a | failed | ok | 0/0 | 2/3 |
+| palette-keyboard | 917 | 904 | -13 | ok | ok | 0/0 | 2/2 |
 
-Total: 95914 ms before, 67811 ms after. All after steps completed.
+Total: 95914 ms before, 70433 ms after. All after steps completed.
 
 ## keyboard-light
 
 | Step | Before ms | After ms | Delta | Before state | After state | Presses before/after | Keys before/after |
 |---|---:|---:|---:|---|---|---:|---:|
-| ready | 32 | 31 | -1 | ok | ok | 0/0 | 0/0 |
-| browse-keyboard | 1592 | 1419 | -173 | ok | ok | 0/0 | 4/4 |
-| capture-keyboard | 174 | 272 | +98 | ok | ok | 0/0 | 1/1 |
-| sources-keyboard | 15336 | 15288 | -48 | ok | ok | 0/0 | 1/1 |
-| confirm-keyboard | 13664 | 13591 | -73 | ok | ok | 0/0 | 1/1 |
-| chat-keyboard | 5151 | 5207 | +56 | ok | ok | 0/0 | 4/4 |
-| file-keyboard | 13464 | 13474 | +10 | ok | ok | 0/0 | 1/1 |
-| note-keyboard | 44591 | 17471 | n/a | failed | ok | 0/0 | 2/3 |
-| palette-keyboard | 5147 | 909 | n/a | failed | ok | 0/0 | 1/2 |
+| ready | 32 | 35 | +3 | ok | ok | 0/0 | 0/0 |
+| browse-keyboard | 1592 | 1785 | +193 | ok | ok | 0/0 | 4/4 |
+| capture-keyboard | 174 | 195 | +21 | ok | ok | 0/0 | 1/1 |
+| sources-keyboard | 15336 | 16845 | +1509 | ok | ok | 0/0 | 1/1 |
+| confirm-keyboard | 13664 | 14060 | +396 | ok | ok | 0/0 | 1/1 |
+| chat-keyboard | 5151 | 5347 | +196 | ok | ok | 0/0 | 4/4 |
+| file-keyboard | 13464 | 13636 | +172 | ok | ok | 0/0 | 1/1 |
+| note-keyboard | 44591 | 17839 | n/a | failed | ok | 0/0 | 2/3 |
+| palette-keyboard | 5147 | 948 | n/a | failed | ok | 0/0 | 1/2 |
 
-Total: 99151 ms before, 67662 ms after. All after steps completed.
+Total: 99151 ms before, 70690 ms after. All after steps completed.
 
 ## light
 
 | Step | Before ms | After ms | Delta | Before state | After state | Presses before/after | Keys before/after |
 |---|---:|---:|---:|---|---|---:|---:|
-| ready | 476 | 479 | +3 | ok | ok | 0/0 | 0/0 |
-| browse-navigate | 3970 | 7406 | +3436 | ok | ok | 0/0 | 0/0 |
-| capture | 334 | 319 | -15 | ok | ok | 1/1 | 0/0 |
-| open-sources | 336 | 492 | +156 | ok | ok | 1/1 | 0/0 |
-| ingest-plan | 413 | 383 | -30 | ok | ok | 1/1 | 0/0 |
-| ingest-confirm | 209 | 159 | -50 | ok | ok | 1/1 | 0/0 |
-| open-wiki-page | 4067 | 4084 | +17 | ok | ok | 1/1 | 0/0 |
-| chat-ask | 1910 | 2114 | +204 | ok | ok | 3/3 | 1/1 |
-| chat-file | 1891 | 1814 | -77 | ok | ok | 2/2 | 0/0 |
-| lint-fix | 1810 | 1932 | +122 | ok | ok | 2/2 | 0/0 |
-| note-edit | 6514 | 6372 | -142 | ok | ok | 2/2 | 4/4 |
-| error-recover | 2856 | 2868 | +12 | ok | ok | 0/0 | 0/0 |
+| ready | 476 | 488 | +12 | ok | ok | 0/0 | 0/0 |
+| browse-navigate | 3970 | 8009 | +4039 | ok | ok | 0/0 | 0/0 |
+| capture | 334 | 359 | +25 | ok | ok | 1/1 | 0/0 |
+| open-sources | 336 | 389 | +53 | ok | ok | 1/1 | 0/0 |
+| ingest-plan | 413 | 517 | +104 | ok | ok | 1/1 | 0/0 |
+| ingest-confirm | 209 | 313 | +104 | ok | ok | 1/1 | 0/0 |
+| open-wiki-page | 4067 | 4556 | +489 | ok | ok | 1/1 | 0/0 |
+| chat-ask | 1910 | 2167 | +257 | ok | ok | 3/3 | 1/1 |
+| chat-file | 1891 | 2715 | +824 | ok | ok | 2/2 | 0/0 |
+| lint-fix | 1810 | 2009 | +199 | ok | ok | 2/2 | 0/0 |
+| note-edit | 6514 | 7866 | +1352 | ok | ok | 2/2 | 4/4 |
+| error-recover | 2856 | 3192 | +336 | ok | ok | 0/0 | 0/0 |
 
-Total: 24786 ms before, 28422 ms after. All after steps completed.
+Total: 24786 ms before, 32580 ms after. All after steps completed.
 
 ## Matrix and interaction failures
 
-Before: 6 recorded failures. After: 0 recorded failures.
+Before: 4 recorded failures. After: 0 recorded failures.
 
 
 ## Frame and memory samples
@@ -83,7 +83,7 @@ Before: 6 recorded failures. After: 0 recorded failures.
 | Phase | FPS samples | Median FPS | Maximum reported over-budget share | Maximum memory |
 |---|---:|---:|---:|---:|
 | Before | 76 | 33 | 13% | 144.9 MB |
-| After | 73 | 30 | 38% | 137.3 MB |
+| After | 74 | 27 | 33% | 143.1 MB |
 
 FPS and memory aggregate the whole `--fps -v` drive. The samples include idle time, page switches, four WebViews, and application startup. They do not isolate animation cost.
 
@@ -103,10 +103,10 @@ FPS and memory aggregate the whole `--fps -v` drive. The samples include idle ti
 | light | before-3 | 32 | 36 | 8.96 | 20% | 98.0 |
 | dark-rm | before-3 | 30 | 19 | 2.81 | 11% | 113.5 |
 | extreme | before-3 | 7 | 42 | 3.55 | 8% | 150.6 |
-| startup | after-1 | 2 | 10 | 80.74 | 12% | 55.7 |
-| light | after-1 | 32 | 36 | 9.27 | 17% | 94.5 |
-| dark-rm | after-1 | 31 | 19 | 4.92 | 12% | 93.6 |
-| extreme | after-1 | 8 | 37 | 20.84 | 38% | 137.3 |
+| startup | after-1 | 3 | 4 | 121.68 | 33% | 59.3 |
+| light | after-1 | 33 | 31 | 10.31 | 20% | 100.8 |
+| dark-rm | after-1 | 30 | 27 | 4.53 | 20% | 102.9 |
+| extreme | after-1 | 8 | 41 | 18.74 | 12% | 143.1 |
 | startup | after-2 | 2 | 15 | 48.31 | 14% | 57.0 |
 | light | after-2 | 32 | 33 | 9.15 | 15% | 98.2 |
 | dark-rm | after-2 | 30 | 25 | 2.35 | 11% | 94.0 |
