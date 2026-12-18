@@ -38,7 +38,7 @@ English is the source. Edit the English file first, then its `_zh.md` file. Both
 | Rust | cargo, huacnlee/cargo fork | `cargo -V` must show `huacnlee/cargo`. rustc comes from rustup stable |
 | Checks and hooks | bash | Keep them dependency-free |
 
-pstack reads its model roles from this repository's `.pi/pstack-models.json`. Do not use `~/.pi/agent/pstack-models.json` here. Change roles with `/skill:setup-pstack`.
+pstack reads its model roles from this repository's `.pi/pstack-models.json`, which is local and gitignored. Do not use `~/.pi/agent/pstack-models.json` here. Create or change roles with `/skill:setup-pstack`.
 
 ## Style
 

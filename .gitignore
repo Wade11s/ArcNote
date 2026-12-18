@@ -3,3 +3,4 @@
 .venv/
 .nsh/
 target/
+.pi/pstack-models.json
