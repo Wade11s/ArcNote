@@ -1,0 +1,14 @@
+✓ built 7 Rust crates (784ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (811ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+LIGHT AFTER: Work | Library | Home | New note | New chat | Settings | Splits | Pane 1 of 2 | Capture | Add | Splits · Split 1 | Splits · Split 1 | 2 of 4 panes | Save Split | Gather context | Rename Split | Blue | Rose | Violet | Green | Panes | Pane 1 · page · splits | Pane 2 · web · https://example.com/ | Webpage | Chat | Note | Wiki | Sources | Lint | Graph | Saved Splits | No saved Splits. | example.com · Example Domain
+LIGHT REDUCED MOTION: system default
+✓ .agents/skills/verify-arcnote/drive/phase3-sidebar-main.test.tsx › Phase 3 sidebar fixed paths in Light (23.4s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+DARK AFTER: Work | Library | Home | New note | New chat | Settings | Splits | Pane 1 of 2 | Capture | Add | Splits · Split 1 | Splits · Split 1 | 2 of 4 panes | Save Split | Gather context | Rename Split | Blue | Rose | Violet | Green | Panes | Pane 1 · page · splits | Pane 2 · web · https://example.com/ | Webpage | Chat | Note | Wiki | Sources | Lint | Graph | Saved Splits | No saved Splits. | example.com · Example Domain
+DARK REDUCED MOTION: enabled
+✓ .agents/skills/verify-arcnote/drive/phase3-sidebar-main.test.tsx › Phase 3 sidebar fixed paths in Dark with reduced motion (20.0s)
+✓ 2 tests: 2 passed, 0 failed (44.3s)

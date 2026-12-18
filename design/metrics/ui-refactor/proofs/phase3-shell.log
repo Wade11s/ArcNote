@@ -1,0 +1,79 @@
+✓ built 7 Rust crates (920ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (880ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+LIGHT START: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK light 01-start
+LIGHT ADD MENU: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain | Webpage | Chat | Note | Wiki page | Sources | Lint | Graph | New tab | New Split | New Space
+STEP OK light 02-add-menu
+LIGHT SUGGESTIONS: Work | Library | Home | Example Domain | Pane 1 of 1 | Capture | Add | Example Domain | Example Domain | Tab | Search for “https://example.com/”
+STEP OK light 03-suggestions
+LIGHT AFTER SUGGESTION: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK light 04-suggestion-press
+LIGHT AFTER ESCAPE: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK light 05-escape-cancels
+LIGHT AFTER BLUR: Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK light 06-blur-cancels
+LIGHT HOVER RELOAD FILL: {"backgroundColor":"#2b2d2fff","opacity":1,"effectiveOpacity":1}
+LIGHT HOVER BACK FILL: {"opacity":0.44999998807907104,"effectiveOpacity":0.44999998807907104}
+STEP OK light 07-toolbar-hover
+LIGHT CAPTURE ENABLED ON ERROR: false
+LIGHT WEB ERROR: Pane 1 of 1 | 127.0.0.1:9 | Capture | Add | 127.0.0.1:9 | This page could not be loaded | Not allowed to use restricted network port | http://127.0.0.1:9/ | Try again
+STEP OK light 08-error-view
+LIGHT SETTINGS: Pane 1 of 1 | Capture | Add | Settings | Settings | Appearance, browser behavior, Vault, and model settings | Appearance | System | Light | Dark | Space color | Blue | Rose | Violet | Green | Tabs | Archive tabs older than 14 days | Vault | Vault folder: /var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/nsh-test-91332-0/vault | LLM | Provider: pi | LLM and Vault settings | Component gallery | Settings | LLM provider | pi | openai | anthropic | ollama | Model (empty uses the provider default) | Models | Provider default | kimi-coding | k3 | 1.0M | kimi-coding | k3-256k | 262.1K | kimi-coding | k3.1-pro | 1.0M | kimi-coding | k3.1-pro-highspeed | 1.0M | kimi-coding | kimi-for-coding | 1.0M | kimi-coding | kimi-for-coding-highspeed | 262.1K | provider | model | context | The pi provider runs the local pi CLI with your pi login. No key is stored here. | Vault folder for this Space (relative to the app data directory; empty uses vault/) | /var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/nsh-test-91332-0/vault | Cancel | Save
+STEP OK light 09-settings-models
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+LIGHT PALETTE: Pane 1 of 1 | Capture | Add | Settings | Settings | Appearance, browser behavior, Vault, and model settings | Appearance | System | Light | Dark | Space color | Blue | Rose | Violet | Green | Tabs | Archive tabs older than 14 days | Vault | Vault folder: /var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/nsh-test-91332-0/vault | LLM | Provider: pi | LLM and Vault settings | Component gallery | CORE LOOP | New note | New chat | Ingest a source | Ingest first inbox Source | Confirm ingest plan | PAGES | Open Home | Open Library | Open Wiki | Open Notes | Open Chat | Open Splits | Open Recents | Open Downloads | Open Sources | Open Lint | Open Graph | CORE LOOP | Capture page | ⇧⌘A | TABS | New tab | ⌘T | Close tab | ⌘W | Focus address bar | ⌘L | LAYOUT | New Split | ⇧⌘S | Toggle sidebar | ⌘\ | APPEARANCE | Theme Light | Theme Dark | Theme System | Settings | ⌘, | SPACES | Switch to Work | OPEN TABS | Library | Home | Example Domain | Settings | HISTORY | Example Domain
+STEP OK light 10-palette
+LIGHT AFTER PALETTE INGEST: Pane 1 of 1 | Capture | Add | Sources · 0 | All | Inbox | Ingested | Capture | No Sources in this filter | Capture the current page, or choose All to see every captured Source. | Capture page to raw
+STEP OK light 11-palette-ingest
+LIGHT NOTE PANE CAPTURE ENABLED: false
+LIGHT NOTE PANE: Pane 1 of 1 | Capture | Add | Note · New note | Write | Read | Save | Title | Tags | Markdown body | 1 | # New note | ⌘S saves and opens Read mode. Tab indents Markdown.
+STEP OK light 12-note-pane-controls
+ADD MENU RETRY
+LIGHT NOTE SOURCES WEB SPLIT: Pane 1 of 2 | Capture | Add | Sources · 0 | All | Inbox | Ingested | Capture | No Sources in this filter | Capture the current page, or choose All to see every captured Source. | Capture page to raw | example.com · Example Domain
+STEP OK light 13-mixed-split
+STEP OK light 14-mixed-toolbar-capture
+STEP OK light 15-mixed-palette-capture
+STEP OK light 16-mixed-shortcut-capture
+LIGHT AFTER MIXED CAPTURE ATTEMPTS: Pane 1 of 2 | Capture | Add | Sources · 0 | All | Inbox | Ingested | Capture | No Sources in this filter | Capture the current page, or choose All to see every captured Source. | Capture page to raw | example.com · Example Domain
+STEP OK light 17-mixed-sources-capture
+✓ .agents/skills/verify-arcnote/drive/phase3-shell.test.tsx › light: shell chrome fixes (53.7s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+DARK START: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK dark 01-start
+DARK ADD MENU: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain | Webpage | Chat | Note | Wiki page | Sources | Lint | Graph | New tab | New Split | New Space
+STEP OK dark 02-add-menu
+DARK SUGGESTIONS: Work | Library | Home | Example Domain | Pane 1 of 1 | Capture | Add | Example Domain | Example Domain | Tab | Search for “https://example.com/”
+STEP OK dark 03-suggestions
+DARK AFTER SUGGESTION: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK dark 04-suggestion-press
+DARK AFTER ESCAPE: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK dark 05-escape-cancels
+DARK AFTER BLUR: Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+STEP OK dark 06-blur-cancels
+DARK HOVER RELOAD FILL: {"backgroundColor":"#2a2d2eff","opacity":1,"effectiveOpacity":1}
+DARK HOVER BACK FILL: {"opacity":0.44999998807907104,"effectiveOpacity":0.44999998807907104}
+STEP OK dark 07-toolbar-hover
+DARK CAPTURE ENABLED ON ERROR: false
+DARK WEB ERROR: Pane 1 of 1 | 127.0.0.1:9 | Capture | Add | 127.0.0.1:9 | This page could not be loaded | Not allowed to use restricted network port | http://127.0.0.1:9/ | Try again
+STEP OK dark 08-error-view
+DARK SETTINGS: Pane 1 of 1 | Capture | Add | Settings | Settings | Appearance, browser behavior, Vault, and model settings | Appearance | System | Light | Dark | Space color | Blue | Rose | Violet | Green | Tabs | Archive tabs older than 14 days | Vault | Vault folder: /var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/nsh-test-91332-1/vault | LLM | Provider: pi | LLM and Vault settings | Component gallery | Settings | LLM provider | pi | openai | anthropic | ollama | Model (empty uses the provider default) | Models | Provider default | kimi-coding | k3 | 1.0M | kimi-coding | k3-256k | 262.1K | kimi-coding | k3.1-pro | 1.0M | kimi-coding | k3.1-pro-highspeed | 1.0M | kimi-coding | kimi-for-coding | 1.0M | kimi-coding | kimi-for-coding-highspeed | 262.1K | provider | model | context | The pi provider runs the local pi CLI with your pi login. No key is stored here. | Vault folder for this Space (relative to the app data directory; empty uses vault/) | /var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/nsh-test-91332-1/vault | Cancel | Save
+STEP OK dark 09-settings-models
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+DARK PALETTE: Pane 1 of 1 | Capture | Add | Settings | Settings | Appearance, browser behavior, Vault, and model settings | Appearance | System | Light | Dark | Space color | Blue | Rose | Violet | Green | Tabs | Archive tabs older than 14 days | Vault | Vault folder: /var/folders/st/mclynzq1739d20ft0npp79gr0000gn/T/nsh-test-91332-1/vault | LLM | Provider: pi | LLM and Vault settings | Component gallery | CORE LOOP | New note | New chat | Ingest a source | Ingest first inbox Source | Confirm ingest plan | PAGES | Open Home | Open Library | Open Wiki | Open Notes | Open Chat | Open Splits | Open Recents | Open Downloads | Open Sources | Open Lint | Open Graph | CORE LOOP | Capture page | ⇧⌘A | TABS | New tab | ⌘T | Close tab | ⌘W | Focus address bar | ⌘L | LAYOUT | New Split | ⇧⌘S | Toggle sidebar | ⌘\ | APPEARANCE | Theme Light | Theme Dark | Theme System | Settings | ⌘, | SPACES | Switch to Work | OPEN TABS | Library | Home | Example Domain | Settings | HISTORY | Example Domain
+STEP OK dark 10-palette
+DARK AFTER PALETTE INGEST: Pane 1 of 1 | Capture | Add | Sources · 0 | All | Inbox | Ingested | Capture | No Sources in this filter | Capture the current page, or choose All to see every captured Source. | Capture page to raw
+STEP OK dark 11-palette-ingest
+DARK NOTE PANE CAPTURE ENABLED: false
+DARK NOTE PANE: Pane 1 of 1 | Capture | Add | Note · New note | Write | Read | Save | Title | Tags | Markdown body | 1 | # New note | ⌘S saves and opens Read mode. Tab indents Markdown.
+STEP OK dark 12-note-pane-controls
+DARK NOTE SOURCES WEB SPLIT: Pane 1 of 2 | Capture | Add | Sources · 0 | All | Inbox | Ingested | Capture | No Sources in this filter | Capture the current page, or choose All to see every captured Source. | Capture page to raw | example.com · Example Domain
+STEP OK dark 13-mixed-split
+STEP OK dark 14-mixed-toolbar-capture
+STEP OK dark 15-mixed-palette-capture
+STEP OK dark 16-mixed-shortcut-capture
+DARK AFTER MIXED CAPTURE ATTEMPTS: Pane 1 of 2 | Capture | Add | Sources · 0 | All | Inbox | Ingested | Capture | No Sources in this filter | Capture the current page, or choose All to see every captured Source. | Capture page to raw | example.com · Example Domain
+STEP OK dark 17-mixed-sources-capture
+✓ .agents/skills/verify-arcnote/drive/phase3-shell.test.tsx › dark: shell chrome fixes (48.2s)
+✓ 2 tests: 2 passed, 0 failed (1m 42s)

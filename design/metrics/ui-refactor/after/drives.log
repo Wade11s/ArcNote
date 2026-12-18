@@ -1,0 +1,596 @@
+=== ui-matrix ===
+✓ built 7 Rust crates (920ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (934ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX typical-light-1440x900-s200 sidebarWidth=200 workspace=1240x848
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX typical-light-1440x900-s200 page-home probe=label:Ask anything ok=true
+MATRIX typical-light-1440x900-s200 page-home probe=label:Send prompt ok=true
+MATRIX typical-light-1440x900-s200 page-home texts=20
+MATRIX typical-light-1440x900-s200 page-library probe=label:Library Wiki ok=true
+MATRIX typical-light-1440x900-s200 page-library texts=61
+MATRIX typical-light-1440x900-s200 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-light-1440x900-s200 page-wiki-index texts=26
+MATRIX typical-light-1440x900-s200 page-wiki-page texts=36
+MATRIX typical-light-1440x900-s200 page-sources probe=label:All sources ok=true
+MATRIX typical-light-1440x900-s200 source-statuses contain ingested=true
+MATRIX typical-light-1440x900-s200 page-sources texts=31
+MATRIX typical-light-1440x900-s200 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-light-1440x900-s200 page-lint texts=52
+MATRIX typical-light-1440x900-s200 page-graph probe=label:Fit graph ok=true
+MATRIX typical-light-1440x900-s200 page-graph texts=24
+MATRIX typical-light-1440x900-s200 page-notes probe=label:New note ok=true
+MATRIX typical-light-1440x900-s200 page-notes texts=24
+MATRIX typical-light-1440x900-s200 page-chat-list probe=label:New chat ok=true
+MATRIX typical-light-1440x900-s200 page-chat-list texts=27
+MATRIX typical-light-1440x900-s200 page-splits probe=label:Save Split ok=true
+MATRIX typical-light-1440x900-s200 page-splits texts=42
+MATRIX typical-light-1440x900-s200 page-recents texts=59
+MATRIX typical-light-1440x900-s200 page-downloads texts=26
+MATRIX typical-light-1440x900-s200 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-light-1440x900-s200 page-settings texts=42
+MATRIX typical-light-1440x900-s200 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-1440x900-s200 overlay-space ok=true
+MATRIX typical-light-1440x900-s200 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1440x900 sidebar 200 (1m 25s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX typical-dark-1440x900-s360 sidebarWidth=360 workspace=1080x848
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX typical-dark-1440x900-s360 page-home probe=label:Ask anything ok=true
+MATRIX typical-dark-1440x900-s360 page-home probe=label:Send prompt ok=true
+MATRIX typical-dark-1440x900-s360 page-home texts=20
+MATRIX typical-dark-1440x900-s360 page-library probe=label:Library Wiki ok=true
+MATRIX typical-dark-1440x900-s360 page-library texts=61
+MATRIX typical-dark-1440x900-s360 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-dark-1440x900-s360 page-wiki-index texts=26
+MATRIX typical-dark-1440x900-s360 page-wiki-page texts=36
+MATRIX typical-dark-1440x900-s360 page-sources probe=label:All sources ok=true
+MATRIX typical-dark-1440x900-s360 source-statuses contain ingested=true
+MATRIX typical-dark-1440x900-s360 page-sources texts=31
+MATRIX typical-dark-1440x900-s360 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-dark-1440x900-s360 page-lint texts=52
+MATRIX typical-dark-1440x900-s360 page-graph probe=label:Fit graph ok=true
+MATRIX typical-dark-1440x900-s360 page-graph texts=24
+MATRIX typical-dark-1440x900-s360 page-notes probe=label:New note ok=true
+MATRIX typical-dark-1440x900-s360 page-notes texts=24
+MATRIX typical-dark-1440x900-s360 page-chat-list probe=label:New chat ok=true
+MATRIX typical-dark-1440x900-s360 page-chat-list texts=27
+MATRIX typical-dark-1440x900-s360 page-splits probe=label:Save Split ok=true
+MATRIX typical-dark-1440x900-s360 page-splits texts=42
+MATRIX typical-dark-1440x900-s360 page-recents texts=59
+MATRIX typical-dark-1440x900-s360 page-downloads texts=26
+MATRIX typical-dark-1440x900-s360 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-dark-1440x900-s360 page-settings texts=42
+MATRIX typical-dark-1440x900-s360 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-dark-1440x900-s360 overlay-space ok=true
+MATRIX typical-dark-1440x900-s360 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 1440x900 sidebar 360 (1m 25s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX typical-light-1024x768-s200 sidebarWidth=200 workspace=824x716
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX typical-light-1024x768-s200 page-home probe=label:Ask anything ok=true
+MATRIX typical-light-1024x768-s200 page-home probe=label:Send prompt ok=true
+MATRIX typical-light-1024x768-s200 page-home texts=20
+MATRIX typical-light-1024x768-s200 page-library probe=label:Library Wiki ok=true
+MATRIX typical-light-1024x768-s200 page-library texts=61
+MATRIX typical-light-1024x768-s200 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-light-1024x768-s200 page-wiki-index texts=26
+MATRIX typical-light-1024x768-s200 page-wiki-page texts=36
+MATRIX typical-light-1024x768-s200 page-sources probe=label:All sources ok=true
+MATRIX typical-light-1024x768-s200 source-statuses contain ingested=true
+MATRIX typical-light-1024x768-s200 page-sources texts=31
+MATRIX typical-light-1024x768-s200 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-light-1024x768-s200 page-lint texts=52
+MATRIX typical-light-1024x768-s200 page-graph probe=label:Fit graph ok=true
+MATRIX typical-light-1024x768-s200 page-graph texts=24
+MATRIX typical-light-1024x768-s200 page-notes probe=label:New note ok=true
+MATRIX typical-light-1024x768-s200 page-notes texts=24
+MATRIX typical-light-1024x768-s200 page-chat-list probe=label:New chat ok=true
+MATRIX typical-light-1024x768-s200 page-chat-list texts=27
+MATRIX typical-light-1024x768-s200 page-splits probe=label:Save Split ok=true
+MATRIX typical-light-1024x768-s200 page-splits texts=42
+MATRIX typical-light-1024x768-s200 page-recents texts=59
+MATRIX typical-light-1024x768-s200 page-downloads texts=26
+MATRIX typical-light-1024x768-s200 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-light-1024x768-s200 page-settings texts=42
+MATRIX typical-light-1024x768-s200 addmenu shown=false texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-1024x768-s200 overlay-space ok=true
+MATRIX typical-light-1024x768-s200 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 1024x768 sidebar 200 (1m 22s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX typical-dark-1024x768-s360 sidebarWidth=360 workspace=664x716
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX typical-dark-1024x768-s360 page-home probe=label:Ask anything ok=true
+MATRIX typical-dark-1024x768-s360 page-home probe=label:Send prompt ok=true
+MATRIX typical-dark-1024x768-s360 page-home texts=20
+MATRIX typical-dark-1024x768-s360 page-library probe=label:Library Wiki ok=true
+MATRIX typical-dark-1024x768-s360 page-library texts=61
+MATRIX typical-dark-1024x768-s360 page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-dark-1024x768-s360 page-wiki-index texts=26
+MATRIX typical-dark-1024x768-s360 page-wiki-page texts=36
+MATRIX typical-dark-1024x768-s360 page-sources probe=label:All sources ok=true
+MATRIX typical-dark-1024x768-s360 source-statuses contain ingested=true
+MATRIX typical-dark-1024x768-s360 page-sources texts=31
+MATRIX typical-dark-1024x768-s360 page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-dark-1024x768-s360 page-lint texts=52
+MATRIX typical-dark-1024x768-s360 page-graph probe=label:Fit graph ok=true
+MATRIX typical-dark-1024x768-s360 page-graph texts=24
+MATRIX typical-dark-1024x768-s360 page-notes probe=label:New note ok=true
+MATRIX typical-dark-1024x768-s360 page-notes texts=24
+MATRIX typical-dark-1024x768-s360 page-chat-list probe=label:New chat ok=true
+MATRIX typical-dark-1024x768-s360 page-chat-list texts=27
+MATRIX typical-dark-1024x768-s360 page-splits probe=label:Save Split ok=true
+MATRIX typical-dark-1024x768-s360 page-splits texts=42
+MATRIX typical-dark-1024x768-s360 page-recents texts=59
+MATRIX typical-dark-1024x768-s360 page-downloads texts=26
+MATRIX typical-dark-1024x768-s360 page-settings probe=label:Theme Dark ok=true
+MATRIX typical-dark-1024x768-s360 page-settings texts=42
+MATRIX typical-dark-1024x768-s360 addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-dark-1024x768-s360 overlay-space ok=true
+MATRIX typical-dark-1024x768-s360 webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 1024x768 sidebar 360 (1m 21s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX typical-light-720x480-s200-rm sidebarWidth=200 workspace=520x428
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX typical-light-720x480-s200-rm page-home probe=label:Ask anything ok=true
+MATRIX typical-light-720x480-s200-rm page-home probe=label:Send prompt ok=true
+MATRIX typical-light-720x480-s200-rm page-home texts=20
+MATRIX typical-light-720x480-s200-rm page-library probe=label:Library Wiki ok=true
+MATRIX typical-light-720x480-s200-rm page-library texts=61
+MATRIX typical-light-720x480-s200-rm page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-light-720x480-s200-rm page-wiki-index texts=26
+MATRIX typical-light-720x480-s200-rm page-wiki-page texts=36
+MATRIX typical-light-720x480-s200-rm page-sources probe=label:All sources ok=true
+MATRIX typical-light-720x480-s200-rm source-statuses contain ingested=true
+MATRIX typical-light-720x480-s200-rm page-sources texts=31
+MATRIX typical-light-720x480-s200-rm page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-light-720x480-s200-rm page-lint texts=52
+MATRIX typical-light-720x480-s200-rm page-graph probe=label:Fit graph ok=true
+MATRIX typical-light-720x480-s200-rm page-graph texts=24
+MATRIX typical-light-720x480-s200-rm page-notes probe=label:New note ok=true
+MATRIX typical-light-720x480-s200-rm page-notes texts=24
+MATRIX typical-light-720x480-s200-rm page-chat-list probe=label:New chat ok=true
+MATRIX typical-light-720x480-s200-rm page-chat-list texts=27
+MATRIX typical-light-720x480-s200-rm page-splits probe=label:Save Split ok=true
+MATRIX typical-light-720x480-s200-rm page-splits texts=42
+MATRIX typical-light-720x480-s200-rm page-recents texts=59
+MATRIX typical-light-720x480-s200-rm page-downloads texts=26
+MATRIX typical-light-720x480-s200-rm page-settings probe=label:Theme Dark ok=true
+MATRIX typical-light-720x480-s200-rm page-settings texts=42
+MATRIX typical-light-720x480-s200-rm addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-light-720x480-s200-rm overlay-space ok=true
+MATRIX typical-light-720x480-s200-rm webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical light 720x480 sidebar 200 reduced motion (1m 12s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX typical-dark-720x480-s200-rm sidebarWidth=200 workspace=520x428
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX typical-dark-720x480-s200-rm page-home probe=label:Ask anything ok=true
+MATRIX typical-dark-720x480-s200-rm page-home probe=label:Send prompt ok=true
+MATRIX typical-dark-720x480-s200-rm page-home texts=20
+MATRIX typical-dark-720x480-s200-rm page-library probe=label:Library Wiki ok=true
+MATRIX typical-dark-720x480-s200-rm page-library texts=61
+MATRIX typical-dark-720x480-s200-rm page-wiki-index probe=label:Open Wiki page Compiling Notes into a Wiki ok=true
+MATRIX typical-dark-720x480-s200-rm page-wiki-index texts=26
+MATRIX typical-dark-720x480-s200-rm page-wiki-page texts=36
+MATRIX typical-dark-720x480-s200-rm page-sources probe=label:All sources ok=true
+MATRIX typical-dark-720x480-s200-rm source-statuses contain ingested=true
+MATRIX typical-dark-720x480-s200-rm page-sources texts=31
+MATRIX typical-dark-720x480-s200-rm page-lint probe=label:Run LLM lint ok=true
+MATRIX typical-dark-720x480-s200-rm page-lint texts=52
+MATRIX typical-dark-720x480-s200-rm page-graph probe=label:Fit graph ok=true
+MATRIX typical-dark-720x480-s200-rm page-graph texts=24
+MATRIX typical-dark-720x480-s200-rm page-notes probe=label:New note ok=true
+MATRIX typical-dark-720x480-s200-rm page-notes texts=24
+MATRIX typical-dark-720x480-s200-rm page-chat-list probe=label:New chat ok=true
+MATRIX typical-dark-720x480-s200-rm page-chat-list texts=27
+MATRIX typical-dark-720x480-s200-rm page-splits probe=label:Save Split ok=true
+MATRIX typical-dark-720x480-s200-rm page-splits texts=42
+MATRIX typical-dark-720x480-s200-rm page-recents texts=59
+MATRIX typical-dark-720x480-s200-rm page-downloads texts=26
+MATRIX typical-dark-720x480-s200-rm page-settings probe=label:Theme Dark ok=true
+MATRIX typical-dark-720x480-s200-rm page-settings texts=42
+MATRIX typical-dark-720x480-s200-rm addmenu shown=true texts=Work | Library | Home | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Wiki | Compiling Notes into a Wiki | Sources | Li
+MATRIX typical-dark-720x480-s200-rm overlay-space ok=true
+MATRIX typical-dark-720x480-s200-rm webviews={"current":0,"max":1} texts=486
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: typical dark 720x480 sidebar 200 reduced motion (1m 12s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX extreme-light-1440x900-s360 sidebarWidth=360 workspace=1080x848
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX extreme-light-1440x900-s360 page-home probe=label:Ask anything ok=true
+MATRIX extreme-light-1440x900-s360 page-home probe=label:Send prompt ok=true
+MATRIX extreme-light-1440x900-s360 page-home texts=122
+MATRIX extreme-light-1440x900-s360 page-library probe=label:Library Wiki ok=true
+MATRIX extreme-light-1440x900-s360 page-library texts=180
+MATRIX extreme-light-1440x900-s360 page-wiki-index probe=label:Open Wiki page Extreme 架构总览 Architecture Overview 研究与工程笔记 ok=true
+MATRIX extreme-light-1440x900-s360 page-wiki-index texts=157
+MATRIX extreme-light-1440x900-s360 page-wiki-page texts=177
+MATRIX extreme-light-1440x900-s360 page-sources probe=label:All sources ok=true
+MATRIX extreme-light-1440x900-s360 source-statuses contain ingested=true
+MATRIX extreme-light-1440x900-s360 page-sources texts=187
+MATRIX extreme-light-1440x900-s360 page-lint probe=label:Run LLM lint ok=true
+MATRIX extreme-light-1440x900-s360 page-lint texts=324
+MATRIX extreme-light-1440x900-s360 page-graph probe=label:Fit graph ok=true
+MATRIX extreme-light-1440x900-s360 page-graph texts=154
+MATRIX extreme-light-1440x900-s360 page-notes probe=label:New note ok=true
+MATRIX extreme-light-1440x900-s360 page-notes texts=156
+MATRIX extreme-light-1440x900-s360 page-chat-list probe=label:New chat ok=true
+MATRIX extreme-light-1440x900-s360 page-chat-list texts=157
+MATRIX extreme-light-1440x900-s360 page-splits probe=label:Save Split ok=true
+MATRIX extreme-light-1440x900-s360 page-splits texts=183
+MATRIX extreme-light-1440x900-s360 page-recents texts=277
+MATRIX extreme-light-1440x900-s360 page-downloads texts=152
+MATRIX extreme-light-1440x900-s360 page-settings probe=label:Theme Dark ok=true
+MATRIX extreme-light-1440x900-s360 page-settings texts=168
+MATRIX extreme-light-1440x900-s360 addmenu shown=true texts=Research and Engineering Notes 研究与工程笔记 | Library | Home | Long Article | Example Domain | 超长笔记标题：浏览器渲染管线、知识编译、引用校验与本地优先工作流的持续记录 Long Note Title | Long thread about rendering and citations | Extreme 架构
+MATRIX extreme-light-1440x900-s360 overlay-space ok=true
+MATRIX extreme-light-1440x900-s360 webviews={"current":0,"max":1} texts=6612
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: extreme light 1440x900 sidebar 360 (1m 25s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX extreme-dark-1024x768-s200 sidebarWidth=200 workspace=824x716
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX extreme-dark-1024x768-s200 page-home probe=label:Ask anything ok=true
+MATRIX extreme-dark-1024x768-s200 page-home probe=label:Send prompt ok=true
+MATRIX extreme-dark-1024x768-s200 page-home texts=122
+MATRIX extreme-dark-1024x768-s200 page-library probe=label:Library Wiki ok=true
+MATRIX extreme-dark-1024x768-s200 page-library texts=180
+MATRIX extreme-dark-1024x768-s200 page-wiki-index probe=label:Open Wiki page Extreme 架构总览 Architecture Overview 研究与工程笔记 ok=true
+MATRIX extreme-dark-1024x768-s200 page-wiki-index texts=157
+MATRIX extreme-dark-1024x768-s200 page-wiki-page texts=177
+MATRIX extreme-dark-1024x768-s200 page-sources probe=label:All sources ok=true
+MATRIX extreme-dark-1024x768-s200 source-statuses contain ingested=true
+MATRIX extreme-dark-1024x768-s200 page-sources texts=187
+MATRIX extreme-dark-1024x768-s200 page-lint probe=label:Run LLM lint ok=true
+MATRIX extreme-dark-1024x768-s200 page-lint texts=324
+MATRIX extreme-dark-1024x768-s200 page-graph probe=label:Fit graph ok=true
+MATRIX extreme-dark-1024x768-s200 page-graph texts=154
+MATRIX extreme-dark-1024x768-s200 page-notes probe=label:New note ok=true
+MATRIX extreme-dark-1024x768-s200 page-notes texts=156
+MATRIX extreme-dark-1024x768-s200 page-chat-list probe=label:New chat ok=true
+MATRIX extreme-dark-1024x768-s200 page-chat-list texts=157
+MATRIX extreme-dark-1024x768-s200 page-splits probe=label:Save Split ok=true
+MATRIX extreme-dark-1024x768-s200 page-splits texts=183
+MATRIX extreme-dark-1024x768-s200 page-recents texts=277
+MATRIX extreme-dark-1024x768-s200 page-downloads texts=152
+MATRIX extreme-dark-1024x768-s200 page-settings probe=label:Theme Dark ok=true
+MATRIX extreme-dark-1024x768-s200 page-settings texts=168
+MATRIX extreme-dark-1024x768-s200 addmenu shown=true texts=Research and Engineering Notes 研究与工程笔记 | Library | Home | Long Article | Example Domain | 超长笔记标题：浏览器渲染管线、知识编译、引用校验与本地优先工作流的持续记录 Long Note Title | Long thread about rendering and citations | Extreme 架构
+MATRIX extreme-dark-1024x768-s200 overlay-space ok=true
+MATRIX extreme-dark-1024x768-s200 webviews={"current":0,"max":1} texts=6618
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: extreme dark 1024x768 sidebar 200 (1m 24s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX empty-light-1440x900-s200 sidebarWidth=200 workspace=1240x848
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX empty-light-1440x900-s200 page-home probe=label:Ask anything ok=true
+MATRIX empty-light-1440x900-s200 page-home probe=label:Send prompt ok=true
+MATRIX empty-light-1440x900-s200 page-home texts=13
+MATRIX empty-light-1440x900-s200 page-library probe=label:Library Wiki ok=true
+MATRIX empty-light-1440x900-s200 page-library texts=32
+MATRIX empty-light-1440x900-s200 page-wiki-index texts=16
+MATRIX empty-light-1440x900-s200 page-sources probe=label:All sources ok=true
+MATRIX empty-light-1440x900-s200 page-sources texts=16
+MATRIX empty-light-1440x900-s200 page-lint probe=label:Run LLM lint ok=true
+MATRIX empty-light-1440x900-s200 page-lint texts=14
+MATRIX empty-light-1440x900-s200 page-graph probe=label:Fit graph ok=true
+MATRIX empty-light-1440x900-s200 page-graph texts=15
+MATRIX empty-light-1440x900-s200 page-notes probe=label:New note ok=true
+MATRIX empty-light-1440x900-s200 page-notes texts=17
+MATRIX empty-light-1440x900-s200 page-chat-list probe=label:New chat ok=true
+MATRIX empty-light-1440x900-s200 page-chat-list texts=18
+MATRIX empty-light-1440x900-s200 page-splits probe=label:Save Split ok=true
+MATRIX empty-light-1440x900-s200 page-splits texts=34
+MATRIX empty-light-1440x900-s200 page-recents texts=19
+MATRIX empty-light-1440x900-s200 page-downloads texts=20
+MATRIX empty-light-1440x900-s200 page-settings probe=label:Theme Dark ok=true
+MATRIX empty-light-1440x900-s200 page-settings texts=36
+MATRIX empty-light-1440x900-s200 addmenu shown=true texts=Work | Library | Home | Wiki | Sources | Lint | Graph | Notes | Chat | Splits | Recents | Downloads | Settings | Pane 1 of 1 | Capture | Add | Home | + Add tabs or files | Ask | Chat | Note | Wiki | S
+MATRIX empty-light-1440x900-s200 overlay-space ok=true
+MATRIX empty-light-1440x900-s200 webviews={} texts=258
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: empty light 1440x900 sidebar 200 (1m 14s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX empty-dark-720x480-s200-rm sidebarWidth=200 workspace=520x428
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+MATRIX empty-dark-720x480-s200-rm page-home probe=label:Ask anything ok=true
+MATRIX empty-dark-720x480-s200-rm page-home probe=label:Send prompt ok=true
+MATRIX empty-dark-720x480-s200-rm page-home texts=13
+MATRIX empty-dark-720x480-s200-rm page-library probe=label:Library Wiki ok=true
+warn screenshot drawn in process, which differs from the screen: the window server's picture is blank
+MATRIX empty-dark-720x480-s200-rm page-library texts=32
+MATRIX empty-dark-720x480-s200-rm page-wiki-index texts=16
+MATRIX empty-dark-720x480-s200-rm page-sources probe=label:All sources ok=true
+MATRIX empty-dark-720x480-s200-rm page-sources texts=16
+MATRIX empty-dark-720x480-s200-rm page-lint probe=label:Run LLM lint ok=true
+MATRIX empty-dark-720x480-s200-rm page-lint texts=14
+MATRIX empty-dark-720x480-s200-rm page-graph probe=label:Fit graph ok=true
+MATRIX empty-dark-720x480-s200-rm page-graph texts=15
+MATRIX empty-dark-720x480-s200-rm page-notes probe=label:New note ok=true
+MATRIX empty-dark-720x480-s200-rm page-notes texts=17
+MATRIX empty-dark-720x480-s200-rm page-chat-list probe=label:New chat ok=true
+MATRIX empty-dark-720x480-s200-rm page-chat-list texts=18
+MATRIX empty-dark-720x480-s200-rm page-splits probe=label:Save Split ok=true
+MATRIX empty-dark-720x480-s200-rm page-splits texts=34
+MATRIX empty-dark-720x480-s200-rm page-recents texts=19
+MATRIX empty-dark-720x480-s200-rm page-downloads texts=20
+MATRIX empty-dark-720x480-s200-rm page-settings probe=label:Theme Dark ok=true
+MATRIX empty-dark-720x480-s200-rm page-settings texts=36
+MATRIX empty-dark-720x480-s200-rm addmenu shown=true texts=Work | Library | Home | Wiki | Sources | Lint | Graph | Notes | Chat | Splits | Recents | Downloads | Settings | Pane 1 of 1 | Capture | Add | Home | + Add tabs or files | Ask | Chat | Note | Wiki | S
+MATRIX empty-dark-720x480-s200-rm overlay-space ok=true
+MATRIX empty-dark-720x480-s200-rm webviews={} texts=258
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: empty dark 720x480 sidebar 200 reduced motion (1m 5s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+MATRIX split4 webviews={"current":4,"max":5}
+MATRIX split4 720x480 toolbar=true workspace=true
+✓ .agents/skills/verify-arcnote/drive/ui-matrix.test.tsx › matrix: four-pane Split in typical light 1440x900 and 720x480 (7.8s)
+✓ 11 tests: 11 passed, 0 failed (13m 19s)
+=== ui-core-loop ===
+✓ built 7 Rust crates (917ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (860ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC light webviews={"current":1,"max":2}
+METRIC light ready ms=479 presses=0 keys=0 ok=true retries=0
+METRIC light browse-navigate ms=7406 presses=0 keys=0 ok=true retries=0
+METRIC light capture ms=319 presses=1 keys=0 ok=true retries=0
+METRIC light open-sources ms=492 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-plan ms=383 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-confirm ms=159 presses=1 keys=0 ok=true retries=0
+METRIC light open-wiki-page ms=4084 presses=1 keys=0 ok=true retries=0
+METRIC light chat-ask ms=2114 presses=3 keys=1 ok=true retries=0
+METRIC light chat-file ms=1814 presses=2 keys=0 ok=true retries=0
+METRIC light lint-fix ms=1932 presses=2 keys=0 ok=true retries=0
+METRIC light note-edit ms=6372 presses=2 keys=4 ok=true retries=0
+METRIC light error-recover ms=2868 presses=0 keys=0 ok=true retries=0
+METRIC light TOTAL ms=28422 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (32.5s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC dark webviews={"current":1,"max":2}
+METRIC dark ready ms=477 presses=0 keys=0 ok=true retries=0
+METRIC dark browse-navigate ms=1428 presses=0 keys=0 ok=true retries=0
+METRIC dark capture ms=331 presses=1 keys=0 ok=true retries=0
+METRIC dark open-sources ms=365 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-plan ms=397 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-confirm ms=176 presses=1 keys=0 ok=true retries=0
+METRIC dark open-wiki-page ms=4031 presses=1 keys=0 ok=true retries=0
+METRIC dark chat-ask ms=2102 presses=3 keys=1 ok=true retries=0
+METRIC dark chat-file ms=1792 presses=2 keys=0 ok=true retries=0
+METRIC dark lint-fix ms=1976 presses=2 keys=0 ok=true retries=0
+METRIC dark note-edit ms=6576 presses=2 keys=4 ok=true retries=0
+METRIC dark error-recover ms=2998 presses=0 keys=0 ok=true retries=0
+METRIC dark TOTAL ms=22649 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Dark on typical fixture (27.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC keyboard-light ready ms=31 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-light browse-keyboard ms=1419 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-light capture-keyboard ms=272 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light sources-keyboard ms=15288 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light confirm-keyboard ms=13591 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light chat-keyboard ms=5207 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-light file-keyboard ms=13474 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light note-keyboard ms=17471 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-light palette-keyboard ms=909 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-light TOTAL ms=67662 steps=9 ok=9 presses=0 keys=17
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Light on typical fixture (1m 10s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC keyboard-dark ready ms=33 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-dark browse-keyboard ms=1577 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark capture-keyboard ms=270 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark sources-keyboard ms=15383 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark confirm-keyboard ms=13700 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark chat-keyboard ms=5161 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark file-keyboard ms=13326 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark note-keyboard ms=17468 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-dark palette-keyboard ms=893 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-dark TOTAL ms=67811 steps=9 ok=9 presses=0 keys=17
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Dark on typical fixture (1m 10s)
+✓ 4 tests: 4 passed, 0 failed (3m 21s)
+=== ui-a11y ===
+✓ built 7 Rust crates (939ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (862ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+FOCUS home ["[focus:sidebar-header]"]
+A11Y tree-library ["Toggle sidebar","Switch Space","Library","Home","Rendering Pipeline","WebKit Engine Overview","Field notes","How does the rendering pipeline work?","Rendering Pipeline Notes","Sidebar navigation scrollbar","Resize sidebar","Back","Forward","Reload","Active pane 1","Address bar","Capture page","Add","Pane 1","Library Wiki","Library Sources","Library Lint","Library Graph","Library New note","Library New chat","Library Splits page","Library Save Split","Library Recents","Library Downloads","Library Settings","Library Wiki page Compiling Notes into a Wiki","Library Wiki page Incremental Reflow","Library Wiki page Knowledge Compilation","Library Wiki page Layout And Paint","Library Wiki page Orphan Field Note","Library Note Architecture ideas","Library Note Field notes","Library Note Weekly sync 周会记录","Library Note Reading queue","Library Chat How does the rendering pipeline work?"]
+FOCUS library ["[focus:sidebar-header]"]
+A11Y tree-sources ["Toggle sidebar","Switch Space","Library","Home","Rendering Pipeline","WebKit Engine Overview","Field notes","How does the rendering pipeline work?","Rendering Pipeline Notes","Settings","Sources","Sidebar navigation scrollbar","Resize sidebar","Back","Forward","Reload","Active pane 1","Address bar","Capture page","Add","Pane 1","All sources","Inbox sources","Ingested sources","Capture page to raw","Source Rendering Pipeline Notes","Ingest Rendering Pipeline Notes","Source WebKit Engine Overview","Ingest WebKit Engine Overview","Source Compiling Notes into a Wiki"]
+FOCUS sources ["[focus:sidebar-header]"]
+A11Y tree-wiki ["Toggle sidebar","Switch Space","Library","Home","Rendering Pipeline","WebKit Engine Overview","Field notes","How does the rendering pipeline work?","Rendering Pipeline Notes","Settings","Sources","Wiki","Sidebar navigation scrollbar","Resize sidebar","Back","Forward","Reload","Active pane 1","Address bar","Capture page","Add","Pane 1","Wiki Sources","Wiki Lint","Wiki Graph","Open Wiki page Compiling Notes into a Wiki","Open Wiki page Incremental Reflow","Open Wiki page Knowledge Compilation","Open Wiki page Layout And Paint","Open Wiki page Orphan Field Note"]
+FOCUS wiki ["[focus:sidebar-header]"]
+A11Y tree-note ["Toggle sidebar","Switch Space","Library","Home","Rendering Pipeline","WebKit Engine Overview","Field notes","How does the rendering pipeline work?","Archive How does the rendering pipeline work?","Close How does the rendering pipeline work?","Rendering Pipeline Notes","Settings","Sources","Wiki","New note","Sidebar navigation scrollbar","Resize sidebar","Back","Forward","Reload","Active pane 1","Address bar","Capture page","Add","Pane 1","Write mode","Read mode","Save note","Note title","Note tags"]
+FOCUS note ["[focus:sidebar-header]"]
+A11Y tree-chat ["Toggle sidebar","Switch Space","Library","Home","Rendering Pipeline","WebKit Engine Overview","Field notes","How does the rendering pipeline work?","Rendering Pipeline Notes","Settings","Sources","Wiki","Archive Wiki","Close Wiki","New note","Sidebar navigation scrollbar","Resize sidebar","Back","Forward","Reload","Active pane 1","Address bar","Capture page","Add","Pane 1","Start new chat","Clear chat","Remove context Rendering Pipeline Notes","Remove context WebKit Engine Overview","Add current Wiki page to context","Add current page to context","Add inbox source to context","Add current Note to context","Open citation rendering pipeline notes","File answer to Wiki","Insert answer into Note","Copy answer","Chat message","Edit Note","Send chat message"]
+FOCUS chat ["[focus:sidebar-header]","[focus:toolbar]","[focus:workspace]","Start new chat"]
+A11Y palette-labels ["New note","New chat","Ingest a source","Ingest first inbox Source","Confirm ingest plan","Open Home","Open Library","Open Wiki","Open Notes","Open Chat","Open Splits","Open Recents"]
+A11Y palette-search-field 
+FOCUS after-palette ["[focus:workspace]","Start new chat","[focus:workspace]"]
+A11Y unlabeled=0 totalLabels=38
+✓ .agents/skills/verify-arcnote/drive/ui-a11y.test.tsx › a11y: focus order on Home, Library, Sources, Wiki, Note, Chat, palette (59.1s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+CONTRAST light resolved={"background":"#f4faff","sidebarTop":"#78b4f2"} pairs=30
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+CONTRAST dark resolved={"background":"#121415","sidebarTop":"#1b2632"} pairs=30
+✓ .agents/skills/verify-arcnote/drive/ui-a11y.test.tsx › a11y: contrast pairs from the theme palette in Light and Dark (4.5s)
+✓ 2 tests: 2 passed, 0 failed (1m 4s)
+=== ui-fps ===
+warning: ignoring the configured target directory (--target-dir, CARGO_TARGET_DIR, build.target-dir); this cargo always uses `./target`
+warning: variable does not need to be mutable
+   --> ./src/vault.rs:726:9
+    |
+726 |     let mut restore = |planned: &[(String, String, Option<String>)], log_before: &Option<String>| {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `arcnote-core` (lib) generated 1 warning (run `cargo fix --lib -p arcnote-core` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.77s
+✓ built 7 Rust crates (894ms)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+warning: ignoring the configured target directory (--target-dir, CARGO_TARGET_DIR, build.target-dir); this cargo always uses `./target`
+warning: variable does not need to be mutable
+   --> ./src/vault.rs:726:9
+    |
+726 |     let mut restore = |planned: &[(String, String, Option<String>)], log_before: &Option<String>| {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `arcnote-core` (lib) generated 1 warning (run `cargo fix --lib -p arcnote-core` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.74s
+✓ built the development host for macOS (905ms)
+ info platform_macos::dev loading build 1
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 26% gpu 0% mem 38.2 MB heap - objects - nodes - ids - gc 0/0.0
+ warn core::i18n i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 18% gpu 0% mem 44.7 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 10/60 frame 11.27/0.11/80.74/80.74 gap 53.13/16.67/187.18/187.18 over 12% tick 3.63/0.05/28.63/80.74 drain 42.70/80.25/80.25/80.25 canvas 0.08/0.05/0.17/0.17 commits 2 js 4.16/2.74/5.58/5.58 core 0.95/0.48/1.42/1.42 items 55 engine 1% cpu 23% gpu 0% mem 55.7 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 0/60 frame 10.14/0.16/80.74/80.74 gap 115.23/16.67/549.98/549.98 over 11% tick 0.06/0.04/0.25/0.47 drain 0.60/0.60/0.60/0.60 canvas 0.00/0.00/0.00/0.00 commits 0 js 4.16/2.74/5.58/5.58 core 0.95/0.48/1.42/1.42 items 55 engine 0% cpu 2% gpu 0% mem 54.0 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/1.3
+ info js FPS light settle-1 texts=14
+ warn core::i18n i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+ info nsh::fps fps 42/60 frame 12.10/6.81/80.74/106.97 gap 94.70/16.67/549.98/1416.59 over 13% tick 3.04/0.14/13.86/22.32 drain 104.74/104.74/104.74/104.74 canvas 0.02/0.02/0.02/0.02 commits 3 js 2.19/0.04/5.58/5.58 core 3.18/0.10/17.05/17.05 items 320 engine 2% cpu 32% gpu 0% mem 69.3 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/1.3
+ info nsh::fps fps 55/60 frame 4.83/0.93/13.86/106.97 gap 44.34/16.67/96.14/1416.59 over 5% tick 0.63/0.56/1.25/1.61 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.19/0.04/5.58/5.58 core 3.18/0.10/17.05/17.05 items 320 engine 0% cpu 9% gpu 0% mem 70.2 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/1.3
+ info nsh::fps fps 54/60 frame 0.88/0.65/1.73/6.62 gap 19.33/16.67/16.67/166.66 over 0% tick 0.59/0.57/0.96/1.29 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.19/0.04/5.58/5.58 core 3.18/0.10/17.05/17.05 items 320 engine 0% cpu 7% gpu 0% mem 71.2 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/1.3
+ info nsh::fps fps 42/60 frame 1.19/0.57/1.60/50.66 gap 21.71/16.67/16.80/249.99 over 1% tick 0.53/0.19/1.48/11.86 drain 27.10/50.40/50.40/50.40 canvas 0.18/0.18/0.18/0.18 commits 5 js 1.49/0.18/7.33/7.33 core 3.60/0.29/17.05/17.05 items 391 engine 3% cpu 17% gpu 0% mem 84.2 MB heap 5.2 MB objects 8959 nodes 206 ids 206 gc 2/1.3
+ info nsh::fps fps 0/60 frame 1.19/0.57/1.60/50.66 gap 26.05/16.67/17.65/533.31 over 1% tick 0.06/0.05/0.11/0.20 drain 0.41/0.41/0.41/0.41 canvas 0.00/0.00/0.00/0.00 commits 1 js 1.49/0.18/7.33/7.33 core 3.61/0.29/17.05/17.05 items 401 engine 0% cpu 2% gpu 0% mem 81.9 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/1.3
+ info nsh::fps fps 48/60 frame 2.93/0.61/8.91/102.44 gap 33.48/16.67/100.00/821.51 over 2% tick 2.26/0.51/9.10/9.79 drain 101.41/101.41/101.41/101.41 canvas 0.02/0.02/0.02/0.02 commits 3 js 1.37/0.18/7.33/7.33 core 2.41/0.29/13.69/13.69 items 401 engine 1% cpu 33% gpu 0% mem 84.5 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/1.3
+ info nsh::fps fps 55/60 frame 2.81/0.61/8.82/102.44 gap 31.37/16.67/17.65/821.51 over 2% tick 0.61/0.58/1.09/1.19 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.37/0.18/7.33/7.33 core 2.41/0.29/13.69/13.69 items 401 engine 0% cpu 8% gpu 0% mem 84.5 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/1.3
+ info nsh::fps fps 42/60 frame 0.94/0.62/1.57/14.84 gap 19.61/16.67/16.67/216.66 over 0% tick 0.73/0.51/1.57/10.59 drain 4.26/4.26/4.26/4.26 canvas 0.00/0.00/0.00/0.00 commits 3 js 1.10/0.18/7.33/7.33 core 1.89/0.29/13.69/13.69 items 361 engine 0% cpu 10% gpu 0% mem 84.8 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/1.3
+ info nsh::fps fps 36/60 frame 0.93/0.54/1.62/21.25 gap 21.01/16.67/16.67/216.66 over 1% tick 0.23/0.18/0.57/2.63 drain 21.00/21.00/21.00/21.00 canvas 0.06/0.06/0.06/0.06 commits 1 js 1.05/0.13/3.79/3.79 core 1.14/0.25/6.23/6.23 items 383 engine 1% cpu 7% gpu 0% mem 91.1 MB heap 6.0 MB objects 13846 nodes 390 ids 390 gc 3/1.5
+ info nsh::fps fps 4/60 frame 2.02/0.54/1.97/130.48 gap 30.25/16.67/83.33/633.29 over 2% tick 0.13/0.05/1.10/1.21 drain 65.05/129.26/129.26/129.26 canvas 0.00/0.00/0.00/0.00 commits 4 js 0.78/0.03/3.79/3.79 core 0.71/0.25/3.85/3.85 items 323 engine 1% cpu 15% gpu 0% mem 90.9 MB heap 5.5 MB objects 10440 nodes 404 ids 404 gc 4/1.5
+ info nsh::fps fps 50/60 frame 3.37/0.63/11.41/130.48 gap 31.51/16.67/166.66/633.29 over 2% tick 3.14/0.67/11.41/26.50 drain 0.00/0.00/0.00/0.00 canvas 0.04/0.04/0.04/0.04 commits 0 js 0.97/0.13/3.79/3.79 core 0.88/0.36/3.85/3.85 items 403 engine 0% cpu 22% gpu 0% mem 83.9 MB heap 5.5 MB objects 10440 nodes 404 ids 404 gc 4/1.5
+ info nsh::fps fps 49/60 frame 3.19/0.79/11.00/130.48 gap 29.83/16.67/100.00/633.29 over 2% tick 0.56/0.54/0.97/1.23 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.97/0.13/3.79/3.79 core 0.88/0.36/3.85/3.85 items 403 engine 0% cpu 8% gpu 0% mem 81.8 MB heap 5.5 MB objects 10440 nodes 404 ids 404 gc 4/1.5
+ info nsh::fps fps 36/60 frame 1.15/0.58/2.03/26.97 gap 19.75/16.67/16.67/216.66 over 1% tick 0.64/0.45/1.05/10.26 drain 11.15/18.81/18.81/18.81 canvas 0.00/0.00/0.00/0.00 commits 6 js 1.18/0.10/4.85/4.85 core 1.67/0.44/11.05/11.05 items 327 engine 2% cpu 13% gpu 0% mem 84.4 MB heap 5.5 MB objects 10723 nodes 273 ids 273 gc 5/1.9
+ info nsh::fps fps 24/60 frame 0.90/0.54/1.53/19.04 gap 25.35/16.67/16.80/516.65 over 1% tick 0.11/0.05/0.43/1.42 drain 0.41/0.41/0.41/0.41 canvas 0.02/0.02/0.02/0.02 commits 0 js 0.92/0.05/4.85/4.85 core 1.67/0.21/11.05/11.05 items 316 engine 0% cpu 3% gpu 0% mem 86.1 MB heap 5.4 MB objects 10141 nodes 306 ids 306 gc 5/1.9
+ info nsh::fps fps 36/60 frame 2.36/0.54/9.27/83.36 gap 30.96/16.67/36.97/746.33 over 2% tick 1.98/0.05/9.35/10.01 drain 82.67/82.67/82.67/82.67 canvas 0.01/0.01/0.01/0.01 commits 4 js 0.96/0.05/4.85/4.85 core 1.65/0.21/11.05/11.05 items 310 engine 1% cpu 25% gpu 0% mem 94.5 MB heap 5.4 MB objects 10141 nodes 306 ids 306 gc 4/1.9
+ info nsh::fps fps 0/60 frame 2.36/0.54/9.27/83.36 gap 30.96/16.67/36.97/746.33 over 2% tick 0.20/0.18/0.32/0.42 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.96/0.05/4.85/4.85 core 1.65/0.21/11.05/11.05 items 310 engine 0% cpu 3% gpu 0% mem 81.3 MB heap 5.9 MB objects 13451 nodes 651 ids 651 gc 5/1.9
+ info nsh::fps fps 16/60 frame 2.41/0.54/9.27/83.36 gap 45.10/16.67/200.34/1399.94 over 2% tick 0.18/0.06/0.47/3.21 drain 2.73/4.79/4.79/4.79 canvas 0.02/0.02/0.02/0.02 commits 1 js 0.90/0.10/4.85/4.85 core 1.51/0.21/11.05/11.05 items 282 engine 0% cpu 5% gpu 0% mem 81.7 MB heap 5.4 MB objects 10141 nodes 645 ids 645 gc 6/1.9
+ info nsh::fps fps 30/60 frame 2.52/0.54/9.35/83.36 gap 54.62/16.67/216.66/1399.94 over 2% tick 0.37/0.03/0.92/13.31 drain 0.19/0.21/0.21/0.21 canvas 0.05/0.05/0.05/0.05 commits 8 js 0.47/0.03/3.38/3.38 core 0.70/0.05/3.91/3.91 items 202 engine 1% cpu 6% gpu 0% mem 82.5 MB heap 5.5 MB objects 10694 nodes 208 ids 208 gc 6/1.9
+ info nsh::fps fps 13/60 frame 2.72/0.51/9.37/83.36 gap 60.27/16.67/316.65/1399.94 over 2% tick 0.32/0.24/0.53/0.88 drain 15.31/30.38/30.38/30.38 canvas 0.08/0.08/0.08/0.08 commits 0 js 5.45/0.04/75.64/75.64 core 0.75/0.05/3.91/3.91 items 210 engine 0% cpu 7% gpu 0% mem 74.6 MB heap 5.3 MB objects 9371 nodes 193 ids 193 gc 6/1.9
+ info nsh::fps fps 0/60 frame 2.97/0.51/10.01/83.36 gap 69.59/16.67/516.65/1399.94 over 3% tick 0.31/0.25/0.77/0.84 drain 30.27/30.27/30.27/30.27 canvas 0.23/0.23/0.23/0.23 commits 2 js 14.01/0.05/103.76/103.76 core 0.69/0.05/3.91/3.91 items 138 engine 11% cpu 7% gpu 0% mem 71.7 MB heap 5.3 MB objects 9371 nodes 193 ids 193 gc 6/1.9
+ info nsh::fps fps 12/60 frame 2.92/0.43/10.01/83.36 gap 72.04/16.67/516.65/1399.94 over 3% tick 0.07/0.04/0.25/0.38 drain 0.24/0.24/0.24/0.24 canvas 0.00/0.00/0.00/0.00 commits 0 js 15.15/0.04/103.76/103.76 core 0.73/0.02/3.91/3.91 items 149 engine 0% cpu 2% gpu 0% mem 71.0 MB heap 5.4 MB objects 10158 nodes 224 ids 224 gc 7/1.9
+ info nsh::fps fps 45/60 frame 3.88/0.38/13.55/83.36 gap 78.37/16.67/699.97/1399.94 over 5% tick 2.40/0.06/8.49/67.80 drain 8.55/10.30/10.30/10.30 canvas 0.04/0.06/0.06/0.06 commits 4 js 11.74/0.05/103.76/103.76 core 0.79/0.15/3.91/3.91 items 144 engine 1% cpu 15% gpu 0% mem 76.2 MB heap 5.4 MB objects 10158 nodes 224 ids 224 gc 7/1.9
+ info nsh::fps fps 0/60 frame 3.97/0.42/13.55/83.36 gap 83.69/16.67/699.97/1399.94 over 5% tick 0.04/0.03/0.11/0.44 drain 2.21/1.41/6.33/6.33 canvas 0.05/0.05/0.05/0.05 commits 0 js 11.51/1.32/103.76/103.76 core 0.68/0.25/1.90/1.90 items 121 engine 0% cpu 6% gpu 0% mem 76.2 MB heap 5.5 MB objects 10691 nodes 236 ids 236 gc 7/1.5
+ info nsh::fps fps 55/60 frame 5.70/0.53/17.90/88.86 gap 93.77/16.67/746.33/1399.94 over 6% tick 2.22/0.05/9.76/12.42 drain 87.41/87.41/87.41/87.41 canvas 0.02/0.02/0.02/0.02 commits 3 js 9.09/1.32/103.76/103.76 core 0.81/0.25/3.70/3.70 items 240 engine 1% cpu 27% gpu 0% mem 81.7 MB heap 5.5 MB objects 10691 nodes 236 ids 236 gc 6/1.5
+ info nsh::fps fps 54/60 frame 3.85/0.53/10.11/88.86 gap 60.95/16.67/299.99/1204.39 over 4% tick 0.51/0.51/1.02/1.46 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.20/1.01/3.03/3.03 core 0.74/0.20/3.70/3.70 items 212 engine 0% cpu 8% gpu 0% mem 82.1 MB heap 5.5 MB objects 10691 nodes 236 ids 236 gc 5/1.5
+ info nsh::fps fps 56/60 frame 1.68/0.61/9.25/12.42 gap 19.19/16.67/16.67/183.33 over 0% tick 0.54/0.53/0.77/1.17 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.31/1.32/3.03/3.03 core 0.79/0.25/3.70/3.70 items 225 engine 0% cpu 8% gpu 0% mem 82.1 MB heap 5.5 MB objects 10691 nodes 236 ids 236 gc 5/1.5
+ info nsh::fps fps 37/60 frame 1.09/0.55/1.46/33.93 gap 20.87/16.67/16.67/216.66 over 2% tick 0.67/0.36/1.52/12.55 drain 19.91/33.60/33.60/33.60 canvas 0.05/0.05/0.05/0.05 commits 4 js 1.12/0.07/4.78/4.78 core 0.98/0.15/3.70/3.70 items 407 engine 1% cpu 13% gpu 0% mem 83.6 MB heap 5.6 MB objects 11013 nodes 298 ids 298 gc 5/1.9
+ info nsh::fps fps 21/60 frame 1.23/0.53/1.52/33.93 gap 22.97/16.67/16.67/333.32 over 2% tick 0.54/0.04/0.60/26.91 drain 0.68/0.68/0.68/0.68 canvas 0.16/0.16/0.16/0.16 commits 4 js 1.16/0.07/4.78/4.78 core 0.85/0.31/3.70/3.70 items 315 engine 1% cpu 7% gpu 0% mem 85.9 MB heap 5.6 MB objects 11147 nodes 345 ids 345 gc 5/1.9
+ info nsh::fps fps 0/60 frame 1.23/0.53/1.52/33.93 gap 22.97/16.67/16.67/333.32 over 2% tick 0.07/0.05/0.19/0.28 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.21/0.07/4.78/4.78 core 0.69/0.31/2.77/2.77 items 195 engine 0% cpu 2% gpu 0% mem 72.1 MB heap 5.6 MB objects 11147 nodes 345 ids 345 gc 4/1.9
+ info nsh::fps fps 13/60 frame 1.31/0.49/1.87/33.93 gap 35.16/16.67/16.92/1466.74 over 2% tick 0.10/0.03/0.43/0.47 drain 7.38/14.47/14.47/14.47 canvas 0.13/0.13/0.13/0.13 commits 2 js 1.05/0.07/4.78/4.78 core 0.56/0.15/2.77/2.77 items 142 engine 0% cpu 5% gpu 0% mem 75.5 MB heap 5.6 MB objects 11147 nodes 221 ids 221 gc 4/1.9
+ info js FPS light done webviews={"current":1,"max":2}
+debug dev::server dev client disconnected: WebSocket protocol error: Connection reset without closing handshake
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: transitions in Light typical 1440x900 (35.6s)
+ info platform_macos::dev loading build 1
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 24% gpu 0% mem 38.3 MB heap - objects - nodes - ids - gc 0/0.0
+ warn core::i18n i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 16% gpu 0% mem 44.9 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 9/60 frame 9.92/0.11/47.93/47.93 gap 86.66/62.56/187.43/187.43 over 17% tick 3.55/0.05/24.23/47.93 drain 25.65/5.83/68.94/68.94 canvas 0.09/0.11/0.12/0.12 commits 3 js 3.68/4.47/5.14/5.14 core 1.13/0.83/1.79/1.79 items 65 engine 2% cpu 25% gpu 0% mem 58.6 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 0/60 frame 8.61/0.75/47.93/47.93 gap 136.11/62.56/383.32/383.32 over 14% tick 0.04/0.03/0.09/0.40 drain 0.34/0.34/0.34/0.34 canvas 0.00/0.00/0.00/0.00 commits 0 js 3.68/4.47/5.14/5.14 core 1.13/0.83/1.79/1.79 items 65 engine 0% cpu 3% gpu 0% mem 59.3 MB heap 5.1 MB objects 8644 nodes 123 ids 123 gc 1/1.4
+ info js FPS dark-rm settle-1 texts=14
+ warn core::i18n i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+ info nsh::fps fps 35/60 frame 7.75/0.29/47.93/101.62 gap 125.39/16.67/383.32/1416.16 over 9% tick 0.24/0.05/0.79/2.79 drain 98.83/98.83/98.83/98.83 canvas 0.02/0.02/0.02/0.02 commits 4 js 2.34/1.45/5.23/5.23 core 3.01/0.78/17.54/17.54 items 278 engine 2% cpu 18% gpu 0% mem 73.9 MB heap 5.1 MB objects 8644 nodes 123 ids 123 gc 1/1.4
+ info nsh::fps fps 54/60 frame 2.99/0.88/4.92/101.62 gap 47.81/16.67/166.66/1416.16 over 3% tick 0.79/0.58/2.21/4.92 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.34/1.45/5.23/5.23 core 3.01/0.78/17.54/17.54 items 278 engine 0% cpu 9% gpu 0% mem 73.5 MB heap 5.1 MB objects 8644 nodes 123 ids 123 gc 1/1.4
+ info nsh::fps fps 56/60 frame 0.92/0.70/2.12/4.92 gap 19.19/16.67/16.67/166.66 over 0% tick 0.67/0.63/0.96/1.75 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.34/1.45/5.23/5.23 core 3.01/0.78/17.54/17.54 items 278 engine 0% cpu 7% gpu 0% mem 70.6 MB heap 5.1 MB objects 8644 nodes 123 ids 123 gc 1/1.4
+ info nsh::fps fps 43/60 frame 1.32/0.63/2.15/54.94 gap 21.57/16.67/16.67/239.12 over 1% tick 0.53/0.19/1.94/8.40 drain 29.88/54.73/54.73/54.73 canvas 0.17/0.17/0.17/0.17 commits 5 js 1.89/0.14/10.36/10.36 core 3.65/0.40/17.54/17.54 items 385 engine 3% cpu 15% gpu 0% mem 83.7 MB heap 5.1 MB objects 8644 nodes 123 ids 123 gc 1/1.4
+ info nsh::fps fps 0/60 frame 1.33/0.63/2.15/54.94 gap 21.57/16.67/16.67/239.12 over 1% tick 0.20/0.07/0.41/5.54 drain 1.36/1.36/1.36/1.36 canvas 0.00/0.00/0.00/0.00 commits 1 js 1.70/0.12/10.36/10.36 core 3.34/0.40/17.54/17.54 items 356 engine 0% cpu 3% gpu 0% mem 81.5 MB heap 6.0 MB objects 13552 nodes 387 ids 387 gc 2/3.6
+ info nsh::fps fps 48/60 frame 2.57/0.62/2.21/150.60 gap 32.80/16.67/33.33/1286.53 over 2% tick 0.68/0.59/2.21/2.94 drain 147.64/147.64/147.64/147.64 canvas 0.02/0.02/0.02/0.02 commits 3 js 2.11/0.14/10.36/10.36 core 2.79/0.44/13.56/13.56 items 394 engine 2% cpu 22% gpu 0% mem 84.5 MB heap 6.0 MB objects 13552 nodes 387 ids 387 gc 2/3.6
+ info nsh::fps fps 55/60 frame 2.04/0.59/1.91/150.60 gap 29.30/16.67/16.67/1286.53 over 1% tick 0.64/0.58/1.11/1.84 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.11/0.14/10.36/10.36 core 2.79/0.44/13.56/13.56 items 394 engine 0% cpu 8% gpu 0% mem 84.5 MB heap 6.0 MB objects 13552 nodes 387 ids 387 gc 2/3.6
+ info nsh::fps fps 39/60 frame 1.02/0.67/1.91/11.41 gap 19.61/16.67/16.67/199.99 over 0% tick 0.66/0.54/1.07/7.62 drain 3.79/3.79/3.79/3.79 canvas 0.00/0.00/0.00/0.00 commits 3 js 1.67/0.14/10.36/10.36 core 2.17/0.40/13.56/13.56 items 357 engine 0% cpu 10% gpu 0% mem 84.9 MB heap 6.0 MB objects 13552 nodes 387 ids 387 gc 2/3.6
+ info nsh::fps fps 12/60 frame 1.15/0.63/1.91/32.37 gap 23.54/16.67/17.33/333.45 over 1% tick 0.15/0.06/0.49/1.45 drain 16.00/31.39/31.39/31.39 canvas 0.08/0.08/0.08/0.08 commits 1 js 1.61/0.11/7.26/7.26 core 1.57/0.37/9.28/9.28 items 392 engine 0% cpu 7% gpu 0% mem 90.9 MB heap 5.5 MB objects 10423 nodes 404 ids 404 gc 2/3.6
+ info nsh::fps fps 38/60 frame 1.86/0.59/2.11/94.63 gap 33.22/16.67/83.33/1182.71 over 2% tick 0.13/0.03/0.40/1.66 drain 92.95/92.95/92.95/92.95 canvas 0.02/0.02/0.02/0.02 commits 3 js 0.93/0.11/4.55/4.55 core 0.76/0.37/3.56/3.56 items 352 engine 1% cpu 13% gpu 0% mem 82.8 MB heap 5.5 MB objects 10423 nodes 404 ids 404 gc 2/3.6
+ info nsh::fps fps 56/60 frame 1.95/0.70/2.31/94.63 gap 33.78/16.67/83.33/1182.71 over 2% tick 0.67/0.65/1.14/1.63 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.04/0.11/4.55/4.55 core 0.85/0.37/3.56/3.56 items 396 engine 0% cpu 10% gpu 0% mem 83.2 MB heap 5.5 MB objects 10423 nodes 404 ids 404 gc 2/3.6
+ info nsh::fps fps 54/60 frame 0.80/0.65/1.55/3.50 gap 19.19/16.67/16.67/166.66 over 0% tick 0.52/0.51/0.73/1.14 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.04/0.11/4.55/4.55 core 0.85/0.37/3.56/3.56 items 396 engine 0% cpu 7% gpu 0% mem 83.2 MB heap 5.5 MB objects 10423 nodes 404 ids 404 gc 2/3.6
+ info nsh::fps fps 18/60 frame 1.11/0.60/1.80/22.95 gap 21.43/16.67/16.80/249.99 over 2% tick 0.59/0.21/1.49/14.40 drain 14.93/21.31/21.31/21.31 canvas 0.09/0.09/0.09/0.09 commits 5 js 1.02/0.19/4.90/4.90 core 1.85/0.45/10.80/10.80 items 345 engine 2% cpu 13% gpu 0% mem 87.4 MB heap 5.5 MB objects 10423 nodes 404 ids 404 gc 2/3.6
+ info nsh::fps fps 0/60 frame 1.11/0.60/1.80/22.95 gap 23.95/16.67/24.64/316.65 over 2% tick 0.07/0.06/0.17/0.49 drain 0.51/0.51/0.51/0.51 canvas 0.00/0.00/0.00/0.00 commits 1 js 1.02/0.19/4.90/4.90 core 1.84/0.43/10.80/10.80 items 334 engine 0% cpu 2% gpu 0% mem 71.9 MB heap 5.4 MB objects 10116 nodes 306 ids 306 gc 2/1.6
+ info nsh::fps fps 16/60 frame 2.25/0.55/1.90/139.86 gap 34.34/16.67/83.33/1260.00 over 2% tick 0.36/0.24/0.81/3.47 drain 136.36/136.36/136.36/136.36 canvas 0.04/0.04/0.04/0.04 commits 3 js 1.12/0.19/4.90/4.90 core 1.89/0.43/10.80/10.80 items 337 engine 1% cpu 17% gpu 0% mem 81.6 MB heap 5.9 MB objects 13426 nodes 651 ids 651 gc 3/1.6
+ info nsh::fps fps 56/60 frame 2.28/0.51/3.17/139.86 gap 45.41/16.67/100.00/1400.07 over 2% tick 0.30/0.19/0.39/5.78 drain 5.51/5.51/5.51/5.51 canvas 0.02/0.02/0.02/0.02 commits 1 js 1.05/0.19/4.90/4.90 core 1.71/0.30/10.80/10.80 items 304 engine 0% cpu 4% gpu 0% mem 83.0 MB heap 5.9 MB objects 13426 nodes 651 ids 651 gc 3/1.6
+ info nsh::fps fps 0/60 frame 2.29/0.52/3.17/139.86 gap 47.93/16.67/204.96/1400.07 over 2% tick 0.04/0.03/0.05/0.33 drain 0.60/0.60/0.60/0.60 canvas 0.00/0.00/0.00/0.00 commits 1 js 0.95/0.19/4.90/4.90 core 1.64/0.43/10.80/10.80 items 319 engine 0% cpu 3% gpu 0% mem 81.7 MB heap 5.4 MB objects 10116 nodes 645 ids 645 gc 4/1.6
+ info nsh::fps fps 5/60 frame 2.64/0.52/5.64/139.86 gap 61.94/16.67/316.65/1400.07 over 4% tick 0.16/0.16/0.41/1.20 drain 8.27/0.87/25.85/25.85 canvas 0.07/0.09/0.09/0.09 commits 9 js 5.26/0.04/72.83/72.83 core 0.56/0.05/4.01/4.01 items 206 engine 8% cpu 10% gpu 0% mem 83.9 MB heap 5.3 MB objects 9356 nodes 193 ids 193 gc 5/1.6
+ info nsh::fps fps 0/60 frame 2.64/0.52/5.64/139.86 gap 61.94/16.67/316.65/1400.07 over 4% tick 0.22/0.19/0.46/0.59 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 1 js 6.26/0.04/72.83/72.83 core 0.35/0.01/1.76/1.76 items 102 engine 0% cpu 3% gpu 0% mem 67.7 MB heap 5.3 MB objects 9356 nodes 193 ids 193 gc 4/1.6
+ info nsh::fps fps 1/60 frame 2.84/0.52/5.78/139.86 gap 77.06/16.67/462.23/1400.07 over 5% tick 0.08/0.04/0.23/0.69 drain 13.33/26.30/26.30/26.30 canvas 0.06/0.06/0.06/0.06 commits 1 js 11.92/0.05/79.85/79.85 core 0.43/0.06/1.76/1.76 items 138 engine 8% cpu 6% gpu 0% mem 73.7 MB heap 5.4 MB objects 10133 nodes 224 ids 224 gc 5/1.6
+ info nsh::fps fps 22/60 frame 4.25/0.51/22.00/139.86 gap 86.03/16.67/465.54/1400.07 over 7% tick 2.75/0.04/8.09/79.83 drain 4.97/3.18/10.00/10.00 canvas 0.04/0.04/0.05/0.05 commits 7 js 8.86/0.10/79.85/79.85 core 0.52/0.19/1.76/1.76 items 123 engine 2% cpu 19% gpu 0% mem 77.4 MB heap 5.4 MB objects 10133 nodes 224 ids 224 gc 5/1.6
+ info nsh::fps fps 0/60 frame 4.26/0.51/22.00/139.86 gap 90.65/16.67/566.77/1400.07 over 7% tick 0.09/0.03/0.31/0.98 drain 0.98/0.98/0.98/0.98 canvas 0.00/0.00/0.00/0.00 commits 0 js 12.82/1.72/79.85/79.85 core 0.60/0.24/1.76/1.76 items 132 engine 0% cpu 3% gpu 0% mem 75.6 MB heap 5.5 MB objects 10666 nodes 236 ids 236 gc 6/2.1
+ info nsh::fps fps 43/60 frame 5.32/0.53/22.95/139.86 gap 101.31/16.67/899.96/1400.07 over 8% tick 0.32/0.22/0.96/2.32 drain 121.58/121.58/121.58/121.58 canvas 0.02/0.02/0.02/0.02 commits 4 js 7.51/1.72/79.85/79.85 core 0.86/0.28/4.60/4.60 items 238 engine 1% cpu 17% gpu 0% mem 83.8 MB heap 5.5 MB objects 10666 nodes 236 ids 236 gc 5/2.1
+ info nsh::fps fps 53/60 frame 4.09/0.86/15.42/123.97 gap 85.60/16.67/566.77/1400.07 over 5% tick 0.97/0.73/1.78/7.72 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.61/1.72/3.88/3.88 core 0.88/0.28/4.60/4.60 items 224 engine 0% cpu 9% gpu 0% mem 83.8 MB heap 5.5 MB objects 10666 nodes 236 ids 236 gc 5/2.1
+ info nsh::fps fps 39/60 frame 2.91/1.21/9.07/66.49 gap 20.87/16.67/48.21/166.66 over 2% tick 4.58/1.42/17.25/66.49 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.61/1.72/3.88/3.88 core 0.88/0.28/4.60/4.60 items 224 engine 0% cpu 8% gpu 0% mem 81.2 MB heap 5.5 MB objects 10666 nodes 236 ids 236 gc 4/2.1
+ info nsh::fps fps 19/60 frame 3.33/1.20/15.01/66.49 gap 24.66/16.67/68.33/249.99 over 4% tick 0.50/0.21/1.77/13.72 drain 8.40/0.49/34.42/34.42 canvas 0.05/0.05/0.05/0.05 commits 8 js 1.04/0.04/5.91/5.91 core 0.83/0.05/4.60/4.60 items 266 engine 1% cpu 13% gpu 0% mem 83.6 MB heap 5.5 MB objects 10666 nodes 236 ids 236 gc 3/2.1
+ info nsh::fps fps 0/60 frame 3.33/1.20/15.01/66.49 gap 27.04/16.67/83.33/299.99 over 4% tick 0.09/0.05/0.38/0.49 drain 0.68/0.68/0.68/0.68 canvas 0.00/0.00/0.00/0.00 commits 1 js 1.04/0.04/5.91/5.91 core 0.81/0.05/4.60/4.60 items 272 engine 0% cpu 2% gpu 0% mem 74.1 MB heap 5.6 MB objects 11167 nodes 345 ids 345 gc 4/2.1
+ info nsh::fps fps 17/60 frame 3.48/1.14/15.73/66.49 gap 39.53/16.67/133.33/1520.84 over 5% tick 0.10/0.06/0.26/0.54 drain 13.39/26.55/26.55/26.55 canvas 0.23/0.23/0.23/0.23 commits 3 js 0.97/0.09/5.91/5.91 core 0.54/0.05/2.46/2.46 items 131 engine 0% cpu 6% gpu 0% mem 75.2 MB heap 5.6 MB objects 11125 nodes 221 ids 221 gc 4/2.1
+ info js FPS dark-rm done webviews={"current":1,"max":2}
+debug dev::server dev client disconnected: WebSocket protocol error: Connection reset without closing handshake
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: transitions in Dark reduced motion typical 1440x900 (34.1s)
+ info platform_macos::dev loading build 1
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 21% gpu 0% mem 38.7 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 39% gpu 0% mem 39.6 MB heap - objects - nodes - ids - gc 0/0.0
+ warn core::i18n i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 34% gpu 0% mem 74.7 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 18/60 frame 12.26/2.63/65.53/65.53 gap 47.62/16.67/175.76/175.76 over 12% tick 8.42/1.57/39.95/65.53 drain 77.42/15.09/210.02/210.02 canvas 0.12/0.13/0.24/0.24 commits 3 js 4.60/4.33/8.48/8.48 core 0.82/0.82/0.89/0.89 items 124 engine 2% cpu 51% gpu 0% mem 93.6 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 0/60 frame 11.02/2.63/65.53/65.53 gap 110.41/16.67/549.98/549.98 over 11% tick 0.50/0.46/0.73/1.13 drain 0.35/0.35/0.35/0.35 canvas 0.00/0.00/0.00/0.00 commits 0 js 4.60/4.33/8.48/8.48 core 0.82/0.82/0.89/0.89 items 124 engine 0% cpu 6% gpu 0% mem 93.6 MB heap 7.5 MB objects 22235 nodes 674 ids 674 gc 1/2.8
+ info nsh::fps fps 0/60 frame 11.02/2.63/65.53/65.53 gap 110.41/16.67/549.98/549.98 over 11% tick 0.50/0.47/0.74/1.12 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 1 js 3.45/1.00/8.48/8.48 core 0.64/0.74/0.89/0.89 items 96 engine 0% cpu 4% gpu 0% mem 88.7 MB heap 7.5 MB objects 22235 nodes 674 ids 674 gc 1/2.8
+ info js FPS extreme settle texts=116 webviews={"current":1,"max":1}
+ info nsh::fps fps 0/60 frame 11.02/2.63/65.53/65.53 gap 110.41/16.67/549.98/549.98 over 11% tick 0.76/0.50/2.05/5.93 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 3.45/1.00/8.48/8.48 core 0.64/0.74/0.89/0.89 items 96 engine 0% cpu 5% gpu 0% mem 90.1 MB heap 7.5 MB objects 22235 nodes 674 ids 674 gc 1/2.8
+ info js FPS extreme split webviews={"current":1,"max":1}
+ warn core::i18n i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+ info nsh::fps fps 37/60 frame 23.61/7.59/163.43/163.43 gap 312.45/21.66/3665.10/3665.10 over 38% tick 7.11/0.85/23.18/140.89 drain 160.55/160.55/160.55/160.55 canvas 0.03/0.03/0.03/0.03 commits 3 js 3.02/1.00/8.48/8.48 core 3.46/0.74/21.13/21.13 items 401 engine 3% cpu 31% gpu 0% mem 109.9 MB heap 7.5 MB objects 22235 nodes 674 ids 674 gc 1/2.8
+ info nsh::fps fps 48/60 frame 7.99/1.65/23.18/163.43 gap 88.00/16.67/175.76/3665.10 over 12% tick 2.42/1.06/14.06/19.51 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.84/0.02/7.28/7.28 core 5.45/0.11/21.13/21.13 items 608 engine 0% cpu 20% gpu 0% mem 110.7 MB heap 7.5 MB objects 22235 nodes 674 ids 674 gc 1/2.8
+ info nsh::fps fps 54/60 frame 5.05/1.33/20.84/163.43 gap 57.58/16.67/83.33/3665.10 over 7% tick 0.96/0.95/1.43/1.76 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.45/0.04/7.28/7.28 core 7.23/0.54/21.13/21.13 items 806 engine 0% cpu 12% gpu 0% mem 108.6 MB heap 8.1 MB objects 26551 nodes 1285 ids 1285 gc 2/2.8
+ info nsh::fps fps 34/60 frame 1.60/1.06/2.69/21.46 gap 21.43/16.67/16.67/233.32 over 2% tick 1.15/0.83/2.64/15.50 drain 12.90/19.85/19.85/19.85 canvas 0.10/0.10/0.13/0.13 commits 8 js 4.26/2.16/29.11/29.11 core 2.26/0.23/21.13/21.13 items 341 engine 4% cpu 20% gpu 0% mem 129.8 MB heap 7.5 MB objects 22537 nodes 780 ids 780 gc 3/2.8
+ info nsh::fps fps 58/60 frame 1.82/1.05/3.01/21.46 gap 20.87/16.67/16.67/233.32 over 2% tick 1.16/0.71/2.26/19.07 drain 0.91/0.65/2.21/6.62 canvas 0.07/0.06/0.11/0.25 commits 58 js 2.59/2.26/2.66/29.11 core 0.38/0.03/0.54/21.13 items 54 engine 14% cpu 28% gpu 3% mem 137.3 MB heap 7.5 MB objects 22537 nodes 780 ids 780 gc 3/2.8
+ info nsh::fps fps 0/60 frame 1.82/1.06/3.01/21.46 gap 23.25/16.67/16.67/299.99 over 2% tick 0.49/0.45/0.82/0.89 drain 0.56/0.56/0.56/0.56 canvas 0.00/0.00/0.00/0.00 commits 1 js 2.56/2.26/2.54/29.11 core 0.08/0.03/0.33/1.68 items 22 engine 0% cpu 5% gpu 0% mem 112.0 MB heap 7.8 MB objects 23422 nodes 812 ids 812 gc 4/3.9
+ info nsh::fps fps 0/60 frame 1.82/1.06/3.01/21.46 gap 23.25/16.67/16.67/299.99 over 2% tick 0.48/0.45/0.77/0.89 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.56/2.26/2.54/29.11 core 0.08/0.03/0.33/1.68 items 22 engine 0% cpu 4% gpu 0% mem 108.2 MB heap 7.8 MB objects 23422 nodes 812 ids 812 gc 3/3.9
+ info js FPS extreme graph done
+debug dev::server dev client disconnected: WebSocket protocol error: Connection reset without closing handshake
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: extreme scenario four panes 1440x900 (14.3s)
+✓ 3 tests: 3 passed, 0 failed (1m 24s)
+=== ui-preferences ===
+✓ built 7 Rust crates (804ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (756ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE gradient work=#78b4f2ff
+PREFERENCE gradient research=#f4a7b9ff
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+PREFERENCE source-detail Work | Library | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Sources | Pane 1 of 1 | Capture | Add | Sources · 3 | All | Inbox | Ingested | Capture | Rendering Pipeline Notes | ingested | fixture.local · Dec 9, 2026, 5:00 PM | Ingest again | WebKit Engine Overview | ingested | fixture.local · Dec 8, 2026, 5:00 PM | 
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: characterization of gradients, tab actions, Library row, Source detail (14.9s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE rest archive=false close=false
+PREFERENCE hover archive=true close=true
+PREFERENCE leave archive=false close=false
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: tab actions hidden at rest, shown on hover, hidden after leave (4.9s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE keyboard tabs-to-home-row=4
+PREFERENCE keyboard archived=true
+PREFERENCE keyboard restored=true
+PREFERENCE keyboard closed=true tabs-remaining=1
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: keyboard focus reveals the row actions and Enter uses them (6.7s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE reduced-motion tabs-to-home-row=4
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: reduced motion reveals and hides the actions at once (4.6s)
+✓ 4 tests: 4 passed, 0 failed (31.9s)
+=== ui-experiments ===
+✓ built 7 Rust crates (825ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (767ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+EXPERIMENT density variant=standard task=open-sources ms=3808 buttonHeight=28 sidebarRowHeight=32
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: standard density (6.1s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+EXPERIMENT density variant=compact task=open-sources ms=3706 buttonHeight=24 sidebarRowHeight=28
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: compact density (6.1s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+EXPERIMENT library variant=sections task=open-settings ms=4315 scrolls=0
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: Library sections (11.4s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+EXPERIMENT library variant=grid task=open-settings ms=351 scrolls=0
+✓ .agents/skills/verify-arcnote/drive/ui-experiments.test.tsx › experiment: Library grid (6.9s)
+✓ 4 tests: 4 passed, 0 failed (31.3s)

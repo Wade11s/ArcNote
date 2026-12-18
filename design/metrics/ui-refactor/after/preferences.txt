@@ -1,0 +1,11 @@
+PREFERENCE gradient work=#78b4f2ff
+PREFERENCE gradient research=#f4a7b9ff
+PREFERENCE source-detail Work | Library | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Sources | Pane 1 of 1 | Capture | Add | Sources · 3 | All | Inbox | Ingested | Capture | Rendering Pipeline Notes | ingested | fixture.local · Dec 9, 2026, 5:00 PM | Ingest again | WebKit Engine Overview | ingested | fixture.local · Dec 8, 2026, 5:00 PM | 
+PREFERENCE rest archive=false close=false
+PREFERENCE hover archive=true close=true
+PREFERENCE leave archive=false close=false
+PREFERENCE keyboard tabs-to-home-row=4
+PREFERENCE keyboard archived=true
+PREFERENCE keyboard restored=true
+PREFERENCE keyboard closed=true tabs-remaining=1
+PREFERENCE reduced-motion tabs-to-home-row=4

@@ -1,0 +1,51 @@
+✓ built 7 Rust crates (1.1s, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (1.0s, 1 warning: -v shows it)
+PROTOTYPE START: PROTOTYPE | Current | A Pages | B Library | C Command | Brand on | Standard | Space row | ArcNote | Work | 4 tabs | Search | New tab | Split | Capture | TABS | Auto-archive | Example Domain | WebKit - Wikipedia | WebKit notes | Field notes | RECENTS | Example Domain | WebKit - Wikipedia | MDN Web Docs | Hacker News | SPLITS | Research split | Save Split | Gather context | Rename Split | Saved Split Reading | 3 panes | Saved Split Research split | 2 panes | Blue | Rose | Violet | Green | WIKI | Index | Sources | 2 | Lint | 3 | Graph | Reserved Documentation Domains | Example Domain | Placeholder Host or Dependency | NOTES | New note | Field notes | Reading list | CHAT | New chat | Example domain summary | 2 | WebKit notes | 2 | CAPTURED | Example Domain | example-domain-20261217T040000Z.md | DOWNLOADS | webkit-notes.pdf | finished | graph.json | finished | SPACE ACCENT | add | 2 | 4 | success | 2 of 4 panes | System | Light | Dark | Settings | Split · Research split | Pane 1 of 2 | Example Domain | https://example.com/ | This is a representative web page in the prototype. The real page content is replaced by a short summary so navigation tasks stay identical across variants. | Capture reads the active page and writes it to raw/. Wiki pages, Notes, and Chat threads are seeded with real content from the research scene. | Pane 1 of 2 | example.com | Example Domain | Capture | Add
+VARIANT Current START: PROTOTYPE | Current | A Pages | B Library | C Command | Brand on | Standard | Space row | ArcNote | Work | 4 tabs | Search | New tab | Split | Capture | TABS | Auto-archive | Example Domain | WebKit - Wikipedia | WebKit notes | Field notes | RECENTS | Example Domain | WebKit - Wikipedia | MDN Web Docs | Hacker News | SPLITS | Research split | Save Split | Gather context | Rename Split | Saved Split Reading | 3 panes | Saved Split Research split | 2 panes | Blue | Rose | Violet | Green | WIKI | Index | Sources | 2 | Lint | 3 | Graph | Reserved Documentation Domains | Example Domain | Placeholder Host or Dependency | NOTES | New note | Field notes | Reading list | CHAT | New chat | Example domain summary | 2 | WebKit notes | 2 | CAPTURED | Example Domain | example-domain-20261217T040000Z.md | DOWNLOADS | webkit-notes.pdf | finished | graph.json | finished | SPACE ACCENT | add | 2 | 4 | success | 2 of 4 panes | System | Light | Dark | Settings | Split · Research split | Pane 1 of 2 | Example Domain | https://example.com/ | This is a representative web page in the prototype. The real page content is replaced by a short summary so navigation tasks stay identical across variants. | Capture reads the active page and writes it to raw/. Wiki pages, Notes, and Chat threads are seeded with real content from the research scene. | Pane 1 of 2 | example.com | Example Domain | Capture | Add
+RESULT	current	T1	PASS	clicks=1	ms=1087	
+RESULT	current	T2	PASS	clicks=1	ms=1962	
+RESULT	current	T3	PASS	clicks=1	ms=1463	
+RESULT	current	T4	PASS	clicks=2	ms=2324	
+RESULT	current	T5	PASS	clicks=2	ms=1602	
+RESULT	current	T6	PASS	clicks=1	ms=958	
+RESULT	current	T7	PASS	clicks=1	ms=919	
+RESULT	current	T8	PASS	clicks=1	ms=1732	file visible in sidebar; row is a no-op; no Downloads page
+RESULT	current	T9	PASS	clicks=5	ms=9186	
+SUMMARY	current	pass=9	fail=0
+VARIANT A Pages START: PROTOTYPE | Current | A Pages | B Library | C Command | Brand on | Standard | Space row | ArcNote | Pages | Work | 4 tabs | TABS | Example Domain | WebKit - Wikipedia | WebKit notes | Field notes | Split · Research split | Pane 1 of 2 | Example Domain | https://example.com/ | This is a representative web page in the prototype. The real page content is replaced by a short summary so navigation tasks stay identical across variants. | Capture reads the active page and writes it to raw/. Wiki pages, Notes, and Chat threads are seeded with real content from the research scene. | Pane 1 of 2 | example.com | Example Domain | Capture | Add
+RESULT	pages	T1	PASS	clicks=3	ms=3769	
+RESULT	pages	T2	PASS	clicks=2	ms=1131	
+RESULT	pages	T3	PASS	clicks=3	ms=4029	
+RESULT	pages	T4	PASS	clicks=4	ms=5628	
+RESULT	pages	T5	PASS	clicks=4	ms=2359	
+RESULT	pages	T6	PASS	clicks=3	ms=1992	
+RESULT	pages	T7	PASS	clicks=3	ms=1497	
+RESULT	pages	T8	PASS	clicks=2	ms=1210	
+RESULT	pages	T9	PASS	clicks=6	ms=8334	
+SUMMARY	pages	pass=9	fail=0
+VARIANT B Library START: PROTOTYPE | Current | A Pages | B Library | C Command | Brand on | Standard | Space row | ArcNote | Work | 5 tabs | TABS | Library | pinned | Example Domain | WebKit - Wikipedia | WebKit notes | Field notes | Split · Research split | Pane 1 of 2 | Example Domain | https://example.com/ | This is a representative web page in the prototype. The real page content is replaced by a short summary so navigation tasks stay identical across variants. | Capture reads the active page and writes it to raw/. Wiki pages, Notes, and Chat threads are seeded with real content from the research scene. | Pane 1 of 2 | example.com | Example Domain | Capture | Add
+RESULT	library	T1	PASS	clicks=2	ms=1193	
+RESULT	library	T2	PASS	clicks=2	ms=1180	
+RESULT	library	T3	PASS	clicks=2	ms=1524	
+RESULT	library	T4	PASS	clicks=3	ms=2763	
+RESULT	library	T5	PASS	clicks=3	ms=1998	
+RESULT	library	T6	PASS	clicks=3	ms=5532	
+RESULT	library	T7	PASS	clicks=2	ms=1623	
+RESULT	library	T8	PASS	clicks=2	ms=2629	
+RESULT	library	T9	PASS	clicks=6	ms=8175	
+SUMMARY	library	pass=9	fail=0
+VARIANT C Command START: PROTOTYPE | Current | A Pages | B Library | C Command | Brand on | Standard | Space row | ArcNote | Work | 4 tabs | TABS | Example Domain | WebKit - Wikipedia | WebKit notes | Field notes | Split · Research split | Pane 1 of 2 | Example Domain | https://example.com/ | This is a representative web page in the prototype. The real page content is replaced by a short summary so navigation tasks stay identical across variants. | Capture reads the active page and writes it to raw/. Wiki pages, Notes, and Chat threads are seeded with real content from the research scene. | Pane 1 of 2 | example.com | Example Domain | Capture | Add
+RESULT	command	T1	PASS	clicks=2	ms=3710	
+RESULT	command	T2	PASS	clicks=2	ms=3817	
+RESULT	command	T3	PASS	clicks=3	ms=6785	
+RESULT	command	T4	PASS	clicks=3	ms=5507	
+RESULT	command	T5	PASS	clicks=3	ms=4675	
+RESULT	command	T6	PASS	clicks=2	ms=4228	
+RESULT	command	T7	PASS	clicks=3	ms=4197	
+RESULT	command	T8	PASS	clicks=2	ms=3858	
+RESULT	command	T9	PASS	clicks=6	ms=10861	
+SUMMARY	command	pass=9	fail=0
+PREFERENCES COMPACT: PROTOTYPE | Current | A Pages | B Library | C Command | Brand off | Compact | Space menu | Work | TABS | Library | pinned | Example Domain | WebKit - Wikipedia | WebKit notes | Field notes | Split · Research split | Pane 1 of 2 | Example Domain | https://example.com/ | This is a representative web page in the prototype. The real page content is replaced by a short summary so navigation tasks stay identical across variants. | Capture reads the active page and writes it to raw/. Wiki pages, Notes, and Chat threads are seeded with real content from the research scene. | Pane 1 of 2 | example.com | Example Domain | Capture | Add
+✓ .agents/skills/verify-arcnote/drive/sidebar-prototype.test.tsx › sidebar prototype walkthrough on macOS (2m 17s)
+✓ 1 test: 1 passed, 0 failed (2m 18s)

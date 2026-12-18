@@ -2,7 +2,7 @@
 
 英文版本: [ROADMAP.md](ROADMAP.md)
 
-状态日期: 2026-12-17。
+状态日期: 2026-12-18。
 
 概念确认已经完成。Phase 0 已完成：风险验证原型通过，里程碑 M1 到 M6 已实现，打包后的 macOS 应用可运行浏览器外壳，收尾清单的缺口已补齐。Phase 1 与 Phase 2 已完成：Vault 核心、Ingest、带引用 Chat、Lint、Notes、Wiki Graph 与 Dia 风格工作区已在 macOS 应用中验证。
 
@@ -152,10 +152,18 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 - [x] 3.9 使用 `verify-arcnote` 技能验证打包应用的 Light 与 Dark。覆盖每种侧栏标签、已移除的 Web 标签条与侧栏 Space 滑动手势。记录核心循环的截图，并修复或延后处理每个剩余缺口。
 - [x] 3.10 深化侧栏。顶部行只保留侧栏开关与 Space 名称，持久内容只有 Tabs，被移走的区块作为页面 Tab 打开，加入默认 Home 页面，保持 Delete Split 直接操作，并让每个 Space 使用独立渐变。
 - [x] 3.11 在 macOS 上以 Light、Dark、减少动态效果、720 × 480 与侧栏最小宽度验证深化后的侧栏。覆盖 Home、Library、不产生 Split 的页面 Tab、捕获、ingest、Chat 归档、Note 编辑、Wiki、Lint、Graph、Splits、Recents、Downloads、Settings、Tab 归档与恢复、Space 切换与重启恢复。
+- [x] 3.12 在真实 macOS 窗口中采集确定性重构前 baseline。覆盖 empty、typical、extreme fixture、所有 Page 与浮层、Light 与 Dark、1440 × 900、1024 × 768、720 × 480、侧栏 200 与 360px、减少动效、指针与键盘任务，以及帧率与内存样本。
+- [x] 3.13 重建语义 token、共享比例和组件层、所有 Page、浮层、窄窗与长内容状态、焦点顺序、键盘保存和极端场景 Space 切换器。保持 NSH 0.9.0，不增加 Phase 4 功能。
+- [x] 3.14 在相同任务上比较可切换 NSH 变体，再采集最终矩阵、核心循环、无障碍、对比度、帧率、内存、WebView 数量和独立盲视评审。同步证据、文档与 ROADMAP 决策。
+- [x] 3.15 落实用户的审美选择：保留 Space 渐变与 Source 域名、时间，仅在行 hover 或键盘 focus-within 时挂载标签操作。验证指针、键盘、减少动效及现有核心循环行为。
 
 收尾验证：`phase3-exit.test.tsx` 在 Light 与 Dark 下通过核心循环，包括纯键盘捕获、Ingest、Chat 归档与 Note 编辑。覆盖三种侧栏标签、已移除的 Web 标签条、活动面板导航与捕获、Captured 行，以及 720 × 480 窗口。截图位于 `design/screenshots/phase3/exit/`。所需的 Wiki、Chat 捕获、侧栏标签、面板与外壳驱动也通过。更新后的 TLA+ 模型检查了 8,128,512 个状态，`ActiveTabMatchesPane`、`StateShape` 与 `NoDeadlock` 均保持成立。
 
 侧栏深化验证：`sidebar-navigation.test.tsx` 通过 Light 核心循环与 Dark 减少动态效果的 720 × 480 运行。覆盖顶部 Space 名称与开关相邻、每 Space 独立渐变、仅 Tabs 侧栏、Home 输入框与快捷操作、Library 页面、保持单面板的页面 Tab、直接 Delete Split、捕获、ingest、带引用 Chat 归档、Note 编辑与标题同步、Wiki、Lint、Graph、Recents、Downloads、Settings、Tab 归档与恢复，以及显式 New Split。截图与日志位于 `design/screenshots/sidebar-navigation/`。独立的 Space Vault 回归驱动覆盖陈旧页面状态与删除第一个 Space。更新后的 TLA+ 模型检查了 28,570,112 个状态，`ActiveTabMatchesPane`、`StateShape` 与 `NoDeadlock` 均保持成立。
+
+UI 重构验证：`design/metrics/ui-refactor/after/report.md` 记录最终矩阵、指针与键盘循环、无障碍、FPS 和变体测试零失败。before/after 对比与复现命令见 `docs/research/ui-refactor-2026-12_zh.md`。20 个可独立运行的既有 proof 文件通过。独立盲视评审见 `design/metrics/ui-refactor/blind-review_zh.md`。本轮未采集目标用户 SEQ 或 SUS，两个附着式 restart 文件保持跳过，帧率证据不证明零掉帧。
+
+偏好验证：`ui-preferences.test.tsx` 的静止、hover、键盘焦点与减少动效共 4/4 测试通过。`sidebar-research.test.tsx` 完成 Archive 与 Restore，受控旧/new 基准未显示可测量的性能差异。证据与取舍见 `docs/research/ui-preferences-2026-12_zh.md` 与 `design/metrics/ui-refactor/benchmark/README_zh.md`。
 
 审计收尾：P3-03、P3-09 与 P3-44 已修复。其余行由此前的 Phase 3 PR 修复，P3-05 与 P3-26 则由 3.2 取代。P3-32 的空 Pinned 区域已移除。没有审计行仍未修复或缺少替代设计。
 
@@ -226,6 +234,13 @@ Phase 0 最大的风险在 WebView，不在组件库。每一项都有通过门�
 | D26 | 默认 Home 页面显示居中的 Ask anything 输入框、Add tabs or files，以及 Chat、Note、Wiki、Sources 快捷操作 | 已确认 | 2026-12-17。操作者选择。Schedule 与 Autopilot 属于 Phase 4，不进入 Phase 3 |
 | D27 | 每个 Tab 默认在 pane 0 中作为页面打开。打开页面不会创建 Split。Split 仍通过 Add > New Split、`⌘⇧S` 或 Splits 页面显式创建 | 已确认 | 2026-12-17。操作者选择。页面 Tab 使用 `page` 内容类型，不增加面板 |
 | D28 | 持久侧栏内容只有简洁的 Tabs 列表。被移走的区块通过固定 Library Tab、Home 操作或命令面板作为页面 Tab 打开。Delete Split 保持为保存 Split 行上的直接操作 | 已确认 | 2026-12-17。操作者确认页面映射。快捷入口、Recents、Splits、Wiki、Notes、Chat、Captured、Downloads、外观与 Settings 不再是侧栏区块 |
+| D29 | 语义颜色、字体、间距、圆角、控件高度与动效使用生成 token 和共享比例。Page 统一组合 `src/ui/controls.tsx` | 已确认 | 2026-12-18。对比度门禁通过 64 个组合。组件 gallery 可从 Settings 打开 |
+| D30 | Library 默认使用目标 Grid，sections 布局保留为可测量变体 | 已确认 | 2026-12-18。在同一 720 × 480 typical fixture 中，Open Settings 单次运行 grid 为 0.350 秒，sections 为 4.244 秒 |
+| D31 | 默认保留 Standard 密度。Compact 密度只是实验变体，不新增持久偏好 | 已确认 | 2026-12-18。Compact 把共享行从 32px 降到 28px、按钮从 28px 降到 24px，任务时间没有可测改善 |
+| D32 | `⌘S` 保存当前 Note 或 Wiki 页面。Note 保存后打开 Read 模式，让焦点离开 Markdown 编辑器 | 已确认 | 2026-12-18。Light 与 Dark 的纯键盘核心循环均完成 9/9 步 |
+| D33 | UI 回归证据在真实 macOS 窗口中使用确定性 fixture 和模拟 LLM 响应。Phase 4 行为仍不在范围内 | 已确认 | 2026-12-18。全新数据目录、离线页面、Page 矩阵、指针与键盘循环、无障碍、FPS、内存和变体驱动都可经 `scripts/ui-run.sh` 复现 |
+| D34 | 命令面板提供 Ingest first inbox Source 与 Confirm ingest plan，支持纯键盘操作 | 已确认 | 2026-12-18。现有 Sources 与 Tab 路径保留。真实 provider 的 `phase3-exit` 与 `wiki-loop` 在 Light 和 Dark 下通过 |
+| D35 | 保留 Space 渐变与 Source 域名、时间。Tab 的 Archive、Restore、Close 操作仅在行 hover 或键盘 focus-within 时显示 | 已确认 | 2026-12-18。用户选择。`ui-preferences.test.tsx` 通过 hover、键盘、减少动效、渐变与 Source 元数据检查 |
 
 ## 9. 维护方式
 

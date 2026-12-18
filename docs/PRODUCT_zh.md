@@ -93,7 +93,7 @@ ArcNote 的对应关系：
 侧栏只显示 Space 切换器和 Tabs。默认宽度 220px，可在 200px 到 360px 之间调整。行高 32px。
 
 1. 顶部行。macOS 红绿灯、侧栏开关和当前 Space 名称位于同一行。Space 名称是这里唯一的标签。点击后打开 Space 选项框，用于切换、重命名、删除或新增 Space。每个 Space 有自己的侧栏渐变，颜色由强调色决定：Light 下为 Blue、Rose、Violet、Green，Dark 下为带色调的炭黑渐变。
-2. Tabs。一个简洁的列表包含所有 Tab：固定的 Library Tab、Home Tab、Web 页面、Markdown Note、Agent 对话，以及 Wiki、Sources、Lint、Graph、Notes、Chat、Splits、Recents、Downloads、Settings 页面 Tab。每行显示类型图标、标题、选中状态，以及直接的归档或恢复和关闭操作。固定的 Library Tab 不能关闭或归档。
+2. Tabs。一个简洁的列表包含所有 Tab：固定的 Library Tab、Home Tab、Web 页面、Markdown Note、Agent 对话，以及 Wiki、Sources、Lint、Graph、Notes、Chat、Splits、Recents、Downloads、Settings 页面 Tab。每行显示类型图标、标题与选中状态。归档或恢复和关闭操作仅在指针悬停该行或键盘焦点位于行内时显示。Tab 可从该行进入已显示的操作。固定的 Library Tab 不能关闭或归档。
 
 快捷入口、Recents、Splits、Wiki、Notes、Chat、Captured、Downloads、外观设置和 Settings 不再作为独立侧栏区块出现。它们的内容作为页面 Tab 打开，操作位于所属页面内。Delete Split 保持为保存 Split 行上的直接操作。
 
@@ -111,7 +111,7 @@ Home 是首次启动和每个新标签的默认页面。它显示居中的输入
 
 ### Library 页面
 
-Library 页面是固定的 Library Tab。它列出 Wiki、Notes、Chat、Splits、Recents、Downloads 和 Settings 区块。行打开页面 Tab。Splits 区块和 Splits 页面把 Delete Split 直接放在每个保存 Split 行上。
+Library 页面是固定的 Library Tab。顶部 Grid 让窄窗口也能到达所有目标与新建操作。下方每个区块最多显示五个 Wiki 页面、Note 或 Chat 线程，完整列表位于各自 Page。行打开页面 Tab。Splits 区块和 Splits 页面把 Delete Split 直接放在每个保存 Split 行上。
 
 ### 工具栏
 
@@ -138,7 +138,7 @@ pane 0 中的页面 Tab：
 - Chat：带上下文 chip 与引用的 Agent 对话。
 - Wiki：Wiki 索引或 Wiki 页面，包含正文、属性、反向链接与来源。
 - Graph：Wiki 链接图。
-- Sources：当前 Space 的来源收件箱与已 ingest 来源。
+- Sources：当前 Space 的来源收件箱与已 ingest 来源。每张卡片的主要元数据行保留 Source 域名与捕获时间。
 - Lint：Wiki Lint 结果。
 - Notes、Chat 列表、Splits、Recents、Downloads、Settings：列表或设置页面。
 
@@ -168,10 +168,10 @@ Chat 的系统提示词包含 Schema 摘要、`index.md` 与相关页面正文�
 Wiki 页面视图：
 
 - 顶部面包屑：Wiki / 类型 / 页面标题。
-- 标题与属性行：类型、标签、更新时间、来源数量。
-- 正文：Markdown 阅读视图，最大宽度 760px。
-- 右侧或底部面板：反向链接、来源列表、变更历史。
-- 操作：Edit、Ask about this page、Lint this page、Open source。
+- 标题与属性行：类型、状态与标签。
+- 正文：Markdown 阅读视图，最大宽度 760px，Wiki 链接以可读链接显示。
+- 底部检查区：Backlinks、Sources 与 History 共用一条紧凑标签栏和内容区。
+- 操作：Edit、Ask about this page、Lint this page、Open source。窄面板中的操作条可横向滚动。
 
 人类编辑 Wiki 页面时，界面显示“Human edit”标记。LLM 下一次 ingest 会保留人类修改，并在日志中记录合并结果。
 
@@ -181,7 +181,8 @@ v1 采用 Markdown 原生方案：
 
 - Write 模式是等宽文本编辑器，支持 `[[wikilink]]` 补全、Markdown 语法高亮、`/` 插入模板。
 - Read 模式渲染 Markdown，支持标题、列表、任务、代码块、引用、表格与 Wiki 链接。
-- 属性区编辑 YAML frontmatter 中的 title、tags、links。
+- 属性区编辑 YAML frontmatter 中的 title 与 tags，宽度允许时两个字段同行。
+- `⌘S` 保存当前 Note 或 Wiki 页面。Note 保存后打开 Read 模式，让键盘焦点离开 Markdown 编辑器。Tab 仍用于 Markdown 缩进。
 - 同一 Split 的 Chat 面板可以读取并修改当前 Note。修改以补丁形式展示，可撤销。
 
 Notion 式块编辑器放到后续阶段。块编辑器需要完整的光标、选区、拖拽与输入法处理，在 NSH 中成本高，先保证 Markdown 写入与阅读体验。
@@ -193,7 +194,7 @@ Notion 式块编辑器放到后续阶段。块编辑器需要完整的光标、�
 - 打开 Home、Library、Wiki、Notes、Chat、Splits、Recents、Downloads、Sources、Lint、Graph 或 Settings 页面。
 - 打开已有标签、Wiki 页面、Note 或 Chat。
 - 切换 Space、切换 Split、切换主题。
-- Ingest current page、Ask Wiki、Lint Wiki、New Note、New Split。
+- Ingest current page、Ingest first inbox Source、Confirm ingest plan、Ask Wiki、Lint Wiki、New Note、New Split。
 - 搜索全文。
 
 快捷键：
@@ -205,6 +206,7 @@ Notion 式块编辑器放到后续阶段。块编辑器需要完整的光标、�
 | `⌘L` | 聚焦地址栏 |
 | `⌘K` | 命令面板 |
 | `⌘⇧A` | 将当前页面捕获到 `raw/` |
+| `⌘S` | 保存当前 Note 或 Wiki 页面，Note 保存后打开 Read 模式 |
 | `⌘⇧S` | 新建 Split |
 | `⌘\` | 切换侧栏 |
 | `⌘,` | 打开 Settings 页面 |

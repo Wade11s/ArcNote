@@ -1,0 +1,11 @@
+✓ built 7 Rust crates (903ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (882ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+KEYBOARD CORE LOOP PASS
+✓ .agents/skills/verify-arcnote/drive/sidebar-navigation-keyboard.test.tsx › keyboard-only core loop in Light (57.3s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+KEYBOARD SPACE PASS
+✓ .agents/skills/verify-arcnote/drive/sidebar-navigation-keyboard.test.tsx › keyboard Space menu and index shortcuts (4.4s)
+✓ 2 tests: 2 passed, 0 failed (1m 2s)

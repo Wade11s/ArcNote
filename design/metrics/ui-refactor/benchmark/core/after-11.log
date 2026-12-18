@@ -1,0 +1,21 @@
+✓ built 7 Rust crates (927ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (966ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC light webviews={"current":1,"max":2}
+METRIC light ready ms=483 presses=0 keys=0 ok=true retries=0
+METRIC light browse-navigate ms=1428 presses=0 keys=0 ok=true retries=0
+METRIC light capture ms=321 presses=1 keys=0 ok=true retries=0
+METRIC light open-sources ms=367 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-plan ms=401 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-confirm ms=162 presses=1 keys=0 ok=true retries=0
+METRIC light open-wiki-page ms=4019 presses=1 keys=0 ok=true retries=0
+METRIC light chat-ask ms=2130 presses=3 keys=1 ok=true retries=0
+METRIC light chat-file ms=1845 presses=2 keys=0 ok=true retries=0
+METRIC light lint-fix ms=1911 presses=2 keys=0 ok=true retries=0
+METRIC light note-edit ms=6632 presses=2 keys=4 ok=true retries=0
+METRIC light error-recover ms=2952 presses=0 keys=0 ok=true retries=0
+METRIC light TOTAL ms=22651 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (27.2s)
+✓ 1 test: 1 passed, 0 failed (28.3s)

@@ -1,0 +1,9 @@
+✓ built 7 Rust crates (1.0s, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (936ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+ADD MENU attempt 1 failed: Error: `label:Webpage` is not on screen (it has no native view); on screen: ["Work", "Library", "Home", "Pane 1 of 1", "Capture", "Add", "Home", "+ Add tabs or 
+BEFORE: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+AFTER: Work | Library | Home | Example Domain | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain | Captured Example Domain | example-domain-20261217T181828274Z.md | Show Sources
+✓ .agents/skills/verify-arcnote/drive/capture-page.test.tsx › capture the current page to vault/raw (8.2s)
+✓ 1 test: 1 passed, 0 failed (9.3s)

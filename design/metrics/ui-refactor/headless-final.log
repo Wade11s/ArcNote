@@ -1,0 +1,147 @@
+✓ built 7 Rust crates (477ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ ext/arcnote-core/src/lib.rs › markdown::tests::title_falls_back
+✓ ext/arcnote-core/src/lib.rs › markdown::tests::extracts_wikilinks
+✓ ext/arcnote-core/src/lib.rs › graph::tests::resolves_by_stem_and_title
+✓ ext/arcnote-core/src/lib.rs › markdown::tests::plain_text_has_no_frontmatter
+✓ ext/arcnote-core/src/lib.rs › markdown::tests::parses_and_renders_frontmatter
+✓ ext/arcnote-core/src/lib.rs › paths::tests::llm_allowlist
+✓ ext/arcnote-core/src/lib.rs › paths::tests::normalizes_clean_paths
+✓ ext/arcnote-core/src/lib.rs › paths::tests::rejects_escapes
+✓ ext/arcnote-core/src/lib.rs › paths::tests::slugs
+✓ ext/arcnote-core/src/lib.rs › paths::tests::user_allowlist
+✓ ext/arcnote-core/src/lib.rs › search::tests::empty_query_finds_nothing
+✓ ext/arcnote-core/src/lib.rs › graph::tests::builds_edges_and_backlinks
+✓ ext/arcnote-core/src/lib.rs › search::tests::ranks_title_hits_above_body_hits
+✓ ext/arcnote-core/src/lib.rs › search::tests::tokens_split_on_punctuation
+✓ ext/arcnote-core/src/lib.rs › vault::tests::backlinks_graph_search_and_lint
+✓ ext/arcnote-core/src/lib.rs › vault::tests::rewrites_title_links_for_obsidian
+✓ ext/arcnote-core/src/lib.rs › vault::tests::init_creates_structure_and_git
+✓ ext/arcnote-core/src/lib.rs › vault::tests::captures_sources_and_keeps_raw_append_only
+✓ ext/arcnote-core/src/lib.rs › git::tests::rollback_refuses_raw_commits
+✓ ext/arcnote-core/src/lib.rs › vault::tests::sets_frontmatter_fields
+✓ ext/arcnote-core/src/lib.rs › vault::tests::writes_pages_and_reads_tree
+✓ ext/arcnote-core/src/lib.rs › vault::tests::apply_writes_restores_files_when_a_later_write_fails
+✓ ext/arcnote-core/src/lib.rs › git::tests::commits_history_and_rollback
+✓ ext/arcnote-core/src/lib.rs › vault::tests::apply_writes_is_all_or_nothing
+✓ ext/arcnote-llm/src/lib.rs › prompts::tests::query_prompt_marks_web_untrusted
+✓ ext/arcnote-llm/src/lib.rs › pi::tests::pi_prompt_prepends_system
+✓ ext/arcnote-llm/src/lib.rs › prompts::tests::ingest_prompt_carries_source_and_rules
+✓ ext/arcnote-llm/src/lib.rs › prompts::tests::note_prompt_asks_for_patch
+✓ ext/arcnote-llm/src/lib.rs › pi::tests::extracts_fenced_and_bare_json
+✓ ext/arcnote-llm/src/lib.rs › pi::tests::request_bodies_by_provider
+✓ ext/arcnote-llm/src/lib.rs › pi::tests::pi_runs_a_real_completion
+✓ ext/arcnote-native/src/lib.rs › tests::saves_and_loads_state
+✓ ext/arcnote-native/src/lib.rs › tests::writes_capture_with_frontmatter_and_lists_it
+✓ built the headless runner of 7 crates (8.2s, 1 warning: -v shows it)
+✓ bundled App.tsx (886470 B in 185.2 ms)
+✓ bundled App.tsx (886470 B in 189.0 ms)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › opens the browser shell on the Home page with a pinned Library tab (1.3s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › Dark appearance uses the dark Space blue sidebar (1.0s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › navigates from the address bar (1.9s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › new tab opens a Home page and closes like a tab (2.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › Home opens an Agent conversation as a tab (2.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › Spaces keep separate tabs and switch with the menu (3.1s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › Add menu opens page tabs and New Split adds a pane (4.7s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-US (or its fallbacks); the text shows as `en-US.ui.noResults`
+✓ App.test.tsx › command palette opens with mod+k and closes with escape (1.7s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › mod+1 switches to the first Space (2.5s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › rename a Space through the dialog (2.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › sidebar toggles with mod+backslash (1.3s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ App.test.tsx › theme switch in Settings changes the appearance (2.5s)
+✓ App.test.tsx › sidebar swipe accumulates to the 60 point threshold (0ms)
+✓ App.test.tsx › sidebar swipe direction follows horizontal movement (0ms)
+✓ App.test.tsx › vertical sidebar wheel events reset horizontal accumulation (0ms)
+✓ App.test.tsx › sidebar swipe cooldown ignores events for 1000 milliseconds (0ms)
+✓ App.test.tsx › line-mode wheel events do not accumulate or switch Spaces (0ms)
+✓ App.test.tsx › sidebar swipe fires once for a flick with a momentum tail (0ms)
+✓ App.test.tsx › sidebar swipe allows two deliberate swipes 1.5 seconds apart (0ms)
+✓ App.test.tsx › next Space index clamps at both ends (0ms)
+✓ citations.test.ts › citations parse only well-formed items (1ms)
+✓ citations.test.ts › citations validate against the Vault (0ms)
+✓ src/app/model.test.ts › parseState lifts legacy Web tabs, keeps a pinned Library tab, and drops unknown fields (1ms)
+✓ src/app/model.test.ts › parseState aligns pane 0 with the active Web tab after a legacy Note pane (0ms)
+✓ src/app/model.test.ts › parseState keeps Note and Chat content variants (0ms)
+✓ src/app/model.test.ts › parseState keeps page tabs and aligns pane 0 with their encoded target (0ms)
+✓ src/app/model.test.ts › parseState creates Library and Home tabs when saved tabs are invalid (0ms)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ src/app/sidebar.test.tsx › sidebar shows the Space name next to the toggle and only Tabs (1.3s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ src/app/sidebar.test.tsx › Space menu keeps navigation fixed and dismisses with Escape (3.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ src/app/sidebar.test.tsx › Space color and Split theme controls live in their pages (1.6s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ src/app/sidebar.test.tsx › sidebar scroll region fills the sidebar with no footer (958ms)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ src/app/sidebar.test.tsx › Home quick actions open a Chat tab without repeating the section name (1.3s)
+warn i18n: no translation for "ui.sheet.grabber" in en-US (or its fallbacks); the text shows as `en-US.ui.sheet.grabber`
+✓ src/app/sidebar.test.tsx › Library opens the Splits page and deletes a saved Split directly (1.6s)
+✓ src/app/store.test.ts › initial state opens a pinned Library tab and the Home page (0ms)
+✓ src/app/store.test.ts › Note and Chat tabs deduplicate and select their pane-0 content (0ms)
+✓ src/app/store.test.ts › page tabs deduplicate, encode their target, and never add a pane (0ms)
+✓ src/app/store.test.ts › opening a page does not split a Space that has one pane (0ms)
+✓ src/app/store.test.ts › selecting a Note tab reuses its existing pane and layout entry (0ms)
+✓ src/app/store.test.ts › only pane 0 navigation rewrites the active Web tab (0ms)
+✓ src/app/store.test.ts › page commands follow the selected pane without rewriting the active tab (0ms)
+✓ src/app/store.test.ts › auto-archive skips Note, Chat, and page tabs (0ms)
+✓ src/app/store.test.ts › Library tab cannot be closed or archived and the last tab stays (0ms)
+✓ src/app/store.test.ts › closing an active tab selects the next content (0ms)
+✓ src/app/store.test.ts › closing a background tab does not change the active content (0ms)
+✓ src/app/store.test.ts › navigating from a Note opens a Web tab instead of rewriting the Note (0ms)
+✓ src/app/store.test.ts › openActiveChatTab reuses the active conversation instead of adding empty tabs (0ms)
+✓ src/app/store.test.ts › deleting the first Space preserves the survivor's Vault path (0ms)
+✓ src/app/store.test.ts › Space actions notify the Vault layer (0ms)
+✓ src/browser/capture.test.ts › chat capture reads the Web pane beside pane 0 (0ms)
+✓ src/browser/capture.test.ts › page capture reads pane 0 when another Web pane is beside it (0ms)
+✓ src/browser/capture.test.ts › page capture reads the selected Web pane (0ms)
+✓ src/browser/capture.test.ts › page capture refuses a Web pane beside the active non-Web pane (0ms)
+✓ src/browser/capture.test.ts › chat capture without a WebView returns null without a visible error (0ms)
+✓ src/browser/omnibox-shell.test.ts › an empty draft lists open tabs, then history, and no search row (1ms)
+✓ src/browser/omnibox-shell.test.ts › a history entry an open tab already shows is not repeated (0ms)
+✓ src/browser/omnibox-shell.test.ts › a draft that has words adds one search row last (0ms)
+✓ src/browser/omnibox-shell.test.ts › a draft matches a tab's title and a history entry's address (0ms)
+✓ src/browser/omnibox-shell.test.ts › the list stops at its limit even with a search row (0ms)
+✓ src/browser/omnibox-shell.test.ts › Enter commits to the row a typed title names (0ms)
+✓ src/browser/omnibox-shell.test.ts › Enter commits to the row a typed address names, so a known address opens once (0ms)
+✓ src/browser/omnibox-shell.test.ts › Enter on a new address navigates to it as typed (0ms)
+✓ src/browser/omnibox-shell.test.ts › Enter on a blank draft does nothing (0ms)
+✓ src/browser/omnibox-shell.test.ts › the search row is never a commit target (0ms)
+✓ src/browser/status-shell.test.ts › a web pane that is loading reloads nothing and captures its page (0ms)
+✓ src/browser/status-shell.test.ts › a web pane showing a page reloads it and captures it (0ms)
+✓ src/browser/status-shell.test.ts › a failed page offers a retry and no capture (0ms)
+✓ src/browser/status-shell.test.ts › a Note or Chat pane has no page controls (0ms)
+✓ src/browser/status-shell.test.ts › active page controls ignore a Web pane beside the active Note (0ms)
+✓ src/browser/status-shell.test.ts › a pane that stopped reporting reads as an idle web page (0ms)
+✓ src/browser/status-shell.test.ts › the status of one pane does not reach another, and a cleared pane is forgotten (0ms)
+✓ src/chat/chat-pane-capture-pane.test.ts › Chat send includes text from the Web pane beside the active Chat tab (0ms)
+✓ src/chat/chat-pane-operations-pane.test.ts › a sent question is visible before the model answer exists (0ms)
+✓ src/chat/chat-pane-utils-pane.test.ts › answer Markdown removes citations without mangling readable prose (3ms)
+✓ src/chat/chat-pane-utils-pane.test.ts › citation labels use page and source names (0ms)
+✓ src/chat/chat-pane-utils-pane.test.ts › answer actions use the latest answer and its own question (0ms)
+✓ src/chat/chat-pane-utils-pane.test.ts › thread counts use singular and plural copy (0ms)
+✓ src/notes/note-pane-utils-pane.test.ts › Save enables only for an actual Note draft change (2ms)
+✓ src/notes/note-pane-utils-pane.test.ts › tag edits normalize whitespace before saving (0ms)
+✓ src/notes/note-pane-utils-pane.test.ts › Note edit offers Undo from the operation kind (0ms)
+✓ src/notes/note-pane-utils-pane.test.ts › Wiki edit and filing do not offer Undo in the Note pane (0ms)
+✓ src/splits/workspace-pane.test.ts › capture feedback keeps the complete file name (0ms)
+✓ src/ui/tokens.test.ts › split accent maps the Split theme token and falls back to no override (0ms)
+✓ src/wiki/pane-format-pane.test.ts › source metadata hides directories and keeps a useful file label (0ms)
+✓ src/wiki/pane-format-pane.test.ts › Wiki and Chat Markdown remove only serialized citation constructs (0ms)
+✓ src/wiki/pane-format-pane.test.ts › citation cleanup preserves prose and removes empty citation wrappers (0ms)
+✓ src/wiki/pane-format-pane.test.ts › capture timestamps use human local time (1ms)
+✓ src/wiki/pane-format-pane.test.ts › Wiki links become readable Markdown links without changing code spans (0ms)
+✓ src/wiki/source-navigation-pane.test.ts › showSource opens a selected Sources page tab and reuses that tab (0ms)
+✓ src/wiki/source-navigation-pane.test.ts › showSource opens a page tab even when the Split already has four panes (0ms)
+✓ 122 tests: 122 passed, 0 failed (40.0s)

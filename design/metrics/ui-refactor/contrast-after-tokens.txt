@@ -1,0 +1,65 @@
+ok   light 16.60:1 (min 4.5) foreground on background — body text on page
+ok   light 17.46:1 (min 4.5) foreground on card — body text on cards
+ok   light  5.80:1 (min 4.5) muted-foreground on background — secondary text on page
+ok   light  6.10:1 (min 4.5) muted-foreground on card — secondary text on cards
+ok   light  5.70:1 (min 4.5) muted-foreground on muted — secondary text on muted
+ok   light  6.10:1 (min 4.5) muted-foreground on popover — secondary text on popovers
+ok   light 15.67:1 (min 4.5) foreground on secondary — text on secondary controls
+ok   light 15.41:1 (min 4.5) foreground on accent — text on accent/hover
+ok   light  4.76:1 (min 4.5) primary-foreground on primary — primary button label
+ok   light  5.62:1 (min 4.5) destructive on card — destructive text
+ok   light  5.32:1 (min 4.5) success on card — success text
+ok   light  5.93:1 (min 4.5) warning on card — warning text
+ok   light 14.37:1 (min 4.5) browser-chrome-foreground on browser-chrome — toolbar icons
+ok   light  6.65:1 (min 4.5) browser-chrome-muted on browser-chrome — toolbar secondary
+ok   light 14.37:1 (min 4.5) browser-address-foreground on browser-address — address text
+ok   light  4.76:1 (min 4.5) browser-add-foreground on browser-add — Add pill label
+ok   light  7.99:1 (min 4.5) browser-sidebar-foreground on browser-sidebar-top — sidebar text top
+ok   light 12.53:1 (min 4.5) browser-sidebar-foreground on browser-sidebar-bottom — sidebar text bottom
+ok   light  5.33:1 (min 4.5) browser-sidebar-muted on browser-sidebar-top — sidebar secondary top
+ok   light  8.35:1 (min 4.5) browser-sidebar-muted on browser-sidebar-bottom — sidebar secondary bottom
+ok   light 15.88:1 (min 4.5) browser-sidebar-selected-foreground on browser-sidebar-selected — selected sidebar row
+ok   light  4.76:1 (min 4.5) wiki-link on wiki-paper — wikilinks
+ok   light 15.88:1 (min 4.5) foreground on wiki-tag — tag text
+ok   light 15.41:1 (min 4.5) foreground on chat-user — user message
+ok   light 17.46:1 (min 4.5) foreground on chat-assistant — assistant message
+ok   light  4.53:1 (min 3) ring on background — focus ring on page
+ok   light  4.76:1 (min 3) ring on card — focus ring on card
+ok   light  3.67:1 (min 3) ring on browser-chrome — focus ring on toolbar
+ok   light  5.36:1 (min 3) browser-sidebar-ring on browser-sidebar-top — focus ring on sidebar top
+ok   light  8.39:1 (min 3) browser-sidebar-ring on browser-sidebar-bottom — focus ring on sidebar bottom
+ok   light  3.26:1 (min 3) border on background — card boundary
+ok   light  3.43:1 (min 3) input on card — input boundary
+ok   dark  16.36:1 (min 4.5) foreground on background — body text on page
+ok   dark  15.46:1 (min 4.5) foreground on card — body text on cards
+ok   dark   6.57:1 (min 4.5) muted-foreground on background — secondary text on page
+ok   dark   6.21:1 (min 4.5) muted-foreground on card — secondary text on cards
+ok   dark   6.02:1 (min 4.5) muted-foreground on muted — secondary text on muted
+ok   dark   5.89:1 (min 4.5) muted-foreground on popover — secondary text on popovers
+ok   dark  13.32:1 (min 4.5) foreground on secondary — text on secondary controls
+ok   dark  12.97:1 (min 4.5) foreground on accent — text on accent/hover
+ok   dark  15.37:1 (min 4.5) primary-foreground on primary — primary button label
+ok   dark   5.64:1 (min 4.5) destructive on card — destructive text
+ok   dark   8.46:1 (min 4.5) success on card — success text
+ok   dark   9.53:1 (min 4.5) warning on card — warning text
+ok   dark  13.89:1 (min 4.5) browser-chrome-foreground on browser-chrome — toolbar icons
+ok   dark   5.89:1 (min 4.5) browser-chrome-muted on browser-chrome — toolbar secondary
+ok   dark  16.64:1 (min 4.5) browser-address-foreground on browser-address — address text
+ok   dark   8.38:1 (min 4.5) browser-add-foreground on browser-add — Add pill label
+ok   dark  14.81:1 (min 4.5) browser-sidebar-foreground on browser-sidebar-top — sidebar text top
+ok   dark  14.81:1 (min 4.5) browser-sidebar-foreground on browser-sidebar-bottom — sidebar text bottom
+ok   dark   6.28:1 (min 4.5) browser-sidebar-muted on browser-sidebar-top — sidebar secondary top
+ok   dark   6.28:1 (min 4.5) browser-sidebar-muted on browser-sidebar-bottom — sidebar secondary bottom
+ok   dark  13.32:1 (min 4.5) browser-sidebar-selected-foreground on browser-sidebar-selected — selected sidebar row
+ok   dark   7.50:1 (min 4.5) wiki-link on wiki-paper — wikilinks
+ok   dark  13.32:1 (min 4.5) foreground on wiki-tag — tag text
+ok   dark  13.32:1 (min 4.5) foreground on chat-user — user message
+ok   dark  15.46:1 (min 4.5) foreground on chat-assistant — assistant message
+ok   dark   7.94:1 (min 3) ring on background — focus ring on page
+ok   dark   7.50:1 (min 3) ring on card — focus ring on card
+ok   dark   7.11:1 (min 3) ring on browser-chrome — focus ring on toolbar
+ok   dark   7.58:1 (min 3) browser-sidebar-ring on browser-sidebar-top — focus ring on sidebar top
+ok   dark   7.58:1 (min 3) browser-sidebar-ring on browser-sidebar-bottom — focus ring on sidebar bottom
+ok   dark   3.36:1 (min 3) border on background — card boundary
+ok   dark   3.18:1 (min 3) input on card — input boundary
+check-contrast: ok (64 pairs)

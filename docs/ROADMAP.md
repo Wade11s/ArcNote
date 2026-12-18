@@ -2,7 +2,7 @@
 
 Chinese version: [ROADMAP_zh.md](ROADMAP_zh.md)
 
-Status date: 2026-12-17.
+Status date: 2026-12-18.
 
 Concept confirmation is complete. Phase 0 is done: the risk spike passed, milestones M1 through M6 are implemented, the packaged macOS app runs the browser shell, and the Finishing checklist gaps were fixed. Phase 1 and Phase 2 are done: the Vault core, ingest, cited Chat, Lint, Notes, Wiki Graph and the Dia-style workspace are verified in the macOS app.
 
@@ -152,10 +152,18 @@ Goal: make the Phase 2 core loop easier to understand and operate. Put Web, Note
 - [x] 3.9 Use the `verify-arcnote` skill to verify the packaged app in Light and Dark. Cover every sidebar tab type, the removed Web tab strip, and sidebar Space swipes. Record screenshots of the core loop and fix or defer every remaining gap.
 - [x] 3.10 Deepen the sidebar. Keep the top row to the sidebar toggle and Space name only, show Tabs as the only persistent content, open displaced sections as page Tabs, add the default Home page, keep Delete Split direct, and use one gradient per Space.
 - [x] 3.11 Verify the deepened sidebar on macOS in Light, Dark, reduced motion, 720 × 480, and sidebar minimum width. Cover Home, Library, page Tabs without splits, capture, ingest, Chat filing, Note edit, Wiki, Lint, Graph, Splits, Recents, Downloads, Settings, tab archive and restore, Space switching, and restart restore.
+- [x] 3.12 Capture a deterministic pre-refactor baseline in real macOS windows. Cover empty, typical, and extreme fixtures, every Page and overlay, Light and Dark, 1440 × 900, 1024 × 768, 720 × 480, sidebar 200 and 360px, reduced motion, pointer and keyboard tasks, and frame and memory samples.
+- [x] 3.13 Rebuild the semantic tokens, shared scales and component layer, every Page, overlays, narrow and long-content states, focus order, keyboard save, and the extreme Space switcher. Keep NSH 0.9.0 and add no Phase 4 feature.
+- [x] 3.14 Compare switchable NSH variants on identical tasks, then capture the final matrix, core loops, accessibility, contrast, frame, memory, WebView counts, and independent blind visual review. Synchronize the evidence, docs, and ROADMAP decisions.
+- [x] 3.15 Apply the operator's aesthetic choices: retain Space gradients and Source domain/time, and mount tab actions only on row hover or keyboard focus-within. Prove pointer, keyboard, reduced-motion, and existing core-loop behavior.
 
 Closing proof: `phase3-exit.test.tsx` passed the core loop in Light and Dark, including keyboard-only capture, ingest, Chat filing, and Note editing. It covers all three sidebar tab types, the removed Web tab strip, active-pane navigation and capture, the Captured row, and the 720 × 480 window. Screenshots are in `design/screenshots/phase3/exit/`. The required Wiki, Chat capture, sidebar tab, pane, and shell drives also passed. The updated TLA+ model checked 8,128,512 states without breaking `ActiveTabMatchesPane`, `StateShape`, or `NoDeadlock`.
 
 Sidebar deepening proof: `sidebar-navigation.test.tsx` passed the Light core loop and the Dark reduced-motion 720 × 480 run. It covers the top Space name next to the toggle, per-Space gradients, Tabs-only sidebar, Home prompt and quick actions, Library page, page Tabs that keep one pane, direct Delete Split, capture, ingest, cited Chat filing, Note edit and title sync, Wiki, Lint, Graph, Recents, Downloads, Settings, tab archive and restore, and explicit New Split. Screenshots and logs are in `design/screenshots/sidebar-navigation/`. A separate Space Vault regression drive covers stale page state and deletion of the first Space. The updated TLA+ model checked 28,570,112 states without breaking `ActiveTabMatchesPane`, `StateShape`, or `NoDeadlock`.
+
+UI refactor proof: `design/metrics/ui-refactor/after/report.md` records zero final failures across the full matrix, pointer and keyboard loops, accessibility, FPS, and variants. The before and after comparison and reproducible commands are in `docs/research/ui-refactor-2026-12.md`. Twenty standalone existing proof files pass. The independent blind visual review is in `design/metrics/ui-refactor/blind-review.md`. Target-user SEQ or SUS was not collected, two attach-only restart files remain skipped, and the frame evidence does not prove zero dropped frames.
+
+Preference proof: `ui-preferences.test.tsx` passes 4 of 4 tests for rest, hover, keyboard focus, and reduced motion. `sidebar-research.test.tsx` completes Archive and Restore, and controlled old/new benchmarks show no measurable performance difference. Evidence and tradeoffs are in `docs/research/ui-preferences-2026-12.md` and `design/metrics/ui-refactor/benchmark/README.md`.
 
 Audit closure: P3-03, P3-09, and P3-44 are fixed. The other rows were fixed by the preceding Phase 3 PRs, except P3-05 and P3-26, which 3.2 superseded. P3-32's empty Pinned section is removed. No audit row remains without a fix or a superseding design.
 
@@ -226,6 +234,13 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D26 | The default Home page shows the centered Ask anything prompt, Add tabs or files, and Chat, Note, Wiki, and Sources quick actions | Confirmed | 2026-12-17. Operator choice. Schedule and Autopilot are Phase 4 features and stay out of Phase 3 |
 | D27 | Every Tab opens as a page in pane 0 by default. Opening a page never creates a Split. Splits stay explicit through Add > New Split, `⌘⇧S`, or the Splits page | Confirmed | 2026-12-17. Operator choice. Page Tabs carry a `page` content kind and never add a pane |
 | D28 | The persistent sidebar content is the concise Tabs list only. Displaced sections open as page Tabs through the pinned Library tab, Home actions, or the command palette. Delete Split stays direct on the saved Split row | Confirmed | 2026-12-17. Operator confirmed the page mapping. Quick links, Recents, Splits, Wiki, Notes, Chat, Captured, Downloads, appearance, and Settings are not sidebar blocks |
+| D29 | Semantic colors, type, spacing, radius, control heights, and motion use generated tokens and shared scales. Pages compose one `src/ui/controls.tsx` layer | Confirmed | 2026-12-18. The contrast gate passes 64 pairs. The component gallery opens from Settings |
+| D30 | Library uses the destination grid by default. The sections layout remains a measurable variant | Confirmed | 2026-12-18. On the same 720 × 480 typical fixture, Open Settings took 0.350s with grid and 4.244s with sections in one run |
+| D31 | Standard density remains the default. Compact density is an experiment variant, not a second persisted preference | Confirmed | 2026-12-18. Compact reduced shared rows from 32px to 28px and buttons from 28px to 24px without a measurable task-time improvement |
+| D32 | `⌘S` saves the active Note or Wiki page. Note save opens Read mode so focus leaves the Markdown editor | Confirmed | 2026-12-18. Keyboard-only core loops complete 9 of 9 steps in Light and Dark |
+| D33 | UI regression evidence uses deterministic fixtures and fake LLM responses in real macOS windows. Phase 4 behavior stays out of scope | Confirmed | 2026-12-18. Fresh data directories, offline pages, the Page matrix, pointer and keyboard loops, accessibility, FPS, memory, and variant drives are reproducible through `scripts/ui-run.sh` |
+| D34 | The command palette exposes Ingest first inbox Source and Confirm ingest plan for keyboard-only operation | Confirmed | 2026-12-18. The existing Sources and Tab paths remain. Real-provider `phase3-exit` and `wiki-loop` proofs pass in Light and Dark |
+| D35 | Keep Space gradients and Source domain/time. Tab Archive, Restore, and Close actions appear only on row hover or keyboard focus-within | Confirmed | 2026-12-18. Operator choice. `ui-preferences.test.tsx` passes hover, keyboard, reduced-motion, gradient, and Source metadata checks |
 
 ## 9. Maintaining this file
 

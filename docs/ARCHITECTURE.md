@@ -9,7 +9,7 @@ Local environment: `nsh 0.9.0`, `cargo 1.102.0` from the huacnlee/cargo 0.103.0-
 | Layer | Choice | Evidence and constraints |
 |---|---|---|
 | UI framework | NSH 0.9.0, mixed mode | UI in TSX with hot reload. Heavy computation in a Rust nshm crate. macOS 14 or later. |
-| Component library | shadcn-nsh | Chosen in spike R5 (D6). Used as ArcNote's `ui` layer. It includes TitleBar, DockArea, SplitView, Tabs, ResizablePanelGroup, Command, Dialog, Popover, Menu, Tree, DataTable, Editor, DiffView, and the Chat family. It is TSX only, so the Rust core exposes no components. |
+| Component library | shadcn-nsh plus `src/ui/controls.tsx` | Chosen in spike R5 (D6). shadcn-nsh supplies the native controls. The app owns one composition layer for buttons, rows, cards, notices, empty states, and page layout. Shared scales live in `src/ui/scales.ts`. Both are TSX only, so the Rust core exposes no components. |
 | Icons | nsh-icon and nsh-icon-lucide | Icons are vector drawings that follow text color and size. Only icons used by the app go into the bundle. Add Phosphor or Tabler when needed. |
 | Desktop window | nsh/desktop | Provides Window, custom title bars, the application menu, global shortcuts, and window state. |
 | Web content | NSH WebView | WKWebView on macOS, WebView2 on Windows, WebKitGTK on Linux. Supports navigation events, back and forward, reload, script injection, postMessage, download events, and incognito. |
@@ -200,6 +200,8 @@ PageTab
 
 The sidebar shows the Space switcher at the top row and one Tabs list. Quick links, Recents, Splits, Wiki, Notes, Chat, Captured, Downloads, appearance controls, and Settings are pages opened through Tabs, not sidebar blocks. The Library page is a pinned Tab in every Space. Home is the default Tab on first launch and in every new tab.
 
+Tab action visibility is ephemeral UI state in `src/app/Sidebar.tsx`, keyed by `Tab.id`. `hoveredTab` and `focusedTab` mount Archive, Restore, and Close only on row hover or keyboard focus-within. They do not change `Tab` or `BrowserState` and are not persisted. The pinned Library row never mounts these actions.
+
 Every Tab opens as a page in pane 0 by default. A PageTab maps to a `page` pane whose target encodes the page and its target as `page` or `page:target`. Opening a page never adds a split pane. Splits remain explicit through Add > New Split, `⌘⇧S`, or the Splits page. Agent conversations use ChatTab and the `chat` pane. The sidebar reads `Tab.content` to select the icon, title, and target. Each Tab points to one Pane.
 
 Space switching calls the Vault refresh handler registered by `src/wiki/vaultStore.ts`, so the new Space opens its own Vault root. Note saves and the first Chat message update their Tab titles. The pinned Library Tab cannot be closed or archived.
@@ -230,10 +232,11 @@ ArcNote/
     chat/           Chat, context, citations
     wiki/           Wiki pages, sources, Lint, Graph
     notes/          Markdown editor
-    llm/            LLM provider settings
+    llm/            LLM provider settings and deterministic fake responses
+    fixture/        Empty, typical, and extreme app and Vault builders
     theme/          Dia theme palette
     brief/          Daily Brief
-    ui/             App compositions
+    ui/             Tokens, scales, shared controls, variants, gallery, diagnostics
   ext/
     arcnote-native/ Browser state and raw capture
     arcnote-core/   Vault nshm crate (paths, markdown, graph, search, git, vault)
@@ -267,7 +270,15 @@ ArcNote/
 
 ## Theme
 
-Colors, typography, spacing, motion, component mapping, and how to apply the theme live in `design/THEME.md`. UI code reads tokens only and does not write hex colors.
+Colors, typography, spacing, motion, component mapping, and how to apply the theme live in `design/THEME.md`. UI code reads tokens only and does not write hex colors. `scripts/gen-theme.ts` generates `theme.json` and `src/theme/palette.ts`. `src/ui/scales.ts` owns the non-color scales. `src/ui/controls.tsx` is the only page-control implementation.
+
+## UI measurement
+
+`host.params.fixture` selects deterministic UI data. `src/fixture/config.ts` accepts `scenario`, `diag`, `fakeLlm`, `llmDelayMs`, and `variant`. `src/fixture/build.ts` creates fresh browser state and real per-Space Vaults through the existing Rust Vault API. The scenarios are `empty`, `typical`, and `extreme`. They cover long mixed-language titles, many tabs, four panes, large graphs, history, and Chat threads. `src/fixture/pages.ts` supplies offline WebView HTML and deterministic failure pages.
+
+`src/llm/fake.ts` returns deterministic JSON for ingest, query, filing, lint, and Note edits when `fakeLlm` is enabled. Production provider behavior does not change. `src/ui/diag.ts` records focus regions, control focus, Page switches, and current and maximum WebView counts in app storage only when `diag` is enabled.
+
+The real-macOS drives live in `.agents/skills/verify-arcnote/drive/ui-*.test.tsx`. Run `bash scripts/ui-run.sh after` to capture the Page matrix, pointer and keyboard core loops, focus and accessibility data, FPS, memory, and design variants. `bun run scripts/ui-report.ts` compares before and after metrics and rejects incomplete after runs. `bun run scripts/check-contrast.ts` checks the documented token pairs. `src/ui/variant.ts` selects `compact`, `sections`, or the recommended Library grid without changing persisted browser state.
 
 ## References
 

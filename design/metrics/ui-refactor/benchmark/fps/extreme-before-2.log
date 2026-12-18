@@ -1,0 +1,51 @@
+warning: ignoring the configured target directory (--target-dir, CARGO_TARGET_DIR, build.target-dir); this cargo always uses `./target`
+warning: variable does not need to be mutable
+   --> ./src/vault.rs:726:9
+    |
+726 |     let mut restore = |planned: &[(String, String, Option<String>)], log_before: &Option<String>| {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `arcnote-core` (lib) generated 1 warning (run `cargo fix --lib -p arcnote-core` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.73s
+✓ built 7 Rust crates (852ms)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+warning: ignoring the configured target directory (--target-dir, CARGO_TARGET_DIR, build.target-dir); this cargo always uses `./target`
+warning: variable does not need to be mutable
+   --> ./src/vault.rs:726:9
+    |
+726 |     let mut restore = |planned: &[(String, String, Option<String>)], log_before: &Option<String>| {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `arcnote-core` (lib) generated 1 warning (run `cargo fix --lib -p arcnote-core` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.72s
+✓ built the development host for macOS (878ms)
+ info platform_macos::dev loading build 1
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 21% gpu 0% mem 40.7 MB heap - objects - nodes - ids - gc 0/0.0
+ warn core::i18n i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 41% gpu 0% mem 48.0 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 213.49/213.49/213.49/213.49 canvas 0.00/0.00/0.00/0.00 commits 1 js 1.06/1.06/1.06/1.06 core 0.67/0.67/0.67/0.67 items 257 engine 1% cpu 43% gpu 0% mem 89.8 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 6/60 frame 12.52/1.70/63.38/63.38 gap 64.80/24.02/194.32/194.32 over 17% tick 3.81/0.49/35.47/63.38 drain 5.42/5.42/5.42/5.42 canvas 0.21/0.06/0.53/0.53 commits 1 js 10.00/1.06/18.94/18.94 core 1.56/0.67/2.44/2.44 items 182 engine 2% cpu 27% gpu 0% mem 103.4 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 0/60 frame 10.83/1.70/63.38/63.38 gap 145.66/24.02/549.98/549.98 over 14% tick 0.50/0.46/0.78/0.96 drain 0.22/0.22/0.22/0.22 canvas 0.00/0.00/0.00/0.00 commits 1 js 6.67/1.06/18.94/18.94 core 1.06/0.67/2.44/2.44 items 124 engine 0% cpu 6% gpu 0% mem 103.8 MB heap 8.7 MB objects 31135 nodes 923 ids 923 gc 1/2.8
+ info js FPS extreme settle texts=114 webviews={"current":1,"max":1}
+ info nsh::fps fps 0/60 frame 10.83/1.70/63.38/63.38 gap 145.66/24.02/549.98/549.98 over 14% tick 0.55/0.49/0.81/1.31 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 6.67/1.06/18.94/18.94 core 1.06/0.67/2.44/2.44 items 124 engine 0% cpu 5% gpu 0% mem 99.5 MB heap 8.7 MB objects 31135 nodes 923 ids 923 gc 1/2.8
+ info nsh::fps fps 0/60 frame 10.83/1.70/63.38/63.38 gap 145.66/24.02/549.98/549.98 over 14% tick 0.60/0.49/1.10/1.48 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 6.67/1.06/18.94/18.94 core 1.06/0.67/2.44/2.44 items 124 engine 0% cpu 6% gpu 0% mem 96.3 MB heap 8.7 MB objects 31135 nodes 923 ids 923 gc 1/2.8
+ info js FPS extreme split webviews={"current":1,"max":1}
+ warn core::i18n i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+ info nsh::fps fps 34/60 frame 16.58/8.16/63.38/146.30 gap 195.15/16.67/549.98/3658.56 over 30% tick 4.95/0.82/19.81/26.68 drain 141.10/141.10/141.10/141.10 canvas 0.02/0.02/0.02/0.02 commits 3 js 5.23/0.39/18.94/18.94 core 4.04/0.08/17.61/17.61 items 496 engine 3% cpu 49% gpu 0% mem 117.2 MB heap 8.7 MB objects 31135 nodes 923 ids 923 gc 1/2.8
+ info nsh::fps fps 55/60 frame 7.92/3.55/19.85/146.30 gap 74.28/16.67/100.00/3658.56 over 11% tick 3.23/2.05/8.49/19.85 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.80/0.04/6.77/6.77 core 4.44/0.06/17.61/17.61 items 593 engine 0% cpu 21% gpu 0% mem 113.9 MB heap 9.3 MB objects 35357 nodes 1520 ids 1520 gc 2/4.2
+ info nsh::fps fps 51/60 frame 3.73/2.39/10.20/20.13 gap 19.97/16.67/16.80/166.66 over 3% tick 2.24/1.89/5.03/10.05 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.40/0.39/6.77/6.77 core 5.90/0.06/17.61/17.61 items 788 engine 0% cpu 15% gpu 0% mem 110.4 MB heap 9.3 MB objects 35357 nodes 1520 ids 1520 gc 2/4.2
+ info nsh::fps fps 25/60 frame 4.11/2.05/15.80/41.26 gap 23.19/16.67/49.78/233.32 over 5% tick 3.93/0.80/25.62/41.24 drain 14.49/22.66/22.66/22.66 canvas 1.06/0.19/6.87/6.87 commits 20 js 3.74/2.38/6.77/29.66 core 1.01/0.05/3.17/17.61 items 160 engine 9% cpu 30% gpu 1% mem 150.7 MB heap 9.3 MB objects 35357 nodes 1520 ids 1520 gc 2/4.2
+ info nsh::fps fps 47/60 frame 3.38/1.60/10.05/41.26 gap 22.63/16.67/42.90/233.32 over 4% tick 0.56/0.42/0.95/3.63 drain 0.70/0.58/1.34/1.70 canvas 0.07/0.06/0.14/0.22 commits 47 js 2.84/2.28/5.52/29.66 core 0.35/0.04/0.71/17.61 items 52 engine 11% cpu 24% gpu 0% mem 139.8 MB heap 9.3 MB objects 35357 nodes 1520 ids 1520 gc 2/4.2
+ info nsh::fps fps 0/60 frame 3.37/1.59/10.05/41.26 gap 25.01/16.67/49.78/299.99 over 4% tick 0.46/0.41/0.77/1.45 drain 0.43/0.43/0.43/0.43 canvas 0.00/0.00/0.00/0.00 commits 1 js 2.82/2.28/4.91/29.66 core 0.11/0.04/0.67/3.17 items 21 engine 0% cpu 5% gpu 0% mem 122.5 MB heap 9.1 MB objects 32319 nodes 1058 ids 1058 gc 3/4.5
+ info js FPS extreme graph done
+debug dev::server dev client disconnected: WebSocket protocol error: Connection reset without closing handshake
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: extreme scenario four panes 1440x900 (14.2s)
+✓ 1 test: 1 passed, 0 failed (15.2s)

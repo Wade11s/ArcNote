@@ -1,0 +1,10 @@
+✓ built 7 Rust crates (799ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (777ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+LINT BEFORE: Work | Library | Home | Example Domain | New note | Lint | Pane 1 of 1 | Capture | Add | Lint · 1 issues | Run LLM lint | missing-page | notes/new-note.md links to [[Ghost Page]], which does not exist | Create the page "Ghost Page" or fix the link. | One-click fix | Open page | Captured Example Domain | example-domain-20261217T194404712Z.md | Show Sources
+LINT AFTER MISSING PAGE: Work | Library | Home | Example Domain | New note | Lint | Pane 1 of 1 | Capture | Add | Lint · 1 issues | Run LLM lint | gap | wiki/ghost-page.md has no cited sources | Add the Source ids it is based on. | One-click fix | Open page | Captured Example Domain | example-domain-20261217T194404712Z.md | Show Sources
+APPLIED Fix lint-1 Lint · 0 issues
+LINT AFTER ALL: Work | Library | Home | Example Domain | New note | Lint | Pane 1 of 1 | Capture | Add | Lint · 0 issues | Run LLM lint | No Lint issues | The deterministic checks found no problems. Run LLM lint for contradictions. | Run LLM lint | Captured Example Domain | example-domain-20261217T194404712Z.md | Show Sources
+✓ .agents/skills/verify-arcnote/drive/lint-fix.test.tsx › deterministic lint fixes: missing page, gap and stale (14.9s)
+✓ 1 test: 1 passed, 0 failed (15.7s)

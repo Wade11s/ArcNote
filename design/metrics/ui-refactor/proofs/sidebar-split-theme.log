@@ -1,0 +1,7 @@
+✓ built 7 Rust crates (905ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (778ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+SPLIT THEME WEB: Work | Library | Home | Splits | Pane 1 of 2 | Capture | Add | Splits · Split 1 | Splits · Split 1 | 2 of 4 panes | Save Split | Gather context | Rename Split | Blue | Rose | Violet | Green | Panes | Pane 1 · page · splits | Pane 2 · web · https://example.com/ | Webpage | Chat | Note | Wiki | Sources | Lint | Graph | Saved Splits | No saved Splits. | example.com · Example Domain
+✓ .agents/skills/verify-arcnote/drive/sidebar-split-theme.test.tsx › web pane uses the Split theme (6.9s)
+✓ 1 test: 1 passed, 0 failed (7.8s)

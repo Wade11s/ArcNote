@@ -1,0 +1,26 @@
+✓ built 7 Rust crates (801ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (776ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+STEP FAIL browse-navigate: Error: the condition never held in 15000 ms; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Pane 1 of 1", "fixture.
+STEP FAIL capture: Error: the condition never held in 15000 ms; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Pane 1 of 1", "fixture.
+STEP FAIL ingest-plan: Error: no pressable view matches `label:Ingest Example Domain`; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Sour
+STEP FAIL ingest-confirm: Error: no pressable view matches `label:Confirm ingest`; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Sources", "
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+STEP FAIL open-wiki-page: Error: no pressable view matches `label:Open Wiki page Example Domain`; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes
+METRIC light webviews={"current":1,"max":2}
+METRIC light ready ms=480 presses=0 keys=0 ok=true retries=0
+METRIC light browse-navigate ms=16334 presses=0 keys=0 ok=false retries=0
+METRIC light capture ms=15368 presses=1 keys=0 ok=false retries=0
+METRIC light open-sources ms=367 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-plan ms=16 presses=1 keys=0 ok=false retries=0
+METRIC light ingest-confirm ms=16 presses=1 keys=0 ok=false retries=0
+METRIC light open-wiki-page ms=3599 presses=1 keys=0 ok=false retries=0
+METRIC light chat-ask ms=1979 presses=3 keys=1 ok=true retries=0
+METRIC light chat-file ms=1836 presses=2 keys=0 ok=true retries=0
+METRIC light lint-fix ms=1803 presses=2 keys=0 ok=true retries=0
+METRIC light note-edit ms=6505 presses=2 keys=4 ok=true retries=0
+METRIC light error-recover ms=4063 presses=0 keys=0 ok=true retries=0
+METRIC light TOTAL ms=52366 steps=12 ok=7 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (56.9s)
+✓ 1 test: 1 passed, 0 failed (57.7s)

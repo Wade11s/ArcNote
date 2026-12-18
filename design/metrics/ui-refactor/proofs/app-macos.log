@@ -1,0 +1,37 @@
+✓ built 7 Rust crates (1.6s, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (755ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › opens the browser shell on the Home page with a pinned Library tab (2.0s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › Dark appearance uses the dark Space blue sidebar (2.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › navigates from the address bar (5.5s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › new tab opens a Home page and closes like a tab (6.6s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › Home opens an Agent conversation as a tab (4.0s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › Spaces keep separate tabs and switch with the menu (5.6s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › Add menu opens page tabs and New Split adds a pane (9.6s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+✓ App.test.tsx › command palette opens with mod+k and closes with escape (3.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › mod+1 switches to the first Space (4.1s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › rename a Space through the dialog (4.5s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › sidebar toggles with mod+backslash (2.2s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+✓ App.test.tsx › theme switch in Settings changes the appearance (7.0s)
+✓ App.test.tsx › sidebar swipe accumulates to the 60 point threshold (0ms)
+✓ App.test.tsx › sidebar swipe direction follows horizontal movement (0ms)
+✓ App.test.tsx › vertical sidebar wheel events reset horizontal accumulation (0ms)
+✓ App.test.tsx › sidebar swipe cooldown ignores events for 1000 milliseconds (0ms)
+✓ App.test.tsx › line-mode wheel events do not accumulate or switch Spaces (0ms)
+✓ App.test.tsx › sidebar swipe fires once for a flick with a momentum tail (0ms)
+✓ App.test.tsx › sidebar swipe allows two deliberate swipes 1.5 seconds apart (0ms)
+✓ App.test.tsx › next Space index clamps at both ends (0ms)
+✓ 20 tests: 20 passed, 0 failed (57.5s)
