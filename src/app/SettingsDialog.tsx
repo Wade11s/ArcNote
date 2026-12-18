@@ -5,7 +5,7 @@ import { DataTable, Dialog, DialogContent, Input, Pressable } from "shadcn-nsh";
 
 import { setVaultPath, space } from "../app/store";
 import { tokens } from "../ui/tokens";
-import { TextButton } from "../ui/PaneShell";
+import { TextButton } from "../ui/controls";
 import { hydrateLlmSettings, llmError, llmSettings, piModels, readApiKey, saveLlmSettings, writeApiKey, type LlmProvider } from "../llm/settings";
 import { openVault, vaultError, vaultRoot } from "../wiki/vaultStore";
 
@@ -64,7 +64,7 @@ export function SettingsDialog() {
       <DialogContent width={520}>
         <View class="gap-3 p-3">
           <Text style={{ color: tokens().foreground, fontSize: 15, fontWeight: 700 }}>Settings</Text>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>LLM provider</Text>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>LLM provider</Text>
           <View class="flex-row gap-2">
             <Each of={["pi", "openai", "anthropic", "ollama"]}>
               {(p) => (
@@ -80,14 +80,14 @@ export function SettingsDialog() {
               )}
             </Each>
           </View>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>Model (empty uses the provider default)</Text>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Model (empty uses the provider default)</Text>
           <Input value={settingsModel()} onValueChange={(v: string) => settingsModel.set(v)} accessibilityLabel="LLM model" placeholder={provider() === "pi" ? "pi default" : "model id"} />
           <If when={table().rows.length > 0}>
             <View class="flex-row items-center gap-2">
-              <Text class="flex-1" style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>
+              <Text class="flex-1" style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>
                 Models
               </Text>
-              <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>
+              <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>
                 {settingsModel() ? `${settingsModel()} chosen` : "Provider default"}
               </Text>
             </View>
@@ -130,24 +130,24 @@ export function SettingsDialog() {
             </View>
           </If>
           <If when={provider() !== "pi"}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>Base URL (empty uses the provider default)</Text>
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Base URL (empty uses the provider default)</Text>
             <Input value={settingsBaseUrl()} onValueChange={(v: string) => settingsBaseUrl.set(v)} accessibilityLabel="LLM base URL" />
           </If>
           <If when={provider() !== "pi" && provider() !== "ollama"}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>API key (stored in the system keychain)</Text>
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>API key (stored in the system keychain)</Text>
             <Input value={settingsKey()} onValueChange={(v: string) => settingsKey.set(v)} accessibilityLabel="LLM API key" masked />
           </If>
           <If when={provider() === "pi"}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>The pi provider runs the local pi CLI with your pi login. No key is stored here.</Text>
+            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>The pi provider runs the local pi CLI with your pi login. No key is stored here.</Text>
           </If>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 11 }}>Vault folder for this Space (relative to the app data directory; empty uses vault/)</Text>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Vault folder for this Space (relative to the app data directory; empty uses vault/)</Text>
           <Input value={settingsVaultPath()} onValueChange={(v: string) => settingsVaultPath.set(v)} accessibilityLabel="Vault path" placeholder="vault" />
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 10 }}>{root()}</Text>
+          <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>{root()}</Text>
           <If when={llmError() !== "" || vaultError() !== ""}>
-            <Text style={{ color: tokens().destructive, fontSize: 11 }}>{llmError() || vaultError()}</Text>
+            <Text style={{ color: tokens().destructive, fontSize: 12 }}>{llmError() || vaultError()}</Text>
           </If>
           <If when={settingsStatus() !== ""}>
-            <Text style={{ color: tokens().success, fontSize: 11 }}>{settingsStatus()}</Text>
+            <Text style={{ color: tokens().success, fontSize: 12 }}>{settingsStatus()}</Text>
           </If>
           <View class="flex-row justify-end gap-2">
             <TextButton label="Cancel settings" text="Cancel" onPress={() => settingsOpen.set(false)} />

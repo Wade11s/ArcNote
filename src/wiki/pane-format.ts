@@ -17,6 +17,19 @@ export function markdownWithoutCitations(content: string): string {
   });
 }
 
+/** Renders wikilinks as Markdown links while leaving code spans and citation cleanup intact. */
+export function wikiReadableMarkdown(content: string, title?: string): string {
+  let source = markdownWithoutCitations(content);
+  if (title) source = source.replace(new RegExp(`^\\s*#\\s+${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(?:\\r?\\n)+`), "");
+  return source.replace(/(`+)([\s\S]*?)\1|\[\[([^\]\r\n]+)\]\]/g, (match, ticks: string | undefined, _code: string | undefined, inner: string | undefined) => {
+    if (ticks || !inner) return match;
+    const separator = inner.indexOf("|");
+    const target = separator >= 0 ? inner.slice(0, separator) : inner;
+    const label = separator >= 0 ? inner.slice(separator + 1) : inner;
+    return `[${label}](<${target}>)`;
+  });
+}
+
 /** A readable file label without a Vault directory or Markdown extension. */
 export function sourceFileLabel(path: string, maxLength = 40): string {
   const base = (path.split("/").pop() || path).replace(/\.md$/i, "");

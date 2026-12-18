@@ -7,11 +7,15 @@ import { CommandPalette, paletteOpen } from "./src/app/CommandPalette";
 import { Toolbar } from "./src/browser/Toolbar";
 import { focusOmnibox } from "./src/browser/Omnibox";
 import { Workspace } from "./src/splits/Workspace";
-import { motion, motionDuration, tokens } from "./src/ui/tokens";
+import { tokens } from "./src/ui/tokens";
+import { motion, motionDuration } from "./src/ui/scales";
 import { hydrate, hydrateTheme, loaded, commandPane, sidebarVisible } from "./src/app/store";
 import { hydrateLlmSettings } from "./src/llm/settings";
 import { openVault } from "./src/wiki/vaultStore";
 import { SettingsDialog } from "./src/app/SettingsDialog";
+import { GalleryDialog } from "./src/ui/GalleryDialog";
+import { fixture } from "./src/fixture/config";
+import { applyFixture } from "./src/fixture/build";
 
 function activePaneId(): string {
   return commandPane().id;
@@ -23,8 +27,9 @@ const shortcutsReady = signal(false);
 function App() {
   if (!shortcutsReady()) {
     shortcutsReady.set(true);
-    hydrate();
-    hydrateTheme();
+    const config = fixture();
+    if (!(config && applyFixture())) hydrate();
+    if (!config) hydrateTheme();
     hydrateLlmSettings();
     openVault();
     keymap.bind("mod+k", () => paletteOpen.update((v) => !v));
@@ -35,6 +40,10 @@ function App() {
     keymap.bind("mod+w", () => import("./src/app/store").then((m) => m.closeActiveTab()));
     keymap.bind("mod+[", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goBack()));
     keymap.bind("mod+shift+a", () => import("./src/wiki/vaultStore").then((m) => m.captureToVault()));
+    keymap.bind("mod+s", () => {
+      if (commandPane().kind === "note") void import("./src/notes/NotePane").then((m) => m.saveActiveNote());
+      if (commandPane().kind === "wiki") void import("./src/wiki/WikiPane").then((m) => m.saveActiveWiki());
+    });
     keymap.bind("mod+,", () => import("./src/app/store").then((m) => m.openSettingsTab()));
     keymap.bind("mod+]", () => import("./src/browser/refs").then((m) => m.webRefs.get(activePaneId())?.goForward()));
     for (let i = 1; i <= 9; i++) {
@@ -64,6 +73,7 @@ function App() {
       </View>
       <CommandPalette />
       <SettingsDialog />
+      <GalleryDialog />
     </View>
   );
 }

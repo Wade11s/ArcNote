@@ -2,6 +2,8 @@
 // API keys live in the platform secret store through nsh-secure-storage.
 import { signal, Storage } from "nsh";
 import { Llm, type LlmRequest, type LlmResponse } from "arcnote-llm";
+import { fixture } from "../fixture/config";
+import { fakeCompleteJson } from "./fake";
 import { SecureStorage } from "nsh-secure-storage";
 import { rustBackend } from "nsh-secure-storage/rust";
 
@@ -92,6 +94,10 @@ export async function complete(system: string, prompt: string, timeoutMs?: numbe
 }
 
 export async function completeJson(system: string, prompt: string, timeoutMs?: number): Promise<unknown> {
+  const fake = fixture();
+  if (fake?.fakeLlm) {
+    return JSON.parse(await fakeCompleteJson(system, prompt, fake.llmDelayMs ?? 0));
+  }
   const request = async () => Llm.completeJson({
     provider: llmSettings().provider,
     model: llmSettings().model.trim() ? llmSettings().model.trim() : null,

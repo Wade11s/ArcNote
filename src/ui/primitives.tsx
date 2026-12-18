@@ -5,7 +5,9 @@ import { reduceMotion, Text, View } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 import type { IconNode } from "shadcn-nsh";
 
-import { focusRing, motion, motionDuration, tokens } from "./tokens";
+import { focusRing, sidebarFocusRing, tokens } from "./tokens";
+import { motion, motionDuration } from "./scales";
+import { compactDensity } from "./variant";
 
 /**
  * An icon-only toolbar button in the chrome ink. Icon-only controls always carry a label.
@@ -75,7 +77,7 @@ export function SidebarRow(props: {
       class="flex-row items-center gap-2 px-2"
       style={{
         flex: props.fill ? 1 : undefined,
-        height: 32,
+        height: compactDensity() ? 28 : 32,
         borderRadius: 8,
         backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : "transparent",
         transitionProperty: "background-color",
@@ -86,7 +88,7 @@ export function SidebarRow(props: {
       }}
       // Rows deepen their fill on a press instead of scaling (THEME section 7).
       activeStyle={{ backgroundColor: tokens()["browser-sidebar-selected"] }}
-      focusVisibleStyle={focusRing(1)}
+      focusVisibleStyle={sidebarFocusRing(1)}
     >
       {props.icon ? (
         <Icon
@@ -101,7 +103,7 @@ export function SidebarRow(props: {
           color: props.selected
             ? tokens()["browser-sidebar-selected-foreground"]
             : tokens()["browser-sidebar-foreground"],
-          fontSize: 14,
+          fontSize: 13,
           numberOfLines: 1,
           textOverflow: "ellipsis",
         }}
@@ -109,7 +111,7 @@ export function SidebarRow(props: {
         {props.label}
       </Text>
       {props.detail ? (
-        <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 11 }}>{props.detail}</Text>
+        <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12 }}>{props.detail}</Text>
       ) : null}
     </Pressable>
   );

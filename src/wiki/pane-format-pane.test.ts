@@ -1,6 +1,6 @@
 import { expect, test } from "nsh/test";
 
-import { humanTime, markdownWithoutCitations, pageLabel, sourceFileLabel } from "./pane-format";
+import { humanTime, markdownWithoutCitations, pageLabel, sourceFileLabel, wikiReadableMarkdown } from "./pane-format";
 
 test("source metadata hides directories and keeps a useful file label", () => {
   expect(sourceFileLabel("raw/example-domain-2026-12-16.md")).toBe("example-domain-2026-12-16");
@@ -30,4 +30,11 @@ test("capture timestamps use human local time", () => {
   expect(formatted).toMatch(/[AP]M$/);
   expect(formatted).not.toContain("T16:56:16.557Z");
   expect(humanTime("not-a-date")).toBe("Unknown time");
+});
+
+test("Wiki links become readable Markdown links without changing code spans", () => {
+  expect(wikiReadableMarkdown("See [[rendering-pipeline|Rendering Pipeline]] and [[Layout]].")).toBe("See [Rendering Pipeline](<rendering-pipeline>) and [Layout](<Layout>).");
+  expect(wikiReadableMarkdown("Keep `[[literal]]` and remove [wiki:wiki/a.md].")).toBe("Keep `[[literal]]` and remove .");
+  expect(wikiReadableMarkdown("[[Knowledge Compilation]]")).toBe("[Knowledge Compilation](<Knowledge Compilation>)");
+  expect(wikiReadableMarkdown("# Page title\n\nBody", "Page title")).toBe("Body");
 });

@@ -56,18 +56,29 @@ async function openAddMenu(app: App) {
 }
 
 async function add(app: App, item: string) {
-  await openAddMenu(app);
-  await app.press(`label:${item}`);
-  await app.wait(400);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await app.press("label:Add");
+      await app.waitFor("label:Webpage", { timeout: 4000 });
+      await app.press(`label:${item}`);
+      await app.wait(400);
+      return;
+    } catch (error) {
+      await app.keyboard.press("escape");
+      await app.wait(200);
+      if (attempt === 3) throw error;
+    }
+  }
 }
 
 async function drive(scheme: Scheme) {
   const app = await open("../../../../App.tsx", { width: 1280, height: 820, colorScheme: scheme });
   const shot = (name: string) => app.screenshot(`${SHOTS}/${scheme}-${name}.png`);
   await app.wait(1200);
+  await add(app, "Webpage");
 
-  for (let count = 0; count < 3; count++) await add(app, "Webpage");
-  expect(text(app)).toContain("4 of 4 panes");
+  for (let count = 0; count < 3; count++) await add(app, "New Split");
+  expect(text(app)).toContain("Pane 1 of 4");
   expect(app.texts().filter((line) => line.includes("Example Domain")).length).toBeGreaterThan(1);
   dump(app, scheme, "FOUR WEB PANES");
   await shot("01-four-web-panes");
@@ -105,8 +116,9 @@ async function drive(scheme: Scheme) {
   await app.press("label:Confirm ingest");
   await app.waitFor("text:ingested", { timeout: 30000 });
 
-  await app.waitFor("id:wiki-row-0", { timeout: 10000 });
-  await app.press("id:wiki-row-0");
+  await add(app, "Add Wiki page");
+  await app.waitFor("label:Open Wiki page Example Domain", { timeout: 10000 });
+  await app.press("label:Open Wiki page Example Domain");
   await app.wait(800);
   const wikiHeader = app.texts().find((line) => line.startsWith("Wiki · ") && line !== "Wiki · Index");
   expect(wikiHeader).toBeDefined();
@@ -161,14 +173,22 @@ async function drive(scheme: Scheme) {
     await app.press("label:Close pane >> nth=0");
     await app.wait(250);
   }
-  await app.press("label:New note");
+  await add(app, "Add Note");
   await app.wait(1000);
   expect(text(app)).toContain("Note · New note");
-  await add(app, "Add Wiki page");
-  await add(app, "Add Chat");
-  await add(app, "Add Sources");
+  await app.keyboard.press("mod+k");
+  await app.waitFor("role:dialog");
+  await app.type("text:Search commands, tabs and Spaces", "Open Splits");
+  await app.keyboard.press("enter");
+  await app.waitFor("role:dialog", { state: "gone" });
+  await app.press("label:Add Wiki pane");
+  await app.press("label:Add Chat pane");
+  await app.press("label:Add Sources pane");
+  console.log(`${scheme.toUpperCase()} MIXED BEFORE CLOSE: ${text(app)}`);
+  expect(text(app)).toContain("Pane 1 of 4");
+  await app.press("label:New note");
   expect(text(app)).toContain(wikiHeader!);
-  expect(text(app)).toContain("4 of 4 panes");
+  expect(text(app)).toContain("Pane 1 of 4");
   expect(namedNode(app, "Save note")?.disabled).toBe(true);
   for (const label of ["Note title", "Note tags", "Chat message"]) {
     expect(namedNode(app, label)?.role).toBe("textbox");
@@ -186,6 +206,8 @@ async function drive(scheme: Scheme) {
   await app.press("label:History tab");
   const rollback = nodeWithLabelPrefix(app, "Rollback ");
   expect(rollback).not.toBeNull();
+  console.log(`${scheme.toUpperCase()} ROLLBACK LAYOUT: ${JSON.stringify(app.layout(`label:${rollback.label}`))}`);
+  await shot("11-history-before-rollback");
   await app.press(`label:${rollback.label}`);
   await app.wait(500);
   await app.press("label:Wiki page tab");
@@ -242,11 +264,11 @@ test("reduced motion: pane content is immediately usable", async () => {
   const app = await open("../../../../App.tsx", { width: 720, height: 480, colorScheme: "light", reducedMotion: true });
   await app.wait(700);
   await add(app, "Add Chat");
-  await add(app, "Add Sources");
   expect(app.shows("label:Chat message")).toBe(true);
-  expect(app.shows("label:Capture page")).toBe(true);
   const entrance = app.viewStyle("id:pane-entrance-chat");
   expect(entrance?.opacity ?? 1).toBe(1);
   expect(entrance?.transform).toBeUndefined();
+  await add(app, "Add Sources");
+  expect(app.shows("label:Capture page")).toBe(true);
   await app.screenshot(`${SHOTS}/light-14-reduced-motion.png`);
 }, 60000);

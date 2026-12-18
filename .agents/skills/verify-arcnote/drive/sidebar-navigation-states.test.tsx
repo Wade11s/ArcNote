@@ -10,10 +10,23 @@ test("sidebar navigation states and bounds", async () => {
   await app.wait(400);
 
   // Error state for a Web page.
-  await app.press("label:Address bar");
-  await app.clear("label:Address");
-  await app.type("label:Address", "https://nonexistent.invalid/");
-  await app.submit("label:Address");
+  let navigationError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await app.press("label:Address bar");
+      await app.waitFor("label:Address", { timeout: 5000 });
+      await app.clear("label:Address");
+      await app.type("label:Address", "http://127.0.0.1:1/");
+      await app.submit("label:Address");
+      navigationError = null;
+      break;
+    } catch (error) {
+      navigationError = error;
+      await app.keyboard.press("escape");
+      await app.wait(250);
+    }
+  }
+  if (navigationError) throw navigationError;
   await app.waitFor("label:Try again", { timeout: 20000 });
   await shot("01-web-error");
   expect(app.texts().join(" ")).toContain("Try again");

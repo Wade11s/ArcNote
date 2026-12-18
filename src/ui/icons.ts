@@ -2,6 +2,16 @@
 // lucide paths it needs. Same shapes as shadcn-nsh's own.
 import type { IconNode } from "shadcn-nsh";
 
+export const House: IconNode = [
+  ["path", { d: "m3 11 9-8 9 8" }],
+  ["path", { d: "M5 10v10h14V10" }],
+  ["path", { d: "M9 20v-6h6v6" }],
+];
+export const Archive: IconNode = [
+  ["rect", { x: "3", y: "4", width: "18", height: "4", rx: "1" }],
+  ["path", { d: "M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" }],
+  ["path", { d: "M10 12h4" }],
+];
 export const ArrowLeft: IconNode = [["path", { d: "m12 19-7-7 7-7" }], ["path", { d: "M19 12H5" }]];
 export const ArrowRight: IconNode = [["path", { d: "M5 12h14" }], ["path", { d: "m12 5 7 7-7 7" }]];
 export const Reload: IconNode = [["path", { d: "M21 12a9 9 0 1 1-3-6.7" }], ["path", { d: "M21 3v6h-6" }]];
@@ -56,6 +66,11 @@ export const Globe: IconNode = [
 export const Settings: IconNode = [
   ["path", { d: "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" }],
   ["circle", { cx: "12", cy: "12", r: "3" }],
+];
+export const Save: IconNode = [
+  ["path", { d: "M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" }],
+  ["path", { d: "M17 21v-8H7v8" }],
+  ["path", { d: "M7 3v5h8" }],
 ];
 export const Check: IconNode = [["path", { d: "M20 6 9 17l-5-5" }]];
 export const ChevronDown: IconNode = [["path", { d: "m6 9 6 6 6-6" }]];

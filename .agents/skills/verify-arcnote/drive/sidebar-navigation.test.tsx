@@ -40,20 +40,24 @@ async function waitText(app: App, needle: string, timeout = 8000) {
   await app.waitUntil(() => text(app).includes(needle), { timeout });
 }
 
-async function menuItem(app: App, trigger: string, item: string) {
-  for (let attempt = 0; attempt < 2; attempt++) {
+async function openMenu(app: App, trigger: string, item: string) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     await app.press(trigger);
     try {
       await app.waitFor(item, { timeout: 5000 });
-      await app.press(item);
       return;
     } catch (e) {
       console.log(`MENU ${trigger} -> ${item}: attempt ${attempt + 1} failed: ${String(e).slice(0, 180)}`);
-      if (attempt === 1) throw e;
+      if (attempt === 2) throw e;
       await app.keyboard.press("escape");
       await app.wait(200);
     }
   }
+}
+
+async function menuItem(app: App, trigger: string, item: string) {
+  await openMenu(app, trigger, item);
+  await app.press(item);
 }
 
 async function switchSpace(app: App, name: string) {
@@ -96,10 +100,7 @@ test("sidebar navigation core loop in Light", async () => {
   expect(workColor).toBe("#78b4f2ff");
 
   // Space switcher, Space options box, and per-Space gradients.
-  await app.press("label:Switch Space");
-  await app.waitFor("label:New Space");
-  await shot("02-space-menu");
-  await app.press("label:New Space");
+  await menuItem(app, "label:Switch Space", "label:New Space");
   await waitText(app, "Space 2");
   await app.wait(350);
   const space2Color = app.viewStyle("id:sidebar")?.backgroundColor;
@@ -115,7 +116,7 @@ test("sidebar navigation core loop in Light", async () => {
   await app.wait(300);
   console.log("LIBRARY:", text(app));
   await shot("04-library");
-  expect(text(app)).toContain("Settings and appearance");
+  expect(app.shows("label:Library Settings")).toBe(true);
   expect(text(app)).not.toContain("CAPTURED");
 
   await app.press("label:Library Wiki");
@@ -229,7 +230,7 @@ test("sidebar navigation core loop in Light", async () => {
   await app.waitFor("label:Library Downloads");
   await app.press("label:Library Downloads");
   await waitText(app, "Downloads");
-  expect(text(app)).toContain("No downloads yet.");
+  expect(text(app)).toContain("No downloads yet");
   await shot("16-downloads");
 
   await app.press("id:tab-0");

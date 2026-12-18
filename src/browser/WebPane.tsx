@@ -11,6 +11,8 @@ import { registerWeb } from "./refs";
 import { clearPaneStatus, paneStatus, setPaneStatus } from "./status";
 import { splitAccentColor, tokens } from "../ui/tokens";
 import { CircleAlert, FileText, Minus, Reload, X } from "../ui/icons";
+import { fixturePage } from "../fixture/pages";
+import { diagWebView } from "../ui/diag";
 
 export interface PaneChrome {
   label: string;
@@ -20,13 +22,20 @@ export interface PaneChrome {
 export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
   // The pane reports to the shared status the toolbar reads, so Reload, Stop and Capture describe
   // this pane rather than a guess.
-  const error = computed(() => paneStatus(props.pane.id).error);
+  const error = computed(() => {
+    const local = fixturePage(props.pane.target);
+    if (local?.kind === "error") return local.message;
+    return paneStatus(props.pane.id).error;
+  });
   const accent = computed(() => splitAccentColor(space().split.theme));
   const loading = computed(() => paneStatus(props.pane.id).loading);
   const setError = (message: string) => setPaneStatus(props.pane.id, { error: message });
   const setLoading = (value: boolean) => setPaneStatus(props.pane.id, { loading: value });
   cleanup(() => clearPaneStatus(props.pane.id));
   let web: WebViewRef | undefined;
+  const local = computed(() => fixturePage(props.pane.target));
+  diagWebView(1);
+  cleanup(() => diagWebView(-1));
 
   return (
     <View
@@ -82,15 +91,25 @@ export function WebPane(props: { pane: Pane; chrome: PaneChrome }) {
                 web = r;
                 registerWeb(props.pane.id, r);
               }}
-              src={props.pane.target}
+              src={local()?.kind === "html" ? undefined : props.pane.target}
+              html={local()?.kind === "html" ? (local() as { html: string }).html : undefined}
+              baseUrl={local()?.kind === "html" ? props.pane.target : undefined}
               class="flex-1"
               style={{ flex: 1 }}
               onNavigationStateChange={(n) => {
-                updateNav(props.pane.id, n);
-                setLoading(n.loading);
-                if (n.url && n.url !== "about:blank") setError("");
+                const page = local();
+                const titled = page?.kind === "html" && n.url && !n.title ? { ...n, title: page.title } : n;
+                updateNav(props.pane.id, titled);
+                setLoading(titled.loading);
+                if (titled.url && titled.url !== "about:blank") setError("");
               }}
-              onLoad={() => setLoading(false)}
+              onLoad={() => {
+                setLoading(false);
+                const page = local();
+                if (page?.kind === "html") {
+                  updateNav(props.pane.id, { url: props.pane.target, title: page.title, loading: false, canGoBack: false, canGoForward: false });
+                }
+              }}
               onError={(e) => {
                 setPaneStatus(props.pane.id, { loading: false, error: e.message || "The page could not be loaded" });
               }}

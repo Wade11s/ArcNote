@@ -37,21 +37,15 @@ import {
   toggleSidebar,
 } from "./store";
 import { MAX_SPACES, tabTitle, type Tab } from "./model";
-import { spaceSidebarFill, tokens } from "../ui/tokens";
-import { BookOpen, Download, FileText, Globe, History, Layers, ListChecks, MessageSquare, Pencil, Plus, Settings, Share2, SquareSplitHorizontal, Trash2, X } from "../ui/icons";
+import { sidebarFocusRing, spaceSidebarFill, tokens } from "../ui/tokens";
+import { Archive, BookOpen, Download, FileText, Globe, History, House, Inbox, Layers, ListChecks, MessageSquare, Pencil, Plus, Settings, Share2, SquareSplitHorizontal, Trash2, X } from "../ui/icons";
 import { nextSpaceIndex, swipeStep, type SwipeAccumulator } from "./sidebarGesture";
+import { diagMarker } from "../ui/diag";
+import { compactDensity } from "../ui/variant";
+import { SidebarRow } from "../ui/primitives";
 
 const renameOpen = signal(false);
 const renameDraft = signal("");
-
-function sidebarFocusRing() {
-  return {
-    outlineWidth: 3,
-    outlineColor: tokens()["browser-sidebar-selected-foreground"],
-    outlineStyle: "solid" as const,
-    outlineOffset: 2,
-  };
-}
 
 function sidebarMotion(duration = 120) {
   return {
@@ -74,6 +68,8 @@ function tabIcon(tab: Tab): IconNode {
   if (tab.content.kind === "chat") return MessageSquare;
   switch (tab.content.page) {
     case "library": return Layers;
+    case "sources": return Inbox;
+    case "notes": return FileText;
     case "settings": return Settings;
     case "downloads": return Download;
     case "recents": return History;
@@ -81,7 +77,7 @@ function tabIcon(tab: Tab): IconNode {
     case "lint": return ListChecks;
     case "graph": return Share2;
     case "chat-list": return MessageSquare;
-    case "home": return BookOpen;
+    case "home": return House;
     default: return BookOpen;
   }
 }
@@ -125,6 +121,7 @@ export function Sidebar() {
       >
         <View
           testID="sidebar-header"
+          onFocusIn={() => diagMarker("focus:sidebar-header")}
           class="flex-row items-center gap-1"
           style={{ height: Math.max(44, titleBar().height + 4), paddingLeft: 76, paddingRight: 8, flexShrink: 0 }}
         >
@@ -161,7 +158,7 @@ export function Sidebar() {
                 {(tab, index) => (
                   <View class="flex-row items-center gap-1" style={{ minWidth: 0 }}>
                     <View class="flex-1" style={{ minWidth: 0, overflow: "hidden" }}>
-                      <SidebarNavRow
+                      <SidebarRow
                         testID={`tab-${index()}`}
                         label={tabTitle(tab())}
                         detail={tab().archivedAt ? "archived" : undefined}
@@ -178,16 +175,16 @@ export function Sidebar() {
                         tooltip={tooltipBubble(tab().archivedAt ? "Restore tab" : "Archive tab")}
                         onPress={() => (tab().archivedAt ? restoreTab(tab().id) : archiveTab(tab().id))}
                         class="items-center justify-center"
-                        style={{ width: 24, height: 32, borderRadius: 6, flexShrink: 0 }}
+                        style={{ width: 24, height: compactDensity() ? 28 : 32, borderRadius: 6, flexShrink: 0 }}
                       >
-                        <Icon icon={tab().archivedAt ? History : Download} size={12} tint={tokens()["browser-sidebar-muted"]} />
+                        <Icon icon={tab().archivedAt ? History : Archive} size={12} tint={tokens()["browser-sidebar-muted"]} />
                       </SidebarPressable>
                       <SidebarPressable
                         testID={`close-tab-${index()}`}
                         accessibilityLabel={`Close ${tabTitle(tab())}`}
                         onPress={() => closeTab(tab().id)}
                         class="items-center justify-center"
-                        style={{ width: 24, height: 32, borderRadius: 6 }}
+                        style={{ width: 24, height: compactDensity() ? 28 : 32, borderRadius: 6 }}
                       >
                         <Icon icon={X} size={12} tint={tokens()["browser-sidebar-muted"]} />
                       </SidebarPressable>
@@ -210,6 +207,7 @@ function SpaceSwitchMenu() {
   const sp = computed(() => space());
   const state = computed(() => browserState());
   return (
+    <View class="flex-1" style={{ minWidth: 0 }}>
     <Menu>
       <MenuTrigger>
         <View
@@ -218,14 +216,14 @@ function SpaceSwitchMenu() {
           class="flex-row items-center px-2"
           style={[
             sidebarMotion(),
-            { height: 28, borderRadius: 8 },
+            { height: 28, minWidth: 0, borderRadius: 8 },
           ]}
           hoverStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
           activeStyle={{ backgroundColor: tokens()["browser-sidebar-hover"], scale: reduceMotion() ? 1 : 0.97 }}
           expandedStyle={{ backgroundColor: tokens()["browser-sidebar-hover"] }}
           focusVisibleStyle={sidebarFocusRing()}
         >
-          <Text style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 14, fontWeight: 600, numberOfLines: 1, maxWidth: 120 }}>
+          <Text class="flex-1" style={{ color: tokens()["browser-sidebar-selected-foreground"], fontSize: 13, fontWeight: 600, numberOfLines: 1, textOverflow: "ellipsis", minWidth: 0 }}>
             {sp().name}
           </Text>
         </View>
@@ -265,6 +263,7 @@ function SpaceSwitchMenu() {
         <MenuLabel inset style={{ fontSize: 12 }}>Spaces share sign-in state in v1</MenuLabel>
       </MenuContent>
     </Menu>
+    </View>
   );
 }
 
@@ -313,64 +312,6 @@ function SidebarPressable(props: PressableProps) {
       focusVisibleStyle={[sidebarFocusRing(), props.focusVisibleStyle]}
       disabledStyle={[{ opacity: 0.45 }, props.disabledStyle]}
     />
-  );
-}
-
-function SidebarNavRow(props: {
-  label: string;
-  accessibilityLabel?: string;
-  detail?: string;
-  icon: IconNode;
-  selected?: boolean;
-  fill?: boolean;
-  onPress: () => void;
-  testID?: string;
-}) {
-  return (
-    <SidebarPressable
-      testID={props.testID}
-      onPress={props.onPress}
-      accessibilityLabel={props.accessibilityLabel ?? props.label}
-      accessibilityState={{ selected: !!props.selected }}
-      class="flex-row items-center gap-2 px-2"
-      style={{
-        flex: props.fill ? 1 : undefined,
-        minWidth: 0,
-        minHeight: 32,
-        borderRadius: 8,
-        overflow: "hidden",
-        backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : "transparent",
-      }}
-      hoverStyle={{
-        backgroundColor: props.selected ? tokens()["browser-sidebar-selected"] : tokens()["browser-sidebar-hover"],
-      }}
-    >
-      <View class="items-center justify-center" style={{ width: 16, height: 16 }}>
-        <Icon
-          icon={props.icon}
-          size={15}
-          tint={props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens()["browser-sidebar-foreground"]}
-        />
-      </View>
-      <View class="flex-1 gap-1" style={{ minWidth: 0, overflow: "hidden" }}>
-        <Text
-          style={{
-            color: props.selected ? tokens()["browser-sidebar-selected-foreground"] : tokens()["browser-sidebar-foreground"],
-            fontSize: 14,
-            minWidth: 0,
-            width: "100%",
-            flexShrink: 1,
-            numberOfLines: 1,
-            textOverflow: "ellipsis",
-          }}
-        >
-          {props.label}
-        </Text>
-      </View>
-      {props.detail ? (
-        <Text style={{ color: tokens()["browser-sidebar-muted"], fontSize: 12, flexShrink: 0 }}>{props.detail}</Text>
-      ) : null}
-    </SidebarPressable>
   );
 }
 

@@ -41,7 +41,7 @@ test("new tab opens a Home page and closes like a tab", async () => {
   expect(app.shows("id:tab-2")).toBe(true);
   await app.press("id:tab-0");
   await app.wait(200);
-  expect(app.texts()).toContain("Settings and appearance");
+  expect(app.shows("label:Library Settings")).toBe(true);
   await app.press("id:close-tab-2");
   await app.wait(300);
   expect(app.shows("id:tab-2")).toBe(false);

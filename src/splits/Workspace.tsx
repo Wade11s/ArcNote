@@ -14,16 +14,19 @@ import { LintPane } from "../wiki/LintPane";
 import { SourcesPane } from "../wiki/SourcesPane";
 import { WikiPane } from "../wiki/WikiPane";
 import { domainOf, tabTitle, type Pane } from "../app/model";
-import { PaneShell, TextButton } from "../ui/PaneShell";
+import { PaneShell } from "../ui/PaneShell";
+import { TextButton } from "../ui/controls";
 import { tokens } from "../ui/tokens";
+import { motion, motionDuration } from "../ui/scales";
 import { X } from "../ui/icons";
 import { showSource } from "../wiki/vaultStore";
 import { PageHost } from "../app/Pages";
+import { diagMarker } from "../ui/diag";
 
 export function Workspace() {
   const sp = computed(() => space());
   return (
-    <View testID="workspace" class="flex-1" style={{ backgroundColor: tokens().background, minWidth: 0 }}>
+    <View testID="workspace" onFocusIn={() => diagMarker("focus:workspace")} class="flex-1" style={{ backgroundColor: tokens().background, minWidth: 0 }}>
       <ResizablePanelGroup
         axis="horizontal"
         onResize={(e: { sizes: number[] }) => {

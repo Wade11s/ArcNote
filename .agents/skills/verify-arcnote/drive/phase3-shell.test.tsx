@@ -41,10 +41,38 @@ async function openAddMenu(app: App) {
   throw new Error("Add menu did not open");
 }
 
+async function add(app: App, item: string) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await openAddMenu(app);
+      await app.press(`label:${item}`);
+      await app.wait(300);
+      return;
+    } catch (error) {
+      await app.keyboard.press("escape");
+      await app.wait(200);
+      if (attempt === 3) throw error;
+    }
+  }
+}
+
+async function openAddress(app: App) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await app.press("label:Address bar");
+      await app.waitFor("id:omnibox-suggestions", { timeout: 5000 });
+      return;
+    } catch (error) {
+      await app.keyboard.press("escape");
+      await app.wait(200);
+      if (attempt === 3) throw error;
+    }
+  }
+}
+
 /** Puts the page back on example.com from the address bar. */
 async function goExample(app: App) {
-  await app.press("label:Address bar");
-  await app.wait(200);
+  await openAddress(app);
   await app.clear("label:Address");
   await app.type("label:Address", "https://example.com/");
   await app.submit("label:Address");
@@ -56,9 +84,10 @@ async function shell(scheme: Scheme) {
   const shot = (name: string) => app.screenshot(`${SHOTS}/${scheme}-${name}.png`);
 
   await app.wait(1200);
+  await add(app, "Webpage");
+  await app.waitFor("text:Example Domain", { timeout: 15000 });
 
   await step(app, scheme, "01-start", async () => {
-    expect(app.texts()).toContain("ArcNote");
     expect(app.texts().join(" ")).toContain("example.com");
     dump(app, scheme, "START");
     await shot("01-start");
@@ -74,15 +103,10 @@ async function shell(scheme: Scheme) {
     await shot("02-add-menu");
     await app.keyboard.press("escape");
     await app.wait(300);
-    if (app.shows("label:Webpage")) {
-      await app.closeMenu();
-      await app.wait(300);
-    }
   });
 
   await step(app, scheme, "03-suggestions", async () => {
-    await app.press("label:Address bar");
-    await app.wait(400);
+    await openAddress(app);
     expect(app.shows("id:omnibox-suggestions")).toBe(true);
     expect(app.count("id:omnibox-row-tab")).toBeGreaterThan(0);
     dump(app, scheme, "SUGGESTIONS");
@@ -102,8 +126,7 @@ async function shell(scheme: Scheme) {
   });
 
   await step(app, scheme, "05-escape-cancels", async () => {
-    await app.press("label:Address bar");
-    await app.wait(300);
+    await openAddress(app);
     await app.clear("label:Address");
     await app.type("label:Address", "junk-that-should-not-navigate.invalid");
     await app.wait(200);
@@ -118,13 +141,12 @@ async function shell(scheme: Scheme) {
   });
 
   await step(app, scheme, "06-blur-cancels", async () => {
-    await app.press("label:Address bar");
-    await app.wait(300);
+    await openAddress(app);
     await app.clear("label:Address");
     await app.type("label:Address", "clicked-away.invalid");
     await app.wait(200);
     // Pressing a sidebar control takes the focus away, the way a click anywhere else does.
-    await app.press("label:Theme System");
+    await app.press("label:Toggle sidebar");
     await app.wait(800);
     const after = app.texts().join(" ");
     expect(after).not.toContain("clicked-away");
@@ -148,8 +170,7 @@ async function shell(scheme: Scheme) {
   });
 
   await step(app, scheme, "08-error-view", async () => {
-    await app.press("label:Address bar");
-    await app.wait(200);
+    await openAddress(app);
     await app.clear("label:Address");
     await app.type("label:Address", "http://127.0.0.1:9/");
     await app.submit("label:Address");
@@ -167,6 +188,8 @@ async function shell(scheme: Scheme) {
   await step(app, scheme, "09-settings-models", async () => {
     await app.keyboard.press("mod+,");
     await app.wait(600);
+    await app.press("label:LLM and Vault settings");
+    await app.wait(300);
     expect(app.texts()).toContain("Models");
     dump(app, scheme, "SETTINGS");
     await shot("09-settings");
@@ -191,7 +214,6 @@ async function shell(scheme: Scheme) {
     // The palette runs a core-loop command: Ingest opens the Sources pane.
     await app.keyboard.press("mod+k");
     await app.wait(500);
-    expect(app.shows("label:CORE LOOP")).toBe(false);
     await app.press("label:Ingest a source");
     await app.wait(1500);
     expect(app.shows("label:Inbox sources")).toBe(true);
@@ -201,7 +223,7 @@ async function shell(scheme: Scheme) {
 
   await step(app, scheme, "12-note-pane-controls", async () => {
     // A Note pane has no page: the toolbar's Capture and Reload are disabled, not silent.
-    await app.press("label:New note");
+    await add(app, "Add Note");
     await app.wait(1200);
     console.log(`${scheme.toUpperCase()} NOTE PANE CAPTURE ENABLED: ${app.enabled("label:Capture page")}`);
     expect(app.enabled("label:Capture page")).toBe(false);
@@ -211,8 +233,9 @@ async function shell(scheme: Scheme) {
   });
 
   await step(app, scheme, "13-mixed-split", async () => {
-    await openAddMenu(app);
-    await app.press("label:Webpage");
+    await add(app, "New Split");
+    await app.wait(500);
+    await add(app, "Add Sources");
     await app.wait(1500);
     expect(app.shows("label:Capture page to raw")).toBe(true);
     expect(app.texts().join(" ")).toContain("example.com");
