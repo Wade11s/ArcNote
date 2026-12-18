@@ -132,9 +132,20 @@ async function driveKeyboardCore(scheme: Scheme) {
   await runCommand(app, "New chat");
   await app.waitFor("label:Chat message");
   expect(namedNode(app, "Chat message")?.role).toBe("textbox");
-  await app.type("label:Chat message", "What does the ingested page say? Cite it.");
-  await app.keyboard.press("enter");
-  await app.waitFor("label:File answer to Wiki", { timeout: 180000 });
+  const question = "What does the ingested page say? Cite it.";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await app.type("label:Chat message", question);
+    await app.keyboard.press("enter");
+    await app.waitUntil(
+      () => app.shows("label:File answer to Wiki") || text(app).includes("Error:"),
+      { timeout: 180000 },
+    );
+    if (app.shows("label:File answer to Wiki")) break;
+    const error = text(app).split(" | ").find((line) => line.includes("Error:")) ?? text(app);
+    if (attempt === 1) throw new Error(error);
+    console.log(`${scheme.toUpperCase()} PROVIDER RETRY: ${error}`);
+    await app.clear("label:Chat message");
+  }
   await app.clear("label:Chat message");
   await app.keyboard.press("shift+tab");
   await app.keyboard.press("shift+tab");
