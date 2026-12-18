@@ -1,0 +1,29 @@
+{
+  "name": "ArcNote",
+  "files": {
+    "include": [
+      "design"
+    ],
+    "exclude": [
+      "**/*.tsx"
+    ]
+  },
+  "assets": {
+    "include": [
+      "design/images",
+      "design/reference",
+      "design/screenshots"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "design/fonts"
+    ]
+  },
+  "color": {
+    "encoding": "hex"
+  },
+  "git": {
+    "flow": "relaxed"
+  }
+}
