@@ -4,6 +4,7 @@ import { expect, open, test } from "nsh/test";
 const SHOTS = "design/screenshots/sidebar-navigation";
 
 type App = Awaited<ReturnType<typeof open>>;
+type Scheme = "light" | "dark";
 
 function text(app: App): string {
   return app.texts().join(" | ");
@@ -32,8 +33,8 @@ async function runCommand(app: App, label: string) {
   await app.waitFor("role:dialog", { state: "gone" });
 }
 
-test("keyboard-only core loop in Light", async () => {
-  const app = await open("../../../../App.tsx", { width: 1280, height: 820, colorScheme: "light" });
+async function driveKeyboardCore(scheme: Scheme) {
+  const app = await open("../../../../App.tsx", { width: 1280, height: 820, colorScheme: scheme });
   const shot = (name: string) => app.screenshot(`${SHOTS}/keyboard-${name}.png`);
   await app.waitFor("label:Ask anything", { timeout: 15000 });
 
@@ -62,9 +63,20 @@ test("keyboard-only core loop in Light", async () => {
   await runCommand(app, "New chat");
   await app.waitFor("label:Chat message");
   expect(namedNode(app, "Chat message")?.role).toBe("textbox");
-  await app.type("label:Chat message", "What does the ingested page say? Cite it.");
-  await app.keyboard.press("enter");
-  await app.waitFor("label:File answer to Wiki", { timeout: 180000 });
+  const question = "What does the ingested page say? Cite it.";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await app.type("label:Chat message", question);
+    await app.keyboard.press("enter");
+    await app.waitUntil(
+      () => app.shows("label:File answer to Wiki") || text(app).includes("Error:"),
+      { timeout: 180000 },
+    );
+    if (app.shows("label:File answer to Wiki")) break;
+    const error = text(app).split(" | ").find((line) => line.includes("Error:")) ?? text(app);
+    if (attempt === 2) throw new Error(error);
+    console.log(`${scheme.toUpperCase()} PROVIDER RETRY: ${error}`);
+    await app.clear("label:Chat message");
+  }
   await shot("03-chat-answer");
   await app.clear("label:Chat message");
   await app.keyboard.press("shift+tab");
@@ -99,11 +111,11 @@ test("keyboard-only core loop in Light", async () => {
   await app.keyboard.press("escape");
   await app.waitFor("role:dialog", { state: "gone" });
   await shot("06-library");
-  console.log("KEYBOARD CORE LOOP PASS");
-}, 600000);
+  console.log(`${scheme.toUpperCase()} KEYBOARD CORE LOOP PASS`);
+}
 
-test("keyboard Space menu and index shortcuts", async () => {
-  const app = await open("../../../../App.tsx", { width: 1280, height: 820, colorScheme: "light" });
+async function driveKeyboardSpaces(scheme: Scheme) {
+  const app = await open("../../../../App.tsx", { width: 1280, height: 820, colorScheme: scheme });
   await app.waitFor("label:Ask anything", { timeout: 15000 });
   await app.keyboard.press("tab");
   await app.keyboard.press("tab");
@@ -117,5 +129,19 @@ test("keyboard Space menu and index shortcuts", async () => {
   await app.keyboard.press("mod+1");
   await app.waitUntil(() => text(app).includes("Work"), { timeout: 5000 });
   await app.screenshot(`${SHOTS}/keyboard-space-work.png`);
-  console.log("KEYBOARD SPACE PASS");
-}, 60000);
+  console.log(`${scheme.toUpperCase()} KEYBOARD SPACE PASS`);
+}
+
+for (const scheme of ["light", "dark"] as const) {
+  const name = scheme === "light" ? "Light" : "Dark";
+  test(`keyboard-only core loop in ${name}`, async () => {
+    await driveKeyboardCore(scheme);
+  }, 600000);
+}
+
+for (const scheme of ["light", "dark"] as const) {
+  const name = scheme === "light" ? "Light" : "Dark";
+  test(`keyboard Space menu and index shortcuts in ${name}`, async () => {
+    await driveKeyboardSpaces(scheme);
+  }, 60000);
+}

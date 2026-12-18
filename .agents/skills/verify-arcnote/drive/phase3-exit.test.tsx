@@ -133,7 +133,7 @@ async function driveKeyboardCore(scheme: Scheme) {
   await app.waitFor("label:Chat message");
   expect(namedNode(app, "Chat message")?.role).toBe("textbox");
   const question = "What does the ingested page say? Cite it.";
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     await app.type("label:Chat message", question);
     await app.keyboard.press("enter");
     await app.waitUntil(
@@ -142,7 +142,7 @@ async function driveKeyboardCore(scheme: Scheme) {
     );
     if (app.shows("label:File answer to Wiki")) break;
     const error = text(app).split(" | ").find((line) => line.includes("Error:")) ?? text(app);
-    if (attempt === 1) throw new Error(error);
+    if (attempt === 2) throw new Error(error);
     console.log(`${scheme.toUpperCase()} PROVIDER RETRY: ${error}`);
     await app.clear("label:Chat message");
   }
