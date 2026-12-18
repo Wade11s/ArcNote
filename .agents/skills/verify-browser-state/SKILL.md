@@ -13,28 +13,30 @@ The harm when it breaks: the sidebar names one Web page, Note, or Agent conversa
 
 A second invariant, `StateShape`, guards the structure the UI relies on: 1 to 4 panes per Split (`MAX_WEBVIEWS_PER_SPLIT`), one `split.layout` entry per pane, at least one tab, an `activeTabId` that names a live tab, and known content kinds.
 
-The model is bounded. `TabId` has 2 values, `PaneId` has 5 (one initial plus the 4 the cap allows), `Url` has 2 values, and `MaxPanes` is 4. `Url` also stands for note paths and conversation ids. The covered content kinds are `web`, `note`, and `chat`. The `command` variable tracks the pane selected for page commands. TLC explores 8,128,512 states on the current code, about 9 minutes with TLC 1.7.4.
+The model is bounded. `TabId` has 2 values, `PaneId` has 5 (one initial plus the 4 the cap allows), `Url` has 2 values, and `MaxPanes` is 4. `Url` also stands for note paths, conversation ids, and encoded page targets. The covered content kinds are `web`, `note`, `chat`, and `page`. The `command` variable tracks the pane selected for page commands. TLC explores 28,570,112 distinct states on the current code and generates 657,719,041 transitions. The run takes about 40 minutes with TLC 1.7.4.
 
 ## Covered code
 
 | File | Functions | Sync commit |
 | --- | --- | --- |
-| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `setActivePane`, `commandPane`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `167e7cf` |
-| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `167e7cf` |
-| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `167e7cf` |
-| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx` | `navigate` callers that pass no `paneId`; Note and Chat tab actions | `167e7cf` |
-| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `addKindPane` and `addChatTab` | `167e7cf` |
-| `src/splits/Workspace.tsx` | one host per pane, `setActivePane` on click and focus, `setLayout` on resize | `167e7cf` |
+| `src/app/store.ts` | `addTab`, `addNoteTab`, `addChatTab`, `openActiveChatTab`, `openPageTab`, `openWebTab`, `closeActiveTab`, `closeTab`, `setActiveTab`, `setActivePane`, `commandPane`, `navigate`, `updateNav`, `addPane`, `addKindPane` for Note and Chat, `closePane`, `setPaneTarget`, and the count of `split.layout` kept by `setLayout` | `bdd4148` |
+| `src/app/model.ts` | `activePane`, `activeTab`, `newSpace`, `newPane`, `newTab`, `newPageTab`, `tabKind`, `tabTarget`, `MAX_WEBVIEWS_PER_SPLIT` | `bdd4148` |
+| `src/browser/WebPane.tsx` | `onNavigationStateChange` calls `updateNav`, Try again calls `setPaneTarget` | `bdd4148` |
+| `src/browser/Omnibox.tsx`, `src/app/Sidebar.tsx`, `src/app/CommandPalette.tsx`, `src/app/Pages.tsx` | `navigate` callers that pass no `paneId`; Note, Chat, and page Tab actions | `bdd4148` |
+| `src/browser/Toolbar.tsx`, `src/app/CommandPalette.tsx` | `addPane` callers; Add Chat uses `openActiveChatTab` | `bdd4148` |
+| `src/splits/Workspace.tsx` | one host per pane, `setActivePane` on click and focus, `setLayout` on resize | `bdd4148` |
 
-Sync commit `167e7cf` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
+Sync commit `bdd4148` is the last commit that changed the covered code. Move the sync commit forward only after you confirm the model still describes the code at the new commit.
 
 ## Run
 
 Read the model with the `/skill:pstack-statechart` skill in TLA+ mode: spec `model/SpaceState.tla`, config `model/SpaceState.cfg`, output folder new and empty, outside the repo. Copy the spec and config into that scratch folder. Read `report.md` there through that skill. Do not copy TLC flags or paths from an old note; the statechart skill owns them.
 
-## Result on `167e7cf`
+## Result on `bdd4148`
 
-TLC explored 8,128,512 states. `ActiveTabMatchesPane`, `StateShape`, and `NoDeadlock` hold. The state count exceeds the chart budget, so the run writes `report.md` without `chart.mmd`. `SelectCommandPane` covers the session-only pane target, and `NavigateActive` writes the active tab only when the command pane is pane 0.
+TLC explored 28,570,112 distinct states and generated 657,719,041 transitions. `ActiveTabMatchesPane`, `StateShape`, and `NoDeadlock` hold. The state count exceeds the chart budget, so the run writes `report.md` without `chart.mmd`. `SelectCommandPane` covers the session-only pane target, and `NavigateActive` writes the active tab only when the command pane is pane 0. The report and TLC output are in `design/screenshots/sidebar-navigation/formal/`.
+
+The initial state has a pinned Library Tab and an active Home Tab. `AddPageTab` covers page content. The model abstracts page-opening deduplication by target. `openPageTab` can also retarget an existing Sources Tab, `⌘T` deliberately adds duplicate Home Tabs, and `openWebTab` shares `AddTab`'s behavior; those details do not affect the invariants.
 
 A scratch canary changed `NavigatePane` to rewrite the active tab for a non-first pane. TLC found the expected two-step break:
 
@@ -58,9 +60,10 @@ The canary confirms that `ActiveTabMatchesPane` still catches the original bug c
 
 - `moveTab`, `addSpace`, `switchSpace`, `switchSpaceByIndex`, `deleteSpace`, `renameSpace`, `setSpaceAccent`, and the `MAX_SPACES` cap. Space-level actions only choose which Space is active.
 - `openSplit`, `setPaneKind`, and `setPaneTargetKind`.
+- `openPageTab` retargeting details and Space deletion's explicit `vaultPath` assignment. These are outside the pane and active-Tab invariants.
 - `parseState` and `hydrate`: loading `browser-state.json` is not modeled, and the model starts from the shape `newSpace` makes. The parsing tests in `src/app/model.test.ts` cover legacy Web tabs and the new content variants.
 - History, downloads, titles, favicon, pinned, `groupId`, `Tab.splitId`, `Tab.paneId`, pane `state`, and the fractions inside `split.layout`.
-- Pane kinds other than `web`, `note`, and `chat`.
+- Pane kinds other than `web`, `note`, `chat`, and `page`.
 - Chat messages and `activeChatId` outside the pane and tab targets.
 - The number of WebViews actually mounted at runtime; the cap here is the store's pane list.
 - The `navigate(input)` URL parsing (`isUrl`, `normalizeUrl`, `searchUrl`).

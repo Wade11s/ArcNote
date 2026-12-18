@@ -1,8 +1,8 @@
 ---- MODULE SpaceState ----
 (***************************************************************************)
 (* A bounded model of one Space's browser state in src/app/store.ts and    *)
-(* src/app/model.ts. Tabs contain Web, Note, or Chat content. Pane 0 shows *)
-(* the active tab's kind and target.                                       *)
+(* src/app/model.ts. Tabs contain Web, Note, Chat, or Page content. Pane 0 *)
+(* shows the active tab's kind and target.                                 *)
 (*                                                                         *)
 (* Bounds: TabId, PaneId and Url are the whole value universe. Url also    *)
 (* stands for note paths and conversation ids. MaxPanes is                 *)
@@ -25,17 +25,19 @@ VARIABLES tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout
 vars == <<tabs, activeTabId, tabKind, tabTarget, panes, paneKind, target, layout, command>>
 
 Init ==
-  LET t == CHOOSE x \in TabId : TRUE
+  LET t1 == CHOOSE x \in TabId : TRUE
+      t2 == CHOOSE x \in TabId \ {t1} : TRUE
+      u1 == CHOOSE x \in Url : TRUE
+      u2 == CHOOSE x \in Url \ {u1} : TRUE
       p == CHOOSE x \in PaneId : TRUE
-      u == CHOOSE x \in Url : TRUE
   IN
-    /\ tabs = <<t>>
-    /\ activeTabId = t
-    /\ tabKind = [x \in TabId |-> "web"]
-    /\ tabTarget = [x \in TabId |-> u]
+    /\ tabs = <<t1, t2>>
+    /\ activeTabId = t2
+    /\ tabKind = [x \in TabId |-> "page"]
+    /\ tabTarget = [x \in TabId |-> IF x = t1 THEN u1 ELSE u2]
     /\ panes = <<p>>
-    /\ paneKind = [x \in PaneId |-> "web"]
-    /\ target = [x \in PaneId |-> u]
+    /\ paneKind = [x \in PaneId |-> "page"]
+    /\ target = [x \in PaneId |-> u2]
     /\ layout = 1
     /\ command = p
 
@@ -74,6 +76,20 @@ AddTab ==
     IN
       Cardinality(fresh) > 0 /\
       ShowTab(t, Append(tabs, t), [tabKind EXCEPT ![t] = "web"], [tabTarget EXCEPT ![t] = u], panes)
+
+AddPageTab ==
+  \E u \in Url :
+    LET existing == {i \in 1..Len(tabs) : tabKind[tabs[i]] = "page" /\ tabTarget[tabs[i]] = u}
+        fresh == TabId \ {tabs[i] : i \in 1..Len(tabs)}
+    IN
+      IF existing # {}
+      THEN
+        LET i == CHOOSE x \in existing : TRUE IN
+          ShowTab(tabs[i], tabs, tabKind, tabTarget, panes)
+      ELSE
+        LET t == CHOOSE x \in fresh : TRUE IN
+          Cardinality(fresh) > 0 /\
+          ShowTab(t, Append(tabs, t), [tabKind EXCEPT ![t] = "page"], [tabTarget EXCEPT ![t] = u], panes)
 
 AddContentTab(k) ==
   \E u \in Url :
@@ -230,7 +246,7 @@ SetPaneTarget ==
       /\ layout' = layout
 
 Next ==
-  \/ AddTab \/ AddContentTab("note") \/ AddContentTab("chat")
+  \/ AddTab \/ AddPageTab \/ AddContentTab("note") \/ AddContentTab("chat")
   \/ CloseTab \/ SetActiveTab
   \/ NavigateActive \/ NavigatePane \/ UpdateNav
   \/ AddPane \/ AddKindPane("note") \/ AddKindPane("chat")
@@ -248,7 +264,7 @@ StateShape ==
   /\ 1 <= Len(panes) /\ Len(panes) <= MaxPanes
   /\ command \in {panes[i] : i \in 1..Len(panes)}
   /\ layout = Len(panes)
-  /\ \A i \in 1..Len(tabs) : tabKind[tabs[i]] \in {"web", "note", "chat"}
-  /\ \A i \in 1..Len(panes) : paneKind[panes[i]] \in {"web", "note", "chat"}
+  /\ \A i \in 1..Len(tabs) : tabKind[tabs[i]] \in {"web", "note", "chat", "page"}
+  /\ \A i \in 1..Len(panes) : paneKind[panes[i]] \in {"web", "note", "chat", "page"}
 
 ====

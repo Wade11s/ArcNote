@@ -4,13 +4,25 @@ import { computed, signal } from "nsh";
 import { Command, Dialog, DialogContent } from "shadcn-nsh";
 
 import {
-  addKindPane,
   addNoteTab,
   addPane,
   addTab,
   browserState,
   closeActiveTab,
   navigate,
+  openActiveChatTab,
+  openChatListTab,
+  openDownloadsTab,
+  openGraphTab,
+  openHomeTab,
+  openLibraryTab,
+  openLintTab,
+  openNotesTab,
+  openRecentsTab,
+  openSettingsTab,
+  openSourcesTab,
+  openSplitsTab,
+  openWikiIndexTab,
   setActiveTab,
   setThemeMode,
   space,
@@ -19,11 +31,9 @@ import {
   toggleSidebar,
   type ThemeMode,
 } from "./store";
-import { addChat } from "../browser/Toolbar";
 import { captureToVault, createPage, loadNote } from "../wiki/vaultStore";
 import { focusOmnibox } from "../browser/Omnibox";
 import { domainOf, tabTarget, tabTitle } from "./model";
-import { openSettings } from "./SettingsDialog";
 import { activePageControls, canCapturePage } from "../browser/status";
 
 export const paletteOpen = signal(false);
@@ -44,7 +54,6 @@ const THEMES: Array<[ThemeMode, string]> = [
   ["system", "Theme System"],
 ];
 
-/** Adds a Note tab for a new note, the way the sidebar's New note does. */
 function newNote() {
   const path = createPage("note", "New note", "# New note");
   if (!path) return;
@@ -57,6 +66,17 @@ const items = computed<Item[]>(() => {
     { id: "new-note", label: "New note", group: "Core loop", keywords: ["note", "markdown"] },
     { id: "new-chat", label: "New chat", group: "Core loop", keywords: ["chat", "agent", "ask"] },
     { id: "ingest", label: "Ingest a source", group: "Core loop", keywords: ["sources", "vault", "raw"] },
+    { id: "open-home", label: "Open Home", group: "Pages", keywords: ["home", "new"] },
+    { id: "open-library", label: "Open Library", group: "Pages", keywords: ["library", "pages"] },
+    { id: "open-wiki", label: "Open Wiki", group: "Pages", keywords: ["wiki", "index"] },
+    { id: "open-notes", label: "Open Notes", group: "Pages", keywords: ["notes"] },
+    { id: "open-chat", label: "Open Chat", group: "Pages", keywords: ["chat", "threads"] },
+    { id: "open-splits", label: "Open Splits", group: "Pages", keywords: ["splits", "layout"] },
+    { id: "open-recents", label: "Open Recents", group: "Pages", keywords: ["history"] },
+    { id: "open-downloads", label: "Open Downloads", group: "Pages", keywords: ["downloads"] },
+    { id: "open-sources", label: "Open Sources", group: "Pages", keywords: ["sources", "ingest", "capture"] },
+    { id: "open-lint", label: "Open Lint", group: "Pages", keywords: ["lint"] },
+    { id: "open-graph", label: "Open Graph", group: "Pages", keywords: ["graph"] },
     { id: "capture", label: "Capture page", group: "Core loop", shortcut: "mod+shift+a", keywords: ["raw", "save", "clip"], disabled: !canCapturePage(activePageControls()) },
     { id: "new-tab", label: "New tab", group: "Tabs", shortcut: "mod+t" },
     { id: "close-tab", label: "Close tab", group: "Tabs", shortcut: "mod+w" },
@@ -88,8 +108,19 @@ const items = computed<Item[]>(() => {
 
 function run(id: string) {
   if (id === "new-note") newNote();
-  else if (id === "new-chat") addChat();
-  else if (id === "ingest") addKindPane("sources");
+  else if (id === "new-chat") openActiveChatTab();
+  else if (id === "ingest") openSourcesTab();
+  else if (id === "open-home") openHomeTab();
+  else if (id === "open-library") openLibraryTab();
+  else if (id === "open-wiki") openWikiIndexTab();
+  else if (id === "open-notes") openNotesTab();
+  else if (id === "open-chat") openChatListTab();
+  else if (id === "open-splits") openSplitsTab();
+  else if (id === "open-recents") openRecentsTab();
+  else if (id === "open-downloads") openDownloadsTab();
+  else if (id === "open-sources") openSourcesTab();
+  else if (id === "open-lint") openLintTab();
+  else if (id === "open-graph") openGraphTab();
   else if (id === "capture") {
     if (canCapturePage(activePageControls())) void captureToVault();
   }
@@ -98,7 +129,7 @@ function run(id: string) {
   else if (id === "focus-address") focusOmnibox();
   else if (id === "new-split") addPane();
   else if (id === "toggle-sidebar") toggleSidebar();
-  else if (id === "settings") openSettings();
+  else if (id === "settings") openSettingsTab();
   else if (id.startsWith("theme:")) setThemeMode(id.slice(6) as ThemeMode);
   else if (id.startsWith("space:")) switchSpace(id.slice(6));
   else if (id.startsWith("tab:")) setActiveTab(id.slice(4));

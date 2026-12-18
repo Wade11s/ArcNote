@@ -3,7 +3,7 @@
   "roles": {
     "feature, refactoring": {
       "provider": "magpie",
-      "model": "kimi-code-cn/k3.1-pro",
+      "model": "tokenrouter/gemini-4-neon",
       "thinking": "high"
     },
     "bug-fix": {
@@ -13,8 +13,8 @@
     },
     "perf-issue": {
       "provider": "magpie",
-      "model": "grok/grok-4.7-build-fast@500k",
-      "thinking": "xhigh"
+      "model": "tokenrouter/gemini-4-neon",
+      "thinking": "high"
     },
     "hillclimb": {
       "provider": "magpie",
@@ -37,11 +37,15 @@
         "model": "grok/grok-4.7-build-fast@500k",
         "thinking": "xhigh"
       },
-      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "xhigh" },
       {
         "provider": "magpie",
-        "model": "trae-cn/minimax-m4-max",
-        "thinking": "xhigh"
+        "model": "mistral-vibe/deepseek-v4-1-flash-1017",
+        "thinking": "high"
+      },
+      {
+        "provider": "magpie",
+        "model": "trae-cn/deepseek-v4.1-flash-1214-max",
+        "thinking": "high"
       }
     ],
     "arena cross-judge pool": [
@@ -60,7 +64,11 @@
         "model": "mistral-vibe/deepseek-v4-1-flash-1017",
         "thinking": "high"
       },
-      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "high" }
+      {
+        "provider": "magpie",
+        "model": "workbuddy/hy4flash-free",
+        "thinking": "high"
+      }
     ],
     "swarm workers": [
       {
@@ -90,7 +98,11 @@
         "model": "grok/grok-4.7-build-fast@500k",
         "thinking": "high"
       },
-      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "high" }
+      {
+        "provider": "magpie",
+        "model": "workbuddy/hy4flash-free",
+        "thinking": "high"
+      }
     ]
   },
   "fallback": {
@@ -115,7 +127,11 @@
         "model": "grok/grok-4.7-build-fast@500k",
         "thinking": "high"
       },
-      { "provider": "magpie", "model": "stepfun/step-5", "thinking": "high" }
+      {
+        "provider": "magpie",
+        "model": "workbuddy/hy4flash-free",
+        "thinking": "high"
+      }
     ],
     "workers": {
       "provider": "magpie",

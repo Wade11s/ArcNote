@@ -155,8 +155,8 @@ Split
   layout: sizes
 
 Pane
-  kind: web | chat | note | wiki | graph | sources | brief
-  target: url | note path | wiki path | conversation id
+  kind: web | chat | note | page | wiki | graph | sources | lint | brief
+  target: url | note path | wiki path | conversation id | encoded page target
   state: scroll, selection, history
 
 Space
@@ -169,7 +169,7 @@ Space
 
 Tab
   id
-  content: WebTab | NoteTab | ChatTab
+  content: WebTab | NoteTab | ChatTab | PageTab
   groupId
   pinned
   splitId
@@ -190,9 +190,19 @@ ChatTab
   kind: chat
   conversationId
   title
+
+PageTab
+  kind: page
+  page: home | library | wiki-index | wiki-page | sources | lint | graph | notes | chat-list | splits | recents | downloads | settings
+  target: wiki path or selected source path, empty otherwise
+  title
 ```
 
-Phase 3 uses these Tab variants for sidebar content. Agent conversations use ChatTab and the existing `chat` pane. The sidebar reads `Tab.content` to select the icon, title, and target. Each Tab points to one Pane.
+The sidebar shows the Space switcher at the top row and one Tabs list. Quick links, Recents, Splits, Wiki, Notes, Chat, Captured, Downloads, appearance controls, and Settings are pages opened through Tabs, not sidebar blocks. The Library page is a pinned Tab in every Space. Home is the default Tab on first launch and in every new tab.
+
+Every Tab opens as a page in pane 0 by default. A PageTab maps to a `page` pane whose target encodes the page and its target as `page` or `page:target`. Opening a page never adds a split pane. Splits remain explicit through Add > New Split, `⌘⇧S`, or the Splits page. Agent conversations use ChatTab and the `chat` pane. The sidebar reads `Tab.content` to select the icon, title, and target. Each Tab points to one Pane.
+
+Space switching calls the Vault refresh handler registered by `src/wiki/vaultStore.ts`, so the new Space opens its own Vault root. Note saves and the first Chat message update their Tab titles. The pinned Library Tab cannot be closed or archived.
 
 ## Boundary rules
 
@@ -214,7 +224,7 @@ ArcNote/
   nsh.json
   App.tsx
   src/
-    app/            Window, routing, Space state
+    app/            Window, routing, Space state, page tabs, Pages.tsx
     browser/        Tabs, address bar, WebView pane
     splits/         Split layout and panes
     chat/           Chat, context, citations
@@ -238,6 +248,8 @@ ArcNote/
 - Each active pane mounts one NSH WebView. Background tabs keep URL, title, favicon, back and forward stack, and scroll position. Switching back restores them.
 - `onNavigationStateChange` updates loading state and back and forward availability for its Web pane. It updates the active tab title and URL only when the event comes from pane 0.
 - A session-only pane ID selects the target for page commands. `commandPane` falls back to pane 0 when that ID is absent or stale. Tab selection resets it to pane 0. This signal is outside `BrowserState` and is not persisted. `activePane(space)` still means pane 0, so `ActiveTabMatchesPane` remains intact.
+- Page Tabs render in pane 0 through `PageHost` in `src/app/Pages.tsx`. `HomePage` starts a Chat from its prompt or opens the Chat, Note, Wiki index, or Sources pages. `LibraryPage` lists the displaced sections and opens page Tabs. Delete Split is a direct action on the saved Split row. `SettingsPage` holds appearance, Space color, Auto-archive, Vault path, and the LLM and Vault dialog entry.
+- Space switching updates `activeSpaceId`, resets the command pane to pane 0, and calls the Vault refresh handler. The Vault layer clears the previous Space's active page and error state before loading the new root. Deleting a Space records explicit `vaultPath` values first, so a survivor never inherits the deleted Space's root. The sidebar background uses `spaceSidebarFill(space.accent)` with the four Space gradient token pairs.
 - `onDownload` manages downloads. `onError` shows the error page. `incognito` is used for private windows.
 - Extraction uses `injectedJavaScript` plus `postMessage` on every platform. Spike R3 found that `WebView.evaluate` is blocked by the page Content Security Policy on GitHub, MDN, Hacker News, X, and YouTube, while injected scripts run everywhere. `evaluate` stays a secondary path where it works.
 - Page extraction uses a readability algorithm first. It falls back to a main content selector or selected text. A page that renders its body on a canvas, such as a public Notion page, yields little text.

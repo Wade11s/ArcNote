@@ -1,7 +1,7 @@
 import type { WebViewRef } from "nsh";
 import { expect, test } from "nsh/test";
 
-import { addChatTab, addKindPane, browserState, captureError, pane, setActivePane, space } from "../app/store";
+import { addChatTab, addKindPane, addTab, browserState, captureError, pane, setActivePane, space } from "../app/store";
 import { initialState } from "../app/model";
 import { captureChatPageText, capturePageText, handleCaptureMessage } from "./capture";
 import { pendingCaptures, webRefs } from "./refs";
@@ -15,6 +15,7 @@ function reset() {
 
 test("chat capture reads the Web pane beside pane 0", async () => {
   reset();
+  addTab("https://example.com");
   expect(addKindPane("chat", "chat-1")).toBe(true);
   addChatTab("chat-1", "Research");
   expect(space().split.panes.map((p) => p.kind)).toEqual(["chat", "web"]);
@@ -41,6 +42,7 @@ test("chat capture reads the Web pane beside pane 0", async () => {
 
 test("page capture reads pane 0 when another Web pane is beside it", async () => {
   reset();
+  addTab("https://example.com");
   const active = pane();
   expect(addKindPane("web", "https://other.example/")).toBe(true);
   const other = space().split.panes[1];
@@ -64,6 +66,7 @@ test("page capture reads pane 0 when another Web pane is beside it", async () =>
 
 test("page capture reads the selected Web pane", async () => {
   reset();
+  addTab("https://example.com");
   const first = pane();
   expect(addKindPane("web", "https://other.example/")).toBe(true);
   const other = space().split.panes[1];
@@ -88,6 +91,7 @@ test("page capture reads the selected Web pane", async () => {
 
 test("page capture refuses a Web pane beside the active non-Web pane", async () => {
   reset();
+  addTab("https://example.com");
   expect(addKindPane("chat", "chat-1")).toBe(true);
   addChatTab("chat-1", "Research");
   const webPane = space().split.panes[1];
@@ -114,6 +118,7 @@ test("page capture refuses a Web pane beside the active non-Web pane", async () 
 
 test("chat capture without a WebView returns null without a visible error", async () => {
   reset();
+  addTab("https://example.com");
   expect(addKindPane("chat", "chat-1")).toBe(true);
   addChatTab("chat-1", "Research");
 

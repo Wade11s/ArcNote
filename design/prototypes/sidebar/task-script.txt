@@ -1,0 +1,31 @@
+Sidebar navigation task script
+==============================
+
+Setup
+- Open design/prototypes/sidebar/Prototype.tsx in a macOS NSH window (or run the drive file).
+- Pick a scheme with the Prototype controls bar: Current, A Pages, B Library, C Command.
+- Start from the fresh state each time the scheme button is pressed.
+- Give the participant the task in the wording below. Do not name the control path.
+- Start the timer when the participant reads the task. Stop it when the task is done or the participant gives up.
+
+Tasks
+T1. Open the Wiki page "Reserved Documentation Domains".
+T2. Open Sources and find the captured source "Example Domain".
+T3. Open Splits and delete the saved Split "Reading".
+T4. Open the Note "Field notes", add one line, and save it.
+T5. Start a new Chat and send one message.
+T6. Switch appearance to Dark. Use Settings when appearance lives there.
+T7. Open Recents and go to "WebKit - Wikipedia".
+T8. Open Downloads and find "webkit-notes.pdf".
+T9. Switch to the "Research" Space, open its Wiki page list, and return to "Work".
+
+After each task
+Ask: "Which Space are you in, which Tab is active, and which Pane is showing?"
+
+Observer notes
+- Count pointer clicks and keyboard submits.
+- Mark the first click correct when it advances the task.
+- Mark a misclick when the click does not advance the task.
+- Mark a backtrack when the participant presses Escape, closes the wrong page, or returns to a previous screen.
+- Record the exact wording of confusion in the notes column.
+- Do not invent participant rows. If no independent participants are available, run a designer walkthrough and label it as such.

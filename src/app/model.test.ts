@@ -2,7 +2,7 @@ import { expect, test } from "nsh/test";
 
 import { initialState, parseState, tabKind, tabTarget, tabTitle } from "./model";
 
-test("parseState lifts legacy Web tabs and drops unknown fields", () => {
+test("parseState lifts legacy Web tabs, keeps a pinned Library tab, and drops unknown fields", () => {
   const state = initialState();
   const raw = JSON.parse(JSON.stringify(state));
   const splitId = raw.spaces[0].split.id;
@@ -17,7 +17,11 @@ test("parseState lifts legacy Web tabs and drops unknown fields", () => {
   raw.spaces[0].activeTabId = "legacy-tab";
 
   const parsed = parseState(JSON.stringify(raw));
-  const tab = parsed?.spaces[0].tabs[0];
+  const tabs = parsed?.spaces[0].tabs ?? [];
+  expect(tabs.length).toBe(2);
+  expect(tabs[0].content.kind).toBe("page");
+  expect(tabs[0].pinned).toBe(true);
+  const tab = tabs[1];
   expect(tab?.id).toBe("legacy-tab");
   expect(tab?.content).toEqual({
     kind: "web",
@@ -27,14 +31,16 @@ test("parseState lifts legacy Web tabs and drops unknown fields", () => {
   });
   expect(tab && "url" in tab).toBe(false);
   expect(tab && "unknown" in tab).toBe(false);
+  expect(parsed?.spaces[0].activeTabId).toBe("legacy-tab");
 });
 
 test("parseState aligns pane 0 with the active Web tab after a legacy Note pane", () => {
   const state = initialState();
   const raw = JSON.parse(JSON.stringify(state));
+  raw.spaces[0].tabs = [{ id: "web-tab", content: { kind: "web", url: "https://example.com/active", title: "Active", favicon: "" } }];
+  raw.spaces[0].activeTabId = "web-tab";
   raw.spaces[0].split.panes[0].kind = "note";
   raw.spaces[0].split.panes[0].target = "notes/legacy.md";
-  raw.spaces[0].tabs[0].content.url = "https://example.com/active";
 
   const parsed = parseState(JSON.stringify(raw));
 
@@ -51,21 +57,42 @@ test("parseState keeps Note and Chat content variants", () => {
   ];
   raw.spaces[0].activeTabId = "chat-tab";
 
-  const tabs = parseState(JSON.stringify(raw))?.spaces[0].tabs ?? [];
+  const tabs = (parseState(JSON.stringify(raw))?.spaces[0].tabs ?? []).filter((tab) => tab.content.kind !== "page" || tab.content.page !== "library");
   expect(tabs.length).toBe(2);
   expect(tabs.map(tabKind)).toEqual(["note", "chat"]);
   expect(tabs.map(tabTarget)).toEqual(["notes/idea.md", "chat-1"]);
   expect(tabs.map(tabTitle)).toEqual(["Idea", "Research"]);
 });
 
-test("parseState keeps at least one tab when saved tabs are invalid", () => {
+test("parseState keeps page tabs and aligns pane 0 with their encoded target", () => {
+  const state = initialState();
+  const raw = JSON.parse(JSON.stringify(state));
+  raw.spaces[0].tabs = [{ id: "wiki-tab", content: { kind: "page", page: "wiki-page", target: "wiki/example.md", title: "Example" } }];
+  raw.spaces[0].activeTabId = "wiki-tab";
+
+  const parsed = parseState(JSON.stringify(raw));
+  const tab = parsed?.spaces[0].tabs.find((item) => item.id === "wiki-tab");
+  expect(tab && tabKind(tab)).toBe("page");
+  expect(tab && tabTarget(tab)).toBe("wiki-page:wiki/example.md");
+  expect(tab && tabTitle(tab)).toBe("Example");
+  expect(parsed?.spaces[0].split.panes[0].kind).toBe("page");
+  expect(parsed?.spaces[0].split.panes[0].target).toBe("wiki-page:wiki/example.md");
+});
+
+test("parseState creates Library and Home tabs when saved tabs are invalid", () => {
   const state = initialState();
   const raw = JSON.parse(JSON.stringify(state));
   raw.spaces[0].tabs = [{ id: "broken", content: { kind: "unknown" } }];
   raw.spaces[0].activeTabId = "broken";
 
   const parsed = parseState(JSON.stringify(raw));
-  expect(parsed?.spaces[0].tabs.length).toBe(1);
-  expect(parsed?.spaces[0].tabs[0].content.kind).toBe("web");
-  expect(parsed?.spaces[0].activeTabId).toBe(parsed?.spaces[0].tabs[0].id);
+  const tabs = parsed?.spaces[0].tabs ?? [];
+  expect(tabs.length).toBe(2);
+  expect(tabs[0].content.kind).toBe("page");
+  expect(tabs[0].content.kind === "page" && tabs[0].content.page).toBe("library");
+  expect(tabs[1].content.kind).toBe("page");
+  expect(tabs[1].content.kind === "page" && tabs[1].content.page).toBe("home");
+  expect(parsed?.spaces[0].activeTabId).toBe(tabs[1].id);
+  expect(parsed?.spaces[0].split.panes[0].kind).toBe("page");
+  expect(parsed?.spaces[0].split.panes[0].target).toBe("home");
 });

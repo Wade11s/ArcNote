@@ -12,7 +12,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 ## Driving conventions
 
-- Start every recipe from the baseline state the fresh `open()` gives: one Space named `Work`, one tab, one pane, Light appearance, `1 of 4 panes`.
+- Start every recipe from the baseline state the fresh `open()` gives: one Space named `Work`, a pinned Library Tab, a Home Tab, one pane, Light appearance, and the Home page.
 - Prefer accessibility labels (`label:...`) and test IDs (`id:...`) over screen coordinates.
 - Treat every selector as literal. The labels are the ones in `src/`.
 - Keep the action and the resulting state in the proof: print `app.texts()` before and after, and screenshot both.
@@ -23,7 +23,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 - A proof names the feature ID and entry point it used.
 - UI proof includes the window screenshot and the visible text before and after.
-- Capture proof includes the written `vault/raw/<name>.md` file and the sidebar `CAPTURED` row.
+- Capture proof includes the written `vault/raw/<name>.md` file, the Capture result card, and the selected source in the Sources page.
 - Persistence proof includes the copied `browser-state.json`.
 - `nsh test` headless cannot take screenshots and has no data directory, so it is not proof for any feature here.
 
@@ -31,11 +31,11 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 | Feature | File | Real coverage today |
 | --- | --- | --- |
-| `capture-page` | `features/capture-page.md` | `drive/capture-page.test.tsx` and `phase3-exit.test.tsx` through `drive.sh`; `App.test.tsx` does not cover it |
-| `tabs-omnibox` | `features/tabs-omnibox.md` | `App.test.tsx`, `src/app/model.test.ts`, and `src/app/store.test.ts` headless; `drive/sidebar-tabs.test.tsx` on macOS |
-| `spaces` | `features/spaces.md` | `App.test.tsx`; `phase3-sidebar-main.test.tsx` and `phase3-exit.test.tsx` on macOS. Trackpad wheel delivery remains manual |
-| `split-panes` | `features/split-panes.md` | `App.test.tsx`; `phase3-panes-core.test.tsx`, `phase3-shell.test.tsx`, and `phase3-exit.test.tsx` on macOS |
-| `appearance-theme` | `features/appearance-theme.md` | `App.test.tsx` headless and macOS; no drive file yet |
+| `capture-page` | `features/capture-page.md` | `drive/capture-page.test.tsx` and `sidebar-navigation.test.tsx` through `drive.sh` |
+| `tabs-omnibox` | `features/tabs-omnibox.md` | `App.test.tsx`, `src/app/model.test.ts`, and `src/app/store.test.ts` headless; `sidebar-navigation.test.tsx` and `sidebar-navigation-keyboard.test.tsx` on macOS |
+| `spaces` | `features/spaces.md` | `App.test.tsx`; `sidebar-navigation.test.tsx`, `sidebar-navigation-restart-*.test.tsx`, and `sidebar-space-vault.test.tsx` on macOS. Trackpad wheel delivery remains manual |
+| `split-panes` | `features/split-panes.md` | `App.test.tsx`; `sidebar-navigation.test.tsx` and `sidebar-navigation-states.test.tsx` on macOS |
+| `appearance-theme` | `features/appearance-theme.md` | `App.test.tsx` headless and macOS; `sidebar-navigation.test.tsx` on macOS |
 
 ## Feature entry contract
 

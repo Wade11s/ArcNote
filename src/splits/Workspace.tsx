@@ -4,7 +4,7 @@
 import { computed, createMotion, reduceMotion, Text, View, type JSX } from "nsh";
 import { Icon, Pressable, ResizablePanel, ResizablePanelGroup } from "shadcn-nsh";
 
-import { addKindPane, commandPane, lastCapture, navByPane, setActivePane, setLayout, space } from "../app/store";
+import { addKindPane, captureError, commandPane, lastCapture, navByPane, setActivePane, setLayout, space } from "../app/store";
 import { activeTab } from "../app/store";
 import { WebPane } from "../browser/WebPane";
 import { ChatPane } from "../chat/ChatPane";
@@ -18,6 +18,7 @@ import { PaneShell, TextButton } from "../ui/PaneShell";
 import { tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
 import { showSource } from "../wiki/vaultStore";
+import { PageHost } from "../app/Pages";
 
 export function Workspace() {
   const sp = computed(() => space());
@@ -73,9 +74,11 @@ export function captureFileName(path: string): string {
 
 function CaptureResult() {
   const capture = computed(() => lastCapture());
+  const error = computed(() => captureError());
   const motion = createMotion({ enter: "fadeInUp", duration: 160 });
+  const failed = () => error() !== "";
   return (
-    <If when={capture() != null}>
+    <If when={failed() || capture() != null}>
       <View
         accessibilityLabel="Capture result"
         class="gap-2 rounded-xl border border-border bg-popover p-3 shadow-lg"
@@ -92,12 +95,20 @@ function CaptureResult() {
       >
         <View class="flex-row items-start gap-2">
           <View class="flex-1 gap-1" style={{ minWidth: 0 }}>
-            <Text style={{ color: tokens().foreground, fontSize: 13, fontWeight: 600 }}>Captured {capture()?.title ?? "page"}</Text>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 2 }}>{captureFileName(capture()?.path ?? "")}</Text>
+            <If when={failed()}>
+              <Text testID="capture-error" style={{ color: tokens().destructive, fontSize: 12, numberOfLines: 3 }}>{`Capture failed: ${error()}`}</Text>
+            </If>
+            <If when={!failed()}>
+              <Text style={{ color: tokens().foreground, fontSize: 13, fontWeight: 600 }}>Captured {capture()?.title ?? "page"}</Text>
+              <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 2 }}>{captureFileName(capture()?.path ?? "")}</Text>
+            </If>
           </View>
           <Pressable
             accessibilityLabel="Dismiss capture result"
-            onPress={() => lastCapture.set(null)}
+            onPress={() => {
+              lastCapture.set(null);
+              captureError.set("");
+            }}
             class="items-center justify-center"
             style={{ width: 24, height: 24, borderRadius: 6, flexShrink: 0 }}
             hoverStyle={{ backgroundColor: tokens().accent }}
@@ -107,7 +118,9 @@ function CaptureResult() {
             <Icon icon={X} size={14} tint={tokens()["muted-foreground"]} />
           </Pressable>
         </View>
-        <TextButton label="Show captured Sources" text="Show Sources" onPress={() => showSource(capture()?.path ?? "")} />
+        <If when={!failed()}>
+          <TextButton label="Show captured Sources" text="Show Sources" onPress={() => showSource(capture()?.path ?? "")} />
+        </If>
       </View>
     </If>
   );
@@ -122,6 +135,9 @@ function PaneHost(props: { pane: Pane; canClose: boolean; first: boolean }) {
   });
   const pageTitle = computed(() => navTitle() || paneTabTitle());
   const kind = () => props.pane.kind;
+  if (kind() === "page") {
+    return <PageHost paneId={props.pane.id} canClose={props.canClose} />;
+  }
   if (kind() === "web") {
     return (
       <WebPane

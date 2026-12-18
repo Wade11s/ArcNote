@@ -1,9 +1,9 @@
 // Shared chrome for non-web panes. The title owns its row so actions never consume its width.
-import { reduceMotion, Text, View, type JSX } from "nsh";
+import { computed, reduceMotion, Text, View, type JSX } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 
-import { closePane } from "../app/store";
-import { tokens } from "../ui/tokens";
+import { closePane, space } from "../app/store";
+import { splitAccentColor, tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
 
 export function PaneShell(props: {
@@ -13,16 +13,19 @@ export function PaneShell(props: {
   actions?: () => JSX.Element;
   children?: JSX.Element;
 }) {
+  const splitTheme = computed(() => space().split.theme);
+  const accent = computed(() => splitAccentColor(splitTheme()));
   return (
     <View testID={`pane-${props.paneId}`} class="flex-1 flex-col" style={{ minWidth: 0, backgroundColor: tokens().background }}>
       <View
+        testID={`pane-header-${props.paneId}`}
         class="flex-col"
-        style={{ backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: tokens().border, flexShrink: 0 }}
+        style={{ backgroundColor: tokens().card, borderBottomWidth: 1, borderBottomColor: accent() ?? tokens().border, flexShrink: 0 }}
       >
         <View class="flex-row items-center gap-2 px-3" style={{ height: 32, flexShrink: 0 }}>
           <Text
             class="flex-1"
-            style={{ color: tokens().foreground, fontSize: 12, fontWeight: 600, numberOfLines: 1, textOverflow: "ellipsis", minWidth: 0 }}
+            style={{ color: accent() ?? tokens().foreground, fontSize: 12, fontWeight: 600, numberOfLines: 1, textOverflow: "ellipsis", minWidth: 0 }}
           >
             {props.title}
           </Text>

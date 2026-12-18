@@ -76,15 +76,13 @@ ArcNote 的对应关系：
 ```text
 ┌────────────────────┬──────────────────────────────────────────────┐
 │ 侧栏 220px         │ 工具栏 52px                                  │
-│ 红绿灯  Space 标题  │ 后退 前进 刷新  地址栏  上下文  图标  + Add   │
-│ 快捷入口            ├──────────────────────────────────────────────┤
-│ Tabs               │                                              │
-│ Recents            │ Split 工作区                                 │
-│ Splits             │ 面板：Web / Chat / Note / Wiki / Graph       │
-│ Wiki               │ Web 面板没有标签条                            │
-│ Notes              │                                              │
-│ Chat               │                                              │
-│ Settings           │                                              │
+│ 红绿灯             │ 后退 前进 刷新  地址栏  Capture  + Add        │
+│ 开关  Space 名称   ├──────────────────────────────────────────────┤
+│ Tabs               │ 默认主页或当前 Tab 页面                       │
+│  Library（固定）   │ Ask anything...                              │
+│  Home              │ + Add tabs or files                          │
+│  Web / Note / Chat │ Chat  Note  Wiki  Sources                    │
+│  页面 Tab          │                                              │
 └────────────────────┴──────────────────────────────────────────────┘
 ```
 
@@ -92,23 +90,28 @@ ArcNote 的对应关系：
 
 ### 侧栏
 
-侧栏从上到下：
+侧栏只显示 Space 切换器和 Tabs。默认宽度 220px，可在 200px 到 360px 之间调整。行高 32px。
 
-1. Space 切换器。显示当前 Space 名称、主题色点与切换菜单。
-2. 快捷入口。最多四个方形快捷按钮，对应常用 Space 或固定页面。
-3. Tabs。Web、Note 与 Chat 标签共用一个列表，并显示类型图标。固定与归档状态保留在标签上。
-4. Recents。Web 导航历史。
-5. Splits。已保存的 Split，显示名称与面板数量。
-6. Wiki。入口包括 Index、Sources、Graph、Lint。
-7. Notes。人类笔记列表。行会创建或选中 Note 标签。
-8. Chat。历史对话。行会创建或选中 Chat 标签。
-9. 底部是 Settings 与 Theme。
+1. 顶部行。macOS 红绿灯、侧栏开关和当前 Space 名称位于同一行。Space 名称是这里唯一的标签。点击后打开 Space 选项框，用于切换、重命名、删除或新增 Space。每个 Space 有自己的侧栏渐变，颜色由强调色决定：Light 下为 Blue、Rose、Violet、Green，Dark 下为带色调的炭黑渐变。
+2. Tabs。一个简洁的列表包含所有 Tab：固定的 Library Tab、Home Tab、Web 页面、Markdown Note、Agent 对话，以及 Wiki、Sources、Lint、Graph、Notes、Chat、Splits、Recents、Downloads、Settings 页面 Tab。每行显示类型图标、标题、选中状态，以及直接的归档或恢复和关闭操作。固定的 Library Tab 不能关闭或归档。
 
-侧栏标签表示内容，不只表示 Web 页面。标签可以表示 Web 页面、Markdown Note 或现有 Chat 面板中的 Agent 对话。每个标签显示内容类型与标题。选择标签时，在 Split 工作区激活对应内容。Web 面板不在页面上方显示自己的标签条。
+快捷入口、Recents、Splits、Wiki、Notes、Chat、Captured、Downloads、外观设置和 Settings 不再作为独立侧栏区块出现。它们的内容作为页面 Tab 打开，操作位于所属页面内。Delete Split 保持为保存 Split 行上的直接操作。
 
-点击面板或将键盘焦点移入面板时，该面板成为页面命令的目标。Back、Forward、Reload、Capture、地址栏与对应快捷键都作用于这个面板。选择侧栏标签会把目标切回始终显示活动标签内容的 pane 0。Captured 行会打开或复用 Sources 面板并选中对应来源，完整文件名可换行显示。
+每个 Tab 默认在 pane 0 中作为页面打开。打开页面不会增加 Split 面板。选择 Tab 会在 pane 0 显示其内容。Split 仍通过 Add > New Split、`⌘⇧S` 或 Splits 页面显式创建。Web 面板不在页面上方显示标签条。
 
-侧栏背景是 `browser-sidebar-top` 到 `browser-sidebar-bottom` 的竖向渐变。Dark 下两个 token 是同一种炭黑，侧栏呈纯色。色值见 `design/THEME_zh.md`。选中行使用 `browser-sidebar-selected` 胶囊。分组标题使用 `browser-sidebar-muted`。
+点击面板或将键盘焦点移入面板时，该面板成为页面命令的目标。Back、Forward、Reload、Capture、地址栏与对应快捷键都作用于这个面板。选择侧栏标签会把目标切回始终显示活动标签内容的 pane 0。Capture 显示带 Show Sources 的结果卡片；捕获的来源在 Sources 页面中选中。Captured 不再是侧栏区块。
+
+侧栏背景使用 `design/THEME_zh.md` 中当前 Space 的渐变 token。选中行使用 `browser-sidebar-selected`，次要文字使用 `browser-sidebar-muted`。
+
+### 主页
+
+Home 是首次启动和每个新标签的默认页面。它显示居中的输入框，占位文字为 `Ask anything...`，带 `+ Add tabs or files` 控件和四个快捷操作：Chat、Note、Wiki、Sources。Schedule 与 Autopilot 属于 Phase 4 功能，不在本页面中。
+
+提交输入框会以该问题新建一个 Agent 对话 Tab。`+ Add tabs or files` 列出打开的 Tab、Wiki 页面、Note 和 Sources，并把所选项加入当前 Space 的上下文 chip。快捷操作会新建 Chat 或 Note Tab，或打开 Wiki 索引、Sources 页面。
+
+### Library 页面
+
+Library 页面是固定的 Library Tab。它列出 Wiki、Notes、Chat、Splits、Recents、Downloads 和 Settings 区块。行打开页面 Tab。Splits 区块和 Splits 页面把 Delete Split 直接放在每个保存 Split 行上。
 
 ### 工具栏
 
@@ -118,7 +121,7 @@ ArcNote 的对应关系：
 - 地址栏。未聚焦时显示域名，宽度足够时也显示页面标题面包屑。聚焦后变成可编辑 Omnibox。输入网址直接导航，输入普通文本走搜索，输入 `?` 或 `wiki:` 走 Wiki 搜索与提问。
 - 上下文按钮。显示当前 Split 收集的上下文数量，点击打开上下文列表。
 - 右侧图标。Chat 开关、翻译、扩展位、Space 头像。
-- `+ Add` 胶囊按钮。打开 Add 菜单，创建或扩展 Split。
+- `+ Add` 胶囊按钮。打开 Add 菜单：Webpage、Chat、Note、Wiki page、Sources、Lint、Graph、New tab（Home）、New Split（显式面板）和 New Space。页面项打开页面 Tab；只有 New Split 增加面板。
 
 工具栏使用 `browser-chrome`，在 Light 与 Dark 下都是深色。`+ Add` 使用 `browser-add`，即 Space 强调色，Light 为蓝色，Dark 为莓红。色值见 `design/THEME_zh.md`。
 
@@ -126,17 +129,25 @@ ArcNote 的对应关系：
 
 Split 是 ArcNote 的主要工作区域。一个 Split 包含一个或多个面板，面板之间可拖拽调整大小。
 
-面板类型：
+pane 0 中的页面 Tab：
 
+- Home：默认新标签页面。
+- Library：Wiki、Notes、Chat、Splits、Recents、Downloads 与 Settings 的固定入口页面。
 - Web：NSH WebView，显示网页。
-- Chat：对话面板，读取当前 Split 上下文与 Wiki。
 - Note：Markdown 笔记，Write 与 Read 两种模式。
-- Wiki：Wiki 页面，包含正文、属性、反向链接与来源。
-- Graph：Wiki 链接图，后续阶段实现。
+- Chat：带上下文 chip 与引用的 Agent 对话。
+- Wiki：Wiki 索引或 Wiki 页面，包含正文、属性、反向链接与来源。
+- Graph：Wiki 链接图。
 - Sources：当前 Space 的来源收件箱与已 ingest 来源。
-- Brief：Daily Brief，显示 Wiki 变化、待处理来源与 Lint 结果。
+- Lint：Wiki Lint 结果。
+- Notes、Chat 列表、Splits、Recents、Downloads、Settings：列表或设置页面。
 
-Add 菜单项目：Webpage、Chat、Note、Wiki page、Sources、Brief。选择后在当前 Split 新建面板，或新建一个 Split。
+显式 Split 面板：
+
+- Web、Chat、Note、Wiki、Sources、Lint、Graph。
+- Brief：Daily Brief，显示 Wiki 变化、待处理来源与 Lint 结果，属于 Phase 4。
+
+Split 通过 Add > New Split、`⌘⇧S` 或 Splits 页面显式创建。Splits 页面列出当前面板，允许增加面板、保存、重命名、打开和删除已保存 Split，并设置 Split 主题。
 
 面板头部包含类型图标、标题、面板菜单与关闭按钮。Split 可命名并选择主题。主题只改变 Split 的强调色与图标色，不改变全应用的 Light 与 Dark。
 
@@ -179,7 +190,8 @@ Notion 式块编辑器放到后续阶段。块编辑器需要完整的光标、�
 
 `⌘K` 打开命令面板，可执行：
 
-- 打开标签、打开 Wiki 页面、打开 Note。
+- 打开 Home、Library、Wiki、Notes、Chat、Splits、Recents、Downloads、Sources、Lint、Graph 或 Settings 页面。
+- 打开已有标签、Wiki 页面、Note 或 Chat。
 - 切换 Space、切换 Split、切换主题。
 - Ingest current page、Ask Wiki、Lint Wiki、New Note、New Split。
 - 搜索全文。
@@ -195,6 +207,7 @@ Notion 式块编辑器放到后续阶段。块编辑器需要完整的光标、�
 | `⌘⇧A` | 将当前页面捕获到 `raw/` |
 | `⌘⇧S` | 新建 Split |
 | `⌘\` | 切换侧栏 |
+| `⌘,` | 打开 Settings 页面 |
 | `⌘1` 到 `⌘9` | 切换 Space |
 | `⌘Enter` | 发送 Chat 消息 |
 | `⌘[` 与 `⌘]` | 后退与前进 |
@@ -220,14 +233,14 @@ Ingest、提问与 Lint 三个流程属于 Phase 1 及后续阶段。第一个�
 3. Chat 面板显示一条 Ingest 卡片，列出将要读取的 Schema、索引与相关页面。
 4. LLM 阅读来源，先给出关键要点摘要。用户确认后，LLM 写入摘要页，更新实体页与概念页，更新 `index.md`，追加 `log.md`。
 5. 应用创建一个 Git 提交，卡片显示“Touched N pages”，列出改动页面与新增链接。
-6. 用户点击页面在 Split 中打开，或撤销整次 ingest。
+6. 用户打开页面 Tab，或撤销整次 ingest。
 
 ### 向 Wiki 提问
 
 1. 用户在 Chat 输入问题，或选中网页文本后点击 Ask。
 2. Chat 收集上下文：当前页面、Split 上下文、`index.md`、检索到的 Wiki 页面。
 3. LLM 先读索引，再读页面，输出带引用的回答。
-4. 引用 chip 指向 Wiki 页面、Source 或网页。点击引用在 Split 中打开对应面板。
+4. 引用 chip 指向 Wiki 页面、Source 或网页。点击引用打开对应页面 Tab。
 5. 用户点击 File to Wiki，回答变成新页面，更新索引与日志，产生 Git 提交。
 
 ### Lint Wiki
@@ -239,17 +252,16 @@ Ingest、提问与 Lint 三个流程属于 Phase 1 及后续阶段。第一个�
 
 ### Split 工作流
 
-1. 用户点击 `+ Add`，选择 Webpage、Chat、Note 或 Wiki page。
-2. 新面板出现在当前 Split，或新建 Split。
-3. 创建 Split 时，应用根据当前页面与 Wiki 检索结果自动收集上下文，显示为上下文 chip。
-4. 用户拖拽面板边缘调整大小，拖拽侧栏标签到另一面板创建 Split，最小化面板。
-5. 用户命名 Split 并选择主题。Split 布局保存到本地，下次一键打开。
-6. Note 面板与 Chat 面板可以互相读写。Chat 修改 Note 时显示补丁与撤销。
+1. 用户点击 `+ Add` 并选择 New Split，或打开 Splits 页面。
+2. 新面板出现在当前 Split。打开 Tab 或从 Library 打开页面不会创建 Split。
+3. 用户从 Splits 页面增加面板，拖拽面板边缘调整大小，并从面板头部关闭面板。
+4. 用户命名 Split、选择主题、保存，并在 Splits 页面或 Library 打开或删除已保存 Split。Delete Split 是保存行上的直接操作。
+5. Note 面板与 Chat 面板可以互相读写。Chat 修改 Note 时显示补丁与撤销。
 
 ### Space 切换
 
 指针悬浮在侧栏上时，触控板双指横向滑动切换到上一个或下一个 Space，与 Dia 一致。指针位于网页内容或其他面板上时，不触发 Space 切换。侧栏原有的纵向滚动保持不变。
 
-1. 用户点击 Space 名称或按 `⌘1` 到 `⌘9`。
-2. 侧栏渐变与内容区交叉淡入。标签、Split、Chat 历史、Wiki 根目录切换到新 Space。
+1. 用户点击 Space 名称或按 `⌘1` 到 `⌘9`。Space 选项框用于切换、重命名、删除或新增 Space。
+2. 侧栏渐变切换到新 Space 的颜色。标签、Split、Chat 历史与新 Space 的 Vault 一起切换。
 3. v1 的 Space 切换组织、主题与 Wiki。独立登录状态受 NSH WebView 数据存储限制，见 `docs/ARCHITECTURE_zh.md` 的关键约束。

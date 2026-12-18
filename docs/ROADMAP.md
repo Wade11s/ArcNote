@@ -14,7 +14,7 @@ Concept confirmation is complete. Phase 0 is done: the risk spike passed, milest
 | Phase 0 | Browser shell, first demo | Done | Concept confirmed. Every spike gate has a recorded result | Packaged macOS app runs the browser shell. No LLM, Wiki, Chat, or Notes |
 | Phase 1 | LLM Wiki core | Done | Phase 0 exit | Ingest, Wiki pages, cited Chat, Lint, Git, and Notes verified |
 | Phase 2 | Dia-style workspace | Done | Phase 1 exit | Chat and Note panes in Splits, Wiki Graph |
-| Phase 3 | Unified sidebar tabs, Space gestures, and UI/UX refinement | Done | Phase 2 exit | Web, Note, and Agent sidebar tabs, no Web pane tab strip, sidebar Space swipes, and core-loop UX verification |
+| Phase 3 | Unified sidebar tabs, deepened Tabs-only sidebar, Space gestures, and UI/UX refinement | Done | Phase 2 exit | Tabs-only sidebar with top Space switcher, page Tabs, default Home, sidebar Space swipes, and core-loop UX verification |
 | Phase 4 | Agent, connectors, and automation | Not started | Phase 3 exit | Autopilot, connectors, Daily Brief, Routines, Deck, Windows |
 
 ## 2. Phase 0: browser shell (first demo)
@@ -150,8 +150,12 @@ Goal: make the Phase 2 core loop easier to understand and operate. Put Web, Note
 - [x] 3.7 Refine motion for tabs, Spaces, Splits, panes, and overlays. Check reduced-motion behavior.
 - [x] 3.8 Verify keyboard navigation, focus order, accessibility labels, contrast, and readable layouts in resized windows.
 - [x] 3.9 Use the `verify-arcnote` skill to verify the packaged app in Light and Dark. Cover every sidebar tab type, the removed Web tab strip, and sidebar Space swipes. Record screenshots of the core loop and fix or defer every remaining gap.
+- [x] 3.10 Deepen the sidebar. Keep the top row to the sidebar toggle and Space name only, show Tabs as the only persistent content, open displaced sections as page Tabs, add the default Home page, keep Delete Split direct, and use one gradient per Space.
+- [x] 3.11 Verify the deepened sidebar on macOS in Light, Dark, reduced motion, 720 × 480, and sidebar minimum width. Cover Home, Library, page Tabs without splits, capture, ingest, Chat filing, Note edit, Wiki, Lint, Graph, Splits, Recents, Downloads, Settings, tab archive and restore, Space switching, and restart restore.
 
 Closing proof: `phase3-exit.test.tsx` passed the core loop in Light and Dark, including keyboard-only capture, ingest, Chat filing, and Note editing. It covers all three sidebar tab types, the removed Web tab strip, active-pane navigation and capture, the Captured row, and the 720 × 480 window. Screenshots are in `design/screenshots/phase3/exit/`. The required Wiki, Chat capture, sidebar tab, pane, and shell drives also passed. The updated TLA+ model checked 8,128,512 states without breaking `ActiveTabMatchesPane`, `StateShape`, or `NoDeadlock`.
+
+Sidebar deepening proof: `sidebar-navigation.test.tsx` passed the Light core loop and the Dark reduced-motion 720 × 480 run. It covers the top Space name next to the toggle, per-Space gradients, Tabs-only sidebar, Home prompt and quick actions, Library page, page Tabs that keep one pane, direct Delete Split, capture, ingest, cited Chat filing, Note edit and title sync, Wiki, Lint, Graph, Recents, Downloads, Settings, tab archive and restore, and explicit New Split. Screenshots and logs are in `design/screenshots/sidebar-navigation/`. A separate Space Vault regression drive covers stale page state and deletion of the first Space. The updated TLA+ model checked 28,570,112 states without breaking `ActiveTabMatchesPane`, `StateShape`, or `NoDeadlock`.
 
 Audit closure: P3-03, P3-09, and P3-44 are fixed. The other rows were fixed by the preceding Phase 3 PRs, except P3-05 and P3-26, which 3.2 superseded. P3-32's empty Pinned section is removed. No audit row remains without a fix or a superseding design.
 
@@ -217,6 +221,11 @@ Exit: Autopilot completes a confirmed task, a connector brings changes into the 
 | D21 | Sidebar tabs represent Web pages, Markdown Notes, and Agent conversations. Web panes have no tab strip | Confirmed | 2026-12-17. Agent conversations use the existing Chat pane. Selecting a sidebar tab opens its content in the Split workspace |
 | D22 | Horizontal two-finger trackpad swipes switch Spaces while the pointer hovers over the sidebar | Confirmed | 2026-12-17. Matches Dia. The gesture does not switch Spaces over Web content or other panes |
 | D23 | Page commands follow the last clicked or focused pane, and the Captured row opens a selected source | Confirmed | 2026-12-17. Selecting a tab returns commands to pane 0, which still matches the active tab. The Captured row opens or reuses Sources and shows the full filename |
+| D24 | The Space switcher sits on the top sidebar row next to the sidebar toggle and shows the Space name only. Clicking it opens the Space options box. Each Space has its own sidebar gradient | Confirmed | 2026-12-17. Operator choice. Blue, Rose, Violet, and Green gradient token pairs in `design/THEME.md` |
+| D25 | Default sidebar density is standard: 220px width and 32px rows | Confirmed | 2026-12-17. Operator choice |
+| D26 | The default Home page shows the centered Ask anything prompt, Add tabs or files, and Chat, Note, Wiki, and Sources quick actions | Confirmed | 2026-12-17. Operator choice. Schedule and Autopilot are Phase 4 features and stay out of Phase 3 |
+| D27 | Every Tab opens as a page in pane 0 by default. Opening a page never creates a Split. Splits stay explicit through Add > New Split, `⌘⇧S`, or the Splits page | Confirmed | 2026-12-17. Operator choice. Page Tabs carry a `page` content kind and never add a pane |
+| D28 | The persistent sidebar content is the concise Tabs list only. Displaced sections open as page Tabs through the pinned Library tab, Home actions, or the command palette. Delete Split stays direct on the saved Split row | Confirmed | 2026-12-17. Operator confirmed the page mapping. Quick links, Recents, Splits, Wiki, Notes, Chat, Captured, Downloads, appearance, and Settings are not sidebar blocks |
 
 ## 9. Maintaining this file
 

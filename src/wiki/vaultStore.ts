@@ -4,7 +4,7 @@
 import { computed, signal } from "nsh";
 import { Vault, type FileWrite, type GitCommit, type Graph, type LintItem, type PageRef, type Source, type VaultTree, type WikiPage } from "arcnote-core";
 
-import { addKindPane, browserState, captureError, lastCapture, setActivePane, setPaneTargetKind, space } from "../app/store";
+import { browserState, captureError, lastCapture, openSourcesTab, setSpaceChangeHandler, space } from "../app/store";
 import { capturePageText, pageMarkdown } from "../browser/capture";
 import { activePageControls, canCapturePage } from "../browser/status";
 
@@ -31,30 +31,36 @@ export const searchHits = signal<Array<{ path: string; title: string; snippet: s
 export const lastOperation = signal<LastOperation | null>(null);
 export const ingestBusy = signal(false);
 
-export function vaultRootFor(spaceId: string, vaultPath: string | undefined): string {
+export function vaultRootFor(spaceId: string, vaultPath: string | undefined, firstSpaceId = spaceId): string {
   const base = process.dataDir ?? "";
   if (!base) return "";
   if (vaultPath) return `${base}/${vaultPath.replace(/^\/+/, "")}`;
-  return spaceId === "first" ? `${base}/vault` : `${base}/vault/${spaceId}`;
+  return spaceId === firstSpaceId ? `${base}/vault` : `${base}/vault/${spaceId}`;
 }
 
-/** Initializes and refreshes the Vault for the active Space. */
 export function openVault() {
-  const base = process.dataDir ?? "";
-  if (!base) {
-    vaultRoot.set("");
-    return;
-  }
+  activeWikiPath.set(null);
+  activeNotePath.set(null);
+  activeWikiPage.set(null);
+  activeNotePage.set(null);
+  wikiBacklinks.set([]);
+  wikiHistory.set([]);
+  vaultError.set("");
   const sp = space();
-  const root = sp.vaultPath ? `${base}/${sp.vaultPath.replace(/^\/+/, "")}` : (browserState().spaces[0]?.id === sp.id ? `${base}/vault` : `${base}/vault/${sp.id}`);
+  const root = vaultRootFor(sp.id, sp.vaultPath, browserState().spaces[0]?.id);
   vaultRoot.set(root);
+  if (!root) return;
+  let initError = "";
   try {
     Vault.init(root);
-    refreshVault();
   } catch (e) {
-    vaultError.set(String(e).replace(/^Error:\s*/, ""));
+    initError = String(e).replace(/^Error:\s*/, "");
   }
+  refreshVault();
+  if (initError) vaultError.set(initError);
 }
+
+setSpaceChangeHandler(() => openVault());
 
 export function refreshVault() {
   const root = vaultRoot();
@@ -82,6 +88,7 @@ export function loadWikiPage(path: string) {
     activeWikiPage.set(Vault.page(root, path));
     wikiBacklinks.set(Vault.backlinks(root, path));
     wikiHistory.set(Vault.history(root, path, 20));
+    vaultError.set("");
   } catch (e) {
     vaultError.set(String(e).replace(/^Error:\s*/, ""));
   }
@@ -93,6 +100,7 @@ export function loadNote(path: string) {
   activeNotePath.set(path);
   try {
     activeNotePage.set(Vault.page(root, path));
+    vaultError.set("");
   } catch (e) {
     vaultError.set(String(e).replace(/^Error:\s*/, ""));
   }
@@ -102,8 +110,12 @@ export function createPage(kind: "wiki" | "note", title: string, body: string): 
   const root = vaultRoot();
   if (!root) return null;
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "page";
-  const path = kind === "note" ? `notes/${slug}.md` : `wiki/${slug}.md`;
+  const base = kind === "note" ? `notes/${slug}` : `wiki/${slug}`;
   try {
+    const existing = kind === "note" ? Vault.tree(root).notes : Vault.tree(root).wiki;
+    const taken = new Set(existing.map((page) => page.path));
+    let path = `${base}.md`;
+    for (let n = 2; taken.has(path); n++) path = `${base}-${n}.md`;
     Vault.writePage(root, path, title, body, "user");
     Vault.commit(root, `${kind === "note" ? "note" : "page"}: ${title}`);
     refreshVault();
@@ -188,18 +200,11 @@ export function rollbackCommit(sha: string) {
   }
 }
 
-/** Shows a captured file in a Sources pane and makes that pane the page-command target. */
 export function showSource(path: string): boolean {
   if (!path) return false;
-  const existing = space().split.panes.find((p) => p.kind === "sources");
-  if (existing) setPaneTargetKind(existing.id, path);
-  else if (!addKindPane("sources", path)) {
-    captureError.set("The Split is full. Close a pane to show the captured source.");
-    return false;
-  }
+  openSourcesTab(path);
+  lastCapture.set(null);
   captureError.set("");
-  const target = existing ?? space().split.panes[space().split.panes.length - 1];
-  setActivePane(target.id);
   return true;
 }
 
@@ -208,7 +213,7 @@ export async function captureToVault(selection?: string): Promise<Source | null>
   if (!canCapturePage(activePageControls())) return null;
   const root = vaultRoot();
   if (!root) {
-    vaultError.set("The Vault is not open");
+    captureError.set("The Vault is not open");
     return null;
   }
   const page = await capturePageText();
@@ -219,7 +224,7 @@ export async function captureToVault(selection?: string): Promise<Source | null>
     refreshVault();
     return source;
   } catch (e) {
-    vaultError.set(String(e).replace(/^Error:\s*/, ""));
+    captureError.set(String(e).replace(/^Error:\s*/, ""));
     return null;
   }
 }

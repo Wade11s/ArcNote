@@ -13,13 +13,13 @@ import { humanTime, markdownWithoutCitations, pageLabel, sourceFileLabel } from 
 
 export const sourcesFilter = signal<"all" | "inbox" | "ingested">("all");
 
-export function SourcesPane(props: { paneId: string; canClose: boolean }) {
+export function SourcesPane(props: { paneId: string; canClose: boolean; selectedPath?: string }) {
   const list = computed(() => {
     const f = sourcesFilter();
     return sources().filter((s) => f === "all" || s.status === f);
   });
   const plan = computed(() => pendingIngest());
-  const selectedPath = computed(() => space().split.panes.find((p) => p.id === props.paneId)?.target ?? "");
+  const selectedPath = computed(() => props.selectedPath ?? space().split.panes.find((p) => p.id === props.paneId)?.target ?? "");
   const planning = signal<string | null>(null);
   const capturing = signal(false);
 
