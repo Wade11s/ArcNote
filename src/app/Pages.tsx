@@ -52,13 +52,17 @@ import {
   wikiPages,
 } from "../wiki/vaultStore";
 import { openSettings } from "./SettingsDialog";
+import { openGallery } from "../ui/GalleryDialog";
+import { libraryGrid } from "../ui/variant";
+import { diagMarker, diagPageSwitch } from "../ui/diag";
 import { chatInput, sendChat } from "../chat/ChatPane";
 import { WikiPane } from "../wiki/WikiPane";
 import { SourcesPane } from "../wiki/SourcesPane";
 import { LintPane } from "../wiki/LintPane";
 import { GraphPane } from "../wiki/GraphPane";
-import { PaneShell, TextButton } from "../ui/PaneShell";
+import { PaneShell } from "../ui/PaneShell";
 import { llmSettings } from "../llm/settings";
+import { Card, EmptyState, ListRow, Notice, PageScroll, PageTitle, SectionLabel, TextButton } from "../ui/controls";
 import { SPACE_ACCENTS, canonicalSpaceAccent, spaceGradient, tokens } from "../ui/tokens";
 import {
   BookOpen,
@@ -70,6 +74,9 @@ import {
   MessageSquare,
   Settings,
   SquareSplitHorizontal,
+  Share2,
+  ListChecks,
+  Save,
   X,
 } from "../ui/icons";
 
@@ -96,10 +103,16 @@ const selectedDownloadId = signal<string | null>(null);
 export function PageHost(props: { paneId: string; canClose: boolean }) {
   const pane = computed<Pane>(() => space().split.panes.find((p) => p.id === props.paneId) ?? activePane(space()));
   const parsed = computed(() => decodePageTarget(pane().target));
+  let lastPage = "";
   effect(() => {
     const current = parsed();
     if (current.page === "wiki-page" && current.target && activeWikiPath() !== current.target) {
       loadWikiPage(current.target);
+    }
+    if (current.page !== lastPage) {
+      lastPage = current.page;
+      diagPageSwitch(current.page);
+      diagMarker(`page:${current.page}`);
     }
   });
   return (
@@ -121,51 +134,24 @@ export function PageHost(props: { paneId: string; canClose: boolean }) {
   );
 }
 
-function SectionLabel(props: { label: string }) {
-  return (
-    <Text role="header" style={{ color: tokens()["muted-foreground"], fontSize: 12, fontWeight: 600, letterSpacing: 0.4 }}>
-      {props.label.toUpperCase()}
-    </Text>
-  );
-}
-
-function ListRow(props: { label: string; accessibilityLabel?: string; detail?: string; icon?: IconNode; onPress: () => void; selected?: boolean }) {
-  return (
-    <Pressable
-      accessibilityLabel={props.accessibilityLabel ?? props.label}
-      accessibilityState={{ selected: !!props.selected }}
-      onPress={props.onPress}
-      class="flex-row items-center gap-2 px-2"
-      style={{ minHeight: 32, borderRadius: 8, backgroundColor: props.selected ? tokens().accent : "transparent" }}
-      hoverStyle={{ backgroundColor: tokens().accent }}
-      activeStyle={{ backgroundColor: tokens().accent, opacity: 0.8 }}
-      focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 1 }}
-    >
-      {props.icon ? <Icon icon={props.icon} size={15} tint={tokens()["muted-foreground"]} /> : null}
-      <Text class="flex-1" style={{ color: tokens().foreground, fontSize: 14, numberOfLines: 1, textOverflow: "ellipsis", minWidth: 0 }}>{props.label}</Text>
-      {props.detail ? <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, flexShrink: 0 }}>{props.detail}</Text> : null}
-    </Pressable>
-  );
-}
-
 function HomeAction(props: { icon: IconNode; label: string; accessibilityLabel?: string; onPress: () => void }) {
   return (
     <Pressable
       accessibilityLabel={props.accessibilityLabel ?? props.label}
       onPress={props.onPress}
-      class="items-center gap-2"
-      style={{ width: 92, paddingVertical: 8, borderRadius: 12 }}
+      class="items-center gap-1"
+      style={{ width: 72, paddingVertical: 6, borderRadius: 12, flexShrink: 0 }}
       hoverStyle={{ backgroundColor: tokens().accent }}
       activeStyle={{ backgroundColor: tokens().accent, opacity: 0.85 }}
       focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 2 }}
     >
       <View
         class="items-center justify-center"
-        style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: tokens().card, borderWidth: 1, borderColor: tokens().border }}
+        style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: tokens().card, borderWidth: 1, borderColor: tokens().input }}
       >
         <Icon icon={props.icon} size={20} tint={tokens().foreground} />
       </View>
-      <Text style={{ color: tokens().foreground, fontSize: 13 }}>{props.label}</Text>
+      <Text style={{ color: tokens().foreground, fontSize: 12 }}>{props.label}</Text>
     </Pressable>
   );
 }
@@ -199,14 +185,15 @@ function HomePage(props: { paneId: string; canClose: boolean }) {
   }
   return (
     <PaneShell paneId={props.paneId} title="Home" canClose={props.canClose}>
-      <View class="flex-1 items-center justify-center px-6" style={{ backgroundColor: tokens().background, minHeight: 0 }}>
-        <View class="items-center gap-5" style={{ width: "100%", maxWidth: 720 }}>
-          <View class="items-center justify-center" style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: tokens()["browser-add"] }}>
+      <View class="flex-1 items-center justify-center px-3" style={{ backgroundColor: tokens().background, minHeight: 0 }}>
+        <View class="items-center gap-4" style={{ width: "100%", maxWidth: 720 }}>
+          <View class="items-center justify-center" style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: tokens()["browser-add"] }}>
             <Icon icon={BookOpen} size={26} tint={tokens()["browser-add-foreground"]} />
           </View>
-          <View class="gap-2 rounded-2xl border p-4" style={{ width: "100%", backgroundColor: tokens().card, borderColor: tokens().border }}>
+          <View class="gap-2 rounded-2xl border p-3" style={{ width: "100%", backgroundColor: tokens().card, borderColor: tokens().input }}>
             <Input
               accessibilityLabel="Ask anything"
+              onFocus={() => diagMarker("focus:Ask anything")}
               placeholder="Ask anything..."
               value={homePrompt()}
               onValueChange={(v: string) => homePrompt.set(v)}
@@ -305,15 +292,34 @@ function HomePage(props: { paneId: string; canClose: boolean }) {
               </View>
             </If>
           </View>
-          <View class="flex-row flex-wrap items-center justify-center gap-4">
+          <Scroll horizontal scrollbar={false} contentClass="flex-row items-center gap-2" style={{ flexGrow: 0, flexShrink: 0 }}>
             <HomeAction icon={MessageSquare} label="Chat" accessibilityLabel="New chat" onPress={startChat} />
             <HomeAction icon={FileText} label="Note" accessibilityLabel="New note" onPress={startNote} />
             <HomeAction icon={BookOpen} label="Wiki" accessibilityLabel="Open Wiki" onPress={() => openWikiIndexTab()} />
             <HomeAction icon={Inbox} label="Sources" accessibilityLabel="Open Sources" onPress={() => openSourcesTab()} />
-          </View>
+          </Scroll>
         </View>
       </View>
     </PaneShell>
+  );
+}
+
+function LibraryGrid() {
+  const sp = computed(() => space());
+  return (
+    <View class="flex-row flex-wrap gap-2 pb-2">
+      <HomeAction icon={BookOpen} label="Wiki" accessibilityLabel="Library Wiki" onPress={() => openWikiIndexTab()} />
+      <HomeAction icon={Inbox} label="Sources" accessibilityLabel="Library Sources" onPress={() => openSourcesTab()} />
+      <HomeAction icon={ListChecks} label="Lint" accessibilityLabel="Library Lint" onPress={() => { runLint(); openLintTab(); }} />
+      <HomeAction icon={Share2} label="Graph" accessibilityLabel="Library Graph" onPress={() => openGraphTab()} />
+      <HomeAction icon={FileText} label="Note" accessibilityLabel="Library New note" onPress={() => { const path = createPage("note", "New note", "# New note"); if (path) { loadNote(path); addNoteTab(path, "New note"); } }} />
+      <HomeAction icon={MessageSquare} label="Chat" accessibilityLabel="Library New chat" onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
+      <HomeAction icon={SquareSplitHorizontal} label="Splits" accessibilityLabel="Library Splits page" onPress={() => openSplitsTab()} />
+      <HomeAction icon={Save} label="Save Split" accessibilityLabel="Library Save Split" onPress={() => saveSplit(sp().split.name)} />
+      <HomeAction icon={History} label="Recents" accessibilityLabel="Library Recents" onPress={() => openRecentsTab()} />
+      <HomeAction icon={Download} label="Downloads" accessibilityLabel="Library Downloads" onPress={() => openDownloadsTab()} />
+      <HomeAction icon={Settings} label="Settings" accessibilityLabel="Library Settings" onPress={() => openSettingsTab()} />
+    </View>
   );
 }
 
@@ -323,18 +329,20 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
   const downloadList = computed(() => downloads());
   return (
     <PaneShell paneId={props.paneId} title="Library" canClose={props.canClose}>
-      <Scroll class="flex-1" contentClass="gap-3 p-4" style={{ backgroundColor: tokens().background }}>
-        <Text style={{ color: tokens().foreground, fontSize: 24, fontWeight: 700 }}>Library</Text>
-        <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>{`${sp().name} Space`}</Text>
+      <PageScroll testID="library-scroll">
+        <PageTitle title="Library" detail={`${sp().name} Space`} />
+        <If when={libraryGrid()}><LibraryGrid /></If>
 
-        <SectionLabel label="Wiki" />
+        <SectionLabel label="Wiki" count={wikiPages().length} />
+        <If when={!libraryGrid()}>
         <View class="flex-row flex-wrap gap-2">
           <TextButton label="Library Wiki" text="Index" onPress={() => openWikiIndexTab()} />
           <TextButton label="Library Sources" text={`Sources ${sources().length}`} onPress={() => openSourcesTab()} />
           <TextButton label="Library Lint" text={`Lint ${lintItems().length}`} onPress={() => { runLint(); openLintTab(); }} />
           <TextButton label="Library Graph" text="Graph" onPress={() => openGraphTab()} />
         </View>
-        <Each of={wikiPages()}>
+        </If>
+        <Each of={wikiPages().slice(0, 5)}>
           {(page) => (
             <ListRow
               label={page().title}
@@ -345,7 +353,8 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
           )}
         </Each>
 
-        <SectionLabel label="Notes" />
+        <SectionLabel label="Notes" count={notes().length} />
+        <If when={!libraryGrid()}>
         <View class="flex-row gap-2">
           <TextButton
             label="Library New note"
@@ -356,7 +365,8 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
             }}
           />
         </View>
-        <Each of={notes()}>
+        </If>
+        <Each of={notes().slice(0, 5)}>
           {(note) => (
             <ListRow
               label={note().title}
@@ -367,7 +377,8 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
           )}
         </Each>
 
-        <SectionLabel label="Chat" />
+        <SectionLabel label="Chat" count={sp().chatThreads.length} />
+        <If when={!libraryGrid()}>
         <View class="flex-row gap-2">
           <TextButton
             label="Library New chat"
@@ -375,7 +386,8 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
             onPress={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }}
           />
         </View>
-        <Each of={sp().chatThreads}>
+        </If>
+        <Each of={sp().chatThreads.slice(0, 5)}>
           {(thread) => (
             <ListRow
               label={thread().title}
@@ -387,11 +399,13 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
           )}
         </Each>
 
-        <SectionLabel label="Splits" />
+        <SectionLabel label="Splits" count={sp().savedSplits.length} />
+        <If when={!libraryGrid()}>
         <View class="flex-row flex-wrap gap-2">
           <TextButton label="Library Splits page" text="Open Splits" onPress={() => openSplitsTab()} />
           <TextButton label="Library Save Split" text="Save Split" onPress={() => saveSplit(sp().split.name)} />
         </View>
+        </If>
         <Each of={sp().savedSplits}>
           {(saved) => (
             <View class="flex-row items-center gap-2">
@@ -411,10 +425,12 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
           )}
         </Each>
 
-        <SectionLabel label="Recents" />
+        <SectionLabel label="Recents" count={history().length} />
+        <If when={!libraryGrid()}>
         <View class="flex-row gap-2">
           <TextButton label="Library Recents" text={`Recents ${history().length}`} onPress={() => openRecentsTab()} />
         </View>
+        </If>
         <Each of={history().slice(0, 6)}>
           {(entry) => (
             <ListRow
@@ -426,10 +442,12 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
           )}
         </Each>
 
-        <SectionLabel label="Downloads" />
+        <SectionLabel label="Downloads" count={downloadList().length} />
+        <If when={!libraryGrid()}>
         <View class="flex-row gap-2">
           <TextButton label="Library Downloads" text={`Downloads ${downloadList().length}`} onPress={() => openDownloadsTab()} />
         </View>
+        </If>
         <Each of={downloadList().slice(0, 3)}>
           {(item) => (
             <ListRow
@@ -442,9 +460,11 @@ function LibraryPage(props: { paneId: string; canClose: boolean }) {
           )}
         </Each>
 
-        <SectionLabel label="Settings" />
-        <ListRow label="Settings and appearance" accessibilityLabel="Library Settings" icon={Settings} onPress={() => openSettingsTab()} />
-      </Scroll>
+        <If when={!libraryGrid()}>
+          <SectionLabel label="Settings" />
+          <ListRow label="Settings and appearance" accessibilityLabel="Library Settings" icon={Settings} onPress={() => openSettingsTab()} />
+        </If>
+      </PageScroll>
     </PaneShell>
   );
 }
@@ -454,7 +474,7 @@ function WikiIndexPage(props: { paneId: string; canClose: boolean }) {
   return (
     <PaneShell paneId={props.paneId} title="Wiki" canClose={props.canClose}>
       <View class="flex-1 flex-col gap-2 p-4" style={{ backgroundColor: tokens().background, minHeight: 0 }}>
-        <Text style={{ color: tokens().foreground, fontSize: 20, fontWeight: 600 }}>{`Wiki · ${sp().name}`}</Text>
+        <PageTitle title={`Wiki · ${sp().name}`} detail={`${wikiPages().length} pages in this Space`} />
         <View class="flex-row flex-wrap gap-2">
           <TextButton label="Wiki Sources" text={`Sources ${sources().length}`} onPress={() => openSourcesTab()} />
           <TextButton label="Wiki Lint" text={`Lint ${lintItems().length}`} onPress={() => { runLint(); openLintTab(); }} />
@@ -472,7 +492,7 @@ function WikiIndexPage(props: { paneId: string; canClose: boolean }) {
             )}
           </Each>
           <If when={wikiPages().length === 0}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No Wiki pages yet. Capture a page and ingest it from Sources.</Text>
+            <EmptyState icon={BookOpen} title="No Wiki pages yet" body="Capture a page, then ingest it from Sources." actionLabel="Open Sources" onAction={() => openSourcesTab()} />
           </If>
         </Scroll>
       </View>
@@ -497,7 +517,7 @@ function NotesIndexPage(props: { paneId: string; canClose: boolean }) {
     <PaneShell paneId={props.paneId} title="Notes" canClose={props.canClose}>
       <View class="flex-1 flex-col gap-2 p-4" style={{ backgroundColor: tokens().background, minHeight: 0 }}>
         <View class="flex-row items-center gap-2">
-          <Text class="flex-1" style={{ color: tokens().foreground, fontSize: 20, fontWeight: 600 }}>Notes</Text>
+          <PageTitle title="Notes" fill />
           <TextButton
             label="New note"
             text="New note"
@@ -520,7 +540,7 @@ function NotesIndexPage(props: { paneId: string; canClose: boolean }) {
             )}
           </Each>
           <If when={notes().length === 0}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No Notes yet.</Text>
+            <EmptyState icon={FileText} title="No Notes yet" body="Create a Note to draft beside your research." actionLabel="New note" onAction={() => { const path = createPage("note", "New note", "# New note"); if (path) { loadNote(path); addNoteTab(path, "New note"); } }} />
           </If>
         </Scroll>
       </View>
@@ -534,7 +554,7 @@ function ChatListPage(props: { paneId: string; canClose: boolean }) {
     <PaneShell paneId={props.paneId} title="Chat" canClose={props.canClose}>
       <View class="flex-1 flex-col gap-2 p-4" style={{ backgroundColor: tokens().background, minHeight: 0 }}>
         <View class="flex-row items-center gap-2">
-          <Text class="flex-1" style={{ color: tokens().foreground, fontSize: 20, fontWeight: 600 }}>Chat</Text>
+          <PageTitle title="Chat" fill />
           <TextButton
             label="New chat"
             text="New chat"
@@ -555,7 +575,7 @@ function ChatListPage(props: { paneId: string; canClose: boolean }) {
             )}
           </Each>
           <If when={sp().chatThreads.length === 0}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No conversations yet.</Text>
+            <EmptyState icon={MessageSquare} title="No conversations yet" body="Ask a question with the current page or Wiki as context." actionLabel="New chat" onAction={() => { const id = startNewChat("New chat"); addChatTab(id, "New chat"); }} />
           </If>
         </Scroll>
       </View>
@@ -577,7 +597,7 @@ function SplitsPage(props: { paneId: string; canClose: boolean }) {
   return (
     <PaneShell paneId={props.paneId} title={`Splits · ${sp().split.name}`} canClose={props.canClose}>
       <Scroll class="flex-1" contentClass="gap-2 p-4" style={{ backgroundColor: tokens().background }}>
-        <Text style={{ color: tokens().foreground, fontSize: 20, fontWeight: 600 }}>{`Splits · ${sp().split.name}`}</Text>
+        <PageTitle title={`Splits · ${sp().split.name}`} />
         <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>{`${sp().split.panes.length} of 4 panes`}</Text>
         <View class="flex-row flex-wrap gap-2">
           <TextButton label="Save Split" text="Save Split" onPress={() => saveSplit(sp().split.name)} />
@@ -667,7 +687,7 @@ function RecentsPage(props: { paneId: string; canClose: boolean }) {
   return (
     <PaneShell paneId={props.paneId} title="Recents" canClose={props.canClose}>
       <View class="flex-1 flex-col gap-2 p-4" style={{ backgroundColor: tokens().background, minHeight: 0 }}>
-        <Text style={{ color: tokens().foreground, fontSize: 20, fontWeight: 600 }}>Recents</Text>
+        <PageTitle title="Recents" detail={`${history().length} visited pages`} />
         <Scroll class="flex-1" contentClass="gap-1 p-1">
           <Each of={history()}>
             {(entry) => (
@@ -681,7 +701,7 @@ function RecentsPage(props: { paneId: string; canClose: boolean }) {
             )}
           </Each>
           <If when={history().length === 0}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No recent pages.</Text>
+            <EmptyState icon={History} title="No recent pages" body="Pages you visit in this Space appear here." />
           </If>
         </Scroll>
       </View>
@@ -695,7 +715,7 @@ function DownloadsPage(props: { paneId: string; canClose: boolean }) {
   return (
     <PaneShell paneId={props.paneId} title="Downloads" canClose={props.canClose}>
       <View class="flex-1 flex-col gap-2 p-4" style={{ backgroundColor: tokens().background, minHeight: 0 }}>
-        <Text style={{ color: tokens().foreground, fontSize: 20, fontWeight: 600 }}>Downloads</Text>
+        <PageTitle title="Downloads" detail={`${list().length} files`} />
         <Scroll class="flex-1" contentClass="gap-1 p-1">
           <Each of={list()}>
             {(item) => (
@@ -710,7 +730,7 @@ function DownloadsPage(props: { paneId: string; canClose: boolean }) {
             )}
           </Each>
           <If when={list().length === 0}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No downloads yet.</Text>
+            <EmptyState icon={Download} title="No downloads yet" body="Files downloaded by this Space appear here." />
           </If>
         </Scroll>
         <If when={selected() != null}>
@@ -729,8 +749,8 @@ function SettingsPage(props: { paneId: string; canClose: boolean }) {
   const sp = computed(() => space());
   return (
     <PaneShell paneId={props.paneId} title="Settings" canClose={props.canClose}>
-      <Scroll class="flex-1" contentClass="gap-3 p-4" style={{ backgroundColor: tokens().background }}>
-        <Text style={{ color: tokens().foreground, fontSize: 20, fontWeight: 600 }}>Settings</Text>
+      <PageScroll>
+        <PageTitle title="Settings" detail="Appearance, browser behavior, Vault, and model settings" />
         <SectionLabel label="Appearance" />
         <View class="flex-row gap-2">
           <Each of={THEME_OPTIONS}>
@@ -772,25 +792,30 @@ function SettingsPage(props: { paneId: string; canClose: boolean }) {
         <SectionLabel label="Tabs" />
         <View class="flex-row items-center gap-2">
           <TextButton
-            label="Auto-archive old tabs"
-            text="Auto-archive old tabs"
+            label="Archive tabs older than 14 days"
+            text="Archive tabs older than 14 days"
             onPress={() => {
               const count = autoArchiveTabs(14);
               settingsNotice.set(count === 0 ? "No old tabs to archive" : `Archived ${count} ${count === 1 ? "tab" : "tabs"}`);
             }}
           />
           <If when={settingsNotice() !== ""}>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>{settingsNotice()}</Text>
+            <Notice tone="info" text={settingsNotice()} />
           </If>
         </View>
-        <SectionLabel label="Vault" />
-        <Text style={{ color: tokens().foreground, fontSize: 13 }}>{`Vault folder: ${vaultRoot() || "vault/"}`}</Text>
-        <SectionLabel label="LLM" />
-        <Text style={{ color: tokens().foreground, fontSize: 13 }}>{`Provider: ${llmSettings().provider}`}</Text>
-        <View class="flex-row gap-2">
-          <TextButton label="LLM and Vault settings" text="LLM and Vault settings" onPress={() => openSettings()} />
-        </View>
-      </Scroll>
+        <Card>
+          <SectionLabel label="Vault" />
+          <Text style={{ color: tokens().foreground, fontSize: 12 }}>{`Vault folder: ${vaultRoot() || "vault/"}`}</Text>
+        </Card>
+        <Card>
+          <SectionLabel label="LLM" />
+          <Text style={{ color: tokens().foreground, fontSize: 12 }}>{`Provider: ${llmSettings().provider}`}</Text>
+          <View class="flex-row gap-2">
+            <TextButton label="LLM and Vault settings" text="LLM and Vault settings" onPress={() => openSettings()} />
+            <TextButton label="Component gallery" text="Component gallery" onPress={() => openGallery()} />
+          </View>
+        </Card>
+      </PageScroll>
     </PaneShell>
   );
 }

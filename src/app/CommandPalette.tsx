@@ -31,7 +31,8 @@ import {
   toggleSidebar,
   type ThemeMode,
 } from "./store";
-import { captureToVault, createPage, loadNote } from "../wiki/vaultStore";
+import { captureToVault, createPage, loadNote, sources } from "../wiki/vaultStore";
+import { confirmIngest, operationBusy, pendingIngest, planIngest } from "../wiki/operations";
 import { focusOmnibox } from "../browser/Omnibox";
 import { domainOf, tabTarget, tabTitle } from "./model";
 import { activePageControls, canCapturePage } from "../browser/status";
@@ -66,6 +67,8 @@ const items = computed<Item[]>(() => {
     { id: "new-note", label: "New note", group: "Core loop", keywords: ["note", "markdown"] },
     { id: "new-chat", label: "New chat", group: "Core loop", keywords: ["chat", "agent", "ask"] },
     { id: "ingest", label: "Ingest a source", group: "Core loop", keywords: ["sources", "vault", "raw"] },
+    { id: "ingest-first", label: "Ingest first inbox Source", group: "Core loop", keywords: ["sources", "vault", "raw", "plan"], disabled: !sources().some((source) => source.status === "inbox") },
+    { id: "confirm-ingest", label: "Confirm ingest plan", group: "Core loop", keywords: ["sources", "vault", "confirm"], disabled: !pendingIngest() || operationBusy() },
     { id: "open-home", label: "Open Home", group: "Pages", keywords: ["home", "new"] },
     { id: "open-library", label: "Open Library", group: "Pages", keywords: ["library", "pages"] },
     { id: "open-wiki", label: "Open Wiki", group: "Pages", keywords: ["wiki", "index"] },
@@ -110,6 +113,16 @@ function run(id: string) {
   if (id === "new-note") newNote();
   else if (id === "new-chat") openActiveChatTab();
   else if (id === "ingest") openSourcesTab();
+  else if (id === "ingest-first") {
+    const source = sources().find((item) => item.status === "inbox");
+    if (source) {
+      openSourcesTab(source.markdownPath);
+      void planIngest(source);
+    }
+  }
+  else if (id === "confirm-ingest") {
+    if (pendingIngest() && !operationBusy()) void confirmIngest();
+  }
   else if (id === "open-home") openHomeTab();
   else if (id === "open-library") openLibraryTab();
   else if (id === "open-wiki") openWikiIndexTab();

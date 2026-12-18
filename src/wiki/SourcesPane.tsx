@@ -5,11 +5,13 @@ import { Badge } from "shadcn-nsh";
 import type { Source } from "arcnote-core";
 
 import { tokens } from "../ui/tokens";
-import { PaneShell, TextButton } from "../ui/PaneShell";
+import { PaneShell } from "../ui/PaneShell";
+import { EmptyState, Notice, TextButton } from "../ui/controls";
 import { captureToVault, sources, vaultError } from "./vaultStore";
 import { space } from "../app/store";
+import { domainOf } from "../app/model";
 import { cancelIngest, confirmIngest, operationBusy, operationError, pendingIngest, planIngest } from "./operations";
-import { humanTime, markdownWithoutCitations, pageLabel, sourceFileLabel } from "./pane-format";
+import { humanTime, markdownWithoutCitations, pageLabel } from "./pane-format";
 
 export const sourcesFilter = signal<"all" | "inbox" | "ingested">("all");
 
@@ -61,13 +63,13 @@ export function SourcesPane(props: { paneId: string; canClose: boolean; selected
     >
       <Scroll class="flex-1" contentClass="p-3 gap-2">
         <If when={vaultError() !== "" || operationError() !== ""}>
-          <Text style={{ color: tokens().destructive, fontSize: 12 }}>{vaultError() || operationError()}</Text>
+          <Notice tone="error" text={vaultError() || operationError()} />
         </If>
         <If when={plan() != null}>
           <IngestCard />
         </If>
         <If when={list().length === 0}>
-          <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No sources in this filter. Capture a page or choose All.</Text>
+          <EmptyState title="No Sources in this filter" body="Capture the current page, or choose All to see every captured Source." actionLabel="Capture page to raw" onAction={() => void capture()} />
         </If>
         <Each of={list()}>
           {(s) => (
@@ -75,15 +77,14 @@ export function SourcesPane(props: { paneId: string; canClose: boolean; selected
               accessibilityLabel={`Source ${s().title}`}
               accessibilityState={{ selected: selectedPath() === s().markdownPath }}
               role="group"
-              class="gap-1 rounded-lg border border-border bg-card p-2"
-              style={{ borderColor: selectedPath() === s().markdownPath ? tokens().primary : tokens().border }}
+              class="gap-2 rounded-xl border bg-card p-3"
+              style={{ borderColor: selectedPath() === s().markdownPath ? tokens().primary : tokens().input }}
             >
-              <View class="flex-col items-start gap-1">
-                <Text style={{ color: tokens().foreground, fontSize: 13, fontWeight: 600, numberOfLines: 2, minWidth: 0 }}>{s().title}</Text>
+              <View class="flex-row items-start gap-2">
+                <Text class="flex-1" style={{ color: tokens().foreground, fontSize: 14, fontWeight: 600, numberOfLines: 2, minWidth: 0 }}>{s().title}</Text>
                 <Badge tone={s().status === "ingested" ? "success" : "info"} size="sm">{s().status}</Badge>
               </View>
-              <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 2 }}>{s().url}</Text>
-              <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 2 }}>{`${sourceFileLabel(s().markdownPath)} · ${humanTime(s().capturedAt)}`}</Text>
+              <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 1, textOverflow: "ellipsis" }}>{`${domainOf(s().url)} · ${humanTime(s().capturedAt)}`}</Text>
               <If when={s().selection != null}>
                 <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, numberOfLines: 2 }}>{`Selection: ${s().selection ?? ""}`}</Text>
               </If>

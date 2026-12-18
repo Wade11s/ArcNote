@@ -23,7 +23,8 @@ import { focusOmnibox, Omnibox } from "./Omnibox";
 import { webRefs } from "./refs";
 import { activePageControls as activeControls, canCapturePage, paneStatus, reloadControl, setPaneStatus } from "./status";
 import { ChromeIconButton, ChromeIcon } from "../ui/primitives";
-import { focusRing, motion, motionDuration, tokens } from "../ui/tokens";
+import { focusRing, tokens } from "../ui/tokens";
+import { motion, motionDuration } from "../ui/scales";
 import {
   ArrowLeft,
   ArrowRight,
@@ -42,6 +43,7 @@ import {
   SquareSplitHorizontal,
 } from "../ui/icons";
 import { createPage, loadNote, runLint } from "../wiki/vaultStore";
+import { diagMarker } from "../ui/diag";
 
 function newNote() {
   const path = createPage("note", "New note", "# New note");
@@ -65,6 +67,8 @@ export function Toolbar() {
 
   return (
     <View
+      testID="toolbar"
+      onFocusIn={() => diagMarker("focus:toolbar")}
       class="flex-row items-center gap-2 px-3"
       desktop={{ windowDrag: true }}
       style={{ height: 52, backgroundColor: tokens()["browser-chrome"], flexShrink: 0 }}

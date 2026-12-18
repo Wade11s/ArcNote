@@ -22,7 +22,8 @@ import { addChatTab, clearChat, openSourcesTab, openWikiPageTab, removeContextCh
 import { domainOf, type ChatCitation, type ChatMessage } from "../app/model";
 import { tokens } from "../ui/tokens";
 import { X } from "../ui/icons";
-import { PaneShell, TextButton } from "../ui/PaneShell";
+import { PaneShell } from "../ui/PaneShell";
+import { EmptyState, Notice, TextButton } from "../ui/controls";
 import { activeNotePage, activeNotePath, activeWikiPage, loadWikiPage, sources } from "../wiki/vaultStore";
 import {
   addChip,
@@ -39,6 +40,7 @@ import {
 import { sourceFileLabel } from "../wiki/pane-format";
 import { captureChatPageText } from "../browser/capture";
 import { citationLabel, latestAssistantIndex, questionBefore, threadCountLabel, withoutCitationMarkers } from "./chat-pane-utils";
+import { diagFocus } from "../ui/diag";
 
 export const chatInput = signal("");
 
@@ -94,7 +96,7 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
       )}
     >
       <View class="flex-1 flex-col" style={{ minWidth: 0, minHeight: 0 }}>
-        <Scroll horizontal scrollbar={false} contentClass="flex-row items-center gap-1 px-3" style={{ height: 44, flexGrow: 0, flexShrink: 0, borderBottomWidth: 1, borderBottomColor: tokens().border }}>
+        <Scroll horizontal scrollbar={false} contentClass="flex-row items-center gap-1 px-3" style={{ height: 36, flexGrow: 0, flexShrink: 0, borderBottomWidth: 1, borderBottomColor: tokens().border }}>
           <Text style={{ color: tokens()["muted-foreground"], fontSize: 12, fontWeight: 600 }}>Context</Text>
           <If when={sp().contextChips.length === 0}>
             <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No pages added</Text>
@@ -136,10 +138,7 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
         </Scroll>
         <Scroll class="flex-1" contentClass="p-3 gap-2">
           <If when={messages().length === 0}>
-            <View class="items-center justify-center gap-1 p-6">
-              <Text style={{ color: tokens().foreground, fontSize: 15, fontWeight: 600 }}>Ask the Wiki</Text>
-              <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Answers cite existing Wiki pages and Sources.</Text>
-            </View>
+            <EmptyState title="Ask the Wiki" body="Answers cite existing Wiki pages and Sources. Add context with the strip above." />
           </If>
           <Each of={messages()}>
             {(message) => <MessageBubble message={message()} latest={message().id === latestAnswer()?.id} />}
@@ -150,12 +149,12 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
             </View>
           </If>
           <If when={operationError() !== ""}>
-            <Text style={{ color: tokens().destructive, fontSize: 12 }}>{operationError()}</Text>
+            <Notice tone="error" text={operationError()} />
           </If>
         </Scroll>
         <If when={latestAnswer() != null}>
           <View class="gap-2 border-t border-border bg-card px-3 py-2" style={{ flexShrink: 0 }}>
-            <Scroll horizontal scrollbar={false} contentClass="flex-row gap-1" style={{ height: 36, flexGrow: 0, flexShrink: 0 }}>
+            <Scroll horizontal scrollbar={false} contentClass="flex-row gap-1" style={{ height: 32, flexGrow: 0, flexShrink: 0 }}>
               <TextButton label="File answer to Wiki" text={filing() ? "Filing…" : "File to Wiki"} loading={filing()} disabled={busy()} onPress={() => void fileLatest()} />
               <TextButton label="Insert answer into Note" text="Insert into Note" disabled={busy() || !notePath()} onPress={() => { if (latestAnswer()) insertIntoNote(latestAnswer()!.content); }} />
               <TextButton label="Copy answer" text={copied() ? "Copied" : "Copy"} onPress={() => {
@@ -180,7 +179,7 @@ export function ChatPane(props: { paneId: string; canClose: boolean }) {
             </If>
           </View>
         </If>
-        <View class="flex-col gap-2 border-t border-border p-3" style={{ flexShrink: 0 }}>
+        <View class="flex-col gap-1 border-t border-border p-2" style={{ flexShrink: 0 }}>
           <View class="rounded-xl border border-border px-3" style={{ minHeight: 40, backgroundColor: tokens()["chat-user"] }}>
             <ChatInput />
           </View>
@@ -213,6 +212,7 @@ function ChatInput() {
       onValueChange={(value: string) => chatInput.set(value)}
       placeholder="Ask the Wiki…"
       accessibilityLabel="Chat message"
+      onFocus={() => diagFocus("Chat message")}
       role="textbox"
       variant="ghost"
       class="flex-1"
@@ -230,11 +230,11 @@ function MessageBubble(props: { message: ChatMessage; latest: boolean }) {
     <View class="flex-col gap-1" style={[{ alignItems: isUser ? "flex-end" : "flex-start" }, reduceMotion() ? null : motion.style]}>
       <View
         testID={!isUser && props.latest ? "chat-assistant-answer" : `chat-${message.role}-${message.id}`}
-        class="rounded-xl border border-border p-3"
+        class="rounded-xl border p-3"
         style={{
           maxWidth: "100%",
           backgroundColor: isUser ? tokens()["chat-user"] : tokens()["chat-assistant"],
-          borderColor: isUser ? tokens().border : tokens()["chat-assistant-border"],
+          borderColor: isUser ? tokens().input : tokens()["chat-assistant-border"],
         }}
       >
         <If when={isUser} else={<TextView markdown={withoutCitationMarkers(message.content)} selectable links="report" />}>

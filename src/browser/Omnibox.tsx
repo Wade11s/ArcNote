@@ -8,9 +8,11 @@ import { Icon, Input, Pressable } from "shadcn-nsh";
 import { navigate, nav, setActiveTab, space } from "../app/store";
 import { browserState } from "../app/store";
 import { domainOf, tabKind, tabTarget, tabTitle } from "../app/model";
-import { focusRing, motion, motionDuration, tokens } from "../ui/tokens";
+import { focusRing, tokens } from "../ui/tokens";
+import { motion, motionDuration } from "../ui/scales";
 import { Globe, History, Search } from "../ui/icons";
 import { resolveDraft, suggestionRows, type Suggestion } from "./suggest";
+import { diagFocus } from "../ui/diag";
 
 export const omniboxFocus = signal(false);
 export const omniboxDraft = signal("");
@@ -125,6 +127,7 @@ export function Omnibox() {
           placeholder="Search or enter a URL"
           accessibilityLabel="Address"
           accessibilityHint="Return opens the address. Escape puts the current address back"
+          onFocus={() => diagFocus("Address")}
           submitBehavior="submit"
           class="w-full"
           style={{

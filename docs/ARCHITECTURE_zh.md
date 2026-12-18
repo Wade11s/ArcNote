@@ -9,7 +9,7 @@
 | 层 | 选择 | 依据与约束 |
 |---|---|---|
 | UI 框架 | NSH 0.9.0，mixed 模式 | UI 用 TSX，保留热更新；重计算放 Rust nshm crate。macOS 14 或更高版本。 |
-| 组件库 | shadcn-nsh | 由验证原型 R5 选定（D6），作为 ArcNote 的 `ui` 层。已有 TitleBar、DockArea、SplitView、Tabs、ResizablePanelGroup、Command、Dialog、Popover、Menu、Tree、DataTable、Editor、DiffView 与 Chat 组件族。它只有 TSX，Rust 核心不导出组件。 |
+| 组件库 | shadcn-nsh 加 `src/ui/controls.tsx` | 由验证原型 R5 选定（D6）。shadcn-nsh 提供原生控件，应用用一套组合层实现按钮、列表行、卡片、通知、空状态与页面布局。共享比例位于 `src/ui/scales.ts`。两者只有 TSX，Rust 核心不导出组件。 |
 | 图标 | nsh-icon 与 nsh-icon-lucide | 图标以矢量绘制，跟随文字颜色与尺寸，只把用到的图标打进包。需要时加 Phosphor 或 Tabler。 |
 | 桌面窗口 | nsh/desktop | 提供 Window、自定义标题栏、应用菜单、全局快捷键与窗口状态。 |
 | 网页内容 | NSH WebView | macOS 使用 WKWebView，Windows 使用 WebView2，Linux 使用 WebKitGTK。支持导航事件、前进后退、刷新、注入脚本、postMessage、下载事件和 incognito。 |
@@ -200,6 +200,8 @@ PageTab
 
 侧栏顶部行显示 Space 切换器，下方只有一个 Tabs 列表。快捷入口、Recents、Splits、Wiki、Notes、Chat、Captured、Downloads、外观设置和 Settings 都是通过 Tab 打开的页面，不再是侧栏区块。Library 页面是每个 Space 中的固定 Tab。Home 是首次启动和每个新标签的默认 Tab。
 
+Tab 操作的可见性是 `src/app/Sidebar.tsx` 中以 `Tab.id` 索引的临时 UI 状态。`hoveredTab` 与 `focusedTab` 仅在行 hover 或键盘 focus-within 时挂载 Archive、Restore 和 Close。它们不改变 `Tab` 或 `BrowserState`，也不持久化。固定的 Library 行永远不挂载这些操作。
+
 每个 Tab 默认在 pane 0 中作为页面打开。PageTab 映射到 `page` 面板，其 target 编码为 `page` 或 `page:target`。打开页面不会增加 Split 面板。Split 仍通过 Add > New Split、`⌘⇧S` 或 Splits 页面显式创建。Agent 对话使用 ChatTab 与 `chat` 面板。侧栏读取 `Tab.content`，确定图标、标题与目标。每个 Tab 指向一个 Pane。
 
 Space 切换会调用 `src/wiki/vaultStore.ts` 注册的 Vault 刷新处理函数，使新 Space 打开自己的 Vault 根目录。Note 保存和 Chat 首条消息会更新对应 Tab 标题。固定的 Library Tab 不能关闭或归档。
@@ -230,10 +232,11 @@ ArcNote/
     chat/           Chat、上下文、引用
     wiki/           Wiki 页面、来源、Lint、Graph
     notes/          Markdown 编辑器
-    llm/            LLM provider 设置
+    llm/            LLM provider 设置与确定性模拟响应
+    fixture/        empty、typical 与 extreme 应用及 Vault 构造器
     theme/          Dia 主题色板
     brief/          Daily Brief
-    ui/             应用组合组件
+    ui/             token、比例、共享控件、变体、gallery、诊断
   ext/
     arcnote-native/ 浏览器状态与 raw 捕获
     arcnote-core/   Vault nshm crate（paths、markdown、graph、search、git、vault）
@@ -267,7 +270,15 @@ ArcNote/
 
 ## 主题
 
-颜色、字体、间距、动效、组件映射与主题应用方式只写在 `design/THEME_zh.md`。界面代码只读 token，不写十六进制颜色。
+颜色、字体、间距、动效、组件映射与主题应用方式只写在 `design/THEME_zh.md`。界面代码只读 token，不写十六进制颜色。`scripts/gen-theme.ts` 生成 `theme.json` 与 `src/theme/palette.ts`。`src/ui/scales.ts` 管理颜色以外的比例。`src/ui/controls.tsx` 是唯一的页面控件实现。
+
+## UI 测量
+
+`host.params.fixture` 选择确定性的 UI 数据。`src/fixture/config.ts` 接受 `scenario`、`diag`、`fakeLlm`、`llmDelayMs` 与 `variant`。`src/fixture/build.ts` 通过现有 Rust Vault API 创建新的浏览器状态与各 Space 的真实 Vault。场景包括 `empty`、`typical` 与 `extreme`，覆盖中英混合长标题、多标签、四窗格、大 Graph、历史与 Chat 长线程。`src/fixture/pages.ts` 提供离线 WebView HTML 与确定性失败页面。
+
+启用 `fakeLlm` 时，`src/llm/fake.ts` 为 ingest、query、归档、lint 与 Note 编辑返回确定性 JSON。生产 provider 行为不变。启用 `diag` 时，`src/ui/diag.ts` 把焦点区域、控件焦点、Page 切换、当前与最大 WebView 数量写入应用存储。
+
+真实 macOS 驱动位于 `.agents/skills/verify-arcnote/drive/ui-*.test.tsx`。运行 `bash scripts/ui-run.sh after` 采集 Page 矩阵、指针与键盘核心循环、焦点与无障碍数据、FPS、内存及设计变体。`bun run scripts/ui-report.ts` 比较 before 与 after 指标，并拒绝不完整的 after 运行。`bun run scripts/check-contrast.ts` 检查文档中的 token 组合。`src/ui/variant.ts` 选择 `compact`、`sections` 或推荐的 Library grid，不修改持久化浏览器状态。
 
 ## 参考来源
 

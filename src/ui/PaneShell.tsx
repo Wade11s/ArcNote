@@ -1,5 +1,5 @@
 // Shared chrome for non-web panes. The title owns its row so actions never consume its width.
-import { computed, reduceMotion, Text, View, type JSX } from "nsh";
+import { computed, Text, View, type JSX } from "nsh";
 import { Icon, Pressable } from "shadcn-nsh";
 
 import { closePane, space } from "../app/store";
@@ -55,54 +55,5 @@ export function PaneShell(props: {
         {props.children}
       </View>
     </View>
-  );
-}
-
-/** A compact text action with shared selected, loading, hover, pressed, and focus states. */
-export function TextButton(props: {
-  label: string;
-  text: string;
-  onPress: () => void;
-  disabled?: boolean;
-  primary?: boolean;
-  selected?: boolean;
-  loading?: boolean;
-  destructive?: boolean;
-}) {
-  const inactive = () => !!props.disabled || !!props.loading;
-  const fill = () => {
-    if (props.destructive) return tokens().destructive;
-    if (props.primary) return tokens().primary;
-    if (props.selected) return tokens().accent;
-    return tokens().secondary;
-  };
-  const ink = () => {
-    if (props.destructive || props.primary) return tokens()["primary-foreground"];
-    return tokens().foreground;
-  };
-  return (
-    <Pressable
-      accessibilityLabel={props.label}
-      accessibilityState={{ selected: !!props.selected, busy: !!props.loading, disabled: inactive() }}
-      onPress={props.onPress}
-      disabled={inactive()}
-      class="items-center justify-center px-2"
-      style={{
-        minHeight: 28,
-        borderRadius: 6,
-        backgroundColor: fill(),
-        opacity: inactive() ? 0.55 : 1,
-        flexShrink: 0,
-        transitionProperty: "background-color, opacity",
-        transitionDuration: reduceMotion() ? 0 : 120,
-      }}
-      hoverStyle={inactive() ? {} : { backgroundColor: props.primary ? tokens().primary : props.destructive ? tokens().destructive : tokens().accent, opacity: 0.9 }}
-      activeStyle={inactive() || reduceMotion() ? { opacity: 0.85 } : { backgroundColor: props.primary ? tokens().primary : props.destructive ? tokens().destructive : tokens().accent, transform: [{ scale: 0.97 }] }}
-      focusVisibleStyle={{ outlineWidth: 3, outlineColor: tokens().ring, outlineStyle: "solid", outlineOffset: 1 }}
-    >
-      <Text style={{ color: ink(), fontSize: 12, fontWeight: 600, numberOfLines: 1 }}>
-        {props.text}
-      </Text>
-    </Pressable>
   );
 }

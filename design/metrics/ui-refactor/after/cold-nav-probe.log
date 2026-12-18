@@ -1,0 +1,8 @@
+✓ built 7 Rust crates (645ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (6m 7s, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+NAV PROBE VALUE https://example.com/
+NAV PROBE PASS Work | Library | Home | Example Domain | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Pane 1 of 1 | example.com | Example Domain | Capture | Add | Example Domain
+✓ .agents/skills/verify-arcnote/drive/zz-nav-probe.test.tsx › cold pointer navigation uses the address input submit path (8.8s)
+✓ 1 test: 1 passed, 0 failed (6m 16s)

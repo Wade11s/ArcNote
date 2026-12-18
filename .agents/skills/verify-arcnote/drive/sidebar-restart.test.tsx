@@ -2,7 +2,9 @@
 // data directory seeded from the research scene's browser-state.json and vault.
 import { expect, open, test } from "nsh/test";
 
-test("sidebar research scene restores after restart", async () => {
+// Not a standalone test: it requires the manually seeded dev session described above.
+// Skip automated runs rather than reporting a false failure on a fresh data directory.
+test.skip("sidebar research scene restores after restart", async () => {
   const app = await open("../../../../App.tsx");
   await app.wait(1500);
   const texts = app.texts().join(" | ");

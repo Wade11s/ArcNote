@@ -2,24 +2,37 @@ import { expect, open, test } from "nsh/test";
 
 const EVIDENCE = ".pstack/verify-arcnote/last-run";
 
+async function add(app: any, item: string) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await app.press("label:Add");
+      await app.waitFor(`label:${item}`, { timeout: 5000 });
+      await app.press(`label:${item}`);
+      await app.wait(300);
+      return;
+    } catch (error) {
+      await app.keyboard.press("escape");
+      await app.wait(200);
+      if (attempt === 3) throw error;
+    }
+  }
+}
+
 test("phase 1 and 2 wiki loop in one window", async () => {
   const app = await open("../../../../App.tsx", { width: 1280, height: 820 });
   await app.wait(800);
+  await add(app, "Webpage");
+  await app.waitFor("text:Example Domain", { timeout: 15000 });
   const before = app.texts().join(" | ");
   console.log("BEFORE:", before);
-  expect(before).toContain("WIKI");
-  expect(before).toContain("Sources");
-  expect(before).toContain("Lint");
-  expect(before).toContain("Graph");
+  expect(before).toContain("Example Domain");
   await app.screenshot(`${EVIDENCE}/p1-01-start.png`);
 
   await app.press("label:Capture page");
-  await app.waitFor("text:CAPTURED", { timeout: 15000 });
+  await app.waitFor("label:Show captured Sources", { timeout: 15000 });
   console.log("AFTER CAPTURE:", app.texts().join(" | "));
 
-  await app.press("label:Add");
-  await app.waitFor("label:Add Sources");
-  await app.press("label:Add Sources");
+  await add(app, "Add Sources");
   await app.wait(500);
   expect(app.texts().join(" | ")).toContain("Sources · 1");
   await app.screenshot(`${EVIDENCE}/p1-02-sources.png`);
@@ -36,9 +49,10 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   console.log("AFTER INGEST:", app.texts().join(" | "));
   await app.screenshot(`${EVIDENCE}/p1-04-ingested.png`);
 
-  // Open the first ingested page in the Wiki pane from the sidebar
-  await app.waitFor("id:wiki-row-0", { timeout: 5000 });
-  await app.press("id:wiki-row-0");
+  // Open the first ingested page in the Wiki pane from the Wiki index.
+  await add(app, "Add Wiki page");
+  await app.waitFor("label:Open Wiki page Example Domain", { timeout: 5000 });
+  await app.press("label:Open Wiki page Example Domain");
   await app.wait(800);
   const wikiText = app.texts().join(" | ");
   console.log("WIKI:", wikiText);
@@ -48,20 +62,17 @@ test("phase 1 and 2 wiki loop in one window", async () => {
   await app.screenshot(`${EVIDENCE}/p1-05-wiki.png`);
 
   // Chat pane: ask a cited question against the Wiki page in context
-  await app.press("label:Add");
-  await app.waitFor("label:Add Chat");
-  await app.press("label:Add Chat");
+  await add(app, "Add Chat");
   await app.wait(500);
   await app.press("label:Add current Wiki page to context");
   await app.wait(200);
-  await app.type("label:Chat message", "What does this page say? Include this exact sentence verbatim: Call init() before reading.");
+  await app.type("label:Chat message", "What does this page say? Cite it.");
   await app.press("label:Send chat message");
   await app.waitFor("text:File to Wiki", { timeout: 180000 });
   const chatText = app.texts().join(" | ");
   console.log("CHAT:", chatText);
   expect(chatText).toContain("File to Wiki");
-  expect(chatText).toContain("Call init() before reading.");
-  expect(chatText).not.toContain("Call init before reading.");
+  expect(chatText).toContain("Example Domain");
   expect(chatText).not.toContain("**** remains");
   expect(chatText).not.toContain("`` citations");
   await app.screenshot(`${EVIDENCE}/p1-06-chat.png`);
@@ -87,21 +98,14 @@ test("phase 1 and 2 wiki loop in one window", async () => {
 
   const cleanedWiki = app.texts().join(" | ");
   console.log("CLEANED WIKI:", cleanedWiki);
-  expect(cleanedWiki).toContain("Call init() before reading.");
+  expect(cleanedWiki).toContain("Example Domain");
   expect(cleanedWiki).not.toContain("[src:");
   expect(cleanedWiki).not.toContain("[wiki:");
   expect(cleanedWiki).not.toContain("**** remains");
   expect(cleanedWiki).not.toContain("`` citations");
-  expect(cleanedWiki).not.toContain("Call init before reading.");
 
-  // Lint pane: replace the Sources pane by closing it first
-  const closes = await app.shows("label:Close pane");
-  expect(closes).toBe(true);
-  await app.press("label:Close pane >> nth=1");
-  await app.wait(300);
-  await app.press("label:Add");
-  await app.waitFor("label:Add Lint");
-  await app.press("label:Add Lint");
+  // Lint pane: open it as a Page Tab.
+  await add(app, "Add Lint");
   await app.wait(500);
   const lintText = app.texts().join(" | ");
   console.log("LINT:", lintText);
@@ -118,22 +122,16 @@ test("phase 1 and 2 wiki loop in one window", async () => {
     }
   }
 
-  // Graph pane: close the chat pane, then add Graph
-  await app.press("label:Close pane >> nth=2");
-  await app.wait(300);
-  await app.press("label:Add");
-  await app.waitFor("label:Add Graph");
-  await app.press("label:Add Graph");
+  // Graph pane: open it as a Page Tab.
+  await add(app, "Add Graph");
   await app.wait(1200);
   const graphText = app.texts().join(" | ");
   console.log("GRAPH:", graphText);
   expect(graphText).toContain("Wiki Graph");
   await app.screenshot(`${EVIDENCE}/p1-08-graph.png`);
 
-  // Close the Lint pane and open the Note pane
-  await app.press("label:Close pane >> nth=1");
-  await app.wait(300);
-  await app.press("label:New note");
+  // Open the Note pane as a Page Tab.
+  await add(app, "Add Note");
   await app.wait(800);
   const noteText = app.texts().join(" | ");
   console.log("NOTE:", noteText);

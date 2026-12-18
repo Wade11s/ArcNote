@@ -1,0 +1,4 @@
+EXPERIMENT density variant=standard task=open-sources ms=3687 buttonHeight=28 sidebarRowHeight=32
+EXPERIMENT density variant=compact task=open-sources ms=3998 buttonHeight=24 sidebarRowHeight=28
+EXPERIMENT library variant=sections task=open-settings ms=4209 scrolls=0
+EXPERIMENT library variant=grid task=open-settings ms=350 scrolls=0

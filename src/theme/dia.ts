@@ -84,7 +84,7 @@ export const dia = defineTheme({
   },
   meta: {
     overview:
-      "Dia's blue Light chrome and charcoal Dark chrome over shadcn's flat surfaces: hairlines instead of shadows, 12px control corners, a gradient sidebar.",
+      "Dia's blue Light chrome and charcoal Dark chrome over shadcn's flat surfaces: hairlines instead of shadows, 8px control corners, a gradient sidebar.",
     dos: ["Keep toolbars dark in both appearances and put light ink on them."],
     donts: ["Do not add drop shadows to the browser chrome or the sidebar."],
   },

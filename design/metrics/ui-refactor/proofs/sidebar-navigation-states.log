@@ -1,0 +1,9 @@
+✓ built 7 Rust crates (976ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (899ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+RESIZER LAYOUT: {"x":211,"y":0,"width":12,"height":820,"hidden":false,"clipped":false} {"x":0,"y":0,"width":220,"height":820,"hidden":false,"clipped":false} {"opacity":1,"effectiveOpacity":1}
+SIDEBAR WIDTHS: 220 200
+STATES DONE
+✓ .agents/skills/verify-arcnote/drive/sidebar-navigation-states.test.tsx › sidebar navigation states and bounds (24.9s)
+✓ 1 test: 1 passed, 0 failed (25.9s)

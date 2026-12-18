@@ -1,0 +1,24 @@
+✓ built 7 Rust crates (791ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (791ms, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE gradient work=#78b4f2ff
+PREFERENCE gradient research=#f4a7b9ff
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+PREFERENCE source-detail Work | Library | Rendering Pipeline | WebKit Engine Overview | Field notes | How does the rendering pipeline work? | Rendering Pipeline Notes | Sources | Pane 1 of 1 | Capture | Add | Sources · 3 | All | Inbox | Ingested | Capture | Rendering Pipeline Notes | ingested | fixture.local · Dec 9, 2026, 5:00 PM | Ingest again | WebKit Engine Overview | ingested | fixture.local · Dec 8, 2026, 5:00 PM | 
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: characterization of gradients, tab actions, Library row, Source detail (15.6s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE rest archive=false close=false
+PREFERENCE hover archive=true close=true
+PREFERENCE leave archive=false close=false
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: tab actions hidden at rest, shown on hover, hidden after leave (4.1s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE keyboard tabs-to-home-row=4
+PREFERENCE keyboard archived=true
+PREFERENCE keyboard restored=true
+PREFERENCE keyboard closed=true tabs-remaining=1
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: keyboard focus reveals the row actions and Enter uses them (6.6s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+PREFERENCE reduced-motion tabs-to-home-row=4
+✓ .agents/skills/verify-arcnote/drive/ui-preferences.test.tsx › preferences: reduced motion reveals and hides the actions at once (4.4s)
+✓ 4 tests: 4 passed, 0 failed (31.6s)

@@ -36,6 +36,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 | `spaces` | `features/spaces.md` | `App.test.tsx`; `sidebar-navigation.test.tsx`, `sidebar-navigation-restart-*.test.tsx`, and `sidebar-space-vault.test.tsx` on macOS. Trackpad wheel delivery remains manual |
 | `split-panes` | `features/split-panes.md` | `App.test.tsx`; `sidebar-navigation.test.tsx` and `sidebar-navigation-states.test.tsx` on macOS |
 | `appearance-theme` | `features/appearance-theme.md` | `App.test.tsx` headless and macOS; `sidebar-navigation.test.tsx` on macOS |
+| `ui-refactor` | `features/ui-refactor.md` | `ui-matrix`, `ui-core-loop`, `ui-a11y`, `ui-preferences`, `ui-fps`, and `ui-experiments` through `scripts/ui-run.sh` |
 
 ## Feature entry contract
 

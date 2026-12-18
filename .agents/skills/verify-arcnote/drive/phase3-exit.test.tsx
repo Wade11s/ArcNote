@@ -7,6 +7,41 @@ const SHOTS = "design/screenshots/phase3/exit";
 type App = Awaited<ReturnType<typeof open>>;
 type Scheme = "light" | "dark";
 
+async function openInitialWeb(app: App) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await app.press("label:Add");
+    try {
+      await app.waitFor("label:Webpage", { timeout: 4000 });
+      await app.press("label:Webpage");
+      await app.waitFor("text:Example Domain", { timeout: 15000 });
+      return;
+    } catch (error) {
+      await app.keyboard.press("escape");
+      await app.wait(200);
+      if (attempt === 2) throw error;
+    }
+  }
+}
+
+async function navigate(app: App, url: string) {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await app.keyboard.press("mod+l");
+      await app.waitFor("label:Address", { timeout: 5000 });
+      await app.clear("label:Address");
+      await app.type("label:Address", url);
+      await app.keyboard.press("enter");
+      return;
+    } catch (error) {
+      lastError = error;
+      await app.keyboard.press("escape");
+      await app.wait(250);
+    }
+  }
+  throw lastError;
+}
+
 function text(app: App): string {
   return app.texts().join(" | ");
 }
@@ -27,24 +62,6 @@ function findNamed(node: any, label: string): any {
 
 function namedNode(app: App, label: string): any {
   return findNamed(app.accessibility(), label);
-}
-
-async function openInitialWeb(app: App) {
-  await app.waitFor("label:Ask anything", { timeout: 15000 });
-  for (let attempt = 0; attempt < 2; attempt++) {
-    await app.press("label:Add");
-    try {
-      await app.waitFor("label:Webpage", { timeout: 5000 });
-      await app.press("label:Webpage");
-      break;
-    } catch (e) {
-      console.log(`ADD MENU attempt ${attempt + 1} failed: ${String(e).slice(0, 160)}`);
-      if (attempt === 1) throw e;
-      await app.keyboard.press("escape");
-      await app.wait(200);
-    }
-  }
-  await app.waitFor("text:Example Domain", { timeout: 15000 });
 }
 
 function selectedFrame(app: App): number | null {
@@ -78,10 +95,7 @@ async function driveActivePane(scheme: Scheme) {
   expect(selectedFrame(app)).toBe(1);
   expect(namedNode(app, "Active pane 2")).not.toBeNull();
 
-  await app.keyboard.press("mod+l");
-  await app.clear("label:Address");
-  await app.type("label:Address", "https://example.org/");
-  await app.keyboard.press("enter");
+  await navigate(app, "https://example.org/");
   await app.waitUntil(() => text(app).includes("example.org"), { timeout: 15000 });
   expect(namedNode(app, "Active pane 2")).not.toBeNull();
   expect(app.shows("id:web-tab-strip")).toBe(false);
@@ -107,26 +121,17 @@ async function driveKeyboardCore(scheme: Scheme) {
   const shot = (name: string) => app.screenshot(`${SHOTS}/${scheme}-${name}.png`);
   await openInitialWeb(app);
 
-  await app.keyboard.press("mod+l");
-  await app.clear("label:Address");
-  await app.type("label:Address", "https://example.com/");
-  await app.keyboard.press("enter");
+  await navigate(app, "https://example.com/");
   await app.waitFor("text:Example Domain", { timeout: 15000 });
   await app.keyboard.press("mod+shift+a");
   await app.waitFor("label:Show captured Sources", { timeout: 15000 });
 
-  await runCommand(app, "Ingest a source");
-  await app.waitFor("label:Ingest Example Domain");
-  await app.keyboard.press("mod+l");
-  for (let count = 0; count < 7; count++) await app.keyboard.press("tab");
-  await app.keyboard.press("enter");
+  await runCommand(app, "Ingest first inbox Source");
   await app.waitFor("text:Ingest plan", { timeout: 120000 });
   dump(app, scheme, "KEYBOARD INGEST PLAN");
   await shot("04-keyboard-ingest");
 
-  await app.keyboard.press("mod+l");
-  for (let count = 0; count < 7; count++) await app.keyboard.press("tab");
-  await app.keyboard.press("enter");
+  await runCommand(app, "Confirm ingest plan");
   await app.waitUntil(() => text(app).includes("ingested"), { timeout: 30000 });
 
   await runCommand(app, "New chat");

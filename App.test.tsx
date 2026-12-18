@@ -34,14 +34,17 @@ test("navigates from the address bar", async () => {
 });
 
 test("new tab opens a Home page and closes like a tab", async () => {
-  const app = await open("./App.tsx", { width: 1280, height: 820 });
+  // A desktop platform: the tab row's Close shows on row hover, and a phone has no pointer.
+  const app = await open("./App.tsx", { width: 1280, height: 820, platform: "macos" });
   await app.wait(400);
   await app.keyboard.press("mod+t");
   await app.wait(300);
   expect(app.shows("id:tab-2")).toBe(true);
   await app.press("id:tab-0");
   await app.wait(200);
-  expect(app.texts()).toContain("Settings and appearance");
+  expect(app.shows("label:Library Settings")).toBe(true);
+  // Tab actions show on row hover: hover the row before pressing Close.
+  await app.hover("id:tab-2");
   await app.press("id:close-tab-2");
   await app.wait(300);
   expect(app.shows("id:tab-2")).toBe(false);

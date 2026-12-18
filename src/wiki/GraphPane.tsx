@@ -1,11 +1,13 @@
 // The Wiki Graph pane: the link graph over wiki/ and notes/ drawn with nsh-graph. Double-clicking
 // a node opens its page in the Wiki pane; selection adds the page to the Split context.
-import { computed, Text, View } from "nsh";
+import { computed, View } from "nsh";
 import { GraphLegend, GraphView, createGraphController, type GraphNode } from "nsh-graph";
 
-import { addContextChip } from "../app/store";
+import { addContextChip, openSourcesTab } from "../app/store";
 import { tokens } from "../ui/tokens";
-import { PaneShell, TextButton } from "../ui/PaneShell";
+import { PaneShell } from "../ui/PaneShell";
+import { EmptyState, TextButton } from "../ui/controls";
+import { BookOpen } from "../ui/icons";
 import { loadWikiPage, wikiGraph } from "../wiki/vaultStore";
 
 export function GraphPane(props: { paneId: string; canClose: boolean }) {
@@ -42,9 +44,7 @@ export function GraphPane(props: { paneId: string; canClose: boolean }) {
     >
       <View class="flex-1" style={{ minHeight: 0, backgroundColor: tokens().background }}>
         <If when={graph().nodes.length === 0}>
-          <View class="flex-1 items-center justify-center p-8">
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>No Wiki pages yet. Ingest a source to build the graph.</Text>
-          </View>
+          <EmptyState icon={BookOpen} title="No graph yet" body="Ingest a Source to create Wiki pages and links." actionLabel="Open Sources" onAction={() => openSourcesTab()} />
         </If>
         <If when={graph().nodes.length > 0}>
           <GraphView

@@ -1,0 +1,71 @@
+warning: ignoring the configured target directory (--target-dir, CARGO_TARGET_DIR, build.target-dir); this cargo always uses `./target`
+warning: variable does not need to be mutable
+   --> ./src/vault.rs:726:9
+    |
+726 |     let mut restore = |planned: &[(String, String, Option<String>)], log_before: &Option<String>| {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `arcnote-core` (lib) generated 1 warning (run `cargo fix --lib -p arcnote-core` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.66s
+✓ built 7 Rust crates (782ms)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+warning: ignoring the configured target directory (--target-dir, CARGO_TARGET_DIR, build.target-dir); this cargo always uses `./target`
+warning: variable does not need to be mutable
+   --> ./src/vault.rs:726:9
+    |
+726 |     let mut restore = |planned: &[(String, String, Option<String>)], log_before: &Option<String>| {
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `arcnote-core` (lib) generated 1 warning (run `cargo fix --lib -p arcnote-core` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + partial debuginfo] target(s) in 0.63s
+✓ built the development host for macOS (777ms)
+ info platform_macos::dev loading build 1
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 26% gpu 0% mem 38.2 MB heap - objects - nodes - ids - gc 0/0.0
+ warn core::i18n i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+ info nsh::fps fps 0/0 frame 0.00/0.00/0.00/0.00 gap 0.00/0.00/0.00/0.00 over 0% tick 0.00/0.00/0.00/0.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.00/0.00/0.00/0.00 core 0.00/0.00/0.00/0.00 items 0 engine 0% cpu 19% gpu 0% mem 44.5 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 8/60 frame 10.27/0.13/62.83/62.83 gap 54.69/16.67/181.65/181.65 over 14% tick 2.85/0.03/22.44/62.83 drain 32.15/58.16/58.16/58.16 canvas 0.06/0.03/0.10/0.10 commits 2 js 4.53/2.74/6.33/6.33 core 0.61/0.39/0.84/0.84 items 55 engine 1% cpu 22% gpu 0% mem 55.8 MB heap - objects - nodes - ids - gc 0/0.0
+ info nsh::fps fps 0/60 frame 9.07/0.13/62.83/62.83 gap 127.83/28.17/566.64/566.64 over 12% tick 0.03/0.03/0.07/0.24 drain 0.45/0.45/0.45/0.45 canvas 0.00/0.00/0.00/0.00 commits 1 js 3.02/2.74/6.33/6.33 core 0.79/0.84/1.14/1.14 items 42 engine 0% cpu 2% gpu 0% mem 54.5 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/0.9
+ info js FPS light settle-1 texts=14
+ warn core::i18n i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+ info nsh::fps fps 44/60 frame 9.48/1.47/62.83/110.57 gap 86.29/16.67/566.64/1385.68 over 6% tick 2.44/0.16/11.40/13.75 drain 107.94/107.94/107.94/107.94 canvas 0.02/0.02/0.02/0.02 commits 3 js 2.50/0.52/6.33/6.33 core 4.54/0.39/24.79/24.79 items 320 engine 3% cpu 33% gpu 0% mem 69.8 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/0.9
+ info nsh::fps fps 54/60 frame 4.17/0.88/11.40/110.57 gap 43.42/16.67/100.00/1385.68 over 2% tick 0.73/0.78/1.30/1.59 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.50/0.52/6.33/6.33 core 4.54/0.39/24.79/24.79 items 320 engine 0% cpu 9% gpu 0% mem 70.8 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/0.9
+ info nsh::fps fps 50/60 frame 0.97/0.80/1.59/5.59 gap 19.33/16.67/16.67/166.66 over 0% tick 0.66/0.75/1.00/1.15 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 2.50/0.52/6.33/6.33 core 4.54/0.39/24.79/24.79 items 320 engine 0% cpu 7% gpu 0% mem 72.0 MB heap 5.1 MB objects 8653 nodes 123 ids 123 gc 1/0.9
+ info nsh::fps fps 39/60 frame 1.24/0.75/1.66/47.85 gap 21.57/16.67/16.67/233.32 over 1% tick 0.45/0.17/1.51/10.79 drain 25.70/47.59/47.59/47.59 canvas 0.17/0.17/0.17/0.17 commits 5 js 1.89/0.52/8.34/8.34 core 4.83/0.44/24.79/24.79 items 391 engine 3% cpu 16% gpu 0% mem 85.2 MB heap 5.2 MB objects 8959 nodes 206 ids 206 gc 2/2.0
+ info nsh::fps fps 0/60 frame 1.24/0.75/1.66/47.85 gap 25.77/16.67/16.80/516.65 over 1% tick 0.03/0.03/0.05/0.15 drain 0.37/0.37/0.37/0.37 canvas 0.00/0.00/0.00/0.00 commits 1 js 1.89/0.52/8.34/8.34 core 4.91/0.44/24.79/24.79 items 401 engine 0% cpu 2% gpu 0% mem 81.2 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/2.0
+ info nsh::fps fps 48/60 frame 2.79/0.80/8.86/81.52 gap 32.91/16.67/100.00/773.63 over 2% tick 2.49/0.87/9.18/11.36 drain 80.69/80.69/80.69/80.69 canvas 0.01/0.01/0.01/0.01 commits 1 js 1.57/0.09/8.34/8.34 core 2.60/0.44/16.03/16.03 items 401 engine 0% cpu 31% gpu 0% mem 83.2 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/2.0
+ info nsh::fps fps 49/60 frame 2.35/0.88/8.83/81.52 gap 30.11/16.67/43.14/773.63 over 1% tick 0.70/0.80/1.06/1.14 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.57/0.09/8.34/8.34 core 2.60/0.44/16.03/16.03 items 401 engine 0% cpu 8% gpu 0% mem 83.2 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/2.0
+ info nsh::fps fps 41/60 frame 1.06/0.88/1.81/12.60 gap 19.61/16.67/16.67/199.99 over 0% tick 0.75/0.70/1.20/8.89 drain 3.72/3.72/3.72/3.72 canvas 0.00/0.00/0.00/0.00 commits 3 js 1.54/0.14/8.34/8.34 core 2.86/0.32/16.03/16.03 items 449 engine 0% cpu 10% gpu 0% mem 83.2 MB heap 6.0 MB objects 13563 nodes 387 ids 387 gc 3/2.0
+ info nsh::fps fps 30/60 frame 1.04/0.78/1.76/23.63 gap 21.01/16.67/16.67/199.99 over 1% tick 0.11/0.04/0.26/1.60 drain 12.03/23.38/23.38/23.38 canvas 0.14/0.14/0.14/0.14 commits 1 js 1.00/0.14/4.02/4.02 core 1.07/0.32/4.01/4.01 items 383 engine 1% cpu 6% gpu 0% mem 89.6 MB heap 5.5 MB objects 10440 nodes 404 ids 404 gc 4/2.0
+ info nsh::fps fps 17/60 frame 2.69/0.82/8.77/99.03 gap 29.98/16.67/28.85/705.65 over 2% tick 2.16/0.04/9.32/10.10 drain 98.00/98.00/98.00/98.00 canvas 0.02/0.02/0.02/0.02 commits 3 js 1.05/0.34/4.02/4.02 core 1.01/0.32/4.36/4.36 items 460 engine 1% cpu 26% gpu 0% mem 88.6 MB heap 5.5 MB objects 10440 nodes 404 ids 404 gc 4/2.0
+ info nsh::fps fps 54/60 frame 2.73/0.79/8.77/99.03 gap 31.52/16.67/100.00/705.65 over 2% tick 0.64/0.76/1.07/2.00 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.05/0.34/4.02/4.02 core 1.01/0.32/4.36/4.36 items 460 engine 0% cpu 9% gpu 0% mem 82.9 MB heap 5.5 MB objects 10440 nodes 404 ids 404 gc 4/2.0
+ info nsh::fps fps 53/60 frame 2.72/0.95/8.42/99.03 gap 25.50/16.67/28.85/705.65 over 1% tick 0.80/0.83/1.27/1.84 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.05/0.34/4.02/4.02 core 1.01/0.32/4.36/4.36 items 460 engine 0% cpu 10% gpu 0% mem 82.9 MB heap 5.5 MB objects 10440 nodes 404 ids 404 gc 4/2.0
+ info nsh::fps fps 38/60 frame 1.15/0.83/1.84/18.50 gap 21.43/16.67/16.80/216.66 over 1% tick 0.61/0.24/1.35/10.22 drain 11.69/18.31/18.31/18.31 canvas 0.02/0.02/0.02/0.02 commits 5 js 0.99/0.11/4.40/4.40 core 2.20/0.20/12.01/12.01 items 395 engine 2% cpu 13% gpu 0% mem 87.2 MB heap 5.5 MB objects 10723 nodes 273 ids 273 gc 5/2.0
+ info nsh::fps fps 15/60 frame 1.06/0.81/1.84/18.50 gap 25.63/16.67/33.33/516.65 over 1% tick 0.07/0.03/0.12/1.34 drain 0.82/0.82/0.82/0.82 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.99/0.11/4.40/4.40 core 2.20/0.20/12.01/12.01 items 395 engine 0% cpu 3% gpu 0% mem 87.0 MB heap 5.4 MB objects 10141 nodes 306 ids 306 gc 5/1.9
+ info nsh::fps fps 29/60 frame 2.67/0.82/9.05/97.25 gap 30.81/16.67/33.33/720.95 over 2% tick 2.12/0.15/9.06/9.81 drain 96.13/96.13/96.13/96.13 canvas 0.01/0.01/0.01/0.01 commits 3 js 1.01/0.11/4.40/4.40 core 2.10/0.20/12.01/12.01 items 387 engine 1% cpu 27% gpu 0% mem 95.7 MB heap 5.4 MB objects 10141 nodes 306 ids 306 gc 4/1.9
+ info nsh::fps fps 0/60 frame 2.67/0.82/9.05/97.25 gap 30.81/16.67/33.33/720.95 over 2% tick 0.17/0.16/0.25/0.41 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.01/0.11/4.40/4.40 core 2.10/0.20/12.01/12.01 items 387 engine 0% cpu 3% gpu 0% mem 82.2 MB heap 5.9 MB objects 13451 nodes 651 ids 651 gc 5/1.9
+ info nsh::fps fps 14/60 frame 2.65/0.78/9.05/97.25 gap 44.96/16.67/190.66/1399.94 over 2% tick 0.14/0.04/0.29/3.69 drain 2.95/5.31/5.31/5.31 canvas 0.02/0.02/0.02/0.02 commits 0 js 0.94/0.35/4.40/4.40 core 1.88/0.20/12.01/12.01 items 345 engine 0% cpu 5% gpu 0% mem 82.8 MB heap 5.4 MB objects 10141 nodes 645 ids 645 gc 6/1.9
+ info nsh::fps fps 32/60 frame 2.90/0.59/9.14/97.25 gap 54.06/16.67/216.66/1399.94 over 2% tick 0.40/0.03/0.93/13.68 drain 9.16/0.29/27.01/27.01 canvas 0.06/0.09/0.09/0.09 commits 10 js 5.36/0.05/69.15/69.15 core 0.80/0.02/4.27/4.27 items 225 engine 8% cpu 9% gpu 0% mem 85.2 MB heap 5.4 MB objects 10141 nodes 645 ids 645 gc 5/1.9
+ info nsh::fps fps 5/60 frame 2.86/0.44/9.14/97.25 gap 56.44/16.67/299.99/1399.94 over 2% tick 0.26/0.22/0.45/0.58 drain 0.26/0.26/0.26/0.26 canvas 0.00/0.00/0.00/0.00 commits 0 js 5.36/0.05/69.15/69.15 core 0.80/0.02/4.27/4.27 items 225 engine 0% cpu 3% gpu 0% mem 73.6 MB heap 5.3 MB objects 9371 nodes 193 ids 193 gc 5/1.6
+ info nsh::fps fps 56/60 frame 3.02/0.28/9.81/97.25 gap 68.76/16.67/316.65/1485.09 over 3% tick 0.25/0.23/0.42/0.50 drain 26.70/26.70/26.70/26.70 canvas 0.08/0.08/0.08/0.08 commits 2 js 10.85/0.21/69.15/69.15 core 0.72/0.05/4.27/4.27 items 138 engine 7% cpu 7% gpu 0% mem 73.7 MB heap 5.3 MB objects 9371 nodes 193 ids 193 gc 5/1.6
+ info nsh::fps fps 0/60 frame 3.01/0.25/9.81/97.25 gap 71.00/16.67/316.65/1485.09 over 3% tick 0.04/0.03/0.10/0.44 drain 0.31/0.31/0.31/0.31 canvas 0.00/0.00/0.00/0.00 commits 0 js 11.72/0.05/69.15/69.15 core 0.77/0.02/4.27/4.27 items 149 engine 0% cpu 2% gpu 0% mem 72.0 MB heap 5.4 MB objects 10158 nodes 224 ids 224 gc 6/1.6
+ info nsh::fps fps 35/60 frame 3.89/0.25/13.07/97.25 gap 78.00/16.67/516.65/1485.09 over 4% tick 2.24/0.04/10.36/64.95 drain 6.08/7.56/8.44/8.44 canvas 0.03/0.03/0.03/0.03 commits 6 js 8.67/0.35/69.15/69.15 core 0.79/0.16/4.27/4.27 items 129 engine 2% cpu 18% gpu 0% mem 77.3 MB heap 5.4 MB objects 10158 nodes 224 ids 224 gc 6/1.6
+ info nsh::fps fps 0/60 frame 3.89/0.25/13.07/97.25 gap 82.63/16.67/566.64/1485.09 over 4% tick 0.04/0.03/0.06/0.34 drain 0.50/0.50/0.50/0.50 canvas 0.00/0.00/0.00/0.00 commits 0 js 10.51/2.75/68.66/68.66 core 0.85/0.51/2.42/2.42 items 146 engine 0% cpu 3% gpu 0% mem 77.0 MB heap 5.5 MB objects 10691 nodes 230 ids 230 gc 6/1.6
+ info nsh::fps fps 44/60 frame 4.75/0.44/13.28/108.69 gap 83.62/16.67/566.64/1485.09 over 4% tick 2.38/0.15/11.66/13.28 drain 107.62/107.62/107.62/107.62 canvas 0.04/0.04/0.04/0.04 commits 4 js 7.28/0.78/68.66/68.66 core 0.90/0.16/3.74/3.74 items 261 engine 1% cpu 29% gpu 0% mem 85.4 MB heap 5.5 MB objects 10691 nodes 230 ids 230 gc 5/1.4
+ info nsh::fps fps 54/60 frame 3.66/0.53/11.66/108.69 gap 45.39/16.67/100.00/1198.77 over 2% tick 0.47/0.48/0.68/0.75 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.87/0.78/4.69/4.69 core 0.90/0.16/3.74/3.74 items 249 engine 0% cpu 8% gpu 0% mem 85.5 MB heap 5.5 MB objects 10691 nodes 230 ids 230 gc 4/1.4
+ info nsh::fps fps 53/60 frame 0.82/0.52/1.62/8.76 gap 19.47/16.67/16.67/149.99 over 0% tick 0.47/0.49/0.71/0.83 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 1.87/0.78/4.69/4.69 core 0.90/0.16/3.74/3.74 items 249 engine 0% cpu 6% gpu 0% mem 82.7 MB heap 5.5 MB objects 10691 nodes 230 ids 230 gc 4/1.4
+ info nsh::fps fps 45/60 frame 1.12/0.48/2.02/27.93 gap 21.29/16.67/16.67/216.66 over 2% tick 0.87/0.18/3.08/25.17 drain 16.28/27.73/27.73/27.73 canvas 0.09/0.15/0.15/0.15 commits 7 js 1.04/0.07/4.37/4.37 core 0.84/0.14/3.74/3.74 items 308 engine 2% cpu 15% gpu 0% mem 86.0 MB heap 5.5 MB objects 10691 nodes 230 ids 230 gc 3/1.4
+ info nsh::fps fps 8/60 frame 1.09/0.47/1.62/27.93 gap 20.87/16.67/16.67/216.66 over 2% tick 0.09/0.04/0.41/0.57 drain 0.46/0.46/0.46/0.46 canvas 0.00/0.00/0.00/0.00 commits 1 js 1.04/0.07/4.37/4.37 core 0.86/0.29/3.74/3.74 items 315 engine 0% cpu 3% gpu 0% mem 85.9 MB heap 5.6 MB objects 11147 nodes 345 ids 345 gc 3/1.4
+ info nsh::fps fps 58/60 frame 1.19/0.47/2.02/27.93 gap 35.85/16.67/16.67/1800.06 over 2% tick 0.07/0.03/0.37/0.45 drain 7.55/14.80/14.80/14.80 canvas 0.26/0.26/0.26/0.26 commits 4 js 0.91/0.07/4.37/4.37 core 0.56/0.14/2.54/2.54 items 142 engine 0% cpu 4% gpu 0% mem 75.7 MB heap 5.6 MB objects 11147 nodes 345 ids 345 gc 3/1.4
+ info nsh::fps fps 4/60 frame 1.16/0.45/2.02/27.93 gap 35.85/16.67/16.67/1800.06 over 2% tick 0.06/0.03/0.38/0.49 drain 0.00/0.00/0.00/0.00 canvas 0.00/0.00/0.00/0.00 commits 0 js 0.91/0.07/4.37/4.37 core 0.56/0.14/2.54/2.54 items 142 engine 0% cpu 2% gpu 0% mem 75.3 MB heap 5.6 MB objects 11147 nodes 221 ids 221 gc 3/1.3
+ info js FPS light done webviews={"current":1,"max":2}
+debug dev::server dev client disconnected: WebSocket protocol error: Connection reset without closing handshake
+✓ .agents/skills/verify-arcnote/drive/ui-fps.test.tsx › fps: transitions in Light typical 1440x900 (35.3s)
+✓ 1 test: 1 passed, 0 failed (36.2s)

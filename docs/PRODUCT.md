@@ -93,7 +93,7 @@ The sidebar fills the left side of the window from top to bottom. Traffic lights
 The sidebar shows the Space switcher and Tabs only. Its width is 220px by default and resizable from 200px to 360px. Rows are 32px high.
 
 1. Top row. The macOS traffic lights, the sidebar toggle, and the current Space name sit on the top row. The Space name is the only label. Clicking it opens the Space options box for switching, renaming, deleting, or adding a Space. Each Space has its own sidebar gradient chosen by its accent color: Blue, Rose, Violet, or Green in Light, and tinted charcoal gradients in Dark.
-2. Tabs. One concise list of every Tab: the pinned Library tab, Home tabs, Web pages, Markdown Notes, Agent conversations, and page tabs for Wiki, Sources, Lint, Graph, Notes, Chat, Splits, Recents, Downloads, and Settings. Each row shows its type icon, title, selected state, and direct archive or restore and close actions. The pinned Library tab cannot be closed or archived.
+2. Tabs. One concise list of every Tab: the pinned Library tab, Home tabs, Web pages, Markdown Notes, Agent conversations, and page tabs for Wiki, Sources, Lint, Graph, Notes, Chat, Splits, Recents, Downloads, and Settings. Each row shows its type icon, title, and selected state. Archive or restore and close actions appear only while the pointer hovers over the row or keyboard focus is within it. Tab moves from the row into the revealed actions. The pinned Library tab cannot be closed or archived.
 
 Quick links, Recents, Splits, Wiki, Notes, Chat, Captured, Downloads, appearance controls, and Settings do not appear as separate sidebar blocks. Their content opens as page Tabs. Actions live inside their page. Delete Split stays a direct action on the saved Split row.
 
@@ -111,7 +111,7 @@ Submitting the prompt starts a new Agent conversation tab with that question. `+
 
 ### Library page
 
-The Library page is the pinned Library tab. It lists sections for Wiki, Notes, Chat, Splits, Recents, Downloads, and Settings. Rows open page Tabs. The Splits section and the Splits page keep Delete Split directly on each saved Split row.
+The Library page is the pinned Library tab. A top grid keeps every destination and creation action reachable in narrow windows. Below it, sections show at most five Wiki pages, Notes, or Chat threads, with full lists on their own Pages. Rows open page Tabs. The Splits section and the Splits page keep Delete Split directly on each saved Split row.
 
 ### Toolbar
 
@@ -138,7 +138,7 @@ Page Tabs in pane 0:
 - Chat: Agent conversation with context chips and citations.
 - Wiki: Wiki index or Wiki page with body, properties, backlinks, and sources.
 - Graph: Wiki link graph.
-- Sources: source inbox and ingested sources for the current Space.
+- Sources: source inbox and ingested sources for the current Space. Each card keeps the Source domain and capture time in its primary metadata row.
 - Lint: Wiki Lint results.
 - Notes, Chat list, Splits, Recents, Downloads, Settings: list or settings pages.
 
@@ -168,10 +168,10 @@ The Chat system prompt contains the Schema summary, `index.md`, and relevant pag
 The Wiki page view:
 
 - Top breadcrumb: Wiki / type / page title.
-- Title and property row: type, tags, update time, source count.
-- Body: Markdown reading view, maximum width 760px.
-- Right or bottom panel: backlinks, source list, change history.
-- Actions: Edit, Ask about this page, Lint this page, Open source.
+- Title and property row: type, status, and tags.
+- Body: Markdown reading view, maximum width 760px, with readable Wiki links.
+- Bottom inspector: Backlinks, Sources, and History share one compact tab strip and content area.
+- Actions: Edit, Ask about this page, Lint this page, Open source. The action strip scrolls horizontally in narrow panes.
 
 When a human edits a Wiki page, the UI shows a Human edit marker. The next LLM ingest preserves the human edit and records the merge result in the log.
 
@@ -181,7 +181,8 @@ v1 uses a Markdown-native approach:
 
 - Write mode is a monospace text editor with `[[wikilink]]` completion, Markdown syntax highlighting, and `/` templates.
 - Read mode renders Markdown, including headings, lists, tasks, code blocks, quotes, tables, and Wiki links.
-- The property area edits title, tags, and links in YAML frontmatter.
+- The property area edits title and tags in YAML frontmatter. The fields share a row when width allows.
+- `⌘S` saves the active Note or Wiki page. Note save opens Read mode, so keyboard focus leaves the Markdown editor. Tab remains available for Markdown indentation.
 - Chat panes in the same Split can read and modify the current Note. Edits appear as patches and can be undone.
 
 A Notion-style block editor comes later. A block editor needs complete cursor, selection, drag, and input method handling. That is expensive in NSH. Markdown writing and reading come first.
@@ -193,7 +194,7 @@ A Notion-style block editor comes later. A block editor needs complete cursor, s
 - Open Home, Library, Wiki, Notes, Chat, Splits, Recents, Downloads, Sources, Lint, Graph, or Settings pages.
 - Open an existing tab, Wiki page, Note, or Chat.
 - Switch Space, switch Split, or switch theme.
-- Run Ingest current page, Ask Wiki, Lint Wiki, New Note, or New Split.
+- Run Ingest current page, Ingest first inbox Source, Confirm ingest plan, Ask Wiki, Lint Wiki, New Note, or New Split.
 - Search full text.
 
 Shortcuts:
@@ -205,6 +206,7 @@ Shortcuts:
 | `⌘L` | Focus the address bar |
 | `⌘K` | Command palette |
 | `⌘⇧A` | Capture the current page into `raw/` |
+| `⌘S` | Save the active Note or Wiki page. Note save opens Read mode |
 | `⌘⇧S` | New Split |
 | `⌘\` | Toggle sidebar |
 | `⌘,` | Open Settings page |

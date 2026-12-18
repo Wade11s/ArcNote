@@ -1,0 +1,73 @@
+start=2026-12-18T15:52:40Z
+head=d441b172569043499200768a62e617b1d484bdcd
+✓ built 7 Rust crates (597ms, 1 warning: -v shows it)
+warn nsh-secure-storage/native exports items without a doc comment, which TSX sees in its declarations: NativeSecureStorage, new NativeSecureStorage, NativeSecureStorage.memory, NativeSecureStorage.write, NativeSecureStorage.read, NativeSecureStorage.containsKey, NativeSecureStorage.delete, NativeSecureStorage.readAll, NativeSecureStorage.deleteAll, NativeSecureStorage.isProtectedDataAvailable, NativeSecureStorage.onChange
+✓ built the development host for macOS (4.8s, 1 warning: -v shows it)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+STEP FAIL browse-navigate: Error: the condition never held in 15000 ms; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Pane 1 of 1", "fixture.
+STEP FAIL capture: Error: the condition never held in 15000 ms; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Pane 1 of 1", "fixture.
+STEP FAIL ingest-plan: Error: no pressable view matches `label:Ingest Example Domain`; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Sour
+STEP FAIL ingest-confirm: Error: no pressable view matches `label:Confirm ingest`; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes", "Sources", "
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+STEP FAIL open-wiki-page: Error: no pressable view matches `label:Open Wiki page Example Domain`; on screen: ["Work", "Library", "Home", "Rendering Pipeline", "WebKit Engine Overview", "Field notes", "How does the rendering pipeline work?", "Rendering Pipeline Notes
+METRIC light webviews={"current":1,"max":2}
+METRIC light ready ms=477 presses=0 keys=0 ok=true retries=0
+METRIC light browse-navigate ms=16358 presses=0 keys=0 ok=false retries=0
+METRIC light capture ms=15343 presses=1 keys=0 ok=false retries=0
+METRIC light open-sources ms=383 presses=1 keys=0 ok=true retries=0
+METRIC light ingest-plan ms=16 presses=1 keys=0 ok=false retries=0
+METRIC light ingest-confirm ms=16 presses=1 keys=0 ok=false retries=0
+METRIC light open-wiki-page ms=3573 presses=1 keys=0 ok=false retries=0
+METRIC light chat-ask ms=1960 presses=3 keys=1 ok=true retries=0
+METRIC light chat-file ms=1799 presses=2 keys=0 ok=true retries=0
+METRIC light lint-fix ms=1927 presses=2 keys=0 ok=true retries=0
+METRIC light note-edit ms=6523 presses=2 keys=4 ok=true retries=0
+METRIC light error-recover ms=2803 presses=0 keys=0 ok=true retries=0
+METRIC light TOTAL ms=51178 steps=12 ok=7 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Light on typical fixture (59.0s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC dark webviews={"current":1,"max":2}
+METRIC dark ready ms=478 presses=0 keys=0 ok=true retries=0
+METRIC dark browse-navigate ms=7414 presses=0 keys=0 ok=true retries=0
+METRIC dark capture ms=356 presses=1 keys=0 ok=true retries=0
+METRIC dark open-sources ms=367 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-plan ms=382 presses=1 keys=0 ok=true retries=0
+METRIC dark ingest-confirm ms=158 presses=1 keys=0 ok=true retries=0
+METRIC dark open-wiki-page ms=3997 presses=1 keys=0 ok=true retries=0
+METRIC dark chat-ask ms=2047 presses=3 keys=1 ok=true retries=0
+METRIC dark chat-file ms=1764 presses=2 keys=0 ok=true retries=0
+METRIC dark lint-fix ms=1939 presses=2 keys=0 ok=true retries=0
+METRIC dark note-edit ms=6315 presses=2 keys=4 ok=true retries=0
+METRIC dark error-recover ms=2992 presses=0 keys=0 ok=true retries=0
+METRIC dark TOTAL ms=28209 steps=12 ok=12 presses=14 keys=5
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop pointer Dark on typical fixture (32.5s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC keyboard-light ready ms=33 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-light browse-keyboard ms=1542 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-light capture-keyboard ms=273 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light sources-keyboard ms=15335 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light confirm-keyboard ms=13645 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light chat-keyboard ms=5118 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-light file-keyboard ms=13558 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-light note-keyboard ms=17523 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-light palette-keyboard ms=918 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-light TOTAL ms=67945 steps=9 ok=9 presses=0 keys=17
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Light on typical fixture (1m 10s)
+warn i18n: no translation for "ui.sheet.grabber" in en-CN (or its fallbacks); the text shows as `en-CN.ui.sheet.grabber`
+warn i18n: no translation for "ui.noResults" in en-CN (or its fallbacks); the text shows as `en-CN.ui.noResults`
+METRIC keyboard-dark ready ms=32 presses=0 keys=0 ok=true retries=0
+METRIC keyboard-dark browse-keyboard ms=1423 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark capture-keyboard ms=269 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark sources-keyboard ms=15396 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark confirm-keyboard ms=13504 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark chat-keyboard ms=5122 presses=0 keys=4 ok=true retries=0
+METRIC keyboard-dark file-keyboard ms=13287 presses=0 keys=1 ok=true retries=0
+METRIC keyboard-dark note-keyboard ms=17658 presses=0 keys=3 ok=true retries=0
+METRIC keyboard-dark palette-keyboard ms=934 presses=0 keys=2 ok=true retries=0
+METRIC keyboard-dark TOTAL ms=67625 steps=9 ok=9 presses=0 keys=17
+✓ .agents/skills/verify-arcnote/drive/ui-core-loop.test.tsx › core loop keyboard-only Dark on typical fixture (1m 11s)
+✓ 4 tests: 4 passed, 0 failed (3m 58s)
+core_loop_exit=0
+end=2026-12-18T15:56:41Z

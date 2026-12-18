@@ -3,6 +3,48 @@ import { expect, open, test } from "nsh/test";
 const EVIDENCE = ".pstack/verify-arcnote/last-run";
 const SHOTS = "design/screenshots/phase3/sidebar";
 
+type App = Awaited<ReturnType<typeof open>>;
+
+async function add(app: App, item: string) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await app.press("label:Add");
+      await app.waitFor("label:Webpage", { timeout: 5000 });
+      await app.press(`label:${item}`);
+      await app.wait(300);
+      return;
+    } catch (error) {
+      await app.keyboard.press("escape");
+      await app.wait(200);
+      if (attempt === 3) throw error;
+    }
+  }
+}
+
+async function runCommand(app: App, label: string) {
+  await app.keyboard.press("mod+k");
+  await app.waitFor("role:dialog");
+  await app.type("text:Search commands, tabs and Spaces", label);
+  await app.waitFor(`role:option[${label}]`);
+  await app.keyboard.press("enter");
+  await app.waitFor("role:dialog", { state: "gone" });
+}
+
+async function spaceItem(app: App, item: string) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await app.press("label:Switch Space");
+      await app.waitFor(`label:${item}`, { timeout: 5000 });
+      await app.press(`label:${item}`);
+      return;
+    } catch (error) {
+      await app.keyboard.press("escape");
+      await app.wait(200);
+      if (attempt === 3) throw error;
+    }
+  }
+}
+
 async function proveSidebar(scheme: "light" | "dark") {
   const app = await open("../../../../App.tsx", {
     width: 1280,
@@ -10,15 +52,12 @@ async function proveSidebar(scheme: "light" | "dark") {
     colorScheme: scheme,
     reducedMotion: scheme === "dark",
   });
-  await app.wait(600);
-  console.log(`${scheme.toUpperCase()} BEFORE:`, app.texts().join(" | "));
-  expect(app.texts()).toContain("1 of 4 panes");
+  await app.waitFor("label:Ask anything", { timeout: 15000 });
+  expect(app.texts()).toContain("Pane 1 of 1");
   expect(app.texts()).not.toContain("No pinned tabs");
-  expect(app.accessibility("id:current-split")?.role).toBe("text");
-  expect(app.layout("label:Split theme Blue")?.height).toBe(24);
+  expect(app.shows("id:sidebar-footer")).toBe(false);
   expect(app.shows("label:Sidebar navigation scrollbar")).toBe(true);
   const scrollbar = app.layout("label:Sidebar navigation scrollbar");
-  console.log(`${scheme.toUpperCase()} SCROLLBAR:`, scrollbar);
   expect(scrollbar!.x).toBeGreaterThan(200);
   expect(scrollbar!.height).toBeGreaterThan(100);
   await app.screenshot(`${SHOTS}/${scheme}-01-top.png`);
@@ -29,53 +68,35 @@ async function proveSidebar(scheme: "light" | "dark") {
   }
   await app.screenshot(`${SHOTS}/${scheme}-02-focus.png`);
 
-  const quickLink = app.layout("id:quick-link-search");
-  await app.press("label:Switch Space");
-  await app.waitFor("label:New Space");
-  expect(app.layout("id:quick-link-search")).toEqual(quickLink);
-  console.log(`${scheme.toUpperCase()} SPACE MENU:`, app.texts().join(" | "));
-  await app.screenshot(`${SHOTS}/${scheme}-03-space-menu.png`);
-  await app.keyboard.press("escape");
-  await app.waitFor("label:New Space", { state: "gone" });
-
-  await app.press("label:Switch Space");
-  await app.press("label:New Space");
+  await spaceItem(app, "New Space");
   expect(app.texts()).toContain("Space 2");
   await app.wait(250);
   await app.screenshot(`${SHOTS}/${scheme}-04-space-switch.png`);
-  await app.press("label:Switch Space");
-  await app.press("label:Switch to Work");
+  await spaceItem(app, "Switch to Work");
   expect(app.texts()).toContain("Work");
 
-  await app.press("label:New Split");
-  expect(app.texts()).toContain("2 of 4 panes");
-  expect(app.texts()).toContain("1 tab");
-  expect(app.texts()).not.toContain("2 tabs");
+  await add(app, "New Split");
+  expect(app.texts()).toContain("Pane 1 of 2");
+  expect(app.shows("id:web-tab-strip")).toBe(false);
   await app.screenshot(`${SHOTS}/${scheme}-05-new-split.png`);
 
-  await app.press("label:New note");
-  await app.press("label:New chat");
-  expect(app.texts()).not.toContain("Note New note");
-  expect(app.texts()).not.toContain("Chat New chat");
+  await add(app, "Add Note");
+  expect(app.texts()).toContain("Note · New note");
+  await add(app, "Add Chat");
+  expect(app.texts()).toContain("Chat · New chat");
   await app.scroll("id:sidebar-scroll", -2400);
   await app.wait(250);
   await app.screenshot(`${SHOTS}/${scheme}-06-tabs.png`);
+  expect(app.shows("id:sidebar-footer")).toBe(false);
 
-  await app.scroll("id:sidebar-scroll", 2400);
-  await app.wait(300);
-  const scroll = app.layout("id:sidebar-scroll");
-  const footer = app.layout("id:sidebar-footer");
-  expect(scroll).not.toBeNull();
-  expect(footer).not.toBeNull();
-  expect(scroll!.y + scroll!.height <= footer!.y).toBe(true);
-  expect(app.viewStyle("id:sidebar-footer")?.backgroundColor).not.toBeNull();
-  await app.screenshot(`${SHOTS}/${scheme}-07-bottom.png`);
-
-  await app.press("label:Accent Rose");
+  await runCommand(app, "Settings");
+  await app.press("label:Space color Rose");
+  expect(app.accessibility("label:Space color Rose")?.selected).toBe(true);
+  expect(app.accessibility("label:Space color Blue")?.selected).toBe(false);
+  await runCommand(app, "Open Splits");
   await app.press("label:Split theme Violet");
-  expect(app.accessibility("label:Accent Rose")?.selected).toBe(true);
-  expect(app.accessibility("label:Accent Blue")?.selected).toBe(false);
   expect(app.accessibility("label:Split theme Violet")?.selected).toBe(true);
+  expect(app.layout("label:Split theme Violet")?.height).toBe(28);
   await app.screenshot(`${SHOTS}/${scheme}-08-colors.png`);
 
   await app.press("label:Toggle sidebar");
@@ -84,7 +105,6 @@ async function proveSidebar(scheme: "light" | "dark") {
   await app.waitFor("id:sidebar");
   console.log(`${scheme.toUpperCase()} AFTER:`, app.texts().join(" | "));
   console.log(`${scheme.toUpperCase()} REDUCED MOTION:`, scheme === "dark" ? "enabled" : "system default");
-  console.log("Outside menu press is not automated: nsh/test rejects presses covered by the menu backdrop.");
   await app.screenshot(`${SHOTS}/${scheme}-09-final.png`);
   await app.screenshot(`${EVIDENCE}/${scheme}-sidebar-final.png`);
 }

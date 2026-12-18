@@ -4,19 +4,42 @@ import { computed, effect, Scroll, signal, Text, View } from "nsh";
 import { Editor, Input, TextView, type EditorRef } from "shadcn-nsh";
 
 import { tokens } from "../ui/tokens";
-import { PaneShell, TextButton } from "../ui/PaneShell";
+import { PaneShell } from "../ui/PaneShell";
+import { EmptyState, Notice, TextButton } from "../ui/controls";
 import { activeNotePage, activeNotePath, lastOperation, loadNote, savePage, vaultError, wikiPages } from "../wiki/vaultStore";
 import { sourceFileLabel } from "../wiki/pane-format";
-import { setNoteTabTitle, space } from "../app/store";
+import { commandPane, setNoteTabTitle, space } from "../app/store";
 import { activePane } from "../app/model";
 import { applyNoteEdit, cancelNoteEdit, pendingNoteEdit, undoLastOperation } from "../wiki/operations";
 import { isNoteChange, noteChanged, parseNoteTags } from "./note-pane-utils";
+import { diagFocus, diagMarker } from "../ui/diag";
+import { FileText } from "../ui/icons";
 
 export const noteMode = signal<"write" | "read">("write");
 export const noteDraftTitle = signal("");
 export const noteDraftBody = signal("");
 export const noteDraftTags = signal("");
 export const noteLoadedPath = signal("");
+
+function persistNote(path: string, openReadMode: boolean) {
+  if (!path) return false;
+  const page = activeNotePage();
+  if (!noteChanged(page, { title: noteDraftTitle(), body: noteDraftBody(), tags: noteDraftTags() })) return false;
+  const ok = savePage(path, noteDraftTitle(), noteDraftBody(), "note", "user", parseNoteTags(noteDraftTags()));
+  if (ok) {
+    setNoteTabTitle(path, noteDraftTitle());
+    if (openReadMode) noteMode.set("read");
+  }
+  return ok;
+}
+
+/** ⌘S saves the active Note and leaves the Tab-consuming editor by opening Read mode. */
+export function saveActiveNote() {
+  const pane = commandPane();
+  const path = pane.kind === "note" && pane.target ? pane.target : activeNotePath() ?? "";
+  if (path && activeNotePage()?.path !== path) loadNote(path);
+  return persistNote(path, true);
+}
 
 export function NotePane(props: { paneId: string; canClose: boolean }) {
   const path = computed(() => {
@@ -57,44 +80,39 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
             text="Save"
             primary
             disabled={!path() || !dirty()}
-            onPress={() => {
-              if (!path() || !dirty()) return;
-              savePage(path(), noteDraftTitle(), noteDraftBody(), "note", "user", parseNoteTags(noteDraftTags()));
-              setNoteTabTitle(path(), noteDraftTitle());
-            }}
+            onPress={() => { if (dirty()) persistNote(path(), false); }}
           />
         </>
       )}
     >
       <View class="flex-1 flex-col" style={{ minWidth: 0, minHeight: 0 }}>
         <If when={vaultError() !== ""}>
-          <Text class="px-3 py-1" style={{ color: tokens().destructive, fontSize: 12 }}>{vaultError()}</Text>
+          <View class="px-3 pt-2"><Notice tone="error" text={vaultError()} /></View>
         </If>
         <If when={!path()}>
-          <View class="flex-1 items-center justify-center gap-2 p-8">
-            <Text style={{ color: tokens().foreground, fontSize: 16, fontWeight: 600 }}>No Note open</Text>
-            <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Open Library or create one with New note.</Text>
-          </View>
+          <EmptyState icon={FileText} title="No Note open" body="Open Library or create one with New note." />
         </If>
         <If when={!!path()}>
           <View class="flex-1 flex-col" style={{ minWidth: 0, minHeight: 0 }}>
-            <View class="flex-col gap-2 px-4 pt-3" style={{ flexShrink: 0 }}>
-              <View class="gap-1">
+            <View class="flex-row flex-wrap gap-2 px-3 pt-2" style={{ flexShrink: 0 }}>
+              <View class="gap-1" style={{ flexGrow: 1, flexBasis: 160, minWidth: 0 }}>
                 <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Title</Text>
                 <Input
                   value={noteDraftTitle()}
                   onValueChange={(value: string) => noteDraftTitle.set(value)}
                   accessibilityLabel="Note title"
+                  onFocus={() => diagMarker("focus:Note title")}
                   role="textbox"
                   placeholder="Note title"
                 />
               </View>
-              <View class="gap-1">
+              <View class="gap-1" style={{ flexGrow: 1, flexBasis: 160, minWidth: 0 }}>
                 <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>Tags</Text>
                 <Input
                   value={noteDraftTags()}
                   onValueChange={(value: string) => noteDraftTags.set(value)}
                   accessibilityLabel="Note tags"
+                  onFocus={() => diagMarker("focus:Note tags")}
                   role="textbox"
                   placeholder="Comma-separated tags"
                 />
@@ -118,8 +136,9 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
                     accessible
                     accessibilityLabel="Note body"
                     role="textbox"
-                    class="flex-1 rounded-lg border border-border"
-                    style={{ minWidth: 0, minHeight: 0 }}
+                    onFocusIn={() => diagFocus("Note body")}
+                    class="flex-1 rounded-lg border"
+                    style={{ minWidth: 0, minHeight: 0, borderColor: tokens().input }}
                   >
                     <Editor
                       value={noteDraftBody()}
@@ -140,6 +159,7 @@ export function NotePane(props: { paneId: string; canClose: boolean }) {
                       style={{ flex: 1 }}
                     />
                   </View>
+                  <Text style={{ color: tokens()["muted-foreground"], fontSize: 12 }}>⌘S saves and opens Read mode. Tab indents Markdown.</Text>
                 </View>
               </If>
               <If when={noteMode() === "read"}>
